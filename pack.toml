@@ -1,0 +1,13 @@
+name = "Sighmonk"
+author = "Sighmonk"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "ac03268e36473bc8fd6d666b935df4cbeee1b2fcf37a9d67b9c2151af7717e07"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"
