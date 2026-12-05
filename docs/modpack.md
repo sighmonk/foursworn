@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-66 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
+73 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
 Modrinth; `curios`, `geckolib`, `irons-lib`, `irons-spells-n-spellbooks`,
 `playeranimator`, `summon-guard`, `alltheleaks` and `hourglass` come from
 CurseForge. Every entry is `side = "both"`: this is a client pack and no mod is
@@ -75,6 +75,28 @@ in the metadata file, which is the only place they should be read from.
 | GeckoLib | entity animation library |
 | AzureLib | second animation library, used by Cataclysm: Spellbooks |
 | playerAnimator | player animation library |
+
+### World generation
+
+| Mod | Role |
+| --- | --- |
+| Terralith | overworld biome overhaul, NeoForge build |
+| Incendium | nether biomes and structures |
+| Nullscape | end biome overhaul |
+| Structory | structures |
+| Structory: Towers | tower add-on for Structory |
+| Tectonic | terrain shaping |
+| Lithostitched | worldgen library required by Terralith and Tectonic |
+
+Terralith, Tectonic and Lithostitched are `javafml` mods. Incendium, Nullscape,
+Structory and Structory: Towers ship as `lowcodefml` datapack mods, which NeoForge
+21.1 loads from `mods/`.
+
+Structory: Towers stays on **1.0.16**: the 1.0.17 NeoForge build has a
+`META-INF/neoforge.mods.toml` without `modLoader` or `loaderVersion`, so FML
+rejects it with `File ... is not a valid mod file` and the client dies in the
+loading overlay (upstream issue `Stardust-Labs-MC/Structory-Towers#9`). Do not
+bump it until that is fixed.
 
 ### Libraries
 
