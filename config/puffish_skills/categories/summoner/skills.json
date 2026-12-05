@@ -1,0 +1,53 @@
+{
+  "root_summoner": {
+    "x": 0,
+    "y": 0,
+    "definition": "root_summoner",
+    "root": true
+  },
+  "minion_damage_1": {
+    "x": -128,
+    "y": 96,
+    "definition": "minion_damage_1"
+  },
+  "minion_damage_2": {
+    "x": -128,
+    "y": 192,
+    "definition": "minion_damage_2"
+  },
+  "minion_damage_3": {
+    "x": -128,
+    "y": 288,
+    "definition": "minion_damage_3"
+  },
+  "minion_health_1": {
+    "x": 0,
+    "y": 96,
+    "definition": "minion_health_1"
+  },
+  "minion_health_2": {
+    "x": 0,
+    "y": 192,
+    "definition": "minion_health_2"
+  },
+  "minion_health_3": {
+    "x": 0,
+    "y": 288,
+    "definition": "minion_health_3"
+  },
+  "caster_speed_1": {
+    "x": 128,
+    "y": 96,
+    "definition": "caster_speed_1"
+  },
+  "caster_speed_2": {
+    "x": 128,
+    "y": 192,
+    "definition": "caster_speed_2"
+  },
+  "caster_speed_3": {
+    "x": 128,
+    "y": 288,
+    "definition": "caster_speed_3"
+  }
+}

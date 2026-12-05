@@ -1,0 +1,13 @@
+name = "Villager Heal Golem"
+filename = "villager-heal-golem-1.8.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/h1KZN3VA/versions/MOwRdHK6/villager-heal-golem-1.8.1.jar"
+hash-format = "sha512"
+hash = "77a7a95de247e1b314c56c50a7433c37c46cabf62e5eabad0a0009264ab974a03db8c9447c48daa204d77a66933277e7ec33a404fc3d760166d226db11d73f14"
+
+[update]
+[update.modrinth]
+mod-id = "h1KZN3VA"
+version = "MOwRdHK6"

@@ -1,0 +1,13 @@
+name = "Cozy's Improved Wolves"
+filename = "cozys-improved-wolves-2.3-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/N4PW8UQo/versions/7t0tF1oB/cozys-improved-wolves-2.3-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "ea75c62e6d7d61133a3052c47defcf398bd4e47d00f06e8e7ca3044fd20cba792bf6c3319da9ca7ba7ddfde44e07107e25488acfa88fe36d248ce5b1cfc78cb2"
+
+[update]
+[update.modrinth]
+mod-id = "N4PW8UQo"
+version = "7t0tF1oB"

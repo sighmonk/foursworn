@@ -1,0 +1,13 @@
+name = "More Wolf Armors"
+filename = "more_wolf_armors-0.1.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ijND0g1D/versions/ntpROjia/more_wolf_armors-0.1.6.jar"
+hash-format = "sha512"
+hash = "d4c679f5612b0c86edf0903b72dcb6bddc203f81aae7adcba673e208a644cf7bd27323808725ba656bb2494880cfdf0d64106a7ac91ed9804a256d095d5bd242"
+
+[update]
+[update.modrinth]
+mod-id = "ijND0g1D"
+version = "ntpROjia"

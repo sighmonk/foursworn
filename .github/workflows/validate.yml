@@ -1,0 +1,28 @@
+name: validate
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Validate pack files and index
+        shell: pwsh
+        run: ./scripts/validate.ps1
+
+      - name: Verify no binaries are tracked
+        shell: pwsh
+        run: |
+          $binaries = git ls-files -- '*.jar' '*.mrpack'
+          if ($binaries) {
+            Write-Error "Binaries must not be tracked: $($binaries -join ', ')"
+            exit 1
+          }

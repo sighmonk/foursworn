@@ -1,0 +1,101 @@
+[CmdletBinding()]
+param()
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$root = Split-Path -Parent $PSScriptRoot
+$failed = 0
+
+$jsonFiles = Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.json' |
+    Where-Object { $_.FullName -notmatch '\\tools\\|\\dist\\|\\\.git\\' }
+
+foreach ($file in $jsonFiles) {
+    $relative = $file.FullName.Substring($root.Length + 1)
+    try {
+        Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json | Out-Null
+        Write-Output "ok   $relative"
+    } catch {
+        Write-Output "FAIL $relative : $($_.Exception.Message)"
+        $failed++
+    }
+}
+
+$pwFiles = Get-ChildItem -LiteralPath (Join-Path $root 'mods') -File -Filter '*.pw.toml' -ErrorAction SilentlyContinue
+foreach ($file in $pwFiles) {
+    $content = Get-Content -LiteralPath $file.FullName -Raw
+    if ($content -notmatch '(?m)^\[download\]') {
+        Write-Output "FAIL mods\$($file.Name) : missing [download] section"
+        $failed++
+    }
+}
+Write-Output "checked $($jsonFiles.Count) json files and $($pwFiles.Count) mod metadata files"
+
+$packwiz = Join-Path $root 'tools\packwiz.exe'
+if (Test-Path -LiteralPath $packwiz) {
+    & $packwiz refresh
+    if ($LASTEXITCODE -ne 0) { $failed++ }
+} else {
+    Write-Output 'skip packwiz refresh (run scripts/get-tools.ps1 first)'
+}
+
+# index.toml must list every shipped file with a matching hash. CI has no packwiz
+# binary, so these checks are what prove there that the index is current.
+$indexPath = Join-Path $root 'index.toml'
+$indexEntries = @{}
+if (Test-Path -LiteralPath $indexPath) {
+    $indexText = Get-Content -LiteralPath $indexPath -Raw
+    foreach ($block in [regex]::Matches($indexText, '(?s)\[\[files\]\]\s*(.*?)(?=\[\[files\]\]|\z)')) {
+        $body = $block.Groups[1].Value
+        $file = [regex]::Match($body, '(?m)^file = "(.+)"').Groups[1].Value
+        $hash = [regex]::Match($body, '(?m)^hash = "(.+)"').Groups[1].Value
+        if ($file -and $hash) { $indexEntries[$file] = $hash }
+    }
+
+    foreach ($file in $indexEntries.Keys) {
+        $full = Join-Path $root ($file -replace '/', [IO.Path]::DirectorySeparatorChar)
+        if (-not (Test-Path -LiteralPath $full)) {
+            Write-Output "FAIL index.toml lists missing file: $file"
+            $failed++
+            continue
+        }
+        $actual = (Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash.ToLower()
+        if ($actual -ne $indexEntries[$file]) {
+            Write-Output "FAIL index.toml hash is stale: $file"
+            $failed++
+        }
+    }
+
+    $shipped = @()
+    foreach ($dir in @('config', 'mods')) {
+        $path = Join-Path $root $dir
+        if (Test-Path -LiteralPath $path) {
+            $shipped += Get-ChildItem -LiteralPath $path -Recurse -File |
+                ForEach-Object { $_.FullName.Substring($root.Length + 1) -replace '\\', '/' }
+        }
+    }
+    foreach ($file in $shipped) {
+        if (-not $indexEntries.ContainsKey($file)) {
+            Write-Output "FAIL not in index.toml: $file (run packwiz refresh)"
+            $failed++
+        }
+    }
+
+    $packToml = Get-Content -LiteralPath (Join-Path $root 'pack.toml') -Raw
+    $indexHash = [regex]::Match($packToml, '(?m)^\[index\][\s\S]*?^hash = "(.+)"').Groups[1].Value
+    $actualIndex = (Get-FileHash -LiteralPath $indexPath -Algorithm SHA256).Hash.ToLower()
+    if (-not $indexHash) {
+        Write-Output 'FAIL pack.toml has no [index] hash'
+        $failed++
+    } elseif ($indexHash -ne $actualIndex) {
+        Write-Output 'FAIL pack.toml [index] hash does not match index.toml'
+        $failed++
+    }
+
+    Write-Output "checked index.toml ($($indexEntries.Count) files)"
+} else {
+    Write-Output 'FAIL index.toml is missing'
+    $failed++
+}
+
+if ($failed -gt 0) { exit 1 }

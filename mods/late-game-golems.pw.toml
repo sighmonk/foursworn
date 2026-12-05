@@ -1,0 +1,13 @@
+name = "Late Game Golems"
+filename = "lategamegolems-1.21.1-neoforge-3.4.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/gqnTSkCZ/versions/I3VxSFVK/lategamegolems-1.21.1-neoforge-3.4.0.jar"
+hash-format = "sha512"
+hash = "15ac85bcbf3d6f8d7ce2b1d2d0901b226f393d5e123669445e2317245594923b76eca7c280f43adfb834ac8372993d3c2c1a28db6bc18a72f42ce13b61ca1734"
+
+[update]
+[update.modrinth]
+mod-id = "gqnTSkCZ"
+version = "I3VxSFVK"
