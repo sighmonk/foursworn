@@ -64,6 +64,9 @@ of the pack, even if it sits in the Prism instance folder.
 - **Classes are data first.** Build progression in `config/puffish_skills` before
   reaching for KubeJS or a Java mod. Write a mod only for behaviour datapacks cannot
   express (new attributes, mob AI, custom components).
+- **`side` drives the exports.** `client` for client-only mods, `server` for
+  server-only ones, `both` otherwise. Never mark a library `server` when another
+  mod depends on it with `side=BOTH`.
 
 ### Pufferfish Skills v3 tree
 

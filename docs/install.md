@@ -26,6 +26,26 @@ The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 79 mods.
 The import needs internet: 75 mods are downloaded from `cdn.modrinth.com`, and
 the four CurseForge-only mods are bundled inside the `.mrpack`.
 
+## Dedicated server
+
+Every release ships two files:
+
+| File | For |
+| --- | --- |
+| `Sighmonk-vX.Y.Z-client.mrpack` | players, singleplayer |
+| `Sighmonk-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
+
+The server file drops the eleven client-only mods (Sodium, EntityCulling,
+ImmediatelyFast, Xaero's maps, AppleSkin, ...); the client file drops
+`NetherPortalFix`, which only does something on the logical server. Everything
+else is in both.
+
+A dedicated server needs Java 21, NeoForge 21.1.268 and at least 4 GB of RAM.
+Hosting panels and tools that accept Modrinth packs can import the server file
+directly. If yours cannot, the file is a zip: unpack `overrides/` into the server
+directory and download every file listed in `modrinth.index.json` to the same
+relative path.
+
 ## Access to the release
 
 The repository is private for now. A release of a private repository is only

@@ -110,8 +110,10 @@ push to `master` (and on manual dispatch):
 1. `scripts/set-next-version.ps1` bumps the patch of `pack.toml`, taking the
    higher of the file's version and the latest `v*` tag: `0.1.0` -> `0.1.1`.
 2. `scripts/validate.ps1` checks the pack.
-3. `packwiz modrinth export` writes `dist/Sighmonk-v<version>.mrpack`.
-4. The bump is committed to `master`, tagged `v<version>`, and the `.mrpack` is
+3. `scripts/export-mrpack.ps1` exports the pack twice, filtered by the `side`
+   field: `Sighmonk-v<version>-client.mrpack` for players and
+   `Sighmonk-v<version>-server.mrpack` for a dedicated server.
+4. The bump is committed to `master`, tagged `v<version>`, and both files are
    attached to a new release with generated notes.
 
 The commit is pushed with `GITHUB_TOKEN`, and pushes made with that token do not
@@ -122,11 +124,18 @@ To cut one by hand: Actions -> `release` -> Run workflow. To go to a minor or
 major version, set `version` in `pack.toml` before merging; the script takes the
 higher of that and the latest tag and still adds a patch.
 
-Local export, the same artifact the workflow builds:
+Local export, the same artifacts the workflow builds:
 
 ```powershell
-tools\packwiz.exe modrinth export -o dist\Sighmonk-0.1.0.mrpack
+.\scripts\export-mrpack.ps1 -Side client -Output dist\Sighmonk-0.1.0-client.mrpack
+.\scripts\export-mrpack.ps1 -Side server -Output dist\Sighmonk-0.1.0-server.mrpack
 ```
+
+The script runs `packwiz modrinth export` and then drops every file whose
+`env.client` or `env.server` is `unsupported` from that export's
+`modrinth.index.json` (and from `overrides/` if present). With today's metadata
+that means the client file omits `netherportalfix` and the server file omits the
+eleven client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
 
 Modrinth-hosted mods stay as CDN downloads in `modrinth.index.json`. The four
 CurseForge-only mods (`alltheleaks`, `hourglass`, `irons-lib`,
