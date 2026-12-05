@@ -102,6 +102,22 @@ LF, PowerShell is CRLF. The hashes in `index.toml` are computed over the file
 bytes, so one line ending everywhere is what keeps a local refresh, a CI runner
 and a hosted install in agreement.
 
+## Releases
+
+A `v*` tag builds the player download. [.github/workflows/release.yml](../.github/workflows/release.yml)
+validates the pack, exports it with `packwiz modrinth export`, and attaches
+`Sighmonk-<tag>.mrpack` to the GitHub release.
+
+```powershell
+tools\packwiz.exe modrinth export -o dist\Sighmonk-0.1.0.mrpack
+```
+
+Modrinth-hosted mods stay as CDN downloads in `modrinth.index.json`. The four
+CurseForge-only mods (`alltheleaks`, `hourglass`, `irons-lib`,
+`summon-guard`) are bundled under `overrides/mods/`, because their metadata uses
+`metadata:curseforge` and the mrpack download allow-list does not cover those
+links. `dist/` and `*.mrpack` are gitignored.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
