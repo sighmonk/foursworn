@@ -1,0 +1,27 @@
+# Packwiz / exported artifacts
+*.mrpack
+dist/
+
+# Local tooling downloaded by scripts/get-tools.ps1
+tools/
+
+# Private agent instructions; AGENTS.md is the committed source of truth
+.github/copilot-instructions.md
+
+# Runtime output that must never be part of the pack
+logs/
+crash-reports/
+saves/
+screenshots/
+server-resource-packs/
+downloads/
+options.txt
+usercache.json
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

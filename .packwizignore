@@ -1,0 +1,11 @@
+# Files for the repository only, never shipped to players.
+/.git/
+/.github/
+/.gitignore
+/.packwizignore
+/AGENTS.md
+/docs/
+/scripts/
+/tools/
+/dist/
+*.mrpack
