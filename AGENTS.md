@@ -86,7 +86,9 @@ tier.
 - `.\scripts\validate.ps1` must exit 0 before any commit.
 - CI runs the same script plus a jar guard on every push to `master` and every
   pull request (`.github/workflows/validate.yml`).
-- A `v*` tag builds the player `.mrpack` through `.github/workflows/release.yml`.
+- Merging to `master` bumps the patch version, tags `v<version>` and publishes
+  the `.mrpack` release automatically (`.github/workflows/release.yml`). Do not
+  edit `version` in `pack.toml`, tag or publish by hand unless you mean to.
   The artifact is never committed; `dist/` and `*.mrpack` stay ignored.
 - In-game check: launch the instance from Prism after a sync and open the skills
   screen; a malformed tree shows "Invalid configuration" and logs the reason to
