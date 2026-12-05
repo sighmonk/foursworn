@@ -47,6 +47,12 @@ installed on a separate server here.
 The tables say what each mod is for. Pinned version, hash and update channel live
 in the metadata file, which is the only place they should be read from.
 
+`side` decides what goes into the two release artifacts: `client` for client-only
+mods, `server` for `NetherPortalFix`, `both` for the rest. CodxLib and
+Lithostitched report server-only upstream, but Alex's Mobs and Terralith declare
+them as `side=BOTH` dependencies, so they must stay in the client pack;
+Pufferfish's Unofficial Additions is harmless on both sides and stays `both` too.
+
 ### Progression engine
 
 | Mod | Role |

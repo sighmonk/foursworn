@@ -38,9 +38,12 @@ jobs:
 
       - name: Export .mrpack
         shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          ./tools/packwiz.exe modrinth export -o "dist/Sighmonk-v${{ steps.version.outputs.version }}.mrpack"
+          ./scripts/export-mrpack.ps1 -Side client -Output "dist/Sighmonk-v$env:VERSION-client.mrpack"
+          ./scripts/export-mrpack.ps1 -Side server -Output "dist/Sighmonk-v$env:VERSION-server.mrpack"
 
       - name: Commit version and tag
         shell: pwsh
