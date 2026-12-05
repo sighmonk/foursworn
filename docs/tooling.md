@@ -104,9 +104,25 @@ and a hosted install in agreement.
 
 ## Releases
 
-A `v*` tag builds the player download. [.github/workflows/release.yml](../.github/workflows/release.yml)
-validates the pack, exports it with `packwiz modrinth export`, and attaches
-`Sighmonk-<tag>.mrpack` to the GitHub release.
+[.github/workflows/release.yml](../.github/workflows/release.yml) runs on every
+push to `master` (and on manual dispatch):
+
+1. `scripts/set-next-version.ps1` bumps the patch of `pack.toml`, taking the
+   higher of the file's version and the latest `v*` tag: `0.1.0` -> `0.1.1`.
+2. `scripts/validate.ps1` checks the pack.
+3. `packwiz modrinth export` writes `dist/Sighmonk-v<version>.mrpack`.
+4. The bump is committed to `master`, tagged `v<version>`, and the `.mrpack` is
+   attached to a new release with generated notes.
+
+The commit is pushed with `GITHUB_TOKEN`, and pushes made with that token do not
+trigger workflow runs, so the release does not loop. Merge a pull request and the
+release happens by itself.
+
+To cut one by hand: Actions -> `release` -> Run workflow. To go to a minor or
+major version, set `version` in `pack.toml` before merging; the script takes the
+higher of that and the latest tag and still adds a patch.
+
+Local export, the same artifact the workflow builds:
 
 ```powershell
 tools\packwiz.exe modrinth export -o dist\Sighmonk-0.1.0.mrpack
