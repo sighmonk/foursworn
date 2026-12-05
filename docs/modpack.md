@@ -39,10 +39,8 @@ value matters for the pack.
 
 ## Mods
 
-81 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
-Modrinth; `alltheleaks`, `hourglass`, `irons-lib` and `summon-guard` come from
-CurseForge. Every entry is `side = "both"`: this is a client pack and no mod is
-installed on a separate server here.
+80 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
+Modrinth; `alltheleaks`, `irons-lib` and `summon-guard` come from CurseForge.
 
 The tables say what each mod is for. Pinned version, hash and update channel live
 in the metadata file, which is the only place they should be read from.
@@ -138,7 +136,6 @@ bump it until that is fixed.
 | Polymorph | picks a recipe when several mods claim the same grid |
 | Comforts | sleeping bags and hammocks |
 | NetherPortalFix | links portals the way you built them, server-side logic |
-| Hourglass | day/night length and sleep acceleration |
 | Chested Companions | pets carry chests |
 | Cozy's Improved Cats | cat model and behaviour overhaul |
 | Cozy's Improved Wolves | wolf model and behaviour overhaul |
@@ -146,6 +143,11 @@ bump it until that is fixed.
 | Late Game Golems | upgradeable iron golems with gear and new AI |
 | Villager Heal Golem | villagers repair iron golems |
 | Golem Spawn Fix | fixes iron golem spawning |
+
+`Hourglass` is deliberately not shipped. Its only 1.21.1 build (1.3.0.0-beta1)
+throws `Cannot get config value before config is loaded` from
+`SleepGui.onClientTick` the first time a player sleeps, and its day-length control
+overlaps SereneSeasons. Re-add it when a fixed build exists.
 
 ### Performance and rendering
 
@@ -219,9 +221,9 @@ tools\packwiz.exe remove <name>
 
 CurseForge slug lookup can resolve an old project id. When `add` reports a `404`
 for the file, or `not available for the configured Minecraft version`, pass the
-ids explicitly: `curseforge add --addon-id <id> --file-id <id>`. `hourglass` is
-pinned that way (project 511172, file 8624077) because its slug resolves to a
-legacy project.
+ids explicitly: `curseforge add --addon-id <id> --file-id <id>`. That is how
+`hourglass` had to be pinned (project 511172, file 8624077) while its slug
+resolved to a legacy project; the mod itself is no longer shipped.
 
 After any of these run `.\scripts\validate.ps1` and then sync. Removing a mod is
 not free: a skill reward that references an attribute the mod provided stays in
