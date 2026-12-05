@@ -226,11 +226,6 @@ hash = "03be957c6192a9d2755e15206a1885a64022b4c1fbbd5a8a455c094e75a0c101"
 metafile = true
 
 [[files]]
-file = "mods/hourglass.pw.toml"
-hash = "b75f0a58aeab26a404fe2e789fc618092425522eb8d068d8211be5bf083c023e"
-metafile = true
-
-[[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "4601b9be31b6e131dca8a148c974d015444bcac7c82fcb66fbd8751a67933a5d"
 metafile = true
