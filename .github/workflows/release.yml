@@ -1,0 +1,51 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Validate pack
+        shell: pwsh
+        run: ./scripts/validate.ps1
+
+      - name: Export .mrpack
+        shell: pwsh
+        run: |
+          ./scripts/get-tools.ps1
+          New-Item -ItemType Directory -Force dist | Out-Null
+          ./tools/packwiz.exe modrinth export -o "dist/Sighmonk-${{ github.ref_name }}.mrpack"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mrpack
+          path: dist/*.mrpack
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mrpack
+          path: dist
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" dist/*.mrpack `
+            --title "Sighmonk ${{ github.ref_name }}" `
+            --generate-notes

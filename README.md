@@ -1,0 +1,24 @@
+# Sighmonk
+
+Sighmonk is a Minecraft 1.21.1 modpack on NeoForge 21.1.268: RPG classes driven
+by Pufferfish's Skills (Summoner first), Iron's Spells 'n Spellbooks, L_Ender's
+Cataclysm, Create, and a full world generation set (Terralith, Tectonic,
+Incendium, Nullscape, Structory).
+
+## Play
+
+1. Download `Sighmonk-vX.Y.Z.mrpack` from
+   [Releases](https://github.com/sighmonk/sighmonk-modpack/releases).
+2. Prism Launcher -> **Add Instance** -> **Import from file**.
+
+Requirements and the full walkthrough: [docs/install.md](docs/install.md).
+
+The repository is private for now, so a release is only reachable by accounts
+with access; the `.mrpack` can be shared as a file until the repository goes
+public.
+
+## Development
+
+The repository is the packwiz source of truth. Rules, commands and content
+constraints are in [AGENTS.md](AGENTS.md); pack composition, progression and
+tooling are documented in [docs/](docs/README.md).

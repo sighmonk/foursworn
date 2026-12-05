@@ -21,6 +21,7 @@ reaches a player.
 
 ## Contents
 
+- [install.md](install.md) - how a player installs the pack.
 - [modpack.md](modpack.md) - pins, shipped versus local files, and what each mod
   in the pack is for.
 - [progression.md](progression.md) - the Pufferfish Skills v3 tree, its file
