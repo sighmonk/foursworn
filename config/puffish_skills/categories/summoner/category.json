@@ -1,0 +1,15 @@
+{
+  "title": "Summoner",
+  "description": "Bind a spirit to fight at your side.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:soul_lantern"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/stone.png",
+  "unlocked_by_default": true,
+  "exclusive_root": true,
+  "starting_points": 1,
+  "spent_points_limit": 12
+}

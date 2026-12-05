@@ -1,0 +1,32 @@
+# Sighmonk documentation
+
+This repository is the packwiz source of truth for the **Sighmonk** Minecraft
+modpack: Minecraft 1.21.1 on NeoForge, an RPG progression pack where classes are
+defined as data in `config/puffish_skills` (Summoner first).
+
+The GitHub repository is the control plane. The Prism Launcher instance is only a
+build target: it is overwritten by the sync script and never edited as the source.
+
+## How a change reaches a player
+
+1. Edit the source here: `pack.toml`, `mods/*.pw.toml`, or files under `config/`.
+2. Run `.\scripts\validate.ps1` - it parses every JSON file, checks mod metadata,
+   and regenerates `index.toml` with `packwiz refresh`.
+3. Run `.\scripts\sync-instance.ps1` - it serves the pack from this folder and
+   installs it into the Prism instance.
+
+Changes land through a pull request (issue, branch, commits, push, PR, merge),
+and CI reruns the validation on it. Anything not listed in `index.toml` never
+reaches a player.
+
+## Contents
+
+- [modpack.md](modpack.md) - pins, shipped versus local files, and what each mod
+  in the pack is for.
+- [progression.md](progression.md) - the Pufferfish Skills v3 tree, its file
+  format, and the rules for adding or changing skills.
+- [tooling.md](tooling.md) - what each script does, packwiz commands for adding
+  and bumping mods, and troubleshooting.
+
+Repository-wide rules live in [AGENTS.md](../AGENTS.md). This folder only carries
+the detail that does not belong in the root file.

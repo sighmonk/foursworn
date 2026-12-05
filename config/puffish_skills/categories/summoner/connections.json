@@ -1,0 +1,11 @@
+[
+  ["root_summoner", "minion_damage_1"],
+  ["minion_damage_1", "minion_damage_2"],
+  ["minion_damage_2", "minion_damage_3"],
+  ["root_summoner", "minion_health_1"],
+  ["minion_health_1", "minion_health_2"],
+  ["minion_health_2", "minion_health_3"],
+  ["root_summoner", "caster_speed_1"],
+  ["caster_speed_1", "caster_speed_2"],
+  ["caster_speed_2", "caster_speed_3"]
+]

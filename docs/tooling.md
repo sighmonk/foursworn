@@ -1,0 +1,116 @@
+# Tooling
+
+Three scripts do all the work: one fetches packwiz, one validates, one syncs. They
+are PowerShell, use `Set-StrictMode -Version Latest` and `$ErrorActionPreference =
+'Stop'`, and expect PowerShell 5.1 or newer. Java 21 must be on `PATH` or in
+`JAVA_HOME` for the sync.
+
+## [get-tools.ps1](../scripts/get-tools.ps1)
+
+Creates `tools/` and downloads:
+
+| Target | Source |
+| --- | --- |
+| `tools/packwiz.exe` | nightly build archive from the packwiz Go workflow |
+| `tools/packwiz-installer-bootstrap.jar` | latest release of `packwiz-installer-bootstrap` |
+
+It is idempotent: an existing file is reported as `= unchanged` and skipped. To
+refresh a stale tool, delete that file and run the script again. `tools/` is
+gitignored; a fresh clone starts without it and `sync-instance.ps1` calls this
+script automatically.
+
+## [validate.ps1](../scripts/validate.ps1)
+
+Run this after every change to `config/`, `mods/` or `pack.toml`.
+
+1. Parses every `*.json` under the repository except `tools/`, `dist/` and `.git/`,
+   and prints `ok <path>` or `FAIL <path> : <reason>`.
+2. Requires every `mods/*.pw.toml` to contain a `[download]` section, which catches
+   a hand-written metadata file with no URL or hash.
+3. Runs `tools/packwiz.exe refresh` when the binary exists, regenerating
+   `index.toml` and `pack.toml`'s index hash. This is the only supported way to
+   update `index.toml`; a hand-edited index fails with a hash mismatch on install.
+4. Verifies `index.toml` against the working tree: every listed file exists and
+   its SHA-256 matches, every file under `config/` and `mods/` is listed, and
+   `pack.toml`'s `[index] hash` matches `index.toml`. CI has no packwiz binary,
+   so this step is what proves the index there.
+5. Exits `1` if any check failed, `0` otherwise. Without `tools/` it prints
+   `skip packwiz refresh` and still checks JSON, mod metadata and the index.
+
+## [sync-instance.ps1](../scripts/sync-instance.ps1)
+
+Installs the pack into the Prism instance, using the pack as the source.
+
+```powershell
+.\scripts\sync-instance.ps1 -DryRun   # print the installer command, change nothing
+.\scripts\sync-instance.ps1           # refresh, serve, install
+```
+
+What it does, in order:
+
+1. Fetches tools if either binary is missing, and fails unless
+   `<InstancePath>\minecraft` exists.
+2. Resolves `java` from `JAVA_HOME\bin\java.exe`, falling back to `PATH`.
+3. Runs `packwiz refresh`.
+4. Picks a free loopback port unless `-Port` is given.
+5. Starts `packwiz serve --port <port>` in this repository and polls
+   `http://localhost:<port>/pack.toml` for up to 30 seconds.
+6. Runs `java -jar tools\packwiz-installer-bootstrap.jar -g <pack-url>` with the
+   instance's `minecraft/` folder as the working directory, then stops the server.
+
+Parameters:
+
+| Parameter | Default | Notes |
+| --- | --- | --- |
+| `-InstancePath` | `C:\Users\konie\AppData\Roaming\PrismLauncher\instances\Sighmonk Modpack 1.21.1` | must contain a `minecraft` subfolder |
+| `-Port` | `0` (pick a free port) | set it only to debug a serving problem |
+| `-DryRun` | off | validates and prints the command without installing |
+
+The install overwrites the instance's `mods/` folder and every file the pack ships.
+It does not touch saves, options, logs or crash reports.
+
+## packwiz commands
+
+Run these from the repository root. `packwiz.exe` lives in the gitignored `tools/`,
+so prefix them with `.\tools\` in PowerShell if the folder is not on `PATH`.
+
+```powershell
+tools\packwiz.exe refresh
+tools\packwiz.exe modrinth add --project-id <project-id> --version-id <version-id> -y
+tools\packwiz.exe curseforge add https://www.curseforge.com/minecraft/mc-mods/<slug> -y
+tools\packwiz.exe update --all
+tools\packwiz.exe remove <name>
+tools\packwiz.exe serve --port 8080
+```
+
+Pin the exact version that was tested. `update --all` is a pack-wide retest, not a
+routine command. After any add, remove or update: `.\scripts\validate.ps1`, then
+sync, then launch the instance.
+
+## Continuous integration
+
+[.github/workflows/validate.yml](../.github/workflows/validate.yml) runs on every
+push to `master` and on every pull request, on `windows-latest`:
+
+1. `./scripts/validate.ps1` - JSON, mod metadata and the full index, without
+   downloading packwiz.
+2. `git ls-files -- '*.jar' '*.mrpack'` must be empty, so a jar cannot slip into
+   the repository.
+
+Line endings are pinned in [.gitattributes](../.gitattributes): pack content is
+LF, PowerShell is CRLF. The hashes in `index.toml` are computed over the file
+bytes, so one line ending everywhere is what keeps a local refresh, a CI runner
+and a hosted install in agreement.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+| --- | --- |
+| `skip packwiz refresh` from validate | `tools\packwiz.exe` is missing - run `.\scripts\get-tools.ps1` |
+| `Not a Prism instance folder (no minecraft subfolder)` | `-InstancePath` points at the wrong level; it must be the folder that contains `minecraft/` |
+| `packwiz serve did not answer on port <n>` | the port is taken or packwiz exited; reproduce with `tools\packwiz.exe serve --port <n>` in the repository root |
+| `java` not found | install JDK 21 or set `JAVA_HOME` for the current shell |
+| `packwiz-installer exited with <n>` | usually a stale index or an unreachable mod host - rerun validate, then retry; the installer prints the failing file |
+| Skills screen shows "Invalid configuration" | malformed tree; the reason is in the instance's `logs/latest.log`, search for `puffish_skills` |
+| A mod is in the Prism folder but not in game | it is not in `mods/`, so it is not part of the pack; add it with packwiz |
+| JSON check fails after an edit | a trailing comma or a comment in a `.json` file; these are strict JSON, not JSON5 |
