@@ -39,9 +39,8 @@ value matters for the pack.
 
 ## Mods
 
-76 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
-Modrinth; `curios`, `geckolib`, `irons-lib`, `irons-spells-n-spellbooks`,
-`playeranimator`, `summon-guard`, `alltheleaks` and `hourglass` come from
+79 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
+Modrinth; `alltheleaks`, `hourglass`, `irons-lib` and `summon-guard` come from
 CurseForge. Every entry is `side = "both"`: this is a client pack and no mod is
 installed on a separate server here.
 
@@ -97,6 +96,14 @@ Structory: Towers stays on **1.0.16**: the 1.0.17 NeoForge build has a
 rejects it with `File ... is not a valid mod file` and the client dies in the
 loading overlay (upstream issue `Stardust-Labs-MC/Structory-Towers#9`). Do not
 bump it until that is fixed.
+
+### Creatures and biomes
+
+| Mod | Role |
+| --- | --- |
+| Alex's Mobs Continued | extra animals and mobs across the world |
+| Alex's Caves Continued | cave biomes, mobs and blocks underground |
+| CodxLib | library required by Alex's Mobs Continued |
 
 ### Libraries
 
