@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-79 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
+81 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
 Modrinth; `alltheleaks`, `hourglass`, `irons-lib` and `summon-guard` come from
 CurseForge. Every entry is `side = "both"`: this is a client pack and no mod is
 installed on a separate server here.
@@ -120,6 +120,7 @@ bump it until that is fixed.
 | Cloth Config | config screen library, required by MoreCulling |
 | Curios API | accessory slots for caster gear |
 | JinxedLib | multi-loader helper library |
+| MezzConfig | config library for JEI |
 | Prickle | JSON config format used by mods that need structures beyond `.toml` |
 
 ### World, storage and quality of life
@@ -175,10 +176,16 @@ bump it until that is fixed.
 | Better Compatibility Checker | compares pack versions instead of registry contents when joining a server |
 | Not Enough Crashes | returns to the title screen after a crash instead of restarting the client |
 
+Sodium stays on **0.8.13** (stable): the 0.8.14 betas declare Iceberg below
+1.3.3 incompatible, and Iceberg 1.3.2 is the newest 1.21.1 NeoForge build, which
+Highlighter requires. Do not move Sodium to a 0.8.14 beta while that Iceberg is
+in the pack.
+
 ### Interface
 
 | Mod | Role |
 | --- | --- |
+| Just Enough Items (JEI) | recipe and item lookup; Polymorph and the Sophisticated mods integrate with it |
 | Xaero's Minimap | minimap and waypoints |
 | Xaero's World Map | full-screen world map |
 | AppleSkin | hunger and saturation overlays |
