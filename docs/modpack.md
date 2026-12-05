@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-73 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
+76 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
 Modrinth; `curios`, `geckolib`, `irons-lib`, `irons-spells-n-spellbooks`,
 `playeranimator`, `summon-guard`, `alltheleaks` and `hourglass` come from
 CurseForge. Every entry is `side = "both"`: this is a client pack and no mod is
@@ -153,6 +153,14 @@ bump it until that is fixed.
 | Sound Physics Remastered | sound occlusion and reverb |
 | Cubes Without Borders | borderless fullscreen |
 | Not Enough Animations | third-person player animations |
+
+### Combat and stability
+
+| Mod | Role |
+| --- | --- |
+| Better Combat | Minecraft Dungeons-style melee swings and attack animations |
+| Better Compatibility Checker | compares pack versions instead of registry contents when joining a server |
+| Not Enough Crashes | returns to the title screen after a crash instead of restarting the client |
 
 ### Interface
 
