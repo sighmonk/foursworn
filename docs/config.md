@@ -8,12 +8,15 @@ because the next sync overwrites them.
 | Path | What it decides |
 | --- | --- |
 | `config/betterdays-common.toml` | day and night length |
+| `config/defaultoptions/options.txt` | graphics and keybinds a fresh install starts with |
 | `config/reliable_requiem.json` | what a player keeps and loses on death, and how they respawn |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
+| `config/xaero/minimap/profiles/info_display_config/default.cfg.txt` | which lines the minimap HUD shows |
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
+| `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
 | `config/puffish_skills/**` | classes and skill trees, see [progression.md](progression.md) |
 
 ## Day and night
@@ -38,8 +41,8 @@ gone; `config/reliable_requiem.json` is the only place these rules live:
 | `keepDurabilityLoss` | `0.0` | kept items are not damaged |
 | `lostXpPercent` | `1.0` | all experience is lost on death |
 | `droppedXpPerLevel`, `maxDroppedXp` | `0` | no experience orbs, so nothing can be recovered |
-| `scaleRespawnHealth`, `respawnHealthPercent`, `maxRespawnHealth` | `true`, `0.5`, `20.0` | respawn at 10 HP (5 hearts) |
-| `keepFood`, `minFood`, `maxFood` | `false`, `20`, `20` | respawn with a full hunger bar |
+| `scaleRespawnHealth`, `respawnHealthPercent`, `maxRespawnHealth` | `true`, `0.2`, `20.0` | respawn at 4 HP (2 hearts) |
+| `keepFood`, `minFood`, `maxFood` | `false`, `6`, `6` | respawn with 3 drumsticks of hunger |
 | `keepSaturation` | `false` | respawn with zero saturation |
 | `enableHealthReductionOnDeath` | `false` | max health never shrinks permanently |
 | `applyMementoMori` | `false` | no post-death debuff |
@@ -62,10 +65,15 @@ the world for you:
 | `minimap_display_redstone` | `false` | redstone is not highlighted through the map |
 | `cave_mode_allowed`, `auto_cave_mode` (world map) | `false`, `-1` | same for the full map |
 | `display_minimap_radar`, `display_tracked_players` | `false` | no radar or player layer on the world map |
-| `map_teleport_allowed` | `false` | the map cannot run teleport commands |
+| `load_new_chunks` (world map) | `false` | the map only records chunks the client actually had loaded, so chunk preloading and Distant Horizons cannot fill in terrain nobody visited |
+| `map_teleport_allowed` | `true` | the map may run its `/tp` format, which only works for players with operator rights |
+| `discovered_waystone_waypoints`, `other_waystone_waypoints` | `false` | Waystones no longer add their own map waypoints, because the Waystones2Waypoints2 mod already does, and both together produced duplicates |
 
 Coordinates, waypoints, deathpoints, biome names and the explored-terrain map stay
 enabled - those are navigation tools, not information the player has not earned.
+The minimap HUD shows coordinates, biome and real-world time
+(`info_display_config/default.cfg.txt`); the corner it sits in is a drag position
+Xaero keeps in the HUD layout, so it is set in game, not in the shipped files.
 
 ## Jade
 
@@ -92,3 +100,52 @@ work. `villagernames.json` keeps `useCustomNames = true` and
 `useBothCustomAndDefaultNames = false`, which means the vanilla name list is never
 used and every villager gets a fantasy name. Adding names is a plain text edit plus
 a sync; no mod rebuild is involved.
+
+## Client defaults: graphics and keybinds
+
+`config/defaultoptions/options.txt` is a full `options.txt` handed to Default
+Options. It applies on a fresh install, or when a player runs
+`/defaultoptions load`; an existing instance keeps its own file.
+
+Graphics baseline: `renderDistance 12`, `simulationDistance 10`, `maxFps 144`,
+`guiScale 3`, `bobView false`, fancy graphics with ambient occlusion on. Sodium,
+Iris and Distant Horizons do the heavy lifting, so the vanilla values stay modest on
+purpose.
+
+Keybinds are set to keep single keys unique. The interesting ones:
+
+| Action | Key |
+| --- | --- |
+| Open backpack | `Shift+E` |
+| Open curios | `G` |
+| Spyglass zoom | `` ` `` |
+| Quests (Odyssey Quests) | `J` |
+| Skills (Pufferfish) | `K` |
+| World map / minimap settings / waypoints | `M` / `Y` / `U` |
+| Waypoint at cursor / enlarge minimap | `B` / `Tab` |
+| Spell wheel / cast spellbook spell | `R` / `V` |
+| Cataclysm ability, helmet, chest, boots | `C`, `Ctrl+C`, `Alt+C`, `Shift+C` |
+| Iris shaders toggle, reload, pack screen | `F7`, `F8`, `F9` |
+| Voice chat push-to-talk, mute | `O`, `N` |
+| Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
+
+Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
+transfer keys on `[` and `]`) are left at their mod defaults. A generated keyboard
+picture is tracked in #51.
+
+## Load chatter
+
+Two datapack mods print to chat when a world loads: `End fight remastered loaded.`
+and `[Villager Heal Golem] 1.8.x Reloaded!!!`. Paxi ships
+`config/paxi/datapacks/sighmonk-quiet-load/`, which overrides
+`endfight:load` with an empty function and `villager_heal_golem:load` with the same
+scoreboard setup minus the `tellraw`. It is listed last in
+`config/paxi/datapack_load_order.json` so the override wins.
+
+## Mindful Darkness
+
+`config/mindfuldarkness-client.toml` ships `dark_theme = true` (its own config
+screens) with `texture_darkness = 0.5`. The per-menu dark/light switch is not
+persisted by the mod, so there is no file that pre-selects dark for every container:
+each screen remembers nothing across restarts and the shipped value only covers the
+mod's own UI.
