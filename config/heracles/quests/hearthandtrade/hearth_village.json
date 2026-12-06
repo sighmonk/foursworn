@@ -1,0 +1,73 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bell"
+      }
+    },
+    "title": "Hearth and Home",
+    "subtitle": "Hearth and Trade",
+    "description": [
+      "A village is more than walls and fields.",
+      "Enter a village and talk to three villagers."
+    ],
+    "groups": {
+      "Hearth and Trade": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "awakening_spell"
+  ],
+  "tasks": {
+    "village": {
+      "type": "heracles:structure",
+      "title": "Enter a village",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:bell"
+        }
+      },
+      "structures": "#minecraft:village"
+    },
+    "talk": {
+      "type": "heracles:stat",
+      "title": "Talk to three villagers",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:emerald"
+        }
+      },
+      "stat": "minecraft:talked_to_villager",
+      "target": 3
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:hearth_village"
+    }
+  }
+}

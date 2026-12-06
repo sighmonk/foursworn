@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "waystones:waystone"
+      }
+    },
+    "title": "The First Stone",
+    "subtitle": "Hearth and Trade",
+    "description": [
+      "The old roads remember every traveller.",
+      "Activate a Waystone."
+    ],
+    "groups": {
+      "Hearth and Trade": {
+        "position": [
+          384,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "hearth_trade"
+  ],
+  "tasks": {
+    "activate": {
+      "type": "heracles:stat",
+      "title": "Activate a Waystone",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "waystones:waystone"
+        }
+      },
+      "stat": "waystones:waystone_activated",
+      "target": 1
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:hearth_waystone"
+    },
+    "warp_stones": {
+      "type": "heracles:item",
+      "title": "2 warp stones",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "waystones:warp_stone"
+        }
+      },
+      "item": {
+        "id": "waystones:warp_stone",
+        "count": 2
+      }
+    }
+  }
+}
