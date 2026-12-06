@@ -57,6 +57,38 @@ file = "config/fml.toml"
 hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
 
 [[files]]
+file = "config/heracles/group_settings.json"
+hash = "32b3600c095aca93b92b55412a81c894df9f82da07160b8f1a9dddf92855d62f"
+
+[[files]]
+file = "config/heracles/groups.txt"
+hash = "95ba7a413defa89cadd57edc38361ac9d78e880681bbc2e43b0f6a20506a31d3"
+
+[[files]]
+file = "config/heracles/quests/awakening/awakening_claim.json"
+hash = "c40453d6367ede97c63a17ab436772243e725f00353e7f9050f2cc99008c81bb"
+
+[[files]]
+file = "config/heracles/quests/awakening/awakening_class.json"
+hash = "410468d69e9d5944946bc7e4c0755ffb04130cb1d58a6bc62ef31dda14bf3d7d"
+
+[[files]]
+file = "config/heracles/quests/awakening/awakening_first_summon.json"
+hash = "477970e2dc45a255aab20b893071831f9b01ad5fe7e41b68fe975eb26010cd74"
+
+[[files]]
+file = "config/heracles/quests/awakening/awakening_gather.json"
+hash = "2be40b53e9424bdaa0935f3c9c8158f5dc4bc14aa3f59e3e03ed71f61f6e01b5"
+
+[[files]]
+file = "config/heracles/quests/awakening/awakening_spell.json"
+hash = "c0d658c8f05192fc9b785ee01f0babb51c91d4769fdc2a7ff9eb751575f53c95"
+
+[[files]]
+file = "config/heracles/quests/awakening/awakening_survive.json"
+hash = "fb781b5d00087160065ce55f79f2a0097d726b2d68b269825cb236e1760d1b3c"
+
+[[files]]
 file = "config/irons_spellbooks-client.toml"
 hash = "0eb35dca70dcf2a8b9184fe378be5b129ff3ee1fd755edb48e133aa9cfabd794"
 
@@ -114,7 +146,7 @@ hash = "1e6333073a54b6e5206c4104a452d3e1d53f0d0c6089fa6e3680a555c85de2ba"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/definitions.json"
-hash = "25f77ffe66abd77d045f84d654c75eca64e2799d22305e9fc5006a62def36511"
+hash = "3b61fd9f111b98d14e40b043343b8f4f6a4048f67bfd4fc87d5210a2ce101c2c"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/skills.json"
@@ -159,6 +191,10 @@ hash = "759218cf7f74cf3dc9dc029038f4c4905cd692454de71fceff13edfafcb428f7"
 [[files]]
 file = "config/xaero/world-map/profiles/default.cfg"
 hash = "2d8515cb28467de2bd1ae942adab95489af841c5b912b438ec97e46b96bdbda5"
+
+[[files]]
+file = "kubejs/server_scripts/sighmonk_awakening.js"
+hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"

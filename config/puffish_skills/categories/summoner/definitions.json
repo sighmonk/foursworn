@@ -9,7 +9,15 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 0
+    "required_spent_points": 0,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_summoner"
+        }
+      }
+    ]
   },
   "minion_damage_1": {
     "title": "+1 Attack Damage",

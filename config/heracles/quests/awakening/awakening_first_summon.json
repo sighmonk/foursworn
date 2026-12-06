@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:zombie_head"
+      }
+    },
+    "title": "First Familiar",
+    "subtitle": "Awakening",
+    "description": [
+      "A summoner is never truly alone.",
+      "Cast an Iron's Spells summon spell: Raise Dead, Summon Vex, Summon Horse, Summon Polar Bear or Summon Swords."
+    ],
+    "groups": {
+      "Awakening": {
+        "position": [
+          384,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "awakening_class",
+    "awakening_claim"
+  ],
+  "tasks": {
+    "summon": {
+      "type": "heracles:dummy",
+      "title": "Summon a familiar",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:zombie_head"
+        }
+      },
+      "value": "sighmonk_summon_cast",
+      "description": "Cast one of the Iron's Spells summon spells."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:awakening_first_summon"
+    },
+    "levels": {
+      "type": "heracles:xp",
+      "title": "5 levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 5
+    }
+  }
+}

@@ -27,6 +27,20 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
 | `config/puffish_skills/**` | classes and skill trees, see [progression.md](progression.md) |
+| `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
+
+## Quests and the KubeJS bridge
+
+`config/heracles/` is the quest data: `groups.txt` lists the chapter tabs,
+`group_settings.json` stores their icons, and `quests/<group>/<id>.json` holds one
+quest each. The id is the file name, so it cannot contain `/`; see
+[quests.md](quests.md) for the id format and the reward rules.
+
+`kubejs/server_scripts/sighmonk_awakening.js` is behavioural content outside
+`config/`: it listens to Iron's Spellbooks casts (`ISSEvents.spellOnCast` from
+`irons_spells_js`) and marks the Awakening spell and summon quests. It ships at the
+pack root and reaches players through the same sync. If `irons_spells_js` is ever
+removed, the script must go with it, otherwise those two quests become impossible.
 
 ## Day and night
 
