@@ -9,6 +9,10 @@ file = "config/aces_spell_utils-client.toml"
 hash = "7d1983267766b81762acec4d60b19ca17cfa385293e1990f00c79c61224c469e"
 
 [[files]]
+file = "config/ageingspawners-common.toml"
+hash = "437d1ae55b2da9bb2eb826a174f2140e3020d59197e739d7e3545887d3cac8e7"
+
+[[files]]
 file = "config/alexscaves-client.toml"
 hash = "67f148385c68260b2e7cbf11813048b179b68b7c2f173697e733b0e25e8d4e49"
 
@@ -46,7 +50,7 @@ hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "9ed07b756afa0f525a25ead09fdefac984262b39466756bef3b0622c0cc42e2d"
+hash = "012e560922c7f3328b263523eae69c4a50a6c3a35d0e2d176bc39d80e237ab17"
 
 [[files]]
 file = "config/fml.toml"
@@ -102,19 +106,19 @@ hash = "4bce772404f7543707604d1b33ad7a75c8fe88e34c9aee3bcc4a539194e4ed56"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/category.json"
-hash = "def343dc373bbccc9e76963257295be667f8490764739f4c192ad62b31aefef5"
+hash = "5e971d9b0714048bc0207cee0dd510848de445155bbb831724e7078eb0dc9af0"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/connections.json"
-hash = "93db625fafd455511c2b98ae46f9118be0e3d457c97dbabc261324d521068563"
+hash = "1e6333073a54b6e5206c4104a452d3e1d53f0d0c6089fa6e3680a555c85de2ba"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/definitions.json"
-hash = "a530685e333eb4896cad38057ced5d2f320b532dfa2969ec70e15ab3269cbefe"
+hash = "25f77ffe66abd77d045f84d654c75eca64e2799d22305e9fc5006a62def36511"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/skills.json"
-hash = "56b6d94e7eabaf1763a4835df4a9013f0b72b96023feb38e95beb37463febc01"
+hash = "e4bc8a9a68594d4347902163deabb2241cbc8071a433e0cd76f1f2a5c6aa8ef4"
 
 [[files]]
 file = "config/puffish_skills/config.json"
@@ -159,6 +163,11 @@ hash = "2d8515cb28467de2bd1ae942adab95489af841c5b912b438ec97e46b96bdbda5"
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
 hash = "74861362fa4cd4d10b2d9f07937526e00c8a2c978ef548f5a7037ba4715261f2"
+metafile = true
+
+[[files]]
+file = "mods/ageing-spawners.pw.toml"
+hash = "7cc4cc946d0bddb806065984efcb7c5800e968e892c500d6b058dc514100900f"
 metafile = true
 
 [[files]]
@@ -367,6 +376,11 @@ hash = "479dab388743fb59d3399d2d87a0a7dc0819a4184b74f734fa9cc1eecdd6f6f6"
 metafile = true
 
 [[files]]
+file = "mods/cerbons-better-beacons.pw.toml"
+hash = "5c92ca1ecca22abcb1c7dd8333042d2a5b5c5259fdcc44ebb497cd1859606460"
+metafile = true
+
+[[files]]
 file = "mods/charm-of-undying.pw.toml"
 hash = "bf0c5cf4279509496b9763b7f04449862fbc7277da2c7d368c8caa439c7c3e65"
 metafile = true
@@ -414,6 +428,11 @@ metafile = true
 [[files]]
 file = "mods/collective.pw.toml"
 hash = "3e331904b85935623be0af57b1bd308778a6568e7a0556ef6f8c644b4380d864"
+metafile = true
+
+[[files]]
+file = "mods/combat-roll.pw.toml"
+hash = "9bb81c87fca7a6429a10e18ad8665fb9accd758f53737f1a5543787be8308e51"
 metafile = true
 
 [[files]]
@@ -499,6 +518,11 @@ metafile = true
 [[files]]
 file = "mods/curios.pw.toml"
 hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
+metafile = true
+
+[[files]]
+file = "mods/dark-doppelganger.pw.toml"
+hash = "889550f7ad859134158d39e2c21a2240aef67b6f32f7514be91b6611a3ff3acb"
 metafile = true
 
 [[files]]
@@ -704,6 +728,11 @@ metafile = true
 [[files]]
 file = "mods/irons-spells-n-spellbooks.pw.toml"
 hash = "d4eb15bbb7ad77b86a1f7c63cf260dd8419892626b8a8eb3055b5373f0569ec6"
+metafile = true
+
+[[files]]
+file = "mods/isskjs.pw.toml"
+hash = "404b8e6623402d4ab81a36905a74401ce166fba9f6f62cec2d1f32acb73f3b1c"
 metafile = true
 
 [[files]]
@@ -962,11 +991,6 @@ hash = "d465abcc806c0d4fdeefb6a5e774cca4fff0ffd27d7c75954ab4688f4c9eaf05"
 metafile = true
 
 [[files]]
-file = "mods/quark.pw.toml"
-hash = "2b05d3abd5691664ab4c0914f420bcced2fb3097514810e709992a7b5b0f8738"
-metafile = true
-
-[[files]]
 file = "mods/raidsenhanced.pw.toml"
 hash = "3ed916cae5f62882fc2cadb4ef8352edd3968dd4a0fb74bc904bec12b1849b96"
 metafile = true
@@ -979,6 +1003,11 @@ metafile = true
 [[files]]
 file = "mods/relics-mod.pw.toml"
 hash = "4e7957a021038ebf5a82186e96a173479bfb91b87a369db382d5957007fb9cfd"
+metafile = true
+
+[[files]]
+file = "mods/reliquified-irons-spells-n-spellbooks.pw.toml"
+hash = "84920850461055507544985945f445e6e992f663c8392f91639f49eab2aa380e"
 metafile = true
 
 [[files]]

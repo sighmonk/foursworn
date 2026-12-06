@@ -17,6 +17,7 @@ because the next sync overwrites them.
 | `config/alexscaves-general.toml` | Alex's Caves world-generation warnings |
 | `config/alexscaves-client.toml` | Alex's Caves visuals that clash with Distant Horizons |
 | `config/DistantHorizons.toml` | Distant Horizons chat warnings and cave culling |
+| `config/ageingspawners-common.toml` | how many spawns a spawner survives |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
 | `config/xaero/minimap/profiles/info_display_config/default.cfg.txt` | which lines the minimap HUD shows |
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal, and its zoom limits |
@@ -97,6 +98,21 @@ The cave-biome fronts are still underground, and DH's cave culling keeps LODs ou
 0-light areas. `config/DistantHorizons.toml` lowers `caveCullingHeight` from `60` to
 `30` to match the shorter terrain; turn `enableCaveCulling` off if you want the cave
 biomes themselves visible in the distance at the cost of GPU time.
+
+## Spawners
+
+Ageing Spawners caps how long a spawner lasts. The pack runs it in `BLACKLIST` mode
+with an empty blacklist, so every mob counts and every spawner ages:
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| `spawnerMode` | `BLACKLIST` | with no blacklist entries every spawner ages |
+| `playerPlacedOnly` | `false` | dungeon and structure spawners age too, not only hand-placed ones |
+| `onlyCountKilled` | `false` | spawns count, so a farm that leaves mobs alive still wears the spawner down |
+| `blacklistMaxSpawnCount` | `50` | the spawner breaks after 50 spawns |
+
+Apothic Spawners stays installed and keeps its own spawner controls; ageing only
+removes the block once the count is reached, it does not change spawn rates.
 
 ## Maps: Xaero's minimap and world map
 
@@ -185,6 +201,7 @@ interesting ones:
 | Iris shaders toggle, reload, pack screen | `F7`, `F8`, `F9` |
 | Voice chat push-to-talk, mute | `O`, `N` |
 | Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
+| Combat roll | `Caps Lock` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
 transfer keys on `[` and `]`) are left at their mod defaults. The generated keyboard
@@ -215,6 +232,12 @@ same datapack already silences the two mods that used to be the only ones:
 They live in `config/paxi/datapacks/sighmonk-quiet-load/` and are listed in
 `config/paxi/datapack_load_order.json`, so the override loads after the mod
 datapacks and wins.
+
+Alex's Caves still treats Tectonic as an incompatible generator, because its cave
+biomes are placed with continentalness and depth noise that Tectonic remaps. The
+pack only hides that message; if Alex's Caves biomes never show up in a world, the
+fix is the placement ranges in `config/alexscaves_biome_generation/*.json`, not this
+toggle.
 
 ## Mindful Darkness
 

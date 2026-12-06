@@ -190,5 +190,165 @@
         }
       }
     ]
+  },
+  "roll_distance_1": {
+    "title": "+0.5 Roll Distance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "combat_roll:distance",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "roll_distance_2": {
+    "title": "+0.5 Roll Distance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_boots"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "combat_roll:distance",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "roll_distance_3": {
+    "title": "+1 Roll Distance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_boots"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "combat_roll:distance",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "roll_recharge_1": {
+    "title": "+10% Roll Recharge",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "combat_roll:recharge",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "roll_recharge_2": {
+    "title": "+10% Roll Recharge",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_hide"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "combat_roll:recharge",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "roll_recharge_3": {
+    "title": "+20% Roll Recharge",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "combat_roll:recharge",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "roll_count_1": {
+    "title": "+1 Extra Roll",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_pearl"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "combat_roll:count",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "roll_count_2": {
+    "title": "+1 Extra Roll",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "combat_roll:count",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ]
   }
 }
