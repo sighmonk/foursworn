@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-199 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+198 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -69,7 +69,7 @@ that directory is the authoritative list. The pieces that matter:
   Compass, Nature's Compass, Xaero's Minimap and World Map, damage indicators,
   better mods button, smart completion, villager names, Ping Wheel and No Chat
   Reports.
-- **Performance and rendering**: Sodium 0.8.14-beta.3 with Iris 1.8.14-beta.1, spark, Lithium, c2me,
+- **Performance and rendering**: Sodium 0.6.13, spark, Lithium, c2me,
   FerriteCore, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
   AllTheLeaks, OBE, Distant Horizons, LambDynamicLights, Sound Physics, Cubes
   Without Borders and Not Enough Animations; KubeJS, Rhino and Architectury for
@@ -85,7 +85,15 @@ pack.
 
 - **Structory: Towers 1.0.16** - the 1.0.17 NeoForge build has no `modLoader` in
   `neoforge.mods.toml`, so FML rejects it (`Stardust-Labs-MC/Structory-Towers#9`).
-- **Sodium 0.8.14-beta.3 with Iris 1.8.14-beta.1** - the pair moves together.
+- **Sodium 0.6.13, Distant Horizons 2.4.3-b and MoreCulling 1.0.7 are pinned on
+  request** - the owner runs this exact set. **Iris is not in the pack**: every
+  1.21.1 Iris build that ships with this Sodium generation is compiled against
+  Sodium 0.8.x (`mixins.iris.compat.sodium.json` targets
+  `net.caffeinemc.mods.sodium.client.gui.SodiumOptions$PerformanceSettings`,
+  a class that does not exist in 0.6.x), so loading Iris next to Sodium 0.6.13
+  dies with `MixinPreProcessorException` / `ClassNotFoundException`. Shaders come
+  back only when Sodium moves to 0.8.x, at which point Iris 1.8.14-beta.1 can be
+  re-added as both must be bumped together.
   **ModernFix is not shipped**: the beta Sodium jars export
   `net.caffeinemc.mods.sodium.client.console.message` from both `sodium` and
   `sodium_service` to `module modernfix`, and JPMS refuses to resolve the layer
@@ -94,7 +102,8 @@ pack.
   whose `fabric-networking-api-v1` encoder is a stub that throws
   `UnsupportedOperationException`; joining a world then dies encoding
   `fabric:accepted_attachments_v1`. `distraction-free-recipes` was its only
-  dependent, so both are gone and Iris/Sodium are cleared.- **Traveloptics is not in the pack** - All Rights Reserved jar with no public
+  dependent, so both are gone.
+- **Traveloptics is not in the pack** - All Rights Reserved jar with no public
   download. Its only 1.21.1 build (4.4.0.1) registers `KeyLootModifier` twice,
   throws `Adding duplicate value` during `RegisterEvent`, rolls the game back to
   vanilla and crashes. Keep it out until its author ships a working build.
