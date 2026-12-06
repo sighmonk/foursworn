@@ -24,8 +24,8 @@ reaches a player.
 - [install.md](install.md) - how a player installs the pack.
 - [modpack.md](modpack.md) - pins, shipped versus local files, and what each mod
   in the pack is for.
-- [config.md](config.md) - day length, death rules, map and Jade fairness, villager
-  names: every behavioural file the pack ships.
+- [config.md](config.md) - day length, death rules, terrain height, map and Jade
+  fairness, load chatter, villager names: every behavioural file the pack ships.
 - [keybinds.md](keybinds.md) - generated keyboard map of every non-vanilla binding
   in `config/defaultoptions/options.txt`, plus an interactive HTML view.
 - [quests.md](quests.md) - the quest outline: chapters, ids, objectives, rewards.
