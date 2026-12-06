@@ -1,0 +1,5 @@
+[generation]
+	# Alex's Caves warns in chat when a server starts if it detects a generation mod
+	# (Tectonic, Terralith) it considers incompatible. The pack ships that combination
+	# on purpose, so the warning is off.
+	warn_generation_incompatibility = false
