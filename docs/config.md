@@ -112,7 +112,9 @@ Graphics baseline: `renderDistance 12`, `simulationDistance 10`, `maxFps 144`,
 Iris and Distant Horizons do the heavy lifting, so the vanilla values stay modest on
 purpose.
 
-Keybinds are set to keep single keys unique. The interesting ones:
+Keybinds are set to keep keyboard keys unique. The mouse keeps its vanilla
+LMB/RMB/MMB actions, MB4 is Ping Wheel and MB5 casts the spellbook spell. The
+interesting ones:
 
 | Action | Key |
 | --- | --- |
@@ -123,15 +125,17 @@ Keybinds are set to keep single keys unique. The interesting ones:
 | Skills (Pufferfish) | `K` |
 | World map / minimap settings / waypoints | `M` / `Y` / `U` |
 | Waypoint at cursor / enlarge minimap | `B` / `Tab` |
-| Spell wheel / cast spellbook spell | `R` / `V` |
+| Spell wheel / cast spellbook spell | `R` / `MB5` |
+| Ping location | `MB4` |
 | Cataclysm ability, helmet, chest, boots | `C`, `Ctrl+C`, `Alt+C`, `Shift+C` |
 | Iris shaders toggle, reload, pack screen | `F7`, `F8`, `F9` |
 | Voice chat push-to-talk, mute | `O`, `N` |
 | Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
-transfer keys on `[` and `]`) are left at their mod defaults. A generated keyboard
-picture is tracked in #51.
+transfer keys on `[` and `]`) are left at their mod defaults. The generated keyboard
+map is in [keybinds.md](keybinds.md); regenerate it with
+`.\scripts\generate-keybind-map.ps1` after changing a binding.
 
 ## Load chatter
 

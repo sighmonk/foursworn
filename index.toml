@@ -30,7 +30,7 @@ hash = "16c71790deac2bbdea0099e39cdf8eb47b3dd7ef6337b69ba9fce793a1bf9674"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "a244a8fbd6758fac55e7735b075638353fb5ed6aaf9419b7bedb73bda724ddaa"
+hash = "2dbbf790605b383d832bcc252e5710cd73ce99f284f3c68f59f8aedf19b6b5f1"
 
 [[files]]
 file = "config/fml.toml"
