@@ -130,8 +130,9 @@ Keybinds are set to keep single keys unique. The interesting ones:
 | Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
-transfer keys on `[` and `]`) are left at their mod defaults. A generated keyboard
-picture is tracked in #51.
+transfer keys on `[` and `]`) are left at their mod defaults. The generated keyboard
+map is in [keybinds.md](keybinds.md); regenerate it with
+`.\scripts\generate-keybind-map.ps1` after changing a binding.
 
 ## Load chatter
 
