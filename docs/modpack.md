@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-177 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+184 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
