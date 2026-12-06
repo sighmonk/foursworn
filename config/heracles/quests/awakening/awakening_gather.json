@@ -1,0 +1,103 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    },
+    "title": "Stock the Shelter",
+    "subtitle": "Awakening",
+    "description": [
+      "A roof is nothing without a floor to build on.",
+      "Gather 64 cobblestone, 32 logs and 16 coal."
+    ],
+    "groups": {
+      "Awakening": {
+        "position": [
+          192,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "awakening_survive"
+  ],
+  "tasks": {
+    "cobblestone": {
+      "type": "heracles:item",
+      "title": "64 cobblestone",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:cobblestone"
+        }
+      },
+      "item": "minecraft:cobblestone",
+      "amount": 64,
+      "collection": "AUTOMATIC"
+    },
+    "logs": {
+      "type": "heracles:item",
+      "title": "32 logs",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:oak_log"
+        }
+      },
+      "item": "#minecraft:logs",
+      "amount": 32,
+      "collection": "AUTOMATIC"
+    },
+    "coal": {
+      "type": "heracles:item",
+      "title": "16 coal",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:coal"
+        }
+      },
+      "item": "minecraft:coal",
+      "amount": 16,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:awakening_gather"
+    },
+    "bread": {
+      "type": "heracles:item",
+      "title": "8 bread",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:bread"
+        }
+      },
+      "item": {
+        "id": "minecraft:bread",
+        "count": 8
+      }
+    }
+  }
+}

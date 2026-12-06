@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:red_bed"
+      }
+    },
+    "title": "First Night",
+    "subtitle": "Awakening",
+    "description": [
+      "The first night decides whether you belong to this world.",
+      "Sleep in a bed to make it to morning."
+    ],
+    "groups": {
+      "Awakening": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "sleep": {
+      "type": "heracles:advancement",
+      "title": "Sleep in a bed",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:red_bed"
+        }
+      },
+      "advancements": [
+        "minecraft:adventure/sleep_in_bed"
+      ]
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:awakening_survive"
+    }
+  }
+}

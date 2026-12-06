@@ -1,0 +1,73 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:enchanted_book"
+      }
+    },
+    "title": "First Spell",
+    "subtitle": "Awakening",
+    "description": [
+      "The spellbook answers only those who speak to it.",
+      "Cast any Iron's Spells spell from your spellbook or a scroll."
+    ],
+    "groups": {
+      "Awakening": {
+        "position": [
+          576,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "awakening_first_summon"
+  ],
+  "tasks": {
+    "cast": {
+      "type": "heracles:dummy",
+      "title": "Cast a spell",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:enchanted_book"
+        }
+      },
+      "value": "sighmonk_spell_cast",
+      "description": "Cast any Iron's Spells spell."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:awakening_spell"
+    },
+    "scroll": {
+      "type": "heracles:command",
+      "title": "Summon Vex scroll",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "irons_spellbooks:scroll"
+        }
+      },
+      "command": "irons_spellbooks createScroll summon_vex 1"
+    }
+  }
+}

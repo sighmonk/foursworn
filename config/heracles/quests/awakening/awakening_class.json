@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:soul_lantern"
+      }
+    },
+    "title": "Answer the Call",
+    "subtitle": "Awakening",
+    "description": [
+      "Every summoner starts with a single point and a choice.",
+      "Open the skills screen with K and spend your first point on the Summoner root."
+    ],
+    "groups": {
+      "Awakening": {
+        "position": [
+          0,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "pick_class": {
+      "type": "heracles:dummy",
+      "title": "Buy the Summoner root",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:soul_lantern"
+        }
+      },
+      "value": "sighmonk_pick_summoner",
+      "description": "Open the skills screen with K and buy the Summoner root."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "2 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 2 heracles:awakening_class"
+    }
+  }
+}

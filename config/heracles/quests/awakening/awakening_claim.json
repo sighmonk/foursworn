@@ -1,0 +1,99 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:crafting_table"
+      }
+    },
+    "title": "Make It Home",
+    "subtitle": "Awakening",
+    "description": [
+      "Turn a shelter into a base.",
+      "Place and use a bed, a chest and a crafting table."
+    ],
+    "groups": {
+      "Awakening": {
+        "position": [
+          384,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "awakening_gather"
+  ],
+  "tasks": {
+    "bed": {
+      "type": "heracles:block_interaction",
+      "title": "Use a bed",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:red_bed"
+        }
+      },
+      "block": "#minecraft:beds"
+    },
+    "chest": {
+      "type": "heracles:block_interaction",
+      "title": "Open a chest",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest"
+        }
+      },
+      "block": "minecraft:chest"
+    },
+    "crafting_table": {
+      "type": "heracles:block_interaction",
+      "title": "Use a crafting table",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:crafting_table"
+        }
+      },
+      "block": "minecraft:crafting_table"
+    }
+  },
+  "rewards": {
+    "focus": {
+      "type": "heracles:item",
+      "title": "Evocation upgrade orb",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "irons_spellbooks:evocation_upgrade_orb"
+        }
+      },
+      "item": {
+        "id": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "torches": {
+      "type": "heracles:item",
+      "title": "16 torches",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:torch"
+        }
+      },
+      "item": {
+        "id": "minecraft:torch",
+        "count": 16
+      }
+    }
+  }
+}

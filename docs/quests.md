@@ -41,71 +41,71 @@ does, the reward is what they get.
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `awakening/survive` | survive the first night (sleep in a bed) | 1 skill point |
-| `awakening/gather` | 64 cobblestone, 32 logs, 16 coal | 1 skill point, 8 bread |
-| `awakening/claim` | place a bed, a chest and a crafting table in one spot | Summoner focus, 16 torches |
-| `awakening/class` | open the skills screen and unlock the Summoner category | 2 skill points |
-| `awakening/first_summon` | summon your first familiar | 1 skill point, 5 levels |
-| `awakening/spell` | cast a spell from Iron's Spellbooks | 1 skill point, spell scroll |
+| `awakening_survive` | survive the first night (sleep in a bed) | 1 skill point |
+| `awakening_gather` | 64 cobblestone, 32 logs, 16 coal | 1 skill point, 8 bread |
+| `awakening_claim` | place and use a bed, a chest and a crafting table | Evocation upgrade orb, 16 torches |
+| `awakening_class` | open the skills screen and buy the Summoner root | 2 skill points |
+| `awakening_first_summon` | summon your first familiar | 1 skill point, 5 levels |
+| `awakening_spell` | cast a spell from Iron's Spellbooks | 1 skill point, Summon Vex scroll |
 
 ### 2. Hearth and Trade
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `hearth/village` | enter a village and talk to three named villagers | 1 skill point |
-| `hearth/trade` | complete ten trades | 1 skill point, 8 emeralds |
-| `hearth/waystone` | activate a Waystone | Waystone recipe hint, 1 point |
-| `hearth/network` | activate three Waystones and link them | Waystone Teleport Pets scroll, 2 points |
-| `hearth/guard` | defend a village during a raid | Guard Villagers banner, 1 point |
-| `hearth/cure` | cure a zombie villager | 1 point, golden apple |
+| `hearth_village` | enter a village and talk to three named villagers | 1 skill point |
+| `hearth_trade` | complete ten trades | 1 skill point, 8 emeralds |
+| `hearth_waystone` | activate a Waystone | Waystone recipe hint, 1 point |
+| `hearth_network` | activate three Waystones and link them | Waystone Teleport Pets scroll, 2 points |
+| `hearth_guard` | defend a village during a raid | Guard Villagers banner, 1 point |
+| `hearth_cure` | cure a zombie villager | 1 point, golden apple |
 
 ### 3. Beneath the Stone
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `stone/cave` | visit three Alex's Caves biomes | 2 points, night vision potion |
-| `stone/enchant` | reach Apotheosis enchanting level 30 on one item | 1 point, Apothic Enchanting tome |
-| `stone/loot` | open twenty Lootr chests | 1 point, Loot Journal |
-| `stone/first_boss` | defeat a BOMD or Mowzie's boss | 2 points, boss trophy |
-| `stone/spawner` | convert a spawner with Apothic Spawners | 1 point, spawner upgrade |
+| `stone_cave` | visit three Alex's Caves biomes | 2 points, night vision potion |
+| `stone_enchant` | reach Apotheosis enchanting level 30 on one item | 1 point, Apothic Enchanting tome |
+| `stone_loot` | open twenty Lootr chests | 1 point, Loot Journal |
+| `stone_first_boss` | defeat a BOMD or Mowzie's boss | 2 points, boss trophy |
+| `stone_spawner` | convert a spawner with Apothic Spawners | 1 point, spawner upgrade |
 
 ### 4. The Burning Gate
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `nether/portal` | build and enter a Nether portal | 1 point |
-| `nether/fortress` | reach a Nether fortress | 1 point, fire resistance potion |
-| `nether/blaze` | collect twelve blaze rods | 1 point, blaze burner |
-| `nether/incendium` | find an Incendium structure | 2 points, Incendium map |
-| `nether/boss` | defeat the Nether boss of Cataclysm | 3 points, Cataclysm weapon |
+| `nether_portal` | build and enter a Nether portal | 1 point |
+| `nether_fortress` | reach a Nether fortress | 1 point, fire resistance potion |
+| `nether_blaze` | collect twelve blaze rods | 1 point, blaze burner |
+| `nether_incendium` | find an Incendium structure | 2 points, Incendium map |
+| `nether_boss` | defeat the Nether boss of Cataclysm | 3 points, Cataclysm weapon |
 
 ### 5. The Long Night
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `end/eyes` | collect all End Remastered eyes | 3 points, End Remastered journal |
-| `end/stronghold` | locate a stronghold | 1 point, 16 ender pearls |
-| `end/dragon` | defeat the remastered Ender Dragon | 5 points, dragon head |
-| `end/elytra` | obtain an elytra | 1 point, firework stack |
-| `end/shulker` | bring back a shulker box | 1 point, shulker shell |
+| `end_eyes` | collect all End Remastered eyes | 3 points, End Remastered journal |
+| `end_stronghold` | locate a stronghold | 1 point, 16 ender pearls |
+| `end_dragon` | defeat the remastered Ender Dragon | 5 points, dragon head |
+| `end_elytra` | obtain an elytra | 1 point, firework stack |
+| `end_shulker` | bring back a shulker box | 1 point, shulker shell |
 
 ### 6. Mastery
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `mastery/create` | build a working Create contraption | 2 points, andesite alloy stack |
-| `mastery/factory` | produce 1000 of one Create item per hour | 3 points, factory blueprint |
-| `mastery/gateway` | clear a Gateways to Eternity wave | 2 points |
-| `mastery/cataclysm` | defeat the Cataclysm finale | 5 points, Cataclysm relic |
-| `mastery/summoner` | unlock every Summoner skill | 5 points, Summoner cape |
+| `mastery_create` | build a working Create contraption | 2 points, andesite alloy stack |
+| `mastery_factory` | produce 1000 of one Create item per hour | 3 points, factory blueprint |
+| `mastery_gateway` | clear a Gateways to Eternity wave | 2 points |
+| `mastery_cataclysm` | defeat the Cataclysm finale | 5 points, Cataclysm relic |
+| `mastery_summoner` | unlock every Summoner skill | 5 points, Summoner cape |
 
 ### Side. Collector
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `collector/relic` | find five Relics | 1 point each five |
-| `collector/artifact` | collect ten Artifacts | 1 point |
-| `collector/apotheosis` | roll a mythic affix | 2 points |
+| `collector_relic` | find five Relics | 1 point each five |
+| `collector_artifact` | collect ten Artifacts | 1 point |
+| `collector_apotheosis` | roll a mythic affix | 2 points |
 
 ## Reward rules
 
@@ -126,10 +126,81 @@ does, the reward is what they get.
   `groups.txt` and `group_settings.json` in the same folder, and the same tree can be
   authored with its in-game editor. Every quest file the pack ships must be
   committed under `config/heracles/` so it reaches players through the sync.
+- **The id is the file name.** Heracles reads `quests/<group>/<id>.json` and keeps
+  only `Path.getFileName()` up to the first dot, and `Quest.CODEC` has no `id`
+  field. The group folder is only organisation: `quests/awakening/awakening_survive.json`
+  loads as `awakening_survive`. A slash cannot appear in a file name, so the
+  outline's `chapter/beat` form is impossible. Use `<chapter>_<beat>` instead:
+  `awakening_survive`, `hearth_village`, `stone_cave`, `nether_boss`, `end_dragon`,
+  `mastery_create`, `collector_relic`. The outline above already uses this form.
 - The issue *Choose the quest engine* (#41) is therefore closed by decision: content
   work goes into chapters, not into an engine comparison.
-- Chapters map one-to-one to files so a chapter can be reviewed and merged alone.
+- Chapters map one-to-one to `config/heracles/quests/<chapter>/` folders so a chapter
+  can be reviewed and merged alone.
 - Each chapter needs a smoke test: a fresh world, `/give` the prerequisites, walk
   the chapter, confirm no quest is stuck on an item the pack cannot produce.
 - Rewards may not depend on `side`: a server must be able to grant everything a
   client-only mod would have shown.
+
+### Skill point rewards
+
+Chapter rewards pay into Pufferfish, not into a second currency, using the existing
+`heracles:command` reward type:
+
+```json
+{
+  "type": "heracles:command",
+  "command": "puffish_skills points set @s summoner 1 heracles:awakening_survive"
+}
+```
+
+`points set` with a unique `heracles:<quest-id>` source is idempotent: reclaiming a
+reward cannot pay twice, and the points survive a relog because Pufferfish stores
+them per source. Heracles runs command rewards as the player with permission 2, and
+`/puffish_skills points` requires the same. Chapter 1 pays into `summoner`; later
+chapters should pay into the class the chapter assumes, and must document it here.
+`autoClaimRewards: true` on every quest makes the grant part of completion instead
+of a second click.
+
+### State bridges
+
+Heracles has no task that reads Pufferfish or Iron's Spells state. The pack bridges
+that state with `heracles:dummy` tasks; `/heracles dummy <value>` only progresses
+quests that are currently unlocked (`CompletableQuests`), so dependencies stay
+honest.
+
+| Value | Source | Quest |
+| --- | --- | --- |
+| `sighmonk_pick_summoner` | `puffish_skills:command` reward on `root_summoner` | `awakening_class` |
+| `sighmonk_summon_cast` | `kubejs/server_scripts/sighmonk_awakening.js` on a summon spell | `awakening_first_summon` |
+| `sighmonk_spell_cast` | the same script on any Iron's Spells cast | `awakening_spell` |
+
+The Pufferfish command reward runs with `function-permission-level` (default `2`).
+Do not lower it below `2`, or the class bridge stops working. The KubeJS bridge
+depends on `irons_spells_js` (already pinned) for the `ISSEvents.spellOnCast`
+event, and on `execute as` so `/heracles dummy` sees the player instead of the
+server console.
+
+### Chapter 1 status
+
+Chapter 1 ships in `config/heracles/quests/awakening/` as six quests:
+`awakening_survive` (bed advancement), `awakening_gather` (cobblestone, `#minecraft:logs`,
+coal), `awakening_claim` (bed, chest and crafting table interactions),
+`awakening_class` (Summoner root), `awakening_first_summon` (summon spell) and
+`awakening_spell` (any spell). `awakening_class` is a root because a fresh player
+already has the starting point; `awakening_first_summon` also depends on
+`awakening_claim`, so `awakening_spell` is the chapter gate. Chapter 2 (#43) hangs
+its first quest off `awakening_spell`.
+
+`block_interaction` fires when the block is used (chest opened, table used, bed
+slept in), not when it is placed; the quest text asks for "place and use". A spell
+or summon cast before the quest unlocks is ignored and can simply be repeated.
+
+Smoke test in a fresh world:
+
+1. Sleep in a bed, then gather 64 cobblestone, 32 logs and 16 coal.
+2. Place and use a bed, a chest and a crafting table.
+3. Open the skills screen with `K`, buy the Summoner root.
+4. Cast `summon_vex` (or another summon spell), then any spell.
+5. Confirm 6 points from the chapter plus the starting point on the skills screen,
+   then relog and confirm they are still there. No step uses a player command.
