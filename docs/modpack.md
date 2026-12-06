@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-183 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+184 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -65,9 +65,9 @@ that directory is the authoritative list. The pieces that matter:
 - **Recipe viewers and UI**: JEI with MezzConfig driving Polymorph, EMI with the
   Enchanting, Loot, Ores, Professions and Emiffect addons, Roughly Enough
   Resources, Jade with JadeAddons, Controlling, Searchables, Mouse Tweaks,
-  AppleSkin, Chat Heads, Better Advancements, Xaero's Minimap and World Map,
-  damage indicators, better mods button, smart completion, villager names, Ping
-  Wheel and No Chat Reports.
+  AppleSkin, Chat Heads, Better Advancements, Better Third Person, Xaero's
+  Minimap and World Map, damage indicators, better mods button, smart
+  completion, villager names, Ping Wheel and No Chat Reports.
 - **Performance and rendering**: Sodium 0.8.13, Lithium, c2me, FerriteCore,
   ModernFix, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
   AllTheLeaks, OBE, Distant Horizons, LambDynamicLights, Sound Physics, Cubes
@@ -89,14 +89,17 @@ pack.
 - **Hourglass is not shipped** - 1.3.0.0-beta1 throws `Cannot get config value
   before config is loaded` from `SleepGui.onClientTick` the first time a player
   sleeps. SereneSeasons owns day length now.
-- **Wither: Reincarnated is not shipped** - the only 1.21.1 build (1.0.5) reads
-  its config from `HandleWitherMusicEvent.tickMusic` on every client tick and
-  throws the same `Cannot get config value before config is loaded` before the
-  config exists. It is cosmetic, so it stays out until upstream fixes it.
+- **Wither: Reincarnated is not shipped** - the only 1.21.1 build (1.0.5, on
+  both Modrinth and CurseForge) reads its config from
+  `HandleWitherMusicEvent.tickMusic` on every client tick and throws
+  `Cannot get config value before config is loaded` before the config exists; no
+  config file is even created for it. Only an updated jar from the author can fix
+  it.
 - **Traveloptics is not in the pack** - All Rights Reserved jar with no public
   download. Its only 1.21.1 build (4.4.0.1) registers `KeyLootModifier` twice,
   throws `Adding duplicate value` during `RegisterEvent`, rolls the game back to
   vanilla and crashes. Keep it out until its author ships a working build.
+
 ## Adding, bumping, removing
 
 Always go through packwiz so the hash and the `[update]` block stay consistent:
