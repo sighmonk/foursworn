@@ -90,7 +90,7 @@ sync, then launch the instance.
 ## Continuous integration
 
 [.github/workflows/validate.yml](../.github/workflows/validate.yml) runs on every
-push to `master` and on every pull request, on `windows-latest`:
+push to `main` and on every pull request, on `windows-latest`:
 
 1. `./scripts/validate.ps1` - JSON, mod metadata and the full index, without
    downloading packwiz.
@@ -105,15 +105,15 @@ and a hosted install in agreement.
 ## Releases
 
 [.github/workflows/release.yml](../.github/workflows/release.yml) runs on every
-push to `master` (and on manual dispatch):
+push to `main` (and on manual dispatch):
 
 1. `scripts/set-next-version.ps1` bumps the patch of `pack.toml`, taking the
    higher of the file's version and the latest `v*` tag: `0.1.0` -> `0.1.1`.
 2. `scripts/validate.ps1` checks the pack.
 3. `scripts/export-mrpack.ps1` exports the pack twice, filtered by the `side`
-   field: `Sighmonk-v<version>-client.mrpack` for players and
-   `Sighmonk-v<version>-server.mrpack` for a dedicated server.
-4. The bump is committed to `master`, tagged `v<version>`, and both files are
+   field: `sighmonk-pack-v<version>-client.mrpack` for players and
+   `sighmonk-pack-v<version>-server.mrpack` for a dedicated server.
+4. The bump is committed to `main`, tagged `v<version>`, and both files are
    attached to a new release with generated notes.
 
 The commit is pushed with `GITHUB_TOKEN`, and pushes made with that token do not
@@ -137,11 +137,11 @@ The script runs `packwiz modrinth export` and then drops every file whose
 that means the client file omits `netherportalfix` and the server file omits the
 eleven client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
 
-Modrinth-hosted mods stay as CDN downloads in `modrinth.index.json`. The three
-CurseForge-only mods (`alltheleaks`, `irons-lib`, `summon-guard`) are bundled
-under `overrides/mods/`, because their metadata uses `metadata:curseforge` and
-the mrpack download allow-list does not cover those links. `dist/` and
-`*.mrpack` are gitignored.
+Modrinth-hosted mods stay as CDN downloads in `modrinth.index.json`. The five
+CurseForge-only mods (`alltheleaks`, `clickable-advancements`, `cupboard`,
+`irons-lib`, `summon-guard`) are bundled under `overrides/mods/`, because their
+metadata uses `metadata:curseforge` and the mrpack download allow-list does not
+cover those links. `dist/` and `*.mrpack` are gitignored.
 
 ## Troubleshooting
 
