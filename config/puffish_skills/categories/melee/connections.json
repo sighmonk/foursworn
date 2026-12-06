@@ -1,0 +1,10 @@
+[
+  ["root_melee", "melee_skirmisher_1"],
+  ["melee_skirmisher_1", "melee_skirmisher_2"],
+  ["melee_skirmisher_2", "melee_skirmisher_3"],
+  ["melee_skirmisher_3", "melee_skirmisher_4"],
+  ["root_melee", "melee_juggernaut_1"],
+  ["melee_juggernaut_1", "melee_juggernaut_2"],
+  ["melee_juggernaut_2", "melee_juggernaut_3"],
+  ["melee_juggernaut_3", "melee_juggernaut_4"]
+]

@@ -8,18 +8,20 @@ plain files that the player's client reads on launch.
 
 ```text
 config/puffish_skills/config.json           # format version and category list
-config/puffish_skills/categories/summoner/
+config/puffish_skills/categories/summoner/  # class id, also the progress key
   category.json                             # title, icon, background, point budget
   definitions.json                          # one entry per node: title, cost, rewards
   skills.json                               # id -> position and definition reference
   connections.json                          # [from, to] edges
   experience.json                           # optional point source, absent today
+config/puffish_skills/categories/melee/     # same four files
+config/puffish_skills/categories/ranger/    # same four files
 ```
 
 `config.json` pins the schema:
 
 ```json
-{ "version": 3, "categories": ["summoner"] }
+{ "version": 3, "categories": ["summoner", "melee", "ranger"] }
 ```
 
 Adding a category means creating the folder, listing its id in `config.json`, and
@@ -33,15 +35,21 @@ player's progress is stored against, so it is permanent.
 | `title`, `description` | text on the class selection screen |
 | `icon` | `{"type": "item", "data": {"item": "..."}}` |
 | `background` | texture path for the tree background, currently the vanilla stone advancement background |
-| `unlocked_by_default` | `true`: a new player can pick Summoner without an unlock step |
-| `exclusive_root` | `true`: the class root behaves as a single exclusive entry point |
-| `starting_points` | `1`: what a fresh player has to spend |
-| `spent_points_limit` | `24`: the cap, so points earned past it are wasted |
+| `unlocked_by_default` | `true`: all three classes are visible without an unlock step |
+| `exclusive_root` | `true`: once a class root is bought, the other roots of that category are locked |
+| `starting_points` | `1`: what a fresh player has to spend, exactly one class root |
+| `spent_points_limit` | `13`: the cap, so points earned past it are wasted |
 
-The budget and the tree size are coupled: the Summoner tree has 18 nodes costing 20
-points in total (two extra-roll nodes cost 2), so the cap leaves a small margin.
-Raising the node count or the cost requires raising `spent_points_limit` in the
-same change, otherwise late nodes become unreachable.
+Every class tree is nine nodes costing nine points, so the cap leaves four points
+of margin. Raising the node count or the cost requires raising
+`spent_points_limit` in the same change, otherwise late nodes become unreachable.
+
+`exclusive_root` only guards the roots **inside one category**. Pufferfish has no
+switch that stops a player from opening a second class, and each category keeps its
+own point pool. Treat the three tabs as three builds of the same character: the
+intent is one class, the mod does not enforce it. A future class picker can use
+`/puffish_skills category unlock <player> <category>` with
+`unlocked_by_default: false` if hard locking is wanted.
 
 ## definitions.json
 
@@ -49,9 +57,9 @@ A map from skill id to a template. `cost` is paid once when the node is bought;
 `rewards` are applied while the node is unlocked.
 
 ```json
-"minion_damage_3": {
+"melee_juggernaut_4": {
   "title": "+2 Attack Damage",
-  "icon": { "type": "item", "data": { "item": "minecraft:diamond_sword" } },
+  "icon": { "type": "item", "data": { "item": "minecraft:netherite_sword" } },
   "cost": 1,
   "rewards": [
     {
@@ -66,16 +74,24 @@ A map from skill id to a template. `cost` is paid once when the node is bought;
 }
 ```
 
-- `required_spent_points` is optional; the root uses `0`, everything else omits it.
-- Rewards are `puffish_skills:attribute` with 1.21.1 attribute ids of the form
-  `minecraft:generic.<attribute>`. The `1.21.2+` `minecraft:attack_damage` style
-  ids do not exist on this version. Modded attributes work the same way: the roll
-  branch uses `combat_roll:distance`, `combat_roll:recharge` and
-  `combat_roll:count` from the Combat Roll mod, resolved from the attribute
-  registry at load time.
-- `operation` is `addition` here. Movement speed is a fraction of the attribute
-  base: the player base is `0.1`, so `value: 0.005` is +5% and `0.01` is +10%.
+- `required_spent_points` is optional; the roots use `0`, everything else omits it.
+- Rewards are `puffish_skills:attribute` with 1.21.1 attribute ids:
+  `minecraft:generic.<attribute>` for vanilla, and the mod id for modded ones.
+  Iron's Spells exposes `irons_spellbooks:max_mana`, `mana_regen`, `spell_power`,
+  `cast_time_reduction`, `cooldown_reduction`, `summon_damage`, `casting_movespeed`
+  and one `*_spell_power` per school; Iron's Arms 'n Artifice exposes
+  `irons_artifice:damage`, `fire_rate`, `reload_speed_multiplier` and friends. All
+  of them resolve from the attribute registry at load time.
+- `operation` is `addition`, `multiply_base` or `multiply_total`. The Ranger gun
+  nodes use `multiply_base` because the gun attributes have a base of `0` and Iron's
+  Arms applies the modifier to the gun's own component value; a percentage is
+  meaningful there, a flat `+0.05` would not be. Vanilla movement speed works the
+  other way: the player base is `0.1`, so `value: 0.005` is +5% and `0.01` is +10%.
   That is why speed nodes are not `+5` but `+0.005`.
+- Iron's Spells multipliers all start at `1.0`: `+0.1` to `spell_power` or
+  `summon_damage` is +10%, `+50` to `max_mana` is half of the base 100, and
+  `+0.05` to `cast_time_reduction` or `cooldown_reduction` is a 5% faster cast or
+  cooldown.
 
 ## skills.json and connections.json
 
@@ -84,63 +100,100 @@ must exist in `definitions.json`; a dangling reference is one of the ways a tree
 fails to load. The root is marked with `"root": true`.
 
 ```json
-"minion_damage_1": { "x": -128, "y": 96, "definition": "minion_damage_1" }
+"melee_skirmisher_1": { "x": -128, "y": 96, "definition": "melee_skirmisher_1" }
 ```
 
-Coordinates are pixels in the tree canvas: `y` steps by 96 per tier, and the
-Summoner branches sit at `x = -128`, `0`, `128`, `256`, `384` and `512`. Keep that
-grid so the lines do not cross.
+Coordinates are pixels in the tree canvas: `y` steps by 96 per tier, the root sits
+at `(0, 0)` and the two branches of every class sit at `x = -128` and `x = 128`.
+Keep that grid so the lines do not cross.
 
 `connections.json` is a list of directed-looking pairs. The tree is traversed in
 both directions, so the file only needs the parent as the first element:
 
 ```json
-[["root_summoner", "minion_damage_1"], ["minion_damage_1", "minion_damage_2"]]
+[["root_melee", "melee_skirmisher_1"], ["melee_skirmisher_1", "melee_skirmisher_2"]]
 ```
 
 A node that is not connected to the root is unreachable and can never be bought,
 even if it is valid JSON.
 
-## The current Summoner tree
+## The three classes
+
+Every class carries an Iron's Spells spellbook in the curios slot. The trees do not
+grant spells, they scale the attributes each playstyle leans on, so the class picks
+the schools and tools it wants to use.
 
 ```text
+Summoner
 root_summoner (+1 point to enter)
-|-- minion_damage_1  (+1 Attack Damage)
-|   `-- minion_damage_2  (+1 Attack Damage)
-|       `-- minion_damage_3  (+2 Attack Damage)
-|-- minion_health_1  (+2 Max Health)
-|   `-- minion_health_2  (+2 Max Health)
-|       `-- minion_health_3  (+4 Max Health)
-|-- caster_speed_1  (+5% Movement Speed)
-|   `-- caster_speed_2  (+5% Movement Speed)
-|       `-- caster_speed_3  (+10% Movement Speed)
-|-- roll_distance_1  (+0.5 Roll Distance)
-|   `-- roll_distance_2  (+0.5 Roll Distance)
-|       `-- roll_distance_3  (+1 Roll Distance)
-|-- roll_recharge_1  (+10% Roll Recharge)
-|   `-- roll_recharge_2  (+10% Roll Recharge)
-|       `-- roll_recharge_3  (+20% Roll Recharge)
-`-- roll_count_1  (+1 Extra Roll, 2 points)
-    `-- roll_count_2  (+1 Extra Roll, 2 points)
+|-- summoner_fighter_1    +1 Attack Damage
+|   `-- summoner_fighter_2    +2 Max Health
+|       `-- summoner_fighter_3    +10% Summon Damage
+|           `-- summoner_fighter_4    +10% Attack Speed
+`-- summoner_artillery_1    +10% Spell Power
+    `-- summoner_artillery_2    +50 Max Mana
+        `-- summoner_artillery_3    +50% Mana Regeneration
+            `-- summoner_artillery_4    5% Faster Casts
+
+Melee
+root_melee (+1 point to enter)
+|-- melee_skirmisher_1    +5% Movement Speed
+|   `-- melee_skirmisher_2    +5% Movement Speed
+|       `-- melee_skirmisher_3    +10% Attack Speed
+|           `-- melee_skirmisher_4    +10% Casting Movement Speed
+`-- melee_juggernaut_1    +2 Armor
+    `-- melee_juggernaut_2    +2 Armor
+        `-- melee_juggernaut_3    +2 Max Health
+            `-- melee_juggernaut_4    +2 Attack Damage
+
+Ranger
+root_ranger (+1 point to enter)
+|-- ranger_gunner_1    +5% Gun Damage
+|   `-- ranger_gunner_2    +5% Fire Rate
+|       `-- ranger_gunner_3    +10% Reload Speed
+|           `-- ranger_gunner_4    +10% Gun Damage
+`-- ranger_spellshot_1    +10% Spell Power
+    `-- ranger_spellshot_2    5% Faster Casts
+        `-- ranger_spellshot_3    5% Faster Cooldowns
+            `-- ranger_spellshot_4    +10% Lightning Spell Power
 ```
 
-The branches are named `minion_*` but the rewards apply to the player attributes.
-Summon damage scaling comes from the spell and familiar mods, not from this tree.
+The Summoner is the original class rebuilt around its two playstyles: a fighting
+summoner who swings alongside the summon (attack damage, health, summon damage,
+attack speed) and an artillery summoner who stays back (spell power, mana, mana
+regeneration, cast time). The Melee class has a skirmisher branch for mobility and
+a juggernaut branch for armour, health and damage. The Ranger mixes Iron's Arms 'n
+Artifice guns with ranged spellcasting.
 
-The `roll_*` branch upgrades Combat Roll. Its attributes work in mod units:
-`combat_roll:distance` is in blocks over a base of 3, `combat_roll:recharge` is a
-rate where the base 20 is 1x (so `+2` is +10% cooldown recovery, the same as one
-level of the Acrobat enchantment), and `combat_roll:count` is a whole extra roll.
-The full branch takes the roll from 3 to 5 blocks, from 1x to 1.4x recharge and
-from 1 to 3 rolls.
+The old Summoner ids (`minion_damage_*`, `minion_health_*`, `caster_speed_*` and
+the short-lived `roll_*` branch) are retired. Pufferfish keeps the stored ids for
+players who had them, but the nodes no longer exist, so those points are gone.
+
+## Summons
+
+Iron's Spells owns summon behaviour, and the pack pins the two settings a Summoner
+relies on:
+
+- `config/irons_spellbooks-client.toml`: `[Summons] ownedSummonsGlow = true` - your
+  summons are outlined so you can tell them apart in a fight.
+- `config/irons_spellbooks-server.toml`: `[Misc] canAttackOwnSummons = false` - a
+  player cannot damage their own summons.
+
+Player control comes from `sighmonk_summons` 0.2.1 with its `sighmonk_core` 0.1.0
+library: `/summons follow|stay|attack|goto|guard|passive|recall` orders and a radial
+order wheel on `V`. The mod registers a `COMMON` config and generates
+`config/sighmonk_summons-common.toml` on first launch; the pack does not ship that
+file, so the instance keeps the mod defaults. `summon_guard` is not shipped: it
+rewrites every summon target each tick and conflicts with per-summon orders, which
+is why the Sighmonk mod marks it `discouraged`.
 
 ## Point source
 
-`experience.json` is not present, so the tree defines no XP source of its own. A
-player starts with `starting_points` and currently has no in-pack way to earn more;
-any extra points would have to come from an integration such as Iron's Spells
-Dynamic Skill Trees or Pufferfish's Unofficial Additions. Adding a point source is
-a new `experience.json` in the category folder, not a new mod.
+`experience.json` is not present in any category, so the trees define no XP source of
+their own. A player starts with `starting_points` and currently has no in-pack way
+to earn more; any extra points would have to come from an integration such as Iron's
+Spells Dynamic Skill Trees or Pufferfish's Unofficial Additions. Adding a point
+source is a new `experience.json` in the category folder, not a new mod.
 
 ## Changing a tree safely
 
@@ -154,5 +207,5 @@ a new `experience.json` in the category folder, not a new mod.
 5. Launch the instance and open the skills screen. "Invalid configuration" on
    that screen sends the reason to `logs/latest.log`; search for `puffish_skills`.
 
-Ids follow the branch scheme already in use: `<branch>_<tier>`, for example
-`minion_health_4` for a possible fourth tier.
+Ids follow the scheme already in use: `<class>_<branch>_<tier>`, for example
+`ranger_gunner_5` for a possible fifth tier.

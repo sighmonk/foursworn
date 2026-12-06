@@ -18,6 +18,7 @@ because the next sync overwrites them.
 | `config/alexscaves-client.toml` | Alex's Caves visuals that clash with Distant Horizons |
 | `config/DistantHorizons.toml` | Distant Horizons chat warnings and cave culling |
 | `config/ageingspawners-common.toml` | how many spawns a spawner survives |
+| `config/irons_spellbooks-server.toml` | Iron's Spells server rules, including whether a player can hit their own summons |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
 | `config/xaero/minimap/profiles/info_display_config/default.cfg.txt` | which lines the minimap HUD shows |
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal, and its zoom limits |
@@ -201,7 +202,6 @@ interesting ones:
 | Iris shaders toggle, reload, pack screen | `F7`, `F8`, `F9` |
 | Voice chat push-to-talk, mute | `O`, `N` |
 | Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
-| Combat roll | `Caps Lock` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
 transfer keys on `[` and `]`) are left at their mod defaults. The generated keyboard
@@ -238,6 +238,20 @@ biomes are placed with continentalness and depth noise that Tectonic remaps. The
 pack only hides that message; if Alex's Caves biomes never show up in a world, the
 fix is the placement ranges in `config/alexscaves_biome_generation/*.json`, not this
 toggle.
+
+## Classes and summons
+
+The three Pufferfish categories (`summoner`, `melee`, `ranger`) are documented in
+[progression.md](progression.md). The part that is behavioural config is the summon
+setup that makes the Summoner class readable:
+
+| File | Setting | Why |
+| --- | --- | --- |
+| `config/irons_spellbooks-client.toml` | `[Summons] ownedSummonsGlow = true` | your summons get an outline, so you can tell them from a mob in a crowd |
+| `config/irons_spellbooks-server.toml` | `[Misc] canAttackOwnSummons = false` | a player cannot damage their own summons, so no accidental cleave kills |
+
+Mobility comes from Iron's Spells (dash and blink spells) and the spellbook, not
+from a separate dodge mod, so `combat_roll` is not shipped.
 
 ## Mindful Darkness
 
