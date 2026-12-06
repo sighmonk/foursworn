@@ -36,12 +36,12 @@ player's progress is stored against, so it is permanent.
 | `unlocked_by_default` | `true`: a new player can pick Summoner without an unlock step |
 | `exclusive_root` | `true`: the class root behaves as a single exclusive entry point |
 | `starting_points` | `1`: what a fresh player has to spend |
-| `spent_points_limit` | `12`: the cap, so points earned past it are wasted |
+| `spent_points_limit` | `24`: the cap, so points earned past it are wasted |
 
-The budget and the tree size are coupled: the Summoner tree has 10 nodes at 1 point
-each, so a fully spent tree is 10 points against a cap of 12. Raising the node
-count or the cost requires raising `spent_points_limit` in the same change,
-otherwise late nodes become unreachable.
+The budget and the tree size are coupled: the Summoner tree has 18 nodes costing 20
+points in total (two extra-roll nodes cost 2), so the cap leaves a small margin.
+Raising the node count or the cost requires raising `spent_points_limit` in the
+same change, otherwise late nodes become unreachable.
 
 ## definitions.json
 
@@ -69,7 +69,10 @@ A map from skill id to a template. `cost` is paid once when the node is bought;
 - `required_spent_points` is optional; the root uses `0`, everything else omits it.
 - Rewards are `puffish_skills:attribute` with 1.21.1 attribute ids of the form
   `minecraft:generic.<attribute>`. The `1.21.2+` `minecraft:attack_damage` style
-  ids do not exist on this version.
+  ids do not exist on this version. Modded attributes work the same way: the roll
+  branch uses `combat_roll:distance`, `combat_roll:recharge` and
+  `combat_roll:count` from the Combat Roll mod, resolved from the attribute
+  registry at load time.
 - `operation` is `addition` here. Movement speed is a fraction of the attribute
   base: the player base is `0.1`, so `value: 0.005` is +5% and `0.01` is +10%.
   That is why speed nodes are not `+5` but `+0.005`.
@@ -85,8 +88,8 @@ fails to load. The root is marked with `"root": true`.
 ```
 
 Coordinates are pixels in the tree canvas: `y` steps by 96 per tier, and the
-three Summoner branches sit at `x = -128`, `0` and `128`. Keep that grid so the
-lines do not cross.
+Summoner branches sit at `x = -128`, `0`, `128`, `256`, `384` and `512`. Keep that
+grid so the lines do not cross.
 
 `connections.json` is a list of directed-looking pairs. The tree is traversed in
 both directions, so the file only needs the parent as the first element:
@@ -108,13 +111,28 @@ root_summoner (+1 point to enter)
 |-- minion_health_1  (+2 Max Health)
 |   `-- minion_health_2  (+2 Max Health)
 |       `-- minion_health_3  (+4 Max Health)
-`-- caster_speed_1  (+5% Movement Speed)
-    `-- caster_speed_2  (+5% Movement Speed)
-        `-- caster_speed_3  (+10% Movement Speed)
+|-- caster_speed_1  (+5% Movement Speed)
+|   `-- caster_speed_2  (+5% Movement Speed)
+|       `-- caster_speed_3  (+10% Movement Speed)
+|-- roll_distance_1  (+0.5 Roll Distance)
+|   `-- roll_distance_2  (+0.5 Roll Distance)
+|       `-- roll_distance_3  (+1 Roll Distance)
+|-- roll_recharge_1  (+10% Roll Recharge)
+|   `-- roll_recharge_2  (+10% Roll Recharge)
+|       `-- roll_recharge_3  (+20% Roll Recharge)
+`-- roll_count_1  (+1 Extra Roll, 2 points)
+    `-- roll_count_2  (+1 Extra Roll, 2 points)
 ```
 
 The branches are named `minion_*` but the rewards apply to the player attributes.
 Summon damage scaling comes from the spell and familiar mods, not from this tree.
+
+The `roll_*` branch upgrades Combat Roll. Its attributes work in mod units:
+`combat_roll:distance` is in blocks over a base of 3, `combat_roll:recharge` is a
+rate where the base 20 is 1x (so `+2` is +10% cooldown recovery, the same as one
+level of the Acrobat enchantment), and `combat_roll:count` is a whole extra roll.
+The full branch takes the roll from 3 to 5 blocks, from 1x to 1.4x recharge and
+from 1 to 3 rolls.
 
 ## Point source
 
