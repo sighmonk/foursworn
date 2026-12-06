@@ -1,0 +1,13 @@
+name = "Ageing Spawners"
+filename = "AgeingSpawners-1.21.1-6.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/npA68nxC/versions/Z9d6V5RS/AgeingSpawners-1.21.1-6.1.0.jar"
+hash-format = "sha512"
+hash = "6064bdff88b4e96e5c24775060acba83495d15c68f9ae52b9b45a6f57fa91c439ddada86177efe90397a74230dd5725ae0d95138e38011aef74eed5900306d6d"
+
+[update]
+[update.modrinth]
+mod-id = "npA68nxC"
+version = "Z9d6V5RS"

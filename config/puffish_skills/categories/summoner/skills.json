@@ -49,5 +49,45 @@
     "x": 128,
     "y": 288,
     "definition": "caster_speed_3"
+  },
+  "roll_distance_1": {
+    "x": 256,
+    "y": 96,
+    "definition": "roll_distance_1"
+  },
+  "roll_distance_2": {
+    "x": 256,
+    "y": 192,
+    "definition": "roll_distance_2"
+  },
+  "roll_distance_3": {
+    "x": 256,
+    "y": 288,
+    "definition": "roll_distance_3"
+  },
+  "roll_recharge_1": {
+    "x": 384,
+    "y": 96,
+    "definition": "roll_recharge_1"
+  },
+  "roll_recharge_2": {
+    "x": 384,
+    "y": 192,
+    "definition": "roll_recharge_2"
+  },
+  "roll_recharge_3": {
+    "x": 384,
+    "y": 288,
+    "definition": "roll_recharge_3"
+  },
+  "roll_count_1": {
+    "x": 512,
+    "y": 96,
+    "definition": "roll_count_1"
+  },
+  "roll_count_2": {
+    "x": 512,
+    "y": 192,
+    "definition": "roll_count_2"
   }
 }
