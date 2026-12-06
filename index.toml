@@ -6,7 +6,7 @@ hash = "7d1983267766b81762acec4d60b19ca17cfa385293e1990f00c79c61224c469e"
 
 [[files]]
 file = "config/azurelib.json"
-hash = "0e16b69d8ff953294280e955969f24aa49d2dd19cbc8eeab166715a7dd969e43"
+hash = "9f136b36f13fb0f7d0de277ecf6d933914c7dcc3f646136cd09a68e904659109"
 
 [[files]]
 file = "config/betterdays-common.toml"
@@ -29,6 +29,10 @@ file = "config/curios-common.toml"
 hash = "16c71790deac2bbdea0099e39cdf8eb47b3dd7ef6337b69ba9fce793a1bf9674"
 
 [[files]]
+file = "config/defaultoptions/options.txt"
+hash = "a244a8fbd6758fac55e7735b075638353fb5ed6aaf9419b7bedb73bda724ddaa"
+
+[[files]]
 file = "config/fml.toml"
 hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
 
@@ -47,6 +51,22 @@ hash = "a5f0eb38f8daf8574f7672a8393a0ab5c668d6ec6e7ae43fc8669e928786929d"
 [[files]]
 file = "config/neoforge-common.toml"
 hash = "0f6d56b78517db000f8326f434f10c3c6ebcb5504fe632123e8e740df397805b"
+
+[[files]]
+file = "config/paxi/datapack_load_order.json"
+hash = "8d697d78f8eade4d15fec095e814fcd23b325390c716ed30c3b05c4b5aca9651"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quiet-load/data/endfight/function/load.mcfunction"
+hash = "3f32a736836d56fbff90627be074f4c0366ad49db1707f37a475eed53328c521"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quiet-load/data/villager_heal_golem/function/load.mcfunction"
+hash = "6317b3a28f870f84963b02be355be2c6b31569e7cbdadb38700f9b33c3ccf21d"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quiet-load/pack.mcmeta"
+hash = "9021882e54503b3f764861308709162783f127f53d320c4722088541f0533702"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/category.json"
@@ -70,7 +90,7 @@ hash = "370334854826f21d43fc2b00b87807d98c0aeac70bbacb86494d293e3ba7d291"
 
 [[files]]
 file = "config/reliable_requiem.json"
-hash = "e31a66db72f0ff6383952bad68e323d2ab7bbb9edc99f8bc3e2094c28566649a"
+hash = "bf4d84f55fc936d1718e3a6d525f8a3a9c67b4e94c3d5565786d44c1844dc991"
 
 [[files]]
 file = "config/serilum/villagernames.json"
@@ -82,11 +102,15 @@ hash = "1856fd455365c1a0f5a70638e10eb1e1c7270048907c01d34d60aa91500c5b13"
 
 [[files]]
 file = "config/xaero/minimap/profiles/default.cfg"
-hash = "3c44ce09e152cf9fd420f323e89ee8f3b1f91f31d747ccd2de8b45f759116e52"
+hash = "a80af1fe53c30150c329baa2bc9d8c44da8c781eb5a25146ce672092a5f0749d"
+
+[[files]]
+file = "config/xaero/minimap/profiles/info_display_config/default.cfg.txt"
+hash = "759218cf7f74cf3dc9dc029038f4c4905cd692454de71fceff13edfafcb428f7"
 
 [[files]]
 file = "config/xaero/world-map/profiles/default.cfg"
-hash = "8a32a2d168aaf4875cfebe1cefc207bf1af3176e8957564ce8df15a2f0aac98b"
+hash = "50ff57918c64c1ed66e42e66ce6191a57469b4dbee027dac56e8cacc79eb1174"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
@@ -669,6 +693,11 @@ hash = "5caec0b7a1e4e4caf887e321d86146269267763232722d71a5c5ba13c145ebee"
 metafile = true
 
 [[files]]
+file = "mods/modernfix.pw.toml"
+hash = "8eab9f6fec8c18bea930589bb4f2c65406092f503bed2f96c5c1ad7885dfdebc"
+metafile = true
+
+[[files]]
 file = "mods/modonomicon.pw.toml"
 hash = "f527b20bcb20d862d1679b4c02d40fd736690175a95789ec5a810c49063881c4"
 metafile = true
@@ -926,6 +955,11 @@ metafile = true
 [[files]]
 file = "mods/sophisticated-core.pw.toml"
 hash = "c3f830995508e4d3c6603c8a2eebe65c1578f5fa8b70856f7b6f436a8b68bb3a"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-inventory-interactions.pw.toml"
+hash = "b3b9f5f9165c327cbfd9f360be322493e37bf1a4daa7a8d5b1870d78820aafef"
 metafile = true
 
 [[files]]
