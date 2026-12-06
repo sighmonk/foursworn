@@ -54,9 +54,9 @@ does, the reward is what they get.
 | --- | --- | --- |
 | `hearth_village` | enter a village and talk to three named villagers | 1 skill point |
 | `hearth_trade` | complete ten trades | 1 skill point, 8 emeralds |
-| `hearth_waystone` | activate a Waystone | Waystone recipe hint, 1 point |
-| `hearth_network` | activate three Waystones and link them | Waystone Teleport Pets scroll, 2 points |
-| `hearth_guard` | defend a village during a raid | Guard Villagers banner, 1 point |
+| `hearth_waystone` | activate a Waystone | 2 warp stones, 1 point |
+| `hearth_network` | activate three Waystones and link them | 3 warp scrolls, 2 points |
+| `hearth_guard` | defend a village during a raid | Guard banner, 1 point |
 | `hearth_cure` | cure a zombie villager | 1 point, golden apple |
 
 ### 3. Beneath the Stone
@@ -204,3 +204,39 @@ Smoke test in a fresh world:
 4. Cast `summon_vex` (or another summon spell), then any spell.
 5. Confirm 6 points from the chapter plus the starting point on the skills screen,
    then relog and confirm they are still there. No step uses a player command.
+
+### Chapter 2 status
+
+Chapter 2 ships in `config/heracles/quests/hearthandtrade/` as six quests:
+`hearth_village` (village structure plus three villager interactions),
+`hearth_trade` (ten trades), `hearth_waystone` (one activation), `hearth_network`
+(three activations), `hearth_guard` (a pillager kill) and `hearth_cure` (the vanilla
+cure advancement). `hearth_village` depends on `awakening_spell`; `hearth_trade` →
+`hearth_waystone` → `hearth_network` is the main chain, and `hearth_guard` and
+`hearth_cure` branch off `hearth_village`. `hearth_network` is the chapter gate for
+#44.
+
+Waystones registers the custom stat `waystones:waystone_activated` through Balm and
+increments it on every new activation, so both Waystone quests use a plain
+`heracles:stat` task; no KubeJS bridge is involved. The count is per activation, and
+Waystones only activates a stone once per player, so three means three stones.
+
+Two outline rewards do not exist as items and are substituted:
+
+| Outline | Reality | Shipped reward |
+| --- | --- | --- |
+| Waystone Teleport Pets item | the mod is behaviour-only (no item or assets) | 3 `waystones:warp_scroll` |
+| Guard Villagers banner | the mod has spawn eggs and a `guards_made` stat, no banner item | `minecraft:white_banner` |
+
+`hearth_village` uses the vanilla `minecraft:talked_to_villager` stat, which counts
+interactions, not distinct villagers. `hearth_guard` counts a pillager kill anywhere
+as the raid proxy; the quest text asks for a raid. Both are the closest signals the
+engine can read without a new mod or script.
+
+Smoke test in a fresh world:
+
+1. Complete Awakening, then find a village and right-click three villagers.
+2. Trade ten times, activate a Waystone, then activate two more.
+3. Kill a pillager during a raid and cure a zombie villager.
+4. Confirm 7 points from the chapter and that `hearth_network` is complete; chapter 3
+   can then depend on it.

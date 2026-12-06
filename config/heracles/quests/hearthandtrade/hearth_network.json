@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "waystones:warp_scroll"
+      }
+    },
+    "title": "The Network",
+    "subtitle": "Hearth and Trade",
+    "description": [
+      "One stone is a landmark. Three are a road.",
+      "Activate three Waystones; each activation joins them to your network."
+    ],
+    "groups": {
+      "Hearth and Trade": {
+        "position": [
+          576,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "hearth_waystone"
+  ],
+  "tasks": {
+    "network": {
+      "type": "heracles:stat",
+      "title": "Activate three Waystones",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "waystones:warp_scroll"
+        }
+      },
+      "stat": "waystones:waystone_activated",
+      "target": 3
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "2 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 2 heracles:hearth_network"
+    },
+    "warp_scrolls": {
+      "type": "heracles:item",
+      "title": "3 warp scrolls",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "waystones:warp_scroll"
+        }
+      },
+      "item": {
+        "id": "waystones:warp_scroll",
+        "count": 3
+      }
+    }
+  }
+}

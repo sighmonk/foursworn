@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:emerald"
+      }
+    },
+    "title": "Fair Trade",
+    "subtitle": "Hearth and Trade",
+    "description": [
+      "Coin moves faster than rumour.",
+      "Complete ten trades with villagers."
+    ],
+    "groups": {
+      "Hearth and Trade": {
+        "position": [
+          192,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "hearth_village"
+  ],
+  "tasks": {
+    "trades": {
+      "type": "heracles:stat",
+      "title": "Complete ten trades",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:emerald"
+        }
+      },
+      "stat": "minecraft:traded_with_villager",
+      "target": 10
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:hearth_trade"
+    },
+    "emeralds": {
+      "type": "heracles:item",
+      "title": "8 emeralds",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:emerald"
+        }
+      },
+      "item": {
+        "id": "minecraft:emerald",
+        "count": 8
+      }
+    }
+  }
+}

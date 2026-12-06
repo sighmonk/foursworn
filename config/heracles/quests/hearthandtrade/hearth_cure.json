@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:golden_apple"
+      }
+    },
+    "title": "A Second Chance",
+    "subtitle": "Hearth and Trade",
+    "description": [
+      "Not every villager has to stay lost.",
+      "Cure a zombie villager with a golden apple and a weakness potion."
+    ],
+    "groups": {
+      "Hearth and Trade": {
+        "position": [
+          384,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "hearth_village"
+  ],
+  "tasks": {
+    "cure": {
+      "type": "heracles:advancement",
+      "title": "Cure a zombie villager",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:golden_apple"
+        }
+      },
+      "advancements": [
+        "minecraft:story/cure_zombie_villager"
+      ]
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:hearth_cure"
+    },
+    "golden_apple": {
+      "type": "heracles:item",
+      "title": "Golden apple",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:golden_apple"
+        }
+      },
+      "item": {
+        "id": "minecraft:golden_apple"
+      }
+    }
+  }
+}
