@@ -582,12 +582,12 @@
       <g><title>MMB: Pick block (Mouse Middle)</title>
         <rect x="107" y="48" width="14" height="46" rx="7" fill="#475569" stroke="#0b1220" stroke-width="1.5"/>
       </g>
-      <g><title>MB5: Cast spell (Mouse 5)</title>
-        <rect x="24" y="178" width="38" height="44" rx="8" fill="#a21caf" stroke="#0b1220" stroke-width="1.5"/>
+      <g><title>MB5: Ping location (Mouse 5)</title>
+        <rect x="24" y="178" width="38" height="44" rx="8" fill="#475569" stroke="#0b1220" stroke-width="1.5"/>
         <text x="43" y="204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" fill="#ffffff" fill-opacity="0.75">MB5</text>
       </g>
-      <g><title>MB4: Ping location (Mouse 4)</title>
-        <rect x="24" y="232" width="38" height="44" rx="8" fill="#475569" stroke="#0b1220" stroke-width="1.5"/>
+      <g><title>MB4: Cast spell (Mouse 4)</title>
+        <rect x="24" y="232" width="38" height="44" rx="8" fill="#a21caf" stroke="#0b1220" stroke-width="1.5"/>
         <text x="43" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" fill="#ffffff" fill-opacity="0.75">MB4</text>
       </g>
       <rect x="10" y="342" width="8" height="8" rx="2" fill="#b91c1c"/>
@@ -596,10 +596,10 @@
       <text x="147" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">RMB Use item</text>
       <rect x="10" y="362" width="8" height="8" rx="2" fill="#475569"/>
       <text x="23" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">MMB Pick block</text>
-      <rect x="134" y="362" width="8" height="8" rx="2" fill="#475569"/>
-      <text x="147" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">MB4 Ping location</text>
-      <rect x="10" y="382" width="8" height="8" rx="2" fill="#a21caf"/>
-      <text x="23" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">MB5 Cast spell</text>
+      <rect x="134" y="362" width="8" height="8" rx="2" fill="#a21caf"/>
+      <text x="147" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">MB4 Cast spell</text>
+      <rect x="10" y="382" width="8" height="8" rx="2" fill="#475569"/>
+      <text x="23" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">MB5 Ping location</text>
   </g>
   <text x="24" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8">62 bindings on 42 keys, 6 colliding combinations. Generated from config/defaultoptions/options.txt - do not edit by hand.</text>
 </svg>

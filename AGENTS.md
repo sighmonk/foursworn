@@ -20,6 +20,7 @@ the source.
 | `config/` | overrides shipped to every instance, [docs/config.md](docs/config.md) |
 | `config/puffish_skills/` | classes and skill trees |
 | `config/heracles/` | quest files for Odyssey Quests, [docs/quests.md](docs/quests.md) |
+| `kubejs/` | KubeJS server scripts, [docs/config.md](docs/config.md) |
 | `scripts/` | local tooling, see below |
 | `docs/` | contributor documentation, [docs/README.md](docs/README.md) |
 | `tools/` | downloaded binaries, gitignored |
