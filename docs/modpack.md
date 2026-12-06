@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-184 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+183 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -89,6 +89,10 @@ pack.
 - **Hourglass is not shipped** - 1.3.0.0-beta1 throws `Cannot get config value
   before config is loaded` from `SleepGui.onClientTick` the first time a player
   sleeps. SereneSeasons owns day length now.
+- **Wither: Reincarnated is not shipped** - the only 1.21.1 build (1.0.5) reads
+  its config from `HandleWitherMusicEvent.tickMusic` on every client tick and
+  throws the same `Cannot get config value before config is loaded` before the
+  config exists. It is cosmetic, so it stays out until upstream fixes it.
 - **Traveloptics is not in the pack** - it is an All Rights Reserved jar with no
   public download, so it cannot be pinned. Keep it manually in the instance.
 ## Adding, bumping, removing
