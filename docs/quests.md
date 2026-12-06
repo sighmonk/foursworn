@@ -121,8 +121,13 @@ does, the reward is what they get.
 
 - Quest ids are permanent, exactly like Pufferfish skill ids: renaming an id loses
   player progress. Retire an id by adding a new one.
-- The engine is not chosen yet - see the issue *Choose the quest engine*. Until it
-  is, keep the ids above as the naming contract.
+- The engine is **Odyssey Quests** (`heracles`, Modrinth `lo90fZoB`), already in the
+  pack. It stores quests as JSON under `config/heracles/quests/`, plus
+  `groups.txt` and `group_settings.json` in the same folder, and the same tree can be
+  authored with its in-game editor. Every quest file the pack ships must be
+  committed under `config/heracles/` so it reaches players through the sync.
+- The issue *Choose the quest engine* (#41) is therefore closed by decision: content
+  work goes into chapters, not into an engine comparison.
 - Chapters map one-to-one to files so a chapter can be reviewed and merged alone.
 - Each chapter needs a smoke test: a fresh world, `/give` the prerequisites, walk
   the chapter, confirm no quest is stuck on an item the pack cannot produce.

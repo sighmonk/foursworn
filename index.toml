@@ -38,7 +38,7 @@ hash = "0eb35dca70dcf2a8b9184fe378be5b129ff3ee1fd755edb48e133aa9cfabd794"
 
 [[files]]
 file = "config/jade/plugins.json"
-hash = "f3e47155e3d318c411a7d632666ab2a96d42435a6d14dfa0358b6b37781634a4"
+hash = "be9bccb67187cbd8c13471769f9070bf66f361b93ed52a83e680e7594a41eed9"
 
 [[files]]
 file = "config/neoforge-client.toml"
@@ -69,6 +69,10 @@ file = "config/puffish_skills/config.json"
 hash = "370334854826f21d43fc2b00b87807d98c0aeac70bbacb86494d293e3ba7d291"
 
 [[files]]
+file = "config/reliable_requiem.json"
+hash = "e31a66db72f0ff6383952bad68e323d2ab7bbb9edc99f8bc3e2094c28566649a"
+
+[[files]]
 file = "config/serilum/villagernames.json"
 hash = "4584c82a48d51ee7d20523768e44b1a28be056d10fdb76cbc90fe0fa8bb68c2e"
 
@@ -83,10 +87,6 @@ hash = "3c44ce09e152cf9fd420f323e89ee8f3b1f91f31d747ccd2de8b45f759116e52"
 [[files]]
 file = "config/xaero/world-map/profiles/default.cfg"
 hash = "8a32a2d168aaf4875cfebe1cefc207bf1af3176e8957564ce8df15a2f0aac98b"
-
-[[files]]
-file = "kubejs/server_scripts/sighmonk_death_rules.js"
-hash = "b1a32fc4cf3ea26205ff1306ab8b7a402a1042d025d83f12bc4410e9287d23d9"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
