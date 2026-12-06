@@ -98,10 +98,13 @@ pack.
   **JEI is not shipped**: EMI is the recipe viewer, so nothing needs Just Enough
   Items any more. Keeping an old JEI broke Polymorph and Sophisticated Core,
   which demand 19.32+ while the removed Thermal bundle pinned 19.27.
-  **ModernFix is not shipped**: the beta Sodium jars export
-  `net.caffeinemc.mods.sodium.client.console.message` from both `sodium` and
-  `sodium_service` to `module modernfix`, and JPMS refuses to resolve the layer
-  (`Modules sodium and sodium_service export package ... to module modernfix`).
+  **ModernFix is back, only because Sodium is 0.6.13.** The beta Sodium jars
+  (0.8.x) exported `net.caffeinemc.mods.sodium.client.console.message` from both
+  `sodium` and `sodium_service` to `module modernfix`, and JPMS refused to resolve
+  the layer (`Modules sodium and sodium_service export package ... to module
+  modernfix`). With the stable 0.6.13 jar that clash does not exist, so
+  ModernFix 5.28.0 ships again - if startup ever fails with that JPMS message,
+  ModernFix and Sodium have drifted apart again.
 - **TxniLib is not shipped** - it bundles Sinytra's `forgified-fabric-api`,
   whose `fabric-networking-api-v1` encoder is a stub that throws
   `UnsupportedOperationException`; joining a world then dies encoding
