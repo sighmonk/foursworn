@@ -11,6 +11,7 @@ $optionsPath = Join-Path $root 'config\defaultoptions\options.txt'
 $mappingPath = Join-Path $root 'scripts\keybind-map.json'
 $docsPath = Join-Path $root 'docs\keybinds.md'
 $svgPath = Join-Path $root 'docs\keybinds.svg'
+$htmlPath = Join-Path $root 'docs\keybinds.html'
 
 foreach ($required in @($optionsPath, $mappingPath)) {
     if (-not (Test-Path -LiteralPath $required)) {
@@ -325,6 +326,13 @@ foreach ($action in $rawBindings.Keys) {
         $cap = $capIds[$parsed.Base]
     }
 
+    $baseMod = ''
+    switch -Regex ($parsed.Base) {
+        '^key\.keyboard\.(left|right)\.shift$' { $baseMod = 'Shift' }
+        '^key\.keyboard\.(left|right)\.control$' { $baseMod = 'Ctrl' }
+        '^key\.keyboard\.(left|right)\.alt$' { $baseMod = 'Alt' }
+    }
+
     $bindings.Add([pscustomobject]@{
         Action = $action
         Label = $label
@@ -338,6 +346,7 @@ foreach ($action in $rawBindings.Keys) {
         Binding = Format-Binding $parsed
         Cap = $cap
         IsCombo = [bool]$parsed.IsCombo
+        BaseMod = $baseMod
     })
 }
 
@@ -816,6 +825,10 @@ $markdown.Add('`.\scripts\generate-keybind-map.ps1`, and the picture and the tab
 $markdown.Add('')
 $markdown.Add('![Sighmonk keybind map](keybinds.svg)')
 $markdown.Add('')
+$markdown.Add('[Open the interactive keyboard](keybinds.html): click Ctrl, Alt or Shift to see')
+$markdown.Add('every binding that combines with it. It is generated as well and needs JavaScript;')
+$markdown.Add('the picture above stays the static view for GitHub.')
+$markdown.Add('')
 $markdown.Add(('{0} pack bindings, {1} of them with a modifier, {2} colliding combinations.' -f $orderedBindings.Count, @($orderedBindings | Where-Object { $_.IsCombo }).Count, $collisionGroups.Count))
 $markdown.Add('The picture labels single-key bindings and outlines a key in red when two pack')
 $markdown.Add('bindings share the same combination; modifier bindings are listed under')
@@ -883,6 +896,337 @@ if ($collisionRows.Count -eq 0) {
 $markdownText = ($markdown -join "`n") + "`n"
 $svgText = $svg.ToString()
 
+function Format-HtmlBindingAttributes($binding) {
+    $mods = ''
+    if ($binding.Modifiers.Count -gt 0) {
+        $mods = $binding.Modifiers -join ' '
+    }
+    $combo = 'false'
+    if ($binding.IsCombo) {
+        $combo = 'true'
+    }
+    return ('data-mods="{0}" data-combo="{1}" data-binding="{2}" data-base-mod="{3}"' -f (ConvertTo-HtmlText $mods), $combo, (ConvertTo-HtmlText $binding.Binding), (ConvertTo-HtmlText $binding.BaseMod))
+}
+
+function Add-HtmlKey($lines, $cap, [int]$offsetY) {
+    $capBindings = [object[]]$cap.Bindings
+    $ordered = @($capBindings | Sort-Object -Property `
+            @{ Expression = { [int]$_.IsCombo } }, `
+            @{ Expression = { $_.Label.ToLowerInvariant() } }, `
+            @{ Expression = { $_.Binding.ToLowerInvariant() } })
+
+    $primary = $null
+    if ($ordered.Count -gt 0) {
+        $primary = $ordered[0]
+    }
+
+    $classes = 'key'
+    if ($ordered.Count -eq 0) {
+        $classes += ' empty'
+    }
+    $collision = $false
+    foreach ($binding in $ordered) {
+        if ($collisionBindings.ContainsKey($binding.Binding)) {
+            $collision = $true
+        }
+    }
+    if ($collision) {
+        $classes += ' collision'
+    }
+
+    $style = 'left:{0}px;top:{1}px;width:{2}px;height:{3}px;' -f $cap.X, ($cap.Y - $offsetY), $cap.W, $cap.H
+    if ($null -ne $primary) {
+        $style += 'background:{0};' -f $primary.Color
+    }
+
+    $lines.Add(('    <div class="{0}" data-key="{1}" style="{2}">' -f $classes, (ConvertTo-HtmlText ([string]$cap.Id)), $style))
+    $lines.Add(('      <span class="keyname">{0}</span>' -f (ConvertTo-HtmlText ([string]$cap.Label))))
+    $lines.Add('      <div class="labels">')
+    foreach ($binding in $ordered) {
+        $visibleClass = ''
+        if (-not $binding.IsCombo) {
+            $visibleClass = ' visible'
+        }
+        $modText = '-'
+        if ($binding.Mod) {
+            $modText = $binding.Mod
+        }
+        $title = '{0} ({1}) - {2}' -f $binding.Label, $binding.Binding, $modText
+        $lines.Add(('        <span class="binding{0}" {1} title="{2}"><b>{3}</b><em>{4}</em></span>' -f $visibleClass, (Format-HtmlBindingAttributes $binding), (ConvertTo-HtmlText $title), (ConvertTo-HtmlText $binding.Label), (ConvertTo-HtmlText $binding.Binding)))
+    }
+    if ($ordered.Count -gt 0 -and @($ordered | Where-Object { -not $_.IsCombo }).Count -eq 0) {
+        $comboText = 'combo'
+        if ($ordered.Count -gt 1) {
+            $comboText = "$($ordered.Count) combos"
+        }
+        $lines.Add(('        <span class="combo-hint">{0}</span>' -f $comboText))
+    }
+    $lines.Add('      </div>')
+    $lines.Add('      <span class="badge" aria-hidden="true">!</span>')
+    $lines.Add('    </div>')
+}
+
+$html = New-Object System.Collections.Generic.List[string]
+$html.Add('<!DOCTYPE html>')
+$html.Add('<html lang="en">')
+$html.Add('<head>')
+$html.Add('<meta charset="utf-8">')
+$html.Add('<meta name="viewport" content="width=device-width, initial-scale=1">')
+$html.Add('<title>Sighmonk keybind map</title>')
+$html.Add('<style>')
+foreach ($cssLine in @(
+        ':root { color-scheme: dark; }',
+        '* { box-sizing: border-box; }',
+        'body { margin: 0; background: #0f172a; color: #e2e8f0; font-family: "Segoe UI", Arial, sans-serif; }',
+        'header { padding: 24px 24px 0; max-width: 1100px; }',
+        'h1 { margin: 0 0 8px; font-size: 26px; }',
+        'header p { margin: 0 0 12px; color: #cbd5e1; line-height: 1.55; max-width: 82ch; }',
+        '.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }',
+        '.filters button { font: inherit; font-size: 14px; color: #e2e8f0; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 8px 18px; cursor: pointer; }',
+        '.filters button:hover { border-color: #60a5fa; }',
+        '.filters button[aria-pressed="true"] { background: #1d4ed8; border-color: #60a5fa; color: #fff; }',
+        '#status { margin: 0 0 8px; color: #94a3b8; font-size: 14px; min-height: 20px; }',
+        '.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 8px 24px 0; font-size: 12px; color: #cbd5e1; }',
+        '.legend li { display: flex; align-items: center; gap: 7px; }',
+        '.legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; }',
+        '.board-wrap { overflow-x: auto; padding: 16px 24px 24px; }',
+        '.board { position: relative; margin: 0 auto; }',
+        '.key { position: absolute; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 4px 6px; background: #1e293b; border: 1px solid #0b1220; border-radius: 7px; }',
+        '.key .keyname { overflow: hidden; color: rgba(255,255,255,.72); font-size: 9px; line-height: 1; white-space: nowrap; }',
+        '.key .labels { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 1px; min-height: 0; }',
+        '.key .binding { display: none; font-size: 8.5px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }',
+        '.key .binding.visible { display: block; }',
+        '.key .binding b { display: block; font-weight: 600; }',
+        '.key .binding em { display: none; color: rgba(255,255,255,.8); font-size: 7.5px; font-style: normal; }',
+        '.combo-hint { color: rgba(255,255,255,.85); font-size: 8.5px; font-style: italic; text-align: center; }',
+        '.board.filtering .combo-hint { display: none; }',
+        '.board.filtering .binding em { display: block; }',
+        '.board.filtering .key.many .binding em { display: none; }',
+        '.key.empty .labels { display: none; }',
+        '.board.filtering .key.muted { background: #16202f !important; }',
+        '.key.many .binding { font-size: 7.5px; line-height: 1.05; }',
+        '.key.many .labels { justify-content: flex-start; padding-top: 2px; }',
+        '.key.collision { outline: 3px solid #f87171; outline-offset: -3px; }',
+        '.badge { position: absolute; top: 4px; right: 4px; display: none; width: 15px; height: 13px; border-radius: 3px; background: #dc2626; color: #fff; font-size: 9px; font-weight: 700; line-height: 13px; text-align: center; }',
+        '.key.collision .badge { display: block; }',
+        '.key.many .badge { display: none; }',
+        '.caption { position: absolute; color: #94a3b8; font-size: 10px; }',
+        '.tables { max-width: 1100px; padding: 0 24px 48px; }',
+        '.tables h2 { margin: 28px 0 8px; font-size: 20px; }',
+        '.tables h3 { margin: 20px 0 6px; font-size: 15px; color: #cbd5e1; }',
+        '.table-wrap { overflow-x: auto; }',
+        'table { width: 100%; border-collapse: collapse; font-size: 13px; }',
+        'th, td { padding: 6px 10px; border-bottom: 1px solid #1e293b; text-align: left; }',
+        'th { color: #94a3b8; font-weight: 600; }',
+        'code { padding: 1px 5px; border-radius: 4px; background: #1e293b; font-size: 12px; }',
+        '.table-group[hidden] { display: none; }'
+    )) {
+    $html.Add('  ' + $cssLine)
+}
+$html.Add('</style>')
+$html.Add('</head>')
+$html.Add('<body>')
+$html.Add('<header>')
+$html.Add('<h1>Sighmonk keybinds</h1>')
+$html.Add('<p>Generated from <code>config/defaultoptions/options.txt</code> by <code>scripts/generate-keybind-map.ps1</code>. The page starts with the single-key bindings; pick a modifier to see every binding that uses it, including the combinations a key cap cannot show. A red outline marks two bindings on one combination.</p>')
+$html.Add('<div class="filters" role="group" aria-label="Filter by modifier">')
+$html.Add('  <button type="button" data-mod="" aria-pressed="true">All</button>')
+$html.Add('  <button type="button" data-mod="Ctrl" aria-pressed="false">Ctrl</button>')
+$html.Add('  <button type="button" data-mod="Alt" aria-pressed="false">Alt</button>')
+$html.Add('  <button type="button" data-mod="Shift" aria-pressed="false">Shift</button>')
+$html.Add('</div>')
+$html.Add('<noscript><p>The filters need JavaScript; the tables below still list every binding.</p></noscript>')
+$html.Add('<p id="status" aria-live="polite">Showing single-key bindings. Pick Ctrl, Alt or Shift to see what combines with it.</p>')
+$html.Add('</header>')
+
+$html.Add('<ul class="legend">')
+foreach ($groupId in $usedGroups) {
+    $html.Add(('  <li><i style="background:{0}"></i>{1}</li>' -f [string]$groups[$groupId].color, (ConvertTo-HtmlText ([string]$groups[$groupId].title))))
+}
+$html.Add('</ul>')
+
+$maxBottom = 0
+foreach ($cap in $caps.Values) {
+    if (($cap.Y + $cap.H) -gt $maxBottom) {
+        $maxBottom = $cap.Y + $cap.H
+    }
+}
+foreach ($extraCap in $extraCaps) {
+    if (($extraCap.Y + $extraCap.H) -gt $maxBottom) {
+        $maxBottom = $extraCap.Y + $extraCap.H
+    }
+}
+$boardHeight = [int]($maxBottom - $keyboardTop + 16)
+
+$html.Add('<div class="board-wrap">')
+$html.Add(('  <div class="board" id="board" style="width:{0}px;height:{1}px">' -f $width, $boardHeight))
+$html.Add(('    <span class="caption" style="left:{0}px;top:{1}px">Mouse</span>' -f $pad, ($mouseTop - 8 - $keyboardTop)))
+if ($extraCaps.Count -gt 0) {
+    $html.Add(('    <span class="caption" style="left:{0}px;top:{1}px">Other keys</span>' -f $pad, ($extraTop - $keyboardTop)))
+}
+foreach ($cap in @($caps.Values | Sort-Object -Property Y, X)) {
+    Add-HtmlKey $html $cap $keyboardTop
+}
+foreach ($extraCap in @($extraCaps | Sort-Object -Property Y, X)) {
+    Add-HtmlKey $html $extraCap $keyboardTop
+}
+$html.Add('  </div>')
+$html.Add('</div>')
+
+$html.Add('<main class="tables">')
+$html.Add('<h2 id="bindings">Bindings</h2>')
+foreach ($groupId in $usedGroups) {
+    $groupBindings = @($orderedBindings | Where-Object { $_.Group -eq $groupId })
+    if ($groupBindings.Count -eq 0) {
+        continue
+    }
+    $html.Add(('  <section class="table-group" data-group="{0}">' -f $groupId))
+    $html.Add(('    <h3>{0}</h3>' -f (ConvertTo-HtmlText ([string]$groups[$groupId].title))))
+    $html.Add('    <div class="table-wrap"><table>')
+    $html.Add('      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>')
+    $html.Add('      <tbody>')
+    foreach ($binding in $groupBindings) {
+        $modText = $binding.Mod
+        if (-not $modText) { $modText = '-' }
+        $html.Add(('        <tr {0}><td>{1}</td><td><code>{2}</code></td><td>{3}</td></tr>' -f (Format-HtmlBindingAttributes $binding), (ConvertTo-HtmlText $binding.Label), (ConvertTo-HtmlText $binding.Binding), (ConvertTo-HtmlText $modText)))
+    }
+    $html.Add('      </tbody>')
+    $html.Add('    </table></div>')
+    $html.Add('  </section>')
+}
+
+$html.Add('<section class="table-group" data-table="combinations">')
+$html.Add('<h2 id="combinations">Combinations</h2>')
+if ($comboBindings.Count -eq 0) {
+    $html.Add('<p>No binding in the pack uses a modifier.</p>')
+} else {
+    $html.Add('<p>A single key cap cannot show these, so they are listed separately.</p>')
+    $html.Add('<div class="table-wrap"><table>')
+    $html.Add('  <thead><tr><th>Binding</th><th>Action</th><th>Mod</th></tr></thead>')
+    $html.Add('  <tbody>')
+    foreach ($binding in $comboBindings) {
+        $modText = $binding.Mod
+        if (-not $modText) { $modText = '-' }
+        $html.Add(('    <tr {0}><td><code>{1}</code></td><td>{2}</td><td>{3}</td></tr>' -f (Format-HtmlBindingAttributes $binding), (ConvertTo-HtmlText $binding.Binding), (ConvertTo-HtmlText $binding.Label), (ConvertTo-HtmlText $modText)))
+    }
+    $html.Add('  </tbody>')
+    $html.Add('</table></div>')
+}
+$html.Add('</section>')
+
+$html.Add('<section class="table-group" data-table="collisions">')
+$html.Add('<h2 id="collisions">Collisions</h2>')
+if ($collisionRows.Count -eq 0) {
+    $html.Add('<p>No two pack bindings share a combination.</p>')
+} else {
+    $html.Add('<p>Two pack bindings share the combination below. Vanilla defaults are filtered from this page, so a pack binding can still land on a key vanilla uses; check the controls screen before moving one.</p>')
+    $html.Add('<div class="table-wrap"><table>')
+    $html.Add('  <thead><tr><th>Binding</th><th>Action</th><th>Mod</th></tr></thead>')
+    $html.Add('  <tbody>')
+    foreach ($binding in $collisionRows) {
+        $modText = $binding.Mod
+        if (-not $modText) { $modText = '-' }
+        $html.Add(('    <tr {0}><td><code>{1}</code></td><td>{2}</td><td>{3}</td></tr>' -f (Format-HtmlBindingAttributes $binding), (ConvertTo-HtmlText $binding.Binding), (ConvertTo-HtmlText $binding.Label), (ConvertTo-HtmlText $modText)))
+    }
+    $html.Add('  </tbody>')
+    $html.Add('</table></div>')
+}
+$html.Add('</section>')
+$html.Add('</main>')
+
+$html.Add('<script>')
+foreach ($scriptLine in @(
+        '(function () {',
+        '  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filters button"));',
+        '  var keys = Array.prototype.slice.call(document.querySelectorAll(".key"));',
+        '  var bindings = Array.prototype.slice.call(document.querySelectorAll(".key .binding"));',
+        '  var rows = Array.prototype.slice.call(document.querySelectorAll("table tr[data-binding]"));',
+        '  var sections = Array.prototype.slice.call(document.querySelectorAll(".table-group"));',
+        '  var board = document.getElementById("board");',
+        '  var status = document.getElementById("status");',
+        '  var active = [];',
+        '',
+        '  function modifiers(element) {',
+        '    var mods = (element.getAttribute("data-mods") || "").split(" ").filter(Boolean);',
+        '    var base = element.getAttribute("data-base-mod") || "";',
+        '    if (base) { mods.push(base); }',
+        '    return mods;',
+        '  }',
+        '',
+        '  function matches(element, includeCombos) {',
+        '    if (active.length === 0) {',
+        '      return includeCombos || element.getAttribute("data-combo") !== "true";',
+        '    }',
+        '    var mods = modifiers(element);',
+        '    return active.every(function (mod) { return mods.indexOf(mod) !== -1; });',
+        '  }',
+        '',
+        '  function apply() {',
+        '    board.classList.toggle("filtering", active.length > 0);',
+        '    var counts = {};',
+        '    var shown = 0;',
+        '    bindings.forEach(function (binding) {',
+        '      var visible = matches(binding, false);',
+        '      binding.classList.toggle("visible", visible);',
+        '      if (visible) {',
+        '        shown++;',
+        '        var id = binding.getAttribute("data-binding");',
+        '        counts[id] = (counts[id] || 0) + 1;',
+        '      }',
+        '    });',
+        '    keys.forEach(function (key) {',
+        '      var visible = key.querySelectorAll(".binding.visible");',
+        '      key.classList.toggle("empty", key.querySelectorAll(".binding").length === 0);',
+        '      key.classList.toggle("muted", visible.length === 0);',
+        '      var collision = false;',
+        '      Array.prototype.forEach.call(visible, function (binding) {',
+        '        var id = binding.getAttribute("data-binding");',
+        '        if ((counts[id] || 0) > 1) { collision = true; }',
+        '      });',
+        '      key.classList.toggle("collision", collision);',
+        '      key.classList.toggle("many", visible.length > 1);',
+        '    });',
+        '    rows.forEach(function (row) {',
+        '      row.hidden = !matches(row, true);',
+        '    });',
+        '    sections.forEach(function (section) {',
+        '      section.hidden = section.querySelectorAll("tbody tr:not([hidden])").length === 0;',
+        '    });',
+        '    if (active.length === 0) {',
+        '      status.textContent = "Showing single-key bindings. Pick Ctrl, Alt or Shift to see what combines with it.";',
+        '    } else {',
+        '      status.textContent = "Showing " + shown + " binding" + (shown === 1 ? "" : "s") + " involving " + active.join(" + ") + ".";',
+        '    }',
+        '  }',
+        '',
+        '  buttons.forEach(function (button) {',
+        '    button.addEventListener("click", function () {',
+        '      var mod = button.getAttribute("data-mod");',
+        '      if (!mod) {',
+        '        active = [];',
+        '      } else {',
+        '        var index = active.indexOf(mod);',
+        '        if (index === -1) { active.push(mod); } else { active.splice(index, 1); }',
+        '      }',
+        '      buttons.forEach(function (other) {',
+        '        var otherMod = other.getAttribute("data-mod");',
+        '        var pressed = otherMod ? active.indexOf(otherMod) !== -1 : active.length === 0;',
+        '        other.setAttribute("aria-pressed", pressed ? "true" : "false");',
+        '      });',
+        '      apply();',
+        '    });',
+        '  });',
+        '  apply();',
+        '})();'
+    )) {
+    $html.Add('  ' + $scriptLine)
+}
+$html.Add('</script>')
+$html.Add('</body>')
+$html.Add('</html>')
+
+$htmlText = ($html -join "`n") + "`n"
+
 $staleFiles = New-Object System.Collections.Generic.List[string]
 function Save-GeneratedFile([string]$path, [string]$content) {
     $normalized = ($content -replace "`r`n", "`n")
@@ -908,6 +1252,7 @@ function Save-GeneratedFile([string]$path, [string]$content) {
 
 Save-GeneratedFile $docsPath $markdownText
 Save-GeneratedFile $svgPath $svgText
+Save-GeneratedFile $htmlPath $htmlText
 
 if ($Check -and $staleFiles.Count -gt 0) {
     throw ('keybind map is out of date: ' + ($staleFiles -join ', ') + ' (run scripts/generate-keybind-map.ps1)')

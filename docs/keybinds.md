@@ -9,6 +9,10 @@ generated from that file, so it cannot drift: change a binding there, run
 
 ![Sighmonk keybind map](keybinds.svg)
 
+[Open the interactive keyboard](keybinds.html): click Ctrl, Alt or Shift to see
+every binding that combines with it. It is generated as well and needs JavaScript;
+the picture above stays the static view for GitHub.
+
 59 pack bindings, 13 of them with a modifier, 6 colliding combinations.
 The picture labels single-key bindings and outlines a key in red when two pack
 bindings share the same combination; modifier bindings are listed under
