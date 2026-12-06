@@ -1,8 +1,20 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/DistantHorizons.toml"
+hash = "f0a5cde25a3d967c0880ec9a47a352f999fbfccb4fc57caf39c8769930bd7034"
+
+[[files]]
 file = "config/aces_spell_utils-client.toml"
 hash = "7d1983267766b81762acec4d60b19ca17cfa385293e1990f00c79c61224c469e"
+
+[[files]]
+file = "config/alexscaves-client.toml"
+hash = "67f148385c68260b2e7cbf11813048b179b68b7c2f173697e733b0e25e8d4e49"
+
+[[files]]
+file = "config/alexscaves-general.toml"
+hash = "20844c55bed9d55f4f5b02960a89359e640ad687d10ecd619de9647f27a38c61"
 
 [[files]]
 file = "config/azurelib.json"
@@ -29,8 +41,12 @@ file = "config/curios-common.toml"
 hash = "16c71790deac2bbdea0099e39cdf8eb47b3dd7ef6337b69ba9fce793a1bf9674"
 
 [[files]]
+file = "config/cwb.json"
+hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
+
+[[files]]
 file = "config/defaultoptions/options.txt"
-hash = "2dbbf790605b383d832bcc252e5710cd73ce99f284f3c68f59f8aedf19b6b5f1"
+hash = "9ed07b756afa0f525a25ead09fdefac984262b39466756bef3b0622c0cc42e2d"
 
 [[files]]
 file = "config/fml.toml"
@@ -59,6 +75,10 @@ hash = "8d697d78f8eade4d15fec095e814fcd23b325390c716ed30c3b05c4b5aca9651"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quiet-load/data/endfight/function/load.mcfunction"
 hash = "3f32a736836d56fbff90627be074f4c0366ad49db1707f37a475eed53328c521"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quiet-load/data/h-nigh/function/ref/tellraw/load.mcfunction"
+hash = "18072d0404fbe683662778ed3b08b7f6d65f9f34a7f2b01ecffa292553ae9358"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quiet-load/data/villager_heal_golem/function/load.mcfunction"
@@ -101,6 +121,18 @@ file = "config/serilum/villagernames/customnames.txt"
 hash = "1856fd455365c1a0f5a70638e10eb1e1c7270048907c01d34d60aa91500c5b13"
 
 [[files]]
+file = "config/streamsreflowing.properties"
+hash = "4021b1e31cdc5dc6dcdee68a0e8c4eb2ab637a7063fed341166cd97de5da4f93"
+
+[[files]]
+file = "config/tectonic.json"
+hash = "aefa9933db3bdbc504d374a58c783454072b6503532c25d45b84c86fdb83bb4f"
+
+[[files]]
+file = "config/terralith.json"
+hash = "de592f6eb46c9b12150d3eb3ac704ddb816dc361fefa7a827619cb0f84e6d204"
+
+[[files]]
 file = "config/xaero/minimap/profiles/default.cfg"
 hash = "a80af1fe53c30150c329baa2bc9d8c44da8c781eb5a25146ce672092a5f0749d"
 
@@ -110,7 +142,7 @@ hash = "759218cf7f74cf3dc9dc029038f4c4905cd692454de71fceff13edfafcb428f7"
 
 [[files]]
 file = "config/xaero/world-map/profiles/default.cfg"
-hash = "50ff57918c64c1ed66e42e66ce6191a57469b4dbee027dac56e8cacc79eb1174"
+hash = "2d8515cb28467de2bd1ae942adab95489af841c5b912b438ec97e46b96bdbda5"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
@@ -258,6 +290,11 @@ hash = "f567df6f58cbb28cd6e28dfa72dde29ed8c787afc6e4694c797b0896fa07c8f6"
 metafile = true
 
 [[files]]
+file = "mods/blood-moon.pw.toml"
+hash = "a474d0acc305edf8d4db9bc517ba11c7ec0ffd9636cbc32901372896ae00b9ab"
+metafile = true
+
+[[files]]
 file = "mods/boat-item-view.pw.toml"
 hash = "ba58df8c82fc920a316a3ad2f8d52e985e34cd09713487ccbb5ea778b6168c2d"
 metafile = true
@@ -265,6 +302,16 @@ metafile = true
 [[files]]
 file = "mods/bookshelf-lib.pw.toml"
 hash = "68d6016fa3707c434b3aca5db041c7518c70feb53d0183faa2502cc6efd4c827"
+metafile = true
+
+[[files]]
+file = "mods/born-in-configuration.pw.toml"
+hash = "841baeb60fca38ba4662b710d6dd0c96cbf7e04c767a797eff85e5b884e68932"
+metafile = true
+
+[[files]]
+file = "mods/borninchaos.pw.toml"
+hash = "a2c8cf1a4fc5faed55ca1f8d04f7abaa1c8282b9bcd70e1b3e607181923f48d9"
 metafile = true
 
 [[files]]
@@ -295,6 +342,11 @@ metafile = true
 [[files]]
 file = "mods/cataclysm-spellbooks.pw.toml"
 hash = "f9a374ce592b015a17933e43418539b215fa7c6caa706dfe6ca5495675821648"
+metafile = true
+
+[[files]]
+file = "mods/cataclysm-x-yungs-better-nether-fortress.pw.toml"
+hash = "a17774a86eb81c3c71c6aa0eebffd60d037cae6c33d0ce1838e45b589edf265f"
 metafile = true
 
 [[files]]
@@ -393,6 +445,11 @@ hash = "6b4c8da8574d795f59a1602d243abfbb540867fd27ad51abaae4a5c26c291cc8"
 metafile = true
 
 [[files]]
+file = "mods/create-structures-arise.pw.toml"
+hash = "d07e87a42a1f882ee71b9f68fc531b1b9dcf4637f69fcf0c80322e488cf79171"
+metafile = true
+
+[[files]]
 file = "mods/create-waystones-recipes.pw.toml"
 hash = "009321bf662bf580a9858d97f0c81770dbd4d06df6df0811d2d870ab5bcce621"
 metafile = true
@@ -405,6 +462,11 @@ metafile = true
 [[files]]
 file = "mods/createaddition.pw.toml"
 hash = "e5052e0fcba9af1e3c6c0734829b441bc5a23012108bf203ca01825ca12ff6b1"
+metafile = true
+
+[[files]]
+file = "mods/critters-and-companions.pw.toml"
+hash = "b065a8cb99a887abb2c434b84e3fa84f1e62cf500b1b9f50c86a4b48e4bdcc4f"
 metafile = true
 
 [[files]]
@@ -503,8 +565,23 @@ hash = "2245e143a7f25789d22a1807aeb0b240aba3bf542fe280d5759de9c49c48c564"
 metafile = true
 
 [[files]]
+file = "mods/eternal-hunts.pw.toml"
+hash = "6c74eeb943344a57ba34b31dff46ad7200788b19da83710250194adb50ba5c0c"
+metafile = true
+
+[[files]]
+file = "mods/every-compat.pw.toml"
+hash = "99857db04ebd4c6fedbff4dede7032163f15ecd355699b3a496018e87bb967c5"
+metafile = true
+
+[[files]]
 file = "mods/explorers-compass.pw.toml"
 hash = "0670ca65c7208aa8211883fae30c935f53cad38196aac46723b10e7bbc695113"
+metafile = true
+
+[[files]]
+file = "mods/explosive-enhancement-forge.pw.toml"
+hash = "cdae1e2d313278764771930efa630fc29639032c50cb9d7ab57cb34339296869"
 metafile = true
 
 [[files]]
@@ -520,6 +597,11 @@ metafile = true
 [[files]]
 file = "mods/farmers-delight.pw.toml"
 hash = "97347efd9e808841d72fe3599da8a11add8422e97f89ae1c85cdfc0acfa18f96"
+metafile = true
+
+[[files]]
+file = "mods/fdlib.pw.toml"
+hash = "26d45beb7e1bc7f14e68d46d0a2bd272909fec44a029dd80cbceb4d29cecd0a4"
 metafile = true
 
 [[files]]
@@ -565,6 +647,11 @@ metafile = true
 [[files]]
 file = "mods/icys-better-horses.pw.toml"
 hash = "d3047b5517cbe741111e185d8f1a6f246abd7d01f5197bb82e5c8fe693af2e0b"
+metafile = true
+
+[[files]]
+file = "mods/illager-invasion.pw.toml"
+hash = "bf9baef8bb1145e580ae8ee57b285e22838e943c56a96ffb424fd02bf99c468e"
 metafile = true
 
 [[files]]
@@ -628,6 +715,11 @@ hash = "3e554dc66addcfd71cb63622490742566a640ff0ed45366814aa901945bb4ebc"
 metafile = true
 
 [[files]]
+file = "mods/kiwi.pw.toml"
+hash = "2dd4bc415aeb9298b8ac5561f5de0704780947d0aa4fb5fc18ef0fa31ba5c678"
+metafile = true
+
+[[files]]
 file = "mods/kotlin-for-forge.pw.toml"
 hash = "52be2f8af37fa9a10f817b3a676e56c9cdf33a3632048d8e922312878244b794"
 metafile = true
@@ -680,6 +772,11 @@ metafile = true
 [[files]]
 file = "mods/lootr.pw.toml"
 hash = "0d3683a8c533e1fb67bf0b1668089a322fc5f594f9610d441657378ab4f64383"
+metafile = true
+
+[[files]]
+file = "mods/lukis-strongholds.pw.toml"
+hash = "338f32c02d925119fc87cbd69e6539c4c284d56725cae17efaea727067b7a21e"
 metafile = true
 
 [[files]]
@@ -740,6 +837,11 @@ metafile = true
 [[files]]
 file = "mods/multiplayerbosses.pw.toml"
 hash = "9916932481402cdfb7a6c4624ba3dfb6b6b65ceb4316b9fd17ef0c4bf4fd5aee"
+metafile = true
+
+[[files]]
+file = "mods/mutant-monsters.pw.toml"
+hash = "e672245ac368cb42b521a0be668fed61a5b5129d25eec7b8db7722e8f49e2292"
 metafile = true
 
 [[files]]
@@ -848,6 +950,16 @@ hash = "d465abcc806c0d4fdeefb6a5e774cca4fff0ffd27d7c75954ab4688f4c9eaf05"
 metafile = true
 
 [[files]]
+file = "mods/quark.pw.toml"
+hash = "2b05d3abd5691664ab4c0914f420bcced2fb3097514810e709992a7b5b0f8738"
+metafile = true
+
+[[files]]
+file = "mods/raidsenhanced.pw.toml"
+hash = "3ed916cae5f62882fc2cadb4ef8352edd3968dd4a0fb74bc904bec12b1849b96"
+metafile = true
+
+[[files]]
 file = "mods/reliable-requiem.pw.toml"
 hash = "ab5785a4fa102be003ac53d252db5c1a68c2f48ac170c00eec5d866c7f49a82d"
 metafile = true
@@ -938,6 +1050,11 @@ hash = "2a1c96733de8dbafbb978e396d971b71d3a4d1068e2467b16275b6a91cf265a1"
 metafile = true
 
 [[files]]
+file = "mods/snow-real-magic.pw.toml"
+hash = "c7285624980392f4719a76819691250ecec027be873ee29023d9209bf3b67dc7"
+metafile = true
+
+[[files]]
 file = "mods/sodium.pw.toml"
 hash = "0281ed9713f3141bdac363056a791845510e14761ea65b4b2813cf96d664b20a"
 metafile = true
@@ -1015,6 +1132,11 @@ metafile = true
 [[files]]
 file = "mods/summon-guard-irons-spells-addon.pw.toml"
 hash = "379646c6c85376552ff2fcf06ab1f64ad36768af7771a63c8b1a97b0510f2253"
+metafile = true
+
+[[files]]
+file = "mods/tax-tree-giant.pw.toml"
+hash = "be861177329730fe569a342494a8c68af192352732ea7078918c3743f1c58874"
 metafile = true
 
 [[files]]
@@ -1110,4 +1232,54 @@ metafile = true
 [[files]]
 file = "mods/yungs-api.pw.toml"
 hash = "dde31f05114c72cb2f58e522417487730b872e456f77fdd02c032c9235791f6c"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-desert-temples.pw.toml"
+hash = "c2cb28859e7bcc0eb4ce59c5792f90fa5f8ab8865f5867ba26a5a345ec60b498"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-dungeons.pw.toml"
+hash = "1496ffa30020676979e65921b91e583a2fdc77e50001e2ed55f99edf1a0ae880"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-jungle-temples.pw.toml"
+hash = "c2dc09f214e7c1cecca6cf434776c2616f6d36bd27c06a6b39f985da0453a4f5"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-mineshafts.pw.toml"
+hash = "e839608ebc974e9e7819adc7bf29132ea86fc41b46af540fe0fa39b2007b2439"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-nether-fortresses.pw.toml"
+hash = "50c1731148d91a4ef05cfc47f759ca8fb3dad254e15ce4ecc5732d6fbfa68637"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-ocean-monuments.pw.toml"
+hash = "a2d7176026abf4a68a663b375811a603c508f36062cc7fb5b45416e1462682a8"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-witch-huts.pw.toml"
+hash = "9854b699d5a067c46ac99b1dedeeb529bff3fc18dd079e29b438c4cbf9725f68"
+metafile = true
+
+[[files]]
+file = "mods/yungs-bridges.pw.toml"
+hash = "c5e5f5aed37edd8073ec736e179b6159530ff497f4fe4c4dfaf954c810910433"
+metafile = true
+
+[[files]]
+file = "mods/yungs-extras.pw.toml"
+hash = "cfb7ce4c2b00cedd2e61f7d345b824d6bcc1471021668d2319ee2e4079108639"
+metafile = true
+
+[[files]]
+file = "mods/zeta.pw.toml"
+hash = "4a7817ccda08202a8eeb61e696b4be8e6e9c5ea144c535940f78bade1032bb55"
 metafile = true
