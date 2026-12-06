@@ -13,14 +13,22 @@ generated from that file, so it cannot drift: change a binding there, run
 every binding that combines with it. It is generated as well and needs JavaScript;
 the picture above stays the static view for GitHub.
 
-59 pack bindings, 13 of them with a modifier, 6 colliding combinations.
-The picture labels single-key bindings and outlines a key in red when two pack
+62 bindings, 13 of them with a modifier, 7 colliding combinations.
+The picture labels single-key bindings and outlines a key in red when two
 bindings share the same combination; modifier bindings are listed under
 [Combinations](#combinations) because one key cap cannot show them. Untouched vanilla
-defaults and unbound keys are filtered out, and labels, groups and mod names come from
+defaults and unbound keys are filtered out, except LMB, RMB and MMB, which keep their
+vanilla actions so the mouse panel is complete. Labels, groups and mod names come from
 [scripts/keybind-map.json](../scripts/keybind-map.json).
 
 ## Bindings
+
+### Combat
+
+| Action | Binding | Mod |
+| --- | --- | --- |
+| Attack | `Mouse Left` | - |
+| Use item | `Mouse Right` | - |
 
 ### Inventory
 
@@ -48,7 +56,7 @@ defaults and unbound keys are filtered out, and labels, groups and mod names com
 
 | Action | Binding | Mod |
 | --- | --- | --- |
-| Cast spell | `V` | Iron's Spells 'n Spellbooks |
+| Cast spell | `Mouse 5` | Iron's Spells 'n Spellbooks |
 | Spell bar modifier | `Left Alt` | Iron's Spells 'n Spellbooks |
 | Spell wheel | `R` | Iron's Spells 'n Spellbooks |
 
@@ -116,6 +124,7 @@ defaults and unbound keys are filtered out, and labels, groups and mod names com
 | Jade details | `Left Shift` | Jade 🔍 |
 | Link item to chat | `Shift+T` | Apotheosis |
 | Narrate Jade info | `Numpad 5` | Jade 🔍 |
+| Pick block | `Mouse Middle` | - |
 | Ping location | `Mouse 5` | Ping Wheel |
 | Reload artifacts | `F10` | Iron's Arms 'n Artifice |
 | Reload shaders | `F8` | Iris Shaders |
@@ -164,8 +173,8 @@ A single key cap cannot show these, so they are listed separately.
 ## Collisions
 
 Two pack bindings share the combination below. Vanilla defaults are filtered from this
-page, so a pack binding can still land on a key vanilla uses; check the controls screen
-before moving one.
+page except the three mouse buttons, so a pack binding can still land on a key vanilla
+uses; check the controls screen before moving one.
 
 | Binding | Action | Mod |
 | --- | --- | --- |
@@ -185,3 +194,5 @@ before moving one.
 | `Left Shift` | Compare equipment | Apotheosis |
 | `Left Shift` | Jade details | Jade 🔍 |
 | `Left Shift` | Research relic | Relics |
+| `Mouse 5` | Cast spell | Iron's Spells 'n Spellbooks |
+| `Mouse 5` | Ping location | Ping Wheel |

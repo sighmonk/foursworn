@@ -295,7 +295,11 @@ foreach ($action in $rawBindings.Keys) {
 
     if ($vanilla.ContainsKey($action)) {
         $entry = $vanilla[$action]
-        if ($value -eq [string]$entry.default) {
+        $showVanilla = $false
+        if ($entry.PSObject.Properties.Name -contains 'show') {
+            $showVanilla = [bool]$entry.show
+        }
+        if ($value -eq [string]$entry.default -and -not $showVanilla) {
             continue
         }
         $label = [string]$entry.label
@@ -778,7 +782,7 @@ function Write-KeyCap($cap) {
 Write-SvgLine '<?xml version="1.0" encoding="UTF-8"?>'
 Write-SvgLine ('<svg xmlns="http://www.w3.org/2000/svg" width="{0}" height="{1}" viewBox="0 0 {0} {1}" role="img" aria-labelledby="keybind-title keybind-desc">' -f $width, $height)
 Write-SvgLine '  <title id="keybind-title">Sighmonk keybind map</title>'
-Write-SvgLine ('  <desc id="keybind-desc">{0} pack bindings. Coloured keys are labelled with their action; a red outline means two pack bindings share one combination.</desc>' -f $orderedBindings.Count)
+Write-SvgLine ('  <desc id="keybind-desc">{0} bindings. Coloured keys are labelled with their action; a red outline means two bindings share one combination.</desc>' -f $orderedBindings.Count)
 Write-SvgLine '  <rect width="100%" height="100%" fill="#0f172a"/>'
 
 $legendRow = 0
@@ -809,7 +813,7 @@ if ($extraCaps.Count -gt 0) {
 }
 
 $boundCapCount = @($caps.Values | Where-Object { $_.Bindings.Count -gt 0 }).Count
-$summary = '{0} pack bindings on {1} keys, {2} colliding combinations. Generated from config/defaultoptions/options.txt - do not edit by hand.' -f $orderedBindings.Count, $boundCapCount, $collisionGroups.Count
+$summary = '{0} bindings on {1} keys, {2} colliding combinations. Generated from config/defaultoptions/options.txt - do not edit by hand.' -f $orderedBindings.Count, $boundCapCount, $collisionGroups.Count
 Write-SvgLine ('  <text x="{0}" y="{1}" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8">{2}</text>' -f $pad, ($height - 14), (ConvertTo-HtmlText $summary))
 Write-SvgLine '</svg>'
 
@@ -829,11 +833,12 @@ $markdown.Add('[Open the interactive keyboard](keybinds.html): click Ctrl, Alt o
 $markdown.Add('every binding that combines with it. It is generated as well and needs JavaScript;')
 $markdown.Add('the picture above stays the static view for GitHub.')
 $markdown.Add('')
-$markdown.Add(('{0} pack bindings, {1} of them with a modifier, {2} colliding combinations.' -f $orderedBindings.Count, @($orderedBindings | Where-Object { $_.IsCombo }).Count, $collisionGroups.Count))
-$markdown.Add('The picture labels single-key bindings and outlines a key in red when two pack')
+$markdown.Add(('{0} bindings, {1} of them with a modifier, {2} colliding combinations.' -f $orderedBindings.Count, @($orderedBindings | Where-Object { $_.IsCombo }).Count, $collisionGroups.Count))
+$markdown.Add('The picture labels single-key bindings and outlines a key in red when two')
 $markdown.Add('bindings share the same combination; modifier bindings are listed under')
 $markdown.Add('[Combinations](#combinations) because one key cap cannot show them. Untouched vanilla')
-$markdown.Add('defaults and unbound keys are filtered out, and labels, groups and mod names come from')
+$markdown.Add('defaults and unbound keys are filtered out, except LMB, RMB and MMB, which keep their')
+$markdown.Add('vanilla actions so the mouse panel is complete. Labels, groups and mod names come from')
 $markdown.Add('[scripts/keybind-map.json](../scripts/keybind-map.json).')
 $markdown.Add('')
 $markdown.Add('## Bindings')
@@ -881,8 +886,8 @@ if ($collisionRows.Count -eq 0) {
     $markdown.Add('No two pack bindings share a combination.')
 } else {
     $markdown.Add('Two pack bindings share the combination below. Vanilla defaults are filtered from this')
-    $markdown.Add('page, so a pack binding can still land on a key vanilla uses; check the controls screen')
-    $markdown.Add('before moving one.')
+    $markdown.Add('page except the three mouse buttons, so a pack binding can still land on a key vanilla')
+    $markdown.Add('uses; check the controls screen before moving one.')
     $markdown.Add('')
     $markdown.Add('| Binding | Action | Mod |')
     $markdown.Add('| --- | --- | --- |')
@@ -1028,7 +1033,7 @@ $html.Add('</head>')
 $html.Add('<body>')
 $html.Add('<header>')
 $html.Add('<h1>Sighmonk keybinds</h1>')
-$html.Add('<p>Generated from <code>config/defaultoptions/options.txt</code> by <code>scripts/generate-keybind-map.ps1</code>. The page starts with the single-key bindings; pick a modifier to see every binding that uses it, including the combinations a key cap cannot show. A red outline marks two bindings on one combination.</p>')
+$html.Add('<p>Generated from <code>config/defaultoptions/options.txt</code> by <code>scripts/generate-keybind-map.ps1</code>. The page starts with the single-key bindings; pick a modifier to see every binding that uses it, including the combinations a key cap cannot show. LMB, RMB and MMB keep their vanilla actions so the mouse panel is complete; a red outline marks two bindings on one combination.</p>')
 $html.Add('<div class="filters" role="group" aria-label="Filter by modifier">')
 $html.Add('  <button type="button" data-mod="" aria-pressed="true">All</button>')
 $html.Add('  <button type="button" data-mod="Ctrl" aria-pressed="false">Ctrl</button>')
@@ -1119,7 +1124,7 @@ $html.Add('<h2 id="collisions">Collisions</h2>')
 if ($collisionRows.Count -eq 0) {
     $html.Add('<p>No two pack bindings share a combination.</p>')
 } else {
-    $html.Add('<p>Two pack bindings share the combination below. Vanilla defaults are filtered from this page, so a pack binding can still land on a key vanilla uses; check the controls screen before moving one.</p>')
+    $html.Add('<p>Two pack bindings share the combination below. Vanilla defaults are filtered from this page except the three mouse buttons, so a pack binding can still land on a key vanilla uses; check the controls screen before moving one.</p>')
     $html.Add('<div class="table-wrap"><table>')
     $html.Add('  <thead><tr><th>Binding</th><th>Action</th><th>Mod</th></tr></thead>')
     $html.Add('  <tbody>')
