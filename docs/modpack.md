@@ -93,8 +93,10 @@ pack.
   its config from `HandleWitherMusicEvent.tickMusic` on every client tick and
   throws the same `Cannot get config value before config is loaded` before the
   config exists. It is cosmetic, so it stays out until upstream fixes it.
-- **Traveloptics is not in the pack** - it is an All Rights Reserved jar with no
-  public download, so it cannot be pinned. Keep it manually in the instance.
+- **Traveloptics is not in the pack** - All Rights Reserved jar with no public
+  download. Its only 1.21.1 build (4.4.0.1) registers `KeyLootModifier` twice,
+  throws `Adding duplicate value` during `RegisterEvent`, rolls the game back to
+  vanilla and crashes. Keep it out until its author ships a working build.
 ## Adding, bumping, removing
 
 Always go through packwiz so the hash and the `[update]` block stay consistent:
