@@ -1,12 +1,12 @@
 # Installing Sighmonk
 
-The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 200 mods.
+The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 199 mods.
 
 ## What you need
 
 - Minecraft: Java Edition with a Microsoft account
 - Java 21, 64-bit (Temurin is the safe pick)
-- 6 GB of RAM assigned to the instance - Distant Horizons and 200 mods do not fit
+- 6 GB of RAM assigned to the instance - Distant Horizons and 199 mods do not fit
   comfortably in the default 2 GB
 - Roughly 3 GB of free disk after the first launch
 

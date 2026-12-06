@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-200 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+199 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -69,7 +69,7 @@ that directory is the authoritative list. The pieces that matter:
   Compass, Nature's Compass, Xaero's Minimap and World Map, damage indicators,
   better mods button, smart completion, villager names, Ping Wheel and No Chat
   Reports.
-- **Performance and rendering**: Sodium 0.8.14-beta.3, spark, Lithium, c2me,
+- **Performance and rendering**: Sodium 0.8.14-beta.3 with Iris 1.8.14-beta.1, spark, Lithium, c2me,
   FerriteCore, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
   AllTheLeaks, OBE, Distant Horizons, LambDynamicLights, Sound Physics, Cubes
   Without Borders and Not Enough Animations; KubeJS, Rhino and Architectury for
@@ -90,22 +90,11 @@ pack.
   `net.caffeinemc.mods.sodium.client.console.message` from both `sodium` and
   `sodium_service` to `module modernfix`, and JPMS refuses to resolve the layer
   (`Modules sodium and sodium_service export package ... to module modernfix`).
-- **Iris is not shipped** - every world join dies before the spawn chunk loads:
-  `Failed encoding custom payload fabric:accepted_attachments_v1:
-  UnsupportedOperationException`. The handshake comes from the Fabric API port
-  that Iris embeds for NeoForge; it fails with both Iris 1.8.12 + Sodium 0.8.13
-  and Iris 1.8.14-beta.1 + Sodium 0.8.14-beta.3. Sodium alone keeps its Fabric
-  modules without that handshake. Re-add Iris when it stops sending it.
-- **Hourglass is not shipped** - 1.3.0.0-beta1 throws `Cannot get config value
-  before config is loaded` from `SleepGui.onClientTick` the first time a player
-  sleeps. SereneSeasons owns day length now.
-- **Wither: Reincarnated is not shipped** - the only 1.21.1 build (1.0.5, on
-  both Modrinth and CurseForge) reads its config from
-  `HandleWitherMusicEvent.tickMusic` on every client tick and throws
-  `Cannot get config value before config is loaded` before the config exists; no
-  config file is even created for it. Only an updated jar from the author can fix
-  it.
-- **Traveloptics is not in the pack** - All Rights Reserved jar with no public
+- **TxniLib is not shipped** - it bundles Sinytra's `forgified-fabric-api`,
+  whose `fabric-networking-api-v1` encoder is a stub that throws
+  `UnsupportedOperationException`; joining a world then dies encoding
+  `fabric:accepted_attachments_v1`. `distraction-free-recipes` was its only
+  dependent, so both are gone and Iris/Sodium are cleared.- **Traveloptics is not in the pack** - All Rights Reserved jar with no public
   download. Its only 1.21.1 build (4.4.0.1) registers `KeyLootModifier` twice,
   throws `Adding duplicate value` during `RegisterEvent`, rolls the game back to
   vanilla and crashes. Keep it out until its author ships a working build.
