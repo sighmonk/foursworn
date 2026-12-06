@@ -135,7 +135,7 @@ The script runs `packwiz modrinth export` and then drops every file whose
 `env.client` or `env.server` is `unsupported` from that export's
 `modrinth.index.json` (and from `overrides/` if present). With today's metadata
 that means the client file omits `netherportalfix` and the server file omits the
-eleven client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
+34 client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
 
 Modrinth-hosted mods stay as CDN downloads in `modrinth.index.json`. The five
 CurseForge-only mods (`alltheleaks`, `clickable-advancements`, `cupboard`,

@@ -35,7 +35,7 @@ Every release ships two files:
 | `sighmonk-pack-vX.Y.Z-client.mrpack` | players, singleplayer |
 | `sighmonk-pack-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
 
-The server file drops the eleven client-only mods (Sodium, EntityCulling,
+The server file drops the 34 client-only mods (Sodium, EntityCulling,
 ImmediatelyFast, Xaero's maps, AppleSkin, ...); the client file drops
 `NetherPortalFix`, which only does something on the logical server. Everything
 else is in both.
