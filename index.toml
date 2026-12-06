@@ -58,11 +58,11 @@ hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
 
 [[files]]
 file = "config/heracles/group_settings.json"
-hash = "32b3600c095aca93b92b55412a81c894df9f82da07160b8f1a9dddf92855d62f"
+hash = "f6585addf6e6591209a38b75baaa3a42b06930cda3145df1e6b77bce941c779a"
 
 [[files]]
 file = "config/heracles/groups.txt"
-hash = "95ba7a413defa89cadd57edc38361ac9d78e880681bbc2e43b0f6a20506a31d3"
+hash = "bec33eb6ec65e161d7321612752484211b7b1f31e2bb2abf0e8a655a734d2995"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
@@ -87,6 +87,30 @@ hash = "c0d658c8f05192fc9b785ee01f0babb51c91d4769fdc2a7ff9eb751575f53c95"
 [[files]]
 file = "config/heracles/quests/awakening/awakening_survive.json"
 hash = "fb781b5d00087160065ce55f79f2a0097d726b2d68b269825cb236e1760d1b3c"
+
+[[files]]
+file = "config/heracles/quests/hearthandtrade/hearth_cure.json"
+hash = "9d5fc4489d32d5dc04fdb2c11c200e3f72e8e250ed2abe413b9cf138606c330a"
+
+[[files]]
+file = "config/heracles/quests/hearthandtrade/hearth_guard.json"
+hash = "bb2400022815bb62da73aaa3d288461c10229a47177e5f469dda4b4f45d1dc96"
+
+[[files]]
+file = "config/heracles/quests/hearthandtrade/hearth_network.json"
+hash = "cc2773c2517efb7bd495c9ade41856a9660b71c75d18af92cba962e10782846f"
+
+[[files]]
+file = "config/heracles/quests/hearthandtrade/hearth_trade.json"
+hash = "cdd632f7dc9ebbf431558bd47e6ab6005eda843338540aeea27d5fefafcf3c4f"
+
+[[files]]
+file = "config/heracles/quests/hearthandtrade/hearth_village.json"
+hash = "d0717962d12974f0baaf302213ef685cefd02f4a76c69d8f54f01482d7221bd6"
+
+[[files]]
+file = "config/heracles/quests/hearthandtrade/hearth_waystone.json"
+hash = "aeea36e13b7f58f0ccd99d50a8ecc8151c63e3c566c3ad6b93cbdf4ec2346076"
 
 [[files]]
 file = "config/irons_spellbooks-client.toml"

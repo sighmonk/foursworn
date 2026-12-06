@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:white_banner"
+      }
+    },
+    "title": "Hold the Line",
+    "subtitle": "Hearth and Trade",
+    "description": [
+      "The bell rings and the village looks to you.",
+      "Kill a pillager during a raid."
+    ],
+    "groups": {
+      "Hearth and Trade": {
+        "position": [
+          192,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "hearth_village"
+  ],
+  "tasks": {
+    "raider": {
+      "type": "heracles:kill_entity",
+      "title": "Kill a pillager",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:crossbow"
+        }
+      },
+      "entity": {
+        "type": "minecraft:pillager"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:hearth_guard"
+    },
+    "banner": {
+      "type": "heracles:item",
+      "title": "Guard banner",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:white_banner"
+        }
+      },
+      "item": {
+        "id": "minecraft:white_banner"
+      }
+    }
+  }
+}

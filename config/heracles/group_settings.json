@@ -4,5 +4,11 @@
     "iconEnabled": true,
     "background": "",
     "backgroundOpacity": 100
+  },
+  "Hearth and Trade": {
+    "icon": "minecraft:bell",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
   }
 }
