@@ -48,8 +48,12 @@ files under `docs/`:
 
 | Input | Output |
 | --- | --- |
-| `key_*` lines in `config/defaultoptions/options.txt` | `docs/keybinds.svg` and `docs/keybinds.md` |
+| `key_*` lines in `config/defaultoptions/options.txt` | `docs/keybinds.svg`, `docs/keybinds.md` and `docs/keybinds.html` |
 | `scripts/keybind-map.json` | labels, groups, mod slugs and excluded actions |
+
+`keybinds.html` is the interactive view: it is generated from the same data and
+filters the keyboard and the tables when you click `Ctrl`, `Alt` or `Shift`. The
+Markdown page keeps the static SVG because GitHub does not run JavaScript.
 
 ```powershell
 .\scripts\generate-keybind-map.ps1          # writes the page when it changed

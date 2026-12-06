@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sighmonk keybind map</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f172a; color: #e2e8f0; font-family: "Segoe UI", Arial, sans-serif; }
+  header { padding: 24px 24px 0; max-width: 1100px; }
+  h1 { margin: 0 0 8px; font-size: 26px; }
+  header p { margin: 0 0 12px; color: #cbd5e1; line-height: 1.55; max-width: 82ch; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }
+  .filters button { font: inherit; font-size: 14px; color: #e2e8f0; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+  .filters button:hover { border-color: #60a5fa; }
+  .filters button[aria-pressed="true"] { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  #status { margin: 0 0 8px; color: #94a3b8; font-size: 14px; min-height: 20px; }
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 8px 24px 0; font-size: 12px; color: #cbd5e1; }
+  .legend li { display: flex; align-items: center; gap: 7px; }
+  .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; }
+  .board-wrap { overflow-x: auto; padding: 16px 24px 24px; }
+  .board { position: relative; margin: 0 auto; }
+  .key { position: absolute; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 4px 6px; background: #1e293b; border: 1px solid #0b1220; border-radius: 7px; }
+  .key .keyname { overflow: hidden; color: rgba(255,255,255,.72); font-size: 9px; line-height: 1; white-space: nowrap; }
+  .key .labels { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 1px; min-height: 0; }
+  .key .binding { display: none; font-size: 8.5px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+  .key .binding.visible { display: block; }
+  .key .binding b { display: block; font-weight: 600; }
+  .key .binding em { display: none; color: rgba(255,255,255,.8); font-size: 7.5px; font-style: normal; }
+  .combo-hint { color: rgba(255,255,255,.85); font-size: 8.5px; font-style: italic; text-align: center; }
+  .board.filtering .combo-hint { display: none; }
+  .board.filtering .binding em { display: block; }
+  .board.filtering .key.many .binding em { display: none; }
+  .key.empty .labels { display: none; }
+  .board.filtering .key.muted { background: #16202f !important; }
+  .key.many .binding { font-size: 7.5px; line-height: 1.05; }
+  .key.many .labels { justify-content: flex-start; padding-top: 2px; }
+  .key.collision { outline: 3px solid #f87171; outline-offset: -3px; }
+  .badge { position: absolute; top: 4px; right: 4px; display: none; width: 15px; height: 13px; border-radius: 3px; background: #dc2626; color: #fff; font-size: 9px; font-weight: 700; line-height: 13px; text-align: center; }
+  .key.collision .badge { display: block; }
+  .key.many .badge { display: none; }
+  .caption { position: absolute; color: #94a3b8; font-size: 10px; }
+  .tables { max-width: 1100px; padding: 0 24px 48px; }
+  .tables h2 { margin: 28px 0 8px; font-size: 20px; }
+  .tables h3 { margin: 20px 0 6px; font-size: 15px; color: #cbd5e1; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid #1e293b; text-align: left; }
+  th { color: #94a3b8; font-weight: 600; }
+  code { padding: 1px 5px; border-radius: 4px; background: #1e293b; font-size: 12px; }
+  .table-group[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header>
+<h1>Sighmonk keybinds</h1>
+<p>Generated from <code>config/defaultoptions/options.txt</code> by <code>scripts/generate-keybind-map.ps1</code>. The page starts with the single-key bindings; pick a modifier to see every binding that uses it, including the combinations a key cap cannot show. A red outline marks two bindings on one combination.</p>
+<div class="filters" role="group" aria-label="Filter by modifier">
+  <button type="button" data-mod="" aria-pressed="true">All</button>
+  <button type="button" data-mod="Ctrl" aria-pressed="false">Ctrl</button>
+  <button type="button" data-mod="Alt" aria-pressed="false">Alt</button>
+  <button type="button" data-mod="Shift" aria-pressed="false">Shift</button>
+</div>
+<noscript><p>The filters need JavaScript; the tables below still list every binding.</p></noscript>
+<p id="status" aria-live="polite">Showing single-key bindings. Pick Ctrl, Alt or Shift to see what combines with it.</p>
+</header>
+<ul class="legend">
+  <li><i style="background:#0f766e"></i>Inventory</li>
+  <li><i style="background:#6d28d9"></i>Skills</li>
+  <li><i style="background:#a16207"></i>Quests</li>
+  <li><i style="background:#a21caf"></i>Spells</li>
+  <li><i style="background:#c2410c"></i>Abilities</li>
+  <li><i style="background:#be185d"></i>Summons</li>
+  <li><i style="background:#15803d"></i>Map &amp; waypoints</li>
+  <li><i style="background:#78350f"></i>Horse</li>
+  <li><i style="background:#0e7490"></i>Voice chat</li>
+  <li><i style="background:#475569"></i>Interface</li>
+  <li><i style="background:#4d7c0f"></i>Create</li>
+  <li><i style="background:#7e22ce"></i>Cosmetics</li>
+</ul>
+<div class="board-wrap">
+  <div class="board" id="board" style="width:1390px;height:490px">
+    <span class="caption" style="left:24px;top:406px">Mouse</span>
+    <div class="key empty" data-key="Esc" style="left:24px;top:0px;width:64px;height:60px;">
+      <span class="keyname">Esc</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="F1" style="left:94px;top:0px;width:64px;height:60px;">
+      <span class="keyname">F1</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="F2" style="left:164px;top:0px;width:64px;height:60px;">
+      <span class="keyname">F2</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="F3" style="left:234px;top:0px;width:64px;height:60px;">
+      <span class="keyname">F3</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="F4" style="left:304px;top:0px;width:64px;height:60px;">
+      <span class="keyname">F4</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="F5" style="left:374px;top:0px;width:64px;height:60px;">
+      <span class="keyname">F5</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="F6" style="left:444px;top:0px;width:64px;height:60px;">
+      <span class="keyname">F6</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="F7" style="left:514px;top:0px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">F7</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="F7" data-base-mod="" title="Toggle shaders (F7) - Iris Shaders"><b>Toggle shaders</b><em>F7</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="F8" style="left:584px;top:0px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">F8</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="F8" data-base-mod="" title="Reload shaders (F8) - Iris Shaders"><b>Reload shaders</b><em>F8</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="F9" style="left:654px;top:0px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">F9</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="F9" data-base-mod="" title="Shader packs (F9) - Iris Shaders"><b>Shader packs</b><em>F9</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="F10" style="left:724px;top:0px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">F10</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="F10" data-base-mod="" title="Reload artifacts (F10) - Iron's Arms 'n Artifice"><b>Reload artifacts</b><em>F10</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="F11" style="left:794px;top:0px;width:64px;height:60px;">
+      <span class="keyname">F11</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="F12" style="left:864px;top:0px;width:64px;height:60px;">
+      <span class="keyname">F12</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Backtick" style="left:24px;top:66px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">`</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="`" data-base-mod="" title="Spyglass zoom (`) - Spyglass Improvements"><b>Spyglass zoom</b><em>`</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="1" style="left:94px;top:66px;width:64px;height:60px;">
+      <span class="keyname">1</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="2" style="left:164px;top:66px;width:64px;height:60px;">
+      <span class="keyname">2</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="3" style="left:234px;top:66px;width:64px;height:60px;">
+      <span class="keyname">3</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="4" style="left:304px;top:66px;width:64px;height:60px;">
+      <span class="keyname">4</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="5" style="left:374px;top:66px;width:64px;height:60px;">
+      <span class="keyname">5</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="6" style="left:444px;top:66px;width:64px;height:60px;">
+      <span class="keyname">6</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="7" style="left:514px;top:66px;width:64px;height:60px;">
+      <span class="keyname">7</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="8" style="left:584px;top:66px;width:64px;height:60px;">
+      <span class="keyname">8</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="9" style="left:654px;top:66px;width:64px;height:60px;">
+      <span class="keyname">9</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="0" style="left:724px;top:66px;width:64px;height:60px;">
+      <span class="keyname">0</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Minus" style="left:794px;top:66px;width:64px;height:60px;">
+      <span class="keyname">-</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Equal" style="left:864px;top:66px;width:64px;height:60px;">
+      <span class="keyname">=</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Backspace" style="left:934px;top:66px;width:134px;height:60px;">
+      <span class="keyname">Backspace</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="NumLock" style="left:1092px;top:66px;width:64px;height:60px;">
+      <span class="keyname">Num</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="NumpadDivide" style="left:1162px;top:66px;width:64px;height:60px;">
+      <span class="keyname">/</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="NumpadMultiply" style="left:1232px;top:66px;width:64px;height:60px;">
+      <span class="keyname">*</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="NumpadSubtract" style="left:1302px;top:66px;width:64px;height:60px;">
+      <span class="keyname">-</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Tab" style="left:24px;top:132px;width:99px;height:60px;background:#15803d;">
+      <span class="keyname">Tab</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Tab" data-base-mod="" title="Enlarge minimap (Tab) - Xaero's Minimap"><b>Enlarge minimap</b><em>Tab</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Q" style="left:129px;top:132px;width:64px;height:60px;">
+      <span class="keyname">Q</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="W" style="left:199px;top:132px;width:64px;height:60px;background:#4d7c0f;">
+      <span class="keyname">W</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="W" data-base-mod="" title="Ponder scene (W) - Create"><b>Ponder scene</b><em>W</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="E" style="left:269px;top:132px;width:64px;height:60px;background:#0f766e;">
+      <span class="keyname">E</span>
+      <div class="labels">
+        <span class="binding" data-mods="Shift" data-combo="true" data-binding="Shift+E" data-base-mod="" title="Open backpack (Shift+E) - Sophisticated Backpacks"><b>Open backpack</b><em>Shift+E</em></span>
+        <span class="binding" data-mods="Ctrl" data-combo="true" data-binding="Ctrl+E" data-base-mod="" title="Rider panel (Ctrl+E) - Icy's Better Horses"><b>Rider panel</b><em>Ctrl+E</em></span>
+        <span class="combo-hint">2 combos</span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="R" style="left:339px;top:132px;width:64px;height:60px;background:#a21caf;">
+      <span class="keyname">R</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="R" data-base-mod="" title="Spell wheel (R) - Iron's Spells 'n Spellbooks"><b>Spell wheel</b><em>R</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="T" style="left:409px;top:132px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">T</span>
+      <div class="labels">
+        <span class="binding" data-mods="Shift" data-combo="true" data-binding="Shift+T" data-base-mod="" title="Link item to chat (Shift+T) - Apotheosis"><b>Link item to chat</b><em>Shift+T</em></span>
+        <span class="binding" data-mods="Ctrl" data-combo="true" data-binding="Ctrl+T" data-base-mod="" title="World tier select (Ctrl+T) - Apotheosis"><b>World tier select</b><em>Ctrl+T</em></span>
+        <span class="combo-hint">2 combos</span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Y" style="left:479px;top:132px;width:64px;height:60px;background:#15803d;">
+      <span class="keyname">Y</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Y" data-base-mod="" title="Minimap settings (Y) - Xaero's Minimap"><b>Minimap settings</b><em>Y</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="U" style="left:549px;top:132px;width:64px;height:60px;background:#15803d;">
+      <span class="keyname">U</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="U" data-base-mod="" title="Waypoint list (U) - Xaero's Minimap"><b>Waypoint list</b><em>U</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="I" style="left:619px;top:132px;width:64px;height:60px;background:#0f766e;">
+      <span class="keyname">I</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="I" data-base-mod="" title="Inventory interaction (I) - Sophisticated Backpacks"><b>Inventory interaction</b><em>I</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key collision" data-key="O" style="left:689px;top:132px;width:64px;height:60px;background:#0e7490;">
+      <span class="keyname">O</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="O" data-base-mod="" title="Voice chat (O) - Simple Voice Chat"><b>Voice chat</b><em>O</em></span>
+        <span class="binding" data-mods="Ctrl" data-combo="true" data-binding="Ctrl+O" data-base-mod="" title="Disable voice chat (Ctrl+O) - Simple Voice Chat"><b>Disable voice chat</b><em>Ctrl+O</em></span>
+        <span class="binding" data-mods="Ctrl" data-combo="true" data-binding="Ctrl+O" data-base-mod="" title="Radial mining (Ctrl+O) - Apotheosis"><b>Radial mining</b><em>Ctrl+O</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="P" style="left:759px;top:132px;width:64px;height:60px;">
+      <span class="keyname">P</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="LBracket" style="left:829px;top:132px;width:64px;height:60px;background:#0f766e;">
+      <span class="keyname">[</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="[" data-base-mod="" title="Transfer to storage ([) - Sophisticated Core"><b>Transfer to storage</b><em>[</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key collision" data-key="RBracket" style="left:899px;top:132px;width:64px;height:60px;background:#0f766e;">
+      <span class="keyname">]</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="]" data-base-mod="" title="Transfer to inventory (]) - Sophisticated Core"><b>Transfer to inventory</b><em>]</em></span>
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="]" data-base-mod="" title="World map settings (]) - Xaero's World Map"><b>World map settings</b><em>]</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Backslash" style="left:969px;top:132px;width:99px;height:60px;">
+      <span class="keyname">\</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Numpad7" style="left:1092px;top:132px;width:64px;height:60px;">
+      <span class="keyname">7</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Numpad8" style="left:1162px;top:132px;width:64px;height:60px;background:#7e22ce;">
+      <span class="keyname">8</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Numpad 8" data-base-mod="" title="Toggle wings (Numpad 8) - Placebo"><b>Toggle wings</b><em>Numpad 8</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Numpad9" style="left:1232px;top:132px;width:64px;height:60px;background:#7e22ce;">
+      <span class="keyname">9</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Numpad 9" data-base-mod="" title="Toggle trails (Numpad 9) - Placebo"><b>Toggle trails</b><em>Numpad 9</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="NumpadAdd" style="left:1302px;top:132px;width:64px;height:60px;background:#15803d;">
+      <span class="keyname">+</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Numpad +" data-base-mod="" title="Waypoint at cursor (Numpad +) - Xaero's Minimap"><b>Waypoint at cursor</b><em>Numpad +</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="CapsLock" style="left:24px;top:198px;width:116px;height:60px;">
+      <span class="keyname">Caps</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="A" style="left:146px;top:198px;width:64px;height:60px;">
+      <span class="keyname">A</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="S" style="left:216px;top:198px;width:64px;height:60px;">
+      <span class="keyname">S</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="D" style="left:286px;top:198px;width:64px;height:60px;">
+      <span class="keyname">D</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="F" style="left:356px;top:198px;width:64px;height:60px;">
+      <span class="keyname">F</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="G" style="left:426px;top:198px;width:64px;height:60px;background:#0f766e;">
+      <span class="keyname">G</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="G" data-base-mod="" title="Curios menu (G) - Curios API"><b>Curios menu</b><em>G</em></span>
+        <span class="binding" data-mods="Shift" data-combo="true" data-binding="Shift+G" data-base-mod="" title="Horse gear (Shift+G) - Icy's Better Horses"><b>Horse gear</b><em>Shift+G</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key collision" data-key="H" style="left:496px;top:198px;width:64px;height:60px;background:#78350f;">
+      <span class="keyname">H</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="H" data-base-mod="" title="Call horse (H) - Icy's Better Horses"><b>Call horse</b><em>H</em></span>
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="H" data-base-mod="" title="Rear horse (H) - Icy's Better Horses"><b>Rear horse</b><em>H</em></span>
+        <span class="binding" data-mods="Ctrl" data-combo="true" data-binding="Ctrl+H" data-base-mod="" title="Familiar screen (Ctrl+H) - Familiarslib"><b>Familiar screen</b><em>Ctrl+H</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="J" style="left:566px;top:198px;width:64px;height:60px;background:#a16207;">
+      <span class="keyname">J</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="J" data-base-mod="" title="Quest book (J) - Odyssey Quests"><b>Quest book</b><em>J</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="K" style="left:636px;top:198px;width:64px;height:60px;background:#6d28d9;">
+      <span class="keyname">K</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="K" data-base-mod="" title="Skills screen (K) - Pufferfish's Skills"><b>Skills screen</b><em>K</em></span>
+        <span class="binding" data-mods="Ctrl" data-combo="true" data-binding="Ctrl+K" data-base-mod="" title="Attribute bonuses (Ctrl+K) - Apotheosis"><b>Attribute bonuses</b><em>Ctrl+K</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="L" style="left:706px;top:198px;width:64px;height:60px;">
+      <span class="keyname">L</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Semicolon" style="left:776px;top:198px;width:64px;height:60px;">
+      <span class="keyname">;</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Apostrophe" style="left:846px;top:198px;width:64px;height:60px;">
+      <span class="keyname">'</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Enter" style="left:916px;top:198px;width:152px;height:60px;">
+      <span class="keyname">Enter</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Numpad4" style="left:1092px;top:198px;width:64px;height:60px;">
+      <span class="keyname">4</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Numpad5" style="left:1162px;top:198px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">5</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Numpad 5" data-base-mod="" title="Narrate Jade info (Numpad 5) - Jade 🔍"><b>Narrate Jade info</b><em>Numpad 5</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Numpad6" style="left:1232px;top:198px;width:64px;height:60px;">
+      <span class="keyname">6</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key collision" data-key="LShift" style="left:24px;top:264px;width:152px;height:60px;background:#475569;">
+      <span class="keyname">Shift</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift" title="Compare equipment (Left Shift) - Apotheosis"><b>Compare equipment</b><em>Left Shift</em></span>
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift" title="Jade details (Left Shift) - Jade 🔍"><b>Jade details</b><em>Left Shift</em></span>
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift" title="Research relic (Left Shift) - Relics"><b>Research relic</b><em>Left Shift</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Z" style="left:182px;top:264px;width:64px;height:60px;background:#78350f;">
+      <span class="keyname">Z</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Z" data-base-mod="" title="Horse gear down (Z) - Icy's Better Horses"><b>Horse gear down</b><em>Z</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="X" style="left:252px;top:264px;width:64px;height:60px;background:#be185d;">
+      <span class="keyname">X</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="X" data-base-mod="" title="Summon familiar (X) - Familiarslib"><b>Summon familiar</b><em>X</em></span>
+        <span class="binding" data-mods="Shift" data-combo="true" data-binding="Shift+X" data-base-mod="" title="Horse radial menu (Shift+X) - Icy's Better Horses"><b>Horse radial menu</b><em>Shift+X</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="C" style="left:322px;top:264px;width:64px;height:60px;background:#c2410c;">
+      <span class="keyname">C</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="C" data-base-mod="" title="Cataclysm ability (C) - L_Ender's Cataclysm"><b>Cataclysm ability</b><em>C</em></span>
+        <span class="binding" data-mods="Shift" data-combo="true" data-binding="Shift+C" data-base-mod="" title="Boots ability (Shift+C) - L_Ender's Cataclysm"><b>Boots ability</b><em>Shift+C</em></span>
+        <span class="binding" data-mods="Alt" data-combo="true" data-binding="Alt+C" data-base-mod="" title="Chestplate ability (Alt+C) - L_Ender's Cataclysm"><b>Chestplate ability</b><em>Alt+C</em></span>
+        <span class="binding" data-mods="Ctrl" data-combo="true" data-binding="Ctrl+C" data-base-mod="" title="Helmet ability (Ctrl+C) - L_Ender's Cataclysm"><b>Helmet ability</b><em>Ctrl+C</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="V" style="left:392px;top:264px;width:64px;height:60px;background:#a21caf;">
+      <span class="keyname">V</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="V" data-base-mod="" title="Cast spell (V) - Iron's Spells 'n Spellbooks"><b>Cast spell</b><em>V</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key collision" data-key="B" style="left:462px;top:264px;width:64px;height:60px;background:#78350f;">
+      <span class="keyname">B</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="B" data-base-mod="" title="Horse charge (B) - Icy's Better Horses"><b>Horse charge</b><em>B</em></span>
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="B" data-base-mod="" title="New waypoint (B) - Xaero's Minimap"><b>New waypoint</b><em>B</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="N" style="left:532px;top:264px;width:64px;height:60px;background:#0e7490;">
+      <span class="keyname">N</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="N" data-base-mod="" title="Mute microphone (N) - Simple Voice Chat"><b>Mute microphone</b><em>N</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="M" style="left:602px;top:264px;width:64px;height:60px;background:#15803d;">
+      <span class="keyname">M</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="M" data-base-mod="" title="Open world map (M) - Xaero's World Map"><b>Open world map</b><em>M</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Comma" style="left:672px;top:264px;width:64px;height:60px;">
+      <span class="keyname">,</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Period" style="left:742px;top:264px;width:64px;height:60px;">
+      <span class="keyname">.</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Slash" style="left:812px;top:264px;width:64px;height:60px;">
+      <span class="keyname">/</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="RShift" style="left:882px;top:264px;width:186px;height:60px;background:#15803d;">
+      <span class="keyname">Shift</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Right Shift" data-base-mod="Shift" title="Map quick confirm (Right Shift) - Xaero's World Map"><b>Map quick confirm</b><em>Right Shift</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Numpad1" style="left:1092px;top:264px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">1</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Numpad 1" data-base-mod="" title="Toggle Jade overlay (Numpad 1) - Jade 🔍"><b>Toggle Jade overlay</b><em>Numpad 1</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Numpad2" style="left:1162px;top:264px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">2</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Numpad 2" data-base-mod="" title="Toggle liquid info (Numpad 2) - Jade 🔍"><b>Toggle liquid info</b><em>Numpad 2</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Numpad3" style="left:1232px;top:264px;width:64px;height:60px;">
+      <span class="keyname">3</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="NumpadEnter" style="left:1302px;top:264px;width:64px;height:60px;">
+      <span class="keyname">Enter</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="LCtrl" style="left:24px;top:330px;width:82px;height:60px;background:#78350f;">
+      <span class="keyname">Ctrl</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Left Ctrl" data-base-mod="Ctrl" title="Horse free look (Left Ctrl) - Icy's Better Horses"><b>Horse free look</b><em>Left Ctrl</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="LWin" style="left:112px;top:330px;width:82px;height:60px;">
+      <span class="keyname">Win</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key collision" data-key="LAlt" style="left:199px;top:330px;width:82px;height:60px;background:#c2410c;">
+      <span class="keyname">Alt</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt" title="Active abilities (Left Alt) - Relics"><b>Active abilities</b><em>Left Alt</em></span>
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt" title="Cart menu (Left Alt) - Icy's Better Horses"><b>Cart menu</b><em>Left Alt</em></span>
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt" title="Spell bar modifier (Left Alt) - Iron's Spells 'n Spellbooks"><b>Spell bar modifier</b><em>Left Alt</em></span>
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt" title="Tool menu (Left Alt) - Create"><b>Tool menu</b><em>Left Alt</em></span>
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt" title="Toolbelt menu (Left Alt) - Create"><b>Toolbelt menu</b><em>Left Alt</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Space" style="left:286px;top:330px;width:432px;height:60px;">
+      <span class="keyname">Space</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="RAlt" style="left:724px;top:330px;width:82px;height:60px;">
+      <span class="keyname">Alt</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="RWin" style="left:812px;top:330px;width:82px;height:60px;">
+      <span class="keyname">Win</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="Menu" style="left:899px;top:330px;width:82px;height:60px;">
+      <span class="keyname">Menu</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="RCtrl" style="left:986px;top:330px;width:82px;height:60px;">
+      <span class="keyname">Ctrl</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Numpad0" style="left:1092px;top:330px;width:134px;height:60px;background:#475569;">
+      <span class="keyname">0</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Numpad 0" data-base-mod="" title="Jade config (Numpad 0) - Jade 🔍"><b>Jade config</b><em>Numpad 0</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="NumpadDecimal" style="left:1232px;top:330px;width:64px;height:60px;">
+      <span class="keyname">.</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="MouseLeft" style="left:24px;top:414px;width:64px;height:60px;">
+      <span class="keyname">LMB</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="MouseMiddle" style="left:94px;top:414px;width:64px;height:60px;">
+      <span class="keyname">MMB</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key empty" data-key="MouseRight" style="left:164px;top:414px;width:64px;height:60px;">
+      <span class="keyname">RMB</span>
+      <div class="labels">
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+    <div class="key" data-key="Mouse5" style="left:234px;top:414px;width:64px;height:60px;background:#475569;">
+      <span class="keyname">M5</span>
+      <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Mouse 5" data-base-mod="" title="Ping location (Mouse 5) - Ping Wheel"><b>Ping location</b><em>Mouse 5</em></span>
+      </div>
+      <span class="badge" aria-hidden="true">!</span>
+    </div>
+  </div>
+</div>
+<main class="tables">
+<h2 id="bindings">Bindings</h2>
+  <section class="table-group" data-group="inventory">
+    <h3>Inventory</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="G" data-base-mod=""><td>Curios menu</td><td><code>G</code></td><td>Curios API</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="I" data-base-mod=""><td>Inventory interaction</td><td><code>I</code></td><td>Sophisticated Backpacks</td></tr>
+        <tr data-mods="Shift" data-combo="true" data-binding="Shift+E" data-base-mod=""><td>Open backpack</td><td><code>Shift+E</code></td><td>Sophisticated Backpacks</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="]" data-base-mod=""><td>Transfer to inventory</td><td><code>]</code></td><td>Sophisticated Core</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="[" data-base-mod=""><td>Transfer to storage</td><td><code>[</code></td><td>Sophisticated Core</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="skills">
+    <h3>Skills</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="K" data-base-mod=""><td>Skills screen</td><td><code>K</code></td><td>Pufferfish's Skills</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="quests">
+    <h3>Quests</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="J" data-base-mod=""><td>Quest book</td><td><code>J</code></td><td>Odyssey Quests</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="spells">
+    <h3>Spells</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="V" data-base-mod=""><td>Cast spell</td><td><code>V</code></td><td>Iron's Spells 'n Spellbooks</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td>Spell bar modifier</td><td><code>Left Alt</code></td><td>Iron's Spells 'n Spellbooks</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="R" data-base-mod=""><td>Spell wheel</td><td><code>R</code></td><td>Iron's Spells 'n Spellbooks</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="abilities">
+    <h3>Abilities</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td>Active abilities</td><td><code>Left Alt</code></td><td>Relics</td></tr>
+        <tr data-mods="Shift" data-combo="true" data-binding="Shift+C" data-base-mod=""><td>Boots ability</td><td><code>Shift+C</code></td><td>L_Ender's Cataclysm</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="C" data-base-mod=""><td>Cataclysm ability</td><td><code>C</code></td><td>L_Ender's Cataclysm</td></tr>
+        <tr data-mods="Alt" data-combo="true" data-binding="Alt+C" data-base-mod=""><td>Chestplate ability</td><td><code>Alt+C</code></td><td>L_Ender's Cataclysm</td></tr>
+        <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+C" data-base-mod=""><td>Helmet ability</td><td><code>Ctrl+C</code></td><td>L_Ender's Cataclysm</td></tr>
+        <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+O" data-base-mod=""><td>Radial mining</td><td><code>Ctrl+O</code></td><td>Apotheosis</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td>Research relic</td><td><code>Left Shift</code></td><td>Relics</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="summons">
+    <h3>Summons</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+H" data-base-mod=""><td>Familiar screen</td><td><code>Ctrl+H</code></td><td>Familiarslib</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="X" data-base-mod=""><td>Summon familiar</td><td><code>X</code></td><td>Familiarslib</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="map">
+    <h3>Map &amp; waypoints</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="Tab" data-base-mod=""><td>Enlarge minimap</td><td><code>Tab</code></td><td>Xaero's Minimap</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Right Shift" data-base-mod="Shift"><td>Map quick confirm</td><td><code>Right Shift</code></td><td>Xaero's World Map</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Y" data-base-mod=""><td>Minimap settings</td><td><code>Y</code></td><td>Xaero's Minimap</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="B" data-base-mod=""><td>New waypoint</td><td><code>B</code></td><td>Xaero's Minimap</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="M" data-base-mod=""><td>Open world map</td><td><code>M</code></td><td>Xaero's World Map</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Numpad +" data-base-mod=""><td>Waypoint at cursor</td><td><code>Numpad +</code></td><td>Xaero's Minimap</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="U" data-base-mod=""><td>Waypoint list</td><td><code>U</code></td><td>Xaero's Minimap</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="]" data-base-mod=""><td>World map settings</td><td><code>]</code></td><td>Xaero's World Map</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="horse">
+    <h3>Horse</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="H" data-base-mod=""><td>Call horse</td><td><code>H</code></td><td>Icy's Better Horses</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td>Cart menu</td><td><code>Left Alt</code></td><td>Icy's Better Horses</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="B" data-base-mod=""><td>Horse charge</td><td><code>B</code></td><td>Icy's Better Horses</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Left Ctrl" data-base-mod="Ctrl"><td>Horse free look</td><td><code>Left Ctrl</code></td><td>Icy's Better Horses</td></tr>
+        <tr data-mods="Shift" data-combo="true" data-binding="Shift+G" data-base-mod=""><td>Horse gear</td><td><code>Shift+G</code></td><td>Icy's Better Horses</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Z" data-base-mod=""><td>Horse gear down</td><td><code>Z</code></td><td>Icy's Better Horses</td></tr>
+        <tr data-mods="Shift" data-combo="true" data-binding="Shift+X" data-base-mod=""><td>Horse radial menu</td><td><code>Shift+X</code></td><td>Icy's Better Horses</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="H" data-base-mod=""><td>Rear horse</td><td><code>H</code></td><td>Icy's Better Horses</td></tr>
+        <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+E" data-base-mod=""><td>Rider panel</td><td><code>Ctrl+E</code></td><td>Icy's Better Horses</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="voice">
+    <h3>Voice chat</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+O" data-base-mod=""><td>Disable voice chat</td><td><code>Ctrl+O</code></td><td>Simple Voice Chat</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="N" data-base-mod=""><td>Mute microphone</td><td><code>N</code></td><td>Simple Voice Chat</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="O" data-base-mod=""><td>Voice chat</td><td><code>O</code></td><td>Simple Voice Chat</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="interface">
+    <h3>Interface</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+K" data-base-mod=""><td>Attribute bonuses</td><td><code>Ctrl+K</code></td><td>Apotheosis</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td>Compare equipment</td><td><code>Left Shift</code></td><td>Apotheosis</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Numpad 0" data-base-mod=""><td>Jade config</td><td><code>Numpad 0</code></td><td>Jade 🔍</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td>Jade details</td><td><code>Left Shift</code></td><td>Jade 🔍</td></tr>
+        <tr data-mods="Shift" data-combo="true" data-binding="Shift+T" data-base-mod=""><td>Link item to chat</td><td><code>Shift+T</code></td><td>Apotheosis</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Numpad 5" data-base-mod=""><td>Narrate Jade info</td><td><code>Numpad 5</code></td><td>Jade 🔍</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Mouse 5" data-base-mod=""><td>Ping location</td><td><code>Mouse 5</code></td><td>Ping Wheel</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="F10" data-base-mod=""><td>Reload artifacts</td><td><code>F10</code></td><td>Iron's Arms 'n Artifice</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="F8" data-base-mod=""><td>Reload shaders</td><td><code>F8</code></td><td>Iris Shaders</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="F9" data-base-mod=""><td>Shader packs</td><td><code>F9</code></td><td>Iris Shaders</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="`" data-base-mod=""><td>Spyglass zoom</td><td><code>`</code></td><td>Spyglass Improvements</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Numpad 1" data-base-mod=""><td>Toggle Jade overlay</td><td><code>Numpad 1</code></td><td>Jade 🔍</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Numpad 2" data-base-mod=""><td>Toggle liquid info</td><td><code>Numpad 2</code></td><td>Jade 🔍</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="F7" data-base-mod=""><td>Toggle shaders</td><td><code>F7</code></td><td>Iris Shaders</td></tr>
+        <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+T" data-base-mod=""><td>World tier select</td><td><code>Ctrl+T</code></td><td>Apotheosis</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="create">
+    <h3>Create</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="W" data-base-mod=""><td>Ponder scene</td><td><code>W</code></td><td>Create</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td>Tool menu</td><td><code>Left Alt</code></td><td>Create</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td>Toolbelt menu</td><td><code>Left Alt</code></td><td>Create</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="table-group" data-group="cosmetics">
+    <h3>Cosmetics</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="Numpad 9" data-base-mod=""><td>Toggle trails</td><td><code>Numpad 9</code></td><td>Placebo</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Numpad 8" data-base-mod=""><td>Toggle wings</td><td><code>Numpad 8</code></td><td>Placebo</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+<section class="table-group" data-table="combinations">
+<h2 id="combinations">Combinations</h2>
+<p>A single key cap cannot show these, so they are listed separately.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Binding</th><th>Action</th><th>Mod</th></tr></thead>
+  <tbody>
+    <tr data-mods="Alt" data-combo="true" data-binding="Alt+C" data-base-mod=""><td><code>Alt+C</code></td><td>Chestplate ability</td><td>L_Ender's Cataclysm</td></tr>
+    <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+C" data-base-mod=""><td><code>Ctrl+C</code></td><td>Helmet ability</td><td>L_Ender's Cataclysm</td></tr>
+    <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+E" data-base-mod=""><td><code>Ctrl+E</code></td><td>Rider panel</td><td>Icy's Better Horses</td></tr>
+    <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+H" data-base-mod=""><td><code>Ctrl+H</code></td><td>Familiar screen</td><td>Familiarslib</td></tr>
+    <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+K" data-base-mod=""><td><code>Ctrl+K</code></td><td>Attribute bonuses</td><td>Apotheosis</td></tr>
+    <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+O" data-base-mod=""><td><code>Ctrl+O</code></td><td>Disable voice chat</td><td>Simple Voice Chat</td></tr>
+    <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+O" data-base-mod=""><td><code>Ctrl+O</code></td><td>Radial mining</td><td>Apotheosis</td></tr>
+    <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+T" data-base-mod=""><td><code>Ctrl+T</code></td><td>World tier select</td><td>Apotheosis</td></tr>
+    <tr data-mods="Shift" data-combo="true" data-binding="Shift+C" data-base-mod=""><td><code>Shift+C</code></td><td>Boots ability</td><td>L_Ender's Cataclysm</td></tr>
+    <tr data-mods="Shift" data-combo="true" data-binding="Shift+E" data-base-mod=""><td><code>Shift+E</code></td><td>Open backpack</td><td>Sophisticated Backpacks</td></tr>
+    <tr data-mods="Shift" data-combo="true" data-binding="Shift+G" data-base-mod=""><td><code>Shift+G</code></td><td>Horse gear</td><td>Icy's Better Horses</td></tr>
+    <tr data-mods="Shift" data-combo="true" data-binding="Shift+T" data-base-mod=""><td><code>Shift+T</code></td><td>Link item to chat</td><td>Apotheosis</td></tr>
+    <tr data-mods="Shift" data-combo="true" data-binding="Shift+X" data-base-mod=""><td><code>Shift+X</code></td><td>Horse radial menu</td><td>Icy's Better Horses</td></tr>
+  </tbody>
+</table></div>
+</section>
+<section class="table-group" data-table="collisions">
+<h2 id="collisions">Collisions</h2>
+<p>Two pack bindings share the combination below. Vanilla defaults are filtered from this page, so a pack binding can still land on a key vanilla uses; check the controls screen before moving one.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Binding</th><th>Action</th><th>Mod</th></tr></thead>
+  <tbody>
+    <tr data-mods="" data-combo="false" data-binding="]" data-base-mod=""><td><code>]</code></td><td>Transfer to inventory</td><td>Sophisticated Core</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="]" data-base-mod=""><td><code>]</code></td><td>World map settings</td><td>Xaero's World Map</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="B" data-base-mod=""><td><code>B</code></td><td>Horse charge</td><td>Icy's Better Horses</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="B" data-base-mod=""><td><code>B</code></td><td>New waypoint</td><td>Xaero's Minimap</td></tr>
+    <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+O" data-base-mod=""><td><code>Ctrl+O</code></td><td>Disable voice chat</td><td>Simple Voice Chat</td></tr>
+    <tr data-mods="Ctrl" data-combo="true" data-binding="Ctrl+O" data-base-mod=""><td><code>Ctrl+O</code></td><td>Radial mining</td><td>Apotheosis</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="H" data-base-mod=""><td><code>H</code></td><td>Call horse</td><td>Icy's Better Horses</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="H" data-base-mod=""><td><code>H</code></td><td>Rear horse</td><td>Icy's Better Horses</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td><code>Left Alt</code></td><td>Active abilities</td><td>Relics</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td><code>Left Alt</code></td><td>Cart menu</td><td>Icy's Better Horses</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td><code>Left Alt</code></td><td>Spell bar modifier</td><td>Iron's Spells 'n Spellbooks</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td><code>Left Alt</code></td><td>Tool menu</td><td>Create</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td><code>Left Alt</code></td><td>Toolbelt menu</td><td>Create</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td><code>Left Shift</code></td><td>Compare equipment</td><td>Apotheosis</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td><code>Left Shift</code></td><td>Jade details</td><td>Jade 🔍</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td><code>Left Shift</code></td><td>Research relic</td><td>Relics</td></tr>
+  </tbody>
+</table></div>
+</section>
+</main>
+<script>
+  (function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".filters button"));
+    var keys = Array.prototype.slice.call(document.querySelectorAll(".key"));
+    var bindings = Array.prototype.slice.call(document.querySelectorAll(".key .binding"));
+    var rows = Array.prototype.slice.call(document.querySelectorAll("table tr[data-binding]"));
+    var sections = Array.prototype.slice.call(document.querySelectorAll(".table-group"));
+    var board = document.getElementById("board");
+    var status = document.getElementById("status");
+    var active = [];
+  
+    function modifiers(element) {
+      var mods = (element.getAttribute("data-mods") || "").split(" ").filter(Boolean);
+      var base = element.getAttribute("data-base-mod") || "";
+      if (base) { mods.push(base); }
+      return mods;
+    }
+  
+    function matches(element, includeCombos) {
+      if (active.length === 0) {
+        return includeCombos || element.getAttribute("data-combo") !== "true";
+      }
+      var mods = modifiers(element);
+      return active.every(function (mod) { return mods.indexOf(mod) !== -1; });
+    }
+  
+    function apply() {
+      board.classList.toggle("filtering", active.length > 0);
+      var counts = {};
+      var shown = 0;
+      bindings.forEach(function (binding) {
+        var visible = matches(binding, false);
+        binding.classList.toggle("visible", visible);
+        if (visible) {
+          shown++;
+          var id = binding.getAttribute("data-binding");
+          counts[id] = (counts[id] || 0) + 1;
+        }
+      });
+      keys.forEach(function (key) {
+        var visible = key.querySelectorAll(".binding.visible");
+        key.classList.toggle("empty", key.querySelectorAll(".binding").length === 0);
+        key.classList.toggle("muted", visible.length === 0);
+        var collision = false;
+        Array.prototype.forEach.call(visible, function (binding) {
+          var id = binding.getAttribute("data-binding");
+          if ((counts[id] || 0) > 1) { collision = true; }
+        });
+        key.classList.toggle("collision", collision);
+        key.classList.toggle("many", visible.length > 1);
+      });
+      rows.forEach(function (row) {
+        row.hidden = !matches(row, true);
+      });
+      sections.forEach(function (section) {
+        section.hidden = section.querySelectorAll("tbody tr:not([hidden])").length === 0;
+      });
+      if (active.length === 0) {
+        status.textContent = "Showing single-key bindings. Pick Ctrl, Alt or Shift to see what combines with it.";
+      } else {
+        status.textContent = "Showing " + shown + " binding" + (shown === 1 ? "" : "s") + " involving " + active.join(" + ") + ".";
+      }
+    }
+  
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var mod = button.getAttribute("data-mod");
+        if (!mod) {
+          active = [];
+        } else {
+          var index = active.indexOf(mod);
+          if (index === -1) { active.push(mod); } else { active.splice(index, 1); }
+        }
+        buttons.forEach(function (other) {
+          var otherMod = other.getAttribute("data-mod");
+          var pressed = otherMod ? active.indexOf(otherMod) !== -1 : active.length === 0;
+          other.setAttribute("aria-pressed", pressed ? "true" : "false");
+        });
+        apply();
+      });
+    });
+    apply();
+  })();
+</script>
+</body>
+</html>
