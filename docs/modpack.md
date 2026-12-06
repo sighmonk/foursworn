@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-195 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+194 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -69,11 +69,11 @@ that directory is the authoritative list. The pieces that matter:
   Compass, Nature's Compass, Xaero's Minimap and World Map, damage indicators,
   better mods button, smart completion, villager names, Ping Wheel and No Chat
   Reports.
-- **Performance and rendering**: Sodium 0.8.13 with Iris Shaders 1.8.12, spark,
-  Lithium, c2me, FerriteCore, ModernFix, Entity Culling, ImmediatelyFast, More
-  Culling, ScalableLux, AllTheLeaks, OBE, Distant Horizons, LambDynamicLights,
-  Sound Physics, Cubes Without Borders and Not Enough Animations; KubeJS, Rhino
-  and Architectury for scripts.
+- **Performance and rendering**: Sodium 0.8.14-beta.3 with Iris Shaders
+  1.8.14-beta.1, spark, Lithium, c2me, FerriteCore, Entity Culling,
+  ImmediatelyFast, More Culling, ScalableLux, AllTheLeaks, OBE, Distant
+  Horizons, LambDynamicLights, Sound Physics, Cubes Without Borders and Not
+  Enough Animations; KubeJS, Rhino and Architectury for scripts.
 
 `side` decides what goes into the two release artifacts: client-only mods carry
 `side = "client"`, `NetherPortalFix` is `server`, everything else is `both`.
@@ -85,8 +85,15 @@ pack.
 
 - **Structory: Towers 1.0.16** - the 1.0.17 NeoForge build has no `modLoader` in
   `neoforge.mods.toml`, so FML rejects it (`Stardust-Labs-MC/Structory-Towers#9`).
-- **Sodium 0.8.13** - 0.8.14-beta.3 fails JPMS resolution against ModernFix
+- **Sodium 0.8.14-beta.3 with Iris 1.8.14-beta.1** - the pair moves together.
+  **ModernFix is not shipped**: the beta Sodium jars export
+  `net.caffeinemc.mods.sodium.client.console.message` from both `sodium` and
+  `sodium_service` to `module modernfix`, and JPMS refuses to resolve the layer
   (`Modules sodium and sodium_service export package ... to module modernfix`).
+- **Iris is the Fabric side of the client** - the NeoForge build embeds Fabric
+  API modules. If joining a world fails with
+  `Failed to encode packet ... fabric:accepted_attachments_v1`, drop Iris first;
+  Sodium alone ships the same modules without the attachment handshake.
 - **Hourglass is not shipped** - 1.3.0.0-beta1 throws `Cannot get config value
   before config is loaded` from `SleepGui.onClientTick` the first time a player
   sleeps. SereneSeasons owns day length now.
