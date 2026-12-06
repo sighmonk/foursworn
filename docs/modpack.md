@@ -65,10 +65,11 @@ that directory is the authoritative list. The pieces that matter:
   integration, Waystones with teleport-companion, Xaero and Create recipes,
   Every Compat, Lootr, Comforts, Easy Anvils, Easy Magic, Visual Workbench,
   Universal Bone Meal, Better Beacons, Clickable Advancements and Cupboard.
-- **Combat and RPG**: Better Combat, Combat Roll, Simply Swords, Bows and
-  Tooltips, Artifacts, Relics, Charm of Undying, Elytra Slot, Caelus,
-  AttributeFix, Apothic Attributes, Enchanting and Spawners, Scaling Mobs,
-  Multiplayer Bosses, Wither Reincarnated and Second Chance.
+- **Combat and RPG**: Better Combat, Cataclysmic Combat (Better Combat for
+  Cataclysm's bosses), Simply Swords, Bows and Tooltips, Artifacts, Relics,
+  Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic Attributes,
+  Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Wither Reincarnated
+  and Second Chance.
 - **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
   for Raids: Enhanced, Ageing Spawners, Born In Configuration and Explosive
   Enhancement.

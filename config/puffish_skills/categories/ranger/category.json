@@ -1,0 +1,15 @@
+{
+  "title": "Ranger",
+  "description": "Keep your distance: guns from Iron's Arms 'n Artifice, or ranged spells.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:crossbow"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/stone.png",
+  "unlocked_by_default": true,
+  "exclusive_root": true,
+  "starting_points": 1,
+  "spent_points_limit": 13
+}

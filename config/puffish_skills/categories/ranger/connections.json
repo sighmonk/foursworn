@@ -1,0 +1,10 @@
+[
+  ["root_ranger", "ranger_gunner_1"],
+  ["ranger_gunner_1", "ranger_gunner_2"],
+  ["ranger_gunner_2", "ranger_gunner_3"],
+  ["ranger_gunner_3", "ranger_gunner_4"],
+  ["root_ranger", "ranger_spellshot_1"],
+  ["ranger_spellshot_1", "ranger_spellshot_2"],
+  ["ranger_spellshot_2", "ranger_spellshot_3"],
+  ["ranger_spellshot_3", "ranger_spellshot_4"]
+]
