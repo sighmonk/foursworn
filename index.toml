@@ -50,7 +50,7 @@ hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "012e560922c7f3328b263523eae69c4a50a6c3a35d0e2d176bc39d80e237ab17"
+hash = "9ed07b756afa0f525a25ead09fdefac984262b39466756bef3b0622c0cc42e2d"
 
 [[files]]
 file = "config/fml.toml"
@@ -59,6 +59,10 @@ hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
 [[files]]
 file = "config/irons_spellbooks-client.toml"
 hash = "0eb35dca70dcf2a8b9184fe378be5b129ff3ee1fd755edb48e133aa9cfabd794"
+
+[[files]]
+file = "config/irons_spellbooks-server.toml"
+hash = "d03bccc6ba88c41354e7050111dd029f315ce42873b48c5a811218b06e4c5717"
 
 [[files]]
 file = "config/jade/plugins.json"
@@ -105,24 +109,56 @@ file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/pack.mcmeta"
 hash = "4bce772404f7543707604d1b33ad7a75c8fe88e34c9aee3bcc4a539194e4ed56"
 
 [[files]]
+file = "config/puffish_skills/categories/melee/category.json"
+hash = "fd1e4787278fdf2e48b14b4b935754f0288ebf03d5e745af2be1a2bfc32e5cb8"
+
+[[files]]
+file = "config/puffish_skills/categories/melee/connections.json"
+hash = "9b4c8076cb9bad46d656955bcd31f50d0972be95989ccbc079b0cc1c7d5d50f2"
+
+[[files]]
+file = "config/puffish_skills/categories/melee/definitions.json"
+hash = "2322a786f36b0fcd56cfb2d658c3bcddbf620403383df17aa28d708f222e1f69"
+
+[[files]]
+file = "config/puffish_skills/categories/melee/skills.json"
+hash = "d62d956ea8e11c856dc96c7b5ce1521ce929eb14b4fcf80c213fa138c641d6b0"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger/category.json"
+hash = "e39b34186496b916a8b6dd71bee99431ecddf8eddee722881e132c5c0c8bbf73"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger/connections.json"
+hash = "ec7471a45942d27ddf264c3565213e5a9a335d8ce7b6fb5f8c6331a2bc573259"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger/definitions.json"
+hash = "8cf11c73d6a30ace44c3ee8349ae6b5e08fb6d0421bfda8f5ca089499e774cd7"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger/skills.json"
+hash = "03d42c3b50038d5664c6885f31eea85958c0c70b877f43ca8cffef053bf87c51"
+
+[[files]]
 file = "config/puffish_skills/categories/summoner/category.json"
-hash = "5e971d9b0714048bc0207cee0dd510848de445155bbb831724e7078eb0dc9af0"
+hash = "983cd1a01733d3b210782da2632d5c0cc5900985121ef219893cd9569eb30f5d"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/connections.json"
-hash = "1e6333073a54b6e5206c4104a452d3e1d53f0d0c6089fa6e3680a555c85de2ba"
+hash = "484bdb32a51dc5a7b5561284cdf842d42dee511d870e420752e9d4c87f0bda75"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/definitions.json"
-hash = "25f77ffe66abd77d045f84d654c75eca64e2799d22305e9fc5006a62def36511"
+hash = "c3f71f7027fd7f534e5c056955204def45e62d57c34ceb1444319e94deb0e912"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/skills.json"
-hash = "e4bc8a9a68594d4347902163deabb2241cbc8071a433e0cd76f1f2a5c6aa8ef4"
+hash = "a262fa7275fa96c4f51d40623453c4c0102f7459b61674a14074698c983f204f"
 
 [[files]]
 file = "config/puffish_skills/config.json"
-hash = "370334854826f21d43fc2b00b87807d98c0aeac70bbacb86494d293e3ba7d291"
+hash = "463cc64cfa82ba53bdff164b81672413a31f2cfcbc33b316814cbbfc581b04df"
 
 [[files]]
 file = "config/reliable_requiem.json"
@@ -371,6 +407,11 @@ hash = "a17774a86eb81c3c71c6aa0eebffd60d037cae6c33d0ce1838e45b589edf265f"
 metafile = true
 
 [[files]]
+file = "mods/cataclysmic-combat.pw.toml"
+hash = "c702a841526b4f214559f0d7f6550c11683423ca1e95df49d4e92582bec8d8a1"
+metafile = true
+
+[[files]]
 file = "mods/cerbons-api.pw.toml"
 hash = "479dab388743fb59d3399d2d87a0a7dc0819a4184b74f734fa9cc1eecdd6f6f6"
 metafile = true
@@ -431,11 +472,6 @@ hash = "3e331904b85935623be0af57b1bd308778a6568e7a0556ef6f8c644b4380d864"
 metafile = true
 
 [[files]]
-file = "mods/combat-roll.pw.toml"
-hash = "9bb81c87fca7a6429a10e18ad8665fb9accd758f53737f1a5543787be8308e51"
-metafile = true
-
-[[files]]
 file = "mods/comforts.pw.toml"
 hash = "36f2f6e74b7dbeccb504572d47006582207544fa234a095093b97adfc7ecd5ac"
 metafile = true
@@ -493,6 +529,11 @@ metafile = true
 [[files]]
 file = "mods/createaddition.pw.toml"
 hash = "e5052e0fcba9af1e3c6c0734829b441bc5a23012108bf203ca01825ca12ff6b1"
+metafile = true
+
+[[files]]
+file = "mods/createbetterfps.pw.toml"
+hash = "b6a535a801939a78f255203f7b28319773becca20cc88348f8764f4078816300"
 metafile = true
 
 [[files]]
@@ -1056,6 +1097,16 @@ hash = "3a181c58191972f82c8d5b4f364d206da330acccc0fc4d3a4706d791e3cff7b1"
 metafile = true
 
 [[files]]
+file = "mods/sighmonk-core.pw.toml"
+hash = "fb6f5947512876e1bccbe397f64b78166af7fe1607653a5d45e93680f46c56e7"
+metafile = true
+
+[[files]]
+file = "mods/sighmonk-summons.pw.toml"
+hash = "f3901c2b92bf3c1ac43324049b5fd2518292aa0d1061335fa7deba8f6a42c635"
+metafile = true
+
+[[files]]
 file = "mods/simple-voice-chat.pw.toml"
 hash = "6f9502735fcac7a35468358e2aa0fd9333b12df885db3325c472d298ce315a72"
 metafile = true
@@ -1168,11 +1219,6 @@ metafile = true
 [[files]]
 file = "mods/structory.pw.toml"
 hash = "3c4da8a221086153d491104bba4fd8796dac92d5c3e0b2dc111a6c5d53b65484"
-metafile = true
-
-[[files]]
-file = "mods/summon-guard-irons-spells-addon.pw.toml"
-hash = "379646c6c85376552ff2fcf06ab1f64ad36768af7771a63c8b1a97b0510f2253"
 metafile = true
 
 [[files]]

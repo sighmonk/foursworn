@@ -1,7 +1,7 @@
 {
   "root_summoner": {
     "title": "Summoner",
-    "description": "The pact is sealed.",
+    "description": "Bind a spirit to fight at your side, or stand back and let it work.",
     "icon": {
       "type": "item",
       "data": {
@@ -11,7 +11,7 @@
     "cost": 1,
     "required_spent_points": 0
   },
-  "minion_damage_1": {
+  "summoner_fighter_1": {
     "title": "+1 Attack Damage",
     "icon": {
       "type": "item",
@@ -31,12 +31,12 @@
       }
     ]
   },
-  "minion_damage_2": {
-    "title": "+1 Attack Damage",
+  "summoner_fighter_2": {
+    "title": "+2 Max Health",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:iron_sword"
+        "item": "minecraft:golden_apple"
       }
     },
     "cost": 1,
@@ -44,15 +44,35 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
           "operation": "addition"
         }
       }
     ]
   },
-  "minion_damage_3": {
-    "title": "+2 Attack Damage",
+  "summoner_fighter_3": {
+    "title": "+10% Summon Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:zombie_head"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_4": {
+    "title": "+10% Attack Speed",
     "icon": {
       "type": "item",
       "data": {
@@ -64,19 +84,19 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.4,
           "operation": "addition"
         }
       }
     ]
   },
-  "minion_health_1": {
-    "title": "+2 Max Health",
+  "summoner_artillery_1": {
+    "title": "+10% Spell Power",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:golden_apple"
+        "item": "minecraft:blaze_rod"
       }
     },
     "cost": 1,
@@ -84,19 +104,19 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
           "operation": "addition"
         }
       }
     ]
   },
-  "minion_health_2": {
-    "title": "+2 Max Health",
+  "summoner_artillery_2": {
+    "title": "+50 Max Mana",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:golden_apple"
+        "item": "minecraft:lapis_lazuli"
       }
     },
     "cost": 1,
@@ -104,19 +124,19 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 50,
           "operation": "addition"
         }
       }
     ]
   },
-  "minion_health_3": {
-    "title": "+4 Max Health",
+  "summoner_artillery_3": {
+    "title": "+50% Mana Regeneration",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:enchanted_golden_apple"
+        "item": "minecraft:glowstone_dust"
       }
     },
     "cost": 1,
@@ -124,175 +144,15 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "caster_speed_1": {
-    "title": "+5% Movement Speed",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "caster_speed_2": {
-    "title": "+5% Movement Speed",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "caster_speed_3": {
-    "title": "+10% Movement Speed",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:rabbit_foot"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "roll_distance_1": {
-    "title": "+0.5 Roll Distance",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:leather_boots"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "combat_roll:distance",
+          "attribute": "irons_spellbooks:mana_regen",
           "value": 0.5,
           "operation": "addition"
         }
       }
     ]
   },
-  "roll_distance_2": {
-    "title": "+0.5 Roll Distance",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_boots"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "combat_roll:distance",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "roll_distance_3": {
-    "title": "+1 Roll Distance",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:diamond_boots"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "combat_roll:distance",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "roll_recharge_1": {
-    "title": "+10% Roll Recharge",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:sugar"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "combat_roll:recharge",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "roll_recharge_2": {
-    "title": "+10% Roll Recharge",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:rabbit_hide"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "combat_roll:recharge",
-          "value": 2.0,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "roll_recharge_3": {
-    "title": "+20% Roll Recharge",
+  "summoner_artillery_4": {
+    "title": "5% Faster Casts",
     "icon": {
       "type": "item",
       "data": {
@@ -304,48 +164,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "combat_roll:recharge",
-          "value": 4.0,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "roll_count_1": {
-    "title": "+1 Extra Roll",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ender_pearl"
-      }
-    },
-    "cost": 2,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "combat_roll:count",
-          "value": 1.0,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "roll_count_2": {
-    "title": "+1 Extra Roll",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:ender_eye"
-      }
-    },
-    "cost": 2,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "combat_roll:count",
-          "value": 1.0,
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.05,
           "operation": "addition"
         }
       }

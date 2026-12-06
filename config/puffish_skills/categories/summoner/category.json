@@ -1,6 +1,6 @@
 {
   "title": "Summoner",
-  "description": "Bind a spirit to fight at your side.",
+  "description": "Bind a spirit to fight at your side, or stand back and let it work.",
   "icon": {
     "type": "item",
     "data": {
@@ -11,5 +11,5 @@
   "unlocked_by_default": true,
   "exclusive_root": true,
   "starting_points": 1,
-  "spent_points_limit": 24
+  "spent_points_limit": 13
 }

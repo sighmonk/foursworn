@@ -170,11 +170,12 @@ The script runs `packwiz modrinth export` and then drops every file whose
 that means the client file omits `netherportalfix` and the server file omits the
 34 client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
 
-Modrinth-hosted mods stay as CDN downloads in `modrinth.index.json`. The five
+Modrinth-hosted mods stay as CDN downloads in `modrinth.index.json`. The four
 CurseForge-only mods (`alltheleaks`, `clickable-advancements`, `cupboard`,
-`irons-lib`, `summon-guard`) are bundled under `overrides/mods/`, because their
-metadata uses `metadata:curseforge` and the mrpack download allow-list does not
-cover those links. `dist/` and `*.mrpack` are gitignored.
+`irons-lib`) are bundled under `overrides/mods/`, because their metadata uses
+`metadata:curseforge` and the mrpack download allow-list does not cover those
+links. The Sighmonk mods use direct GitHub release URLs and stay in the index.
+`dist/` and `*.mrpack` are gitignored.
 
 ## Troubleshooting
 
