@@ -13,7 +13,7 @@ generated from that file, so it cannot drift: change a binding there, run
 every binding that combines with it. It is generated as well and needs JavaScript;
 the picture above stays the static view for GitHub.
 
-63 bindings, 13 of them with a modifier, 6 colliding combinations.
+62 bindings, 13 of them with a modifier, 6 colliding combinations.
 The picture labels single-key bindings and outlines a key in red when two
 bindings share the same combination; modifier bindings are listed under
 [Combinations](#combinations) because one key cap cannot show them. Untouched vanilla
@@ -28,7 +28,6 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 | Action | Binding | Mod |
 | --- | --- | --- |
 | Attack | `Mouse Left` | - |
-| Combat roll | `Caps Lock` | Combat Roll |
 | Use item | `Mouse Right` | - |
 
 ### Inventory
@@ -57,7 +56,7 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 
 | Action | Binding | Mod |
 | --- | --- | --- |
-| Cast spell | `Mouse 5` | Iron's Spells 'n Spellbooks |
+| Cast spell | `Mouse 4` | Iron's Spells 'n Spellbooks |
 | Spell bar modifier | `Left Alt` | Iron's Spells 'n Spellbooks |
 | Spell wheel | `R` | Iron's Spells 'n Spellbooks |
 
@@ -126,7 +125,7 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 | Link item to chat | `Shift+T` | Apotheosis |
 | Narrate Jade info | `Numpad 5` | Jade 🔍 |
 | Pick block | `Mouse Middle` | - |
-| Ping location | `Mouse 4` | Ping Wheel |
+| Ping location | `Mouse 5` | Ping Wheel |
 | Reload artifacts | `F10` | Iron's Arms 'n Artifice |
 | Reload shaders | `F8` | Iris Shaders |
 | Shader packs | `F9` | Iris Shaders |

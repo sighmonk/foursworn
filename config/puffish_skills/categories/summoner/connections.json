@@ -1,19 +1,10 @@
 [
-  ["root_summoner", "minion_damage_1"],
-  ["minion_damage_1", "minion_damage_2"],
-  ["minion_damage_2", "minion_damage_3"],
-  ["root_summoner", "minion_health_1"],
-  ["minion_health_1", "minion_health_2"],
-  ["minion_health_2", "minion_health_3"],
-  ["root_summoner", "caster_speed_1"],
-  ["caster_speed_1", "caster_speed_2"],
-  ["caster_speed_2", "caster_speed_3"],
-  ["root_summoner", "roll_distance_1"],
-  ["roll_distance_1", "roll_distance_2"],
-  ["roll_distance_2", "roll_distance_3"],
-  ["root_summoner", "roll_recharge_1"],
-  ["roll_recharge_1", "roll_recharge_2"],
-  ["roll_recharge_2", "roll_recharge_3"],
-  ["root_summoner", "roll_count_1"],
-  ["roll_count_1", "roll_count_2"]
+  ["root_summoner", "summoner_fighter_1"],
+  ["summoner_fighter_1", "summoner_fighter_2"],
+  ["summoner_fighter_2", "summoner_fighter_3"],
+  ["summoner_fighter_3", "summoner_fighter_4"],
+  ["root_summoner", "summoner_artillery_1"],
+  ["summoner_artillery_1", "summoner_artillery_2"],
+  ["summoner_artillery_2", "summoner_artillery_3"],
+  ["summoner_artillery_3", "summoner_artillery_4"]
 ]

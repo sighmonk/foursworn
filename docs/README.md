@@ -29,7 +29,7 @@ reaches a player.
 - [keybinds.md](keybinds.md) - generated keyboard map of every non-vanilla binding
   in `config/defaultoptions/options.txt`, plus an interactive HTML view.
 - [quests.md](quests.md) - the quest outline: chapters, ids, objectives, rewards.
-- [progression.md](progression.md) - the Pufferfish Skills v3 tree, its file
+- [progression.md](progression.md) - the three Pufferfish Skills v3 class trees, their file
   format, and the rules for adding or changing skills.
 - [tooling.md](tooling.md) - what each script does, packwiz commands for adding
   and bumping mods, and troubleshooting.
