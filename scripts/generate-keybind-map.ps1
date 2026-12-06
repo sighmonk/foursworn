@@ -387,8 +387,11 @@ $rowGap = 6
 $pad = 24
 $mainWidth = 15 * $unit + 14 * $gap
 $numpadWidth = 4 * $unit + 3 * $gap
-$width = $pad * 2 + $mainWidth + 24 + $numpadWidth
 $numpadX = $pad + $mainWidth + 24
+$mousePanelWidth = 260
+$mousePanelHeight = 404
+$mousePanelX = $numpadX + $numpadWidth + 24
+$width = $mousePanelX + $mousePanelWidth + $pad
 
 $legendItems = @()
 foreach ($groupId in $usedGroups) {
@@ -576,26 +579,26 @@ foreach ($rowKeys in $numpadRows) {
 }
 
 $keyboardHeight = 6 * $keyHeight + 5 * $rowGap
-$mouseTop = $keyboardTop + $keyboardHeight + 24
-$mouseKeys = @(
-    (New-LayoutKey 'MouseLeft' 'LMB' 1),
-    (New-LayoutKey 'MouseMiddle' 'MMB' 1),
-    (New-LayoutKey 'MouseRight' 'RMB' 1),
-    (New-LayoutKey 'Mouse5' 'M5' 1)
-)
-$cursor = $pad
-foreach ($layoutKey in $mouseKeys) {
-    $keyWidth = $layoutKey.Units * $unit + ($layoutKey.Units - 1) * $gap
-    $caps[$layoutKey.Id] = [pscustomobject]@{
-        Id = $layoutKey.Id
-        Label = $layoutKey.Label
-        X = [int]$cursor
-        Y = [int]$mouseTop
-        W = [int]$keyWidth
-        H = $keyHeight
+$mousePanelY = $keyboardTop + 8
+
+$mouseCapIds = @('MouseLeft', 'MouseMiddle', 'MouseRight', 'Mouse4', 'Mouse5')
+$mouseCapLabels = @{
+    MouseLeft = 'LMB'
+    MouseMiddle = 'MMB'
+    MouseRight = 'RMB'
+    Mouse4 = 'MB4'
+    Mouse5 = 'MB5'
+}
+foreach ($mouseCapId in $mouseCapIds) {
+    $caps[$mouseCapId] = [pscustomobject]@{
+        Id = $mouseCapId
+        Label = $mouseCapLabels[$mouseCapId]
+        X = 0
+        Y = 0
+        W = 0
+        H = 0
         Bindings = (New-Object System.Collections.Generic.List[object])
     }
-    $cursor += $keyWidth + $gap
 }
 
 $unplaced = New-Object System.Collections.Generic.List[object]
@@ -608,7 +611,7 @@ foreach ($binding in $orderedBindings) {
 }
 
 $extraCaps = New-Object System.Collections.Generic.List[object]
-$extraTop = $mouseTop + $keyHeight + 30
+$extraTop = $keyboardTop + $keyboardHeight + 28
 $extraKeyWidth = 120
 $extraKeyHeight = 48
 $extrasPerRow = [int][Math]::Floor(($width - 2 * $pad + $gap) / ($extraKeyWidth + $gap))
@@ -637,9 +640,10 @@ if ($unplaced.Count -gt 0) {
     }
 }
 
-$height = $mouseTop + $keyHeight + 34
+$height = [int][Math]::Max($keyboardTop + $keyboardHeight, $mousePanelY + $mousePanelHeight) + 40
 if ($extraCaps.Count -gt 0) {
-    $height = $extraTop + 18 + $extraRows * ($extraKeyHeight + $gap) + 30
+    $extraBottom = $extraTop + 18 + $extraRows * ($extraKeyHeight + $gap) + 30
+    $height = [int][Math]::Max($height, $extraBottom + 20)
 }
 
 $svg = New-Object System.Text.StringBuilder
@@ -779,6 +783,113 @@ function Write-KeyCap($cap) {
     Write-SvgLine '  </g>'
 }
 
+    function Get-MouseActionText([string]$capId) {
+        $items = [object[]]$caps[$capId].Bindings
+        if ($items.Count -eq 0) {
+            return 'Unbound'
+        }
+        $labels = @()
+        foreach ($item in $items) {
+            $labels += [string]$item.Label
+        }
+        return ($labels -join ' / ')
+    }
+
+    function Get-MouseFill([string]$capId) {
+        $items = [object[]]$caps[$capId].Bindings
+        if ($items.Count -eq 0) {
+            return '#1e293b'
+        }
+        return [string]$items[0].Color
+    }
+
+    function Test-MouseCapCollision([string]$capId) {
+        foreach ($item in [object[]]$caps[$capId].Bindings) {
+            if ($collisionBindings.ContainsKey($item.Binding)) {
+                return $true
+            }
+        }
+        return $false
+    }
+
+    function Get-MouseTitleText([string]$capId) {
+        $label = [string]$mouseCapLabels[$capId]
+        $items = [object[]]$caps[$capId].Bindings
+        if ($items.Count -eq 0) {
+            return "$label (unbound)"
+        }
+        $parts = @()
+        foreach ($item in $items) {
+            $parts += ('{0} ({1})' -f $item.Label, $item.Binding)
+        }
+        return ($label + ': ' + ($parts -join '; '))
+    }
+
+    $mousePanelLines = New-Object System.Collections.Generic.List[string]
+    $mousePanelLines.Add('<text x="10" y="14" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">Mouse</text>')
+    $mousePanelLines.Add('<path d="M14,150 C14,70 45,26 114,26 C183,26 214,70 214,150 L214,235 C214,300 180,326 114,326 C48,326 14,300 14,235 Z" fill="#111c2e" stroke="#334155" stroke-width="2"/>')
+
+    foreach ($button in @(
+            @{ Cap = 'MouseLeft'; Label = 'LMB'; X = 24; Y = 36; W = 86; H = 126; ActionY = 104 },
+            @{ Cap = 'MouseRight'; Label = 'RMB'; X = 114; Y = 36; W = 86; H = 126; ActionY = 98 }
+        )) {
+        $capId = [string]$button.Cap
+        $fill = Get-MouseFill $capId
+        $stroke = '#0b1220'
+        $strokeWidth = '1.5'
+        if (Test-MouseCapCollision $capId) {
+            $stroke = '#f87171'
+            $strokeWidth = '3'
+        }
+        $centerX = $button.X + [int]($button.W / 2)
+        $mousePanelLines.Add(('  <g><title>{0}</title>' -f (ConvertTo-HtmlText (Get-MouseTitleText $capId))))
+        $mousePanelLines.Add(('    <rect x="{0}" y="{1}" width="{2}" height="{3}" rx="40" fill="{4}" stroke="{5}" stroke-width="{6}"/>' -f $button.X, $button.Y, $button.W, $button.H, $fill, $stroke, $strokeWidth))
+        $mousePanelLines.Add(('    <text x="{0}" y="{1}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#ffffff" fill-opacity="0.7">{2}</text>' -f $centerX, ($button.Y + 18), $button.Label))
+        $actionLines = @(Split-IntoLines (Get-MouseActionText $capId) 12 2)
+        $lineIndex = 0
+        foreach ($actionLine in $actionLines) {
+            $mousePanelLines.Add(('    <text x="{0}" y="{1}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#ffffff">{2}</text>' -f $centerX, ($button.ActionY + $lineIndex * 13), (ConvertTo-HtmlText $actionLine)))
+            $lineIndex++
+        }
+        $mousePanelLines.Add('  </g>')
+    }
+
+    $mousePanelLines.Add(('  <g><title>{0}</title>' -f (ConvertTo-HtmlText (Get-MouseTitleText 'MouseMiddle'))))
+    $mousePanelLines.Add('    <rect x="107" y="48" width="14" height="46" rx="7" fill="#475569" stroke="#0b1220" stroke-width="1.5"/>')
+    $mousePanelLines.Add('  </g>')
+
+    foreach ($side in @(
+            @{ Cap = 'Mouse5'; Y = 178 },
+            @{ Cap = 'Mouse4'; Y = 232 }
+        )) {
+        $capId = [string]$side.Cap
+        $fill = Get-MouseFill $capId
+        $stroke = '#0b1220'
+        $strokeWidth = '1.5'
+        if (Test-MouseCapCollision $capId) {
+            $stroke = '#f87171'
+            $strokeWidth = '3'
+        }
+        $mousePanelLines.Add(('  <g><title>{0}</title>' -f (ConvertTo-HtmlText (Get-MouseTitleText $capId))))
+        $mousePanelLines.Add(('    <rect x="24" y="{0}" width="38" height="44" rx="8" fill="{1}" stroke="{2}" stroke-width="{3}"/>' -f $side.Y, $fill, $stroke, $strokeWidth))
+        $mousePanelLines.Add(('    <text x="43" y="{0}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" fill="#ffffff" fill-opacity="0.75">{1}</text>' -f ($side.Y + 26), $mouseCapLabels[$capId]))
+        $mousePanelLines.Add('  </g>')
+    }
+
+    foreach ($caption in @(
+            @{ Cap = 'MouseLeft'; X = 10; Y = 350; Text = 'LMB' },
+            @{ Cap = 'MouseRight'; X = 134; Y = 350; Text = 'RMB' },
+            @{ Cap = 'MouseMiddle'; X = 10; Y = 370; Text = 'MMB' },
+            @{ Cap = 'Mouse4'; X = 134; Y = 370; Text = 'MB4' },
+            @{ Cap = 'Mouse5'; X = 10; Y = 390; Text = 'MB5' }
+        )) {
+        $capId = [string]$caption.Cap
+        $fill = Get-MouseFill $capId
+        $text = '{0} {1}' -f $caption.Text, (Get-MouseActionText $capId)
+        $mousePanelLines.Add(('  <rect x="{0}" y="{1}" width="8" height="8" rx="2" fill="{2}"/>' -f $caption.X, ($caption.Y - 8), $fill))
+        $mousePanelLines.Add(('  <text x="{0}" y="{1}" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">{2}</text>' -f ($caption.X + 13), $caption.Y, (ConvertTo-HtmlText $text)))
+    }
+
 Write-SvgLine '<?xml version="1.0" encoding="UTF-8"?>'
 Write-SvgLine ('<svg xmlns="http://www.w3.org/2000/svg" width="{0}" height="{1}" viewBox="0 0 {0} {1}" role="img" aria-labelledby="keybind-title keybind-desc">' -f $width, $height)
 Write-SvgLine '  <title id="keybind-title">Sighmonk keybind map</title>'
@@ -799,11 +910,15 @@ foreach ($item in $legendItems) {
     $legendCursor = [int][Math]::Round($legendCursor + $item.Width + 16, 0)
 }
 
-foreach ($capId in @($caps.Keys | Sort-Object)) {
+foreach ($capId in @($caps.Keys | Where-Object { $mouseCapIds -notcontains $_ } | Sort-Object)) {
     Write-KeyCap $caps[$capId]
 }
 
-Write-SvgLine ('  <text x="{0}" y="{1}" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8">Mouse</text>' -f $pad, ($mouseTop - 8))
+Write-SvgLine ('  <g transform="translate({0},{1})">' -f $mousePanelX, $mousePanelY)
+foreach ($mouseLine in $mousePanelLines) {
+    Write-SvgLine ('    ' + $mouseLine)
+}
+Write-SvgLine '  </g>'
 
 if ($extraCaps.Count -gt 0) {
     Write-SvgLine ('  <text x="{0}" y="{1}" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">Other keys</text>' -f $pad, ($extraTop + 2))
@@ -1016,6 +1131,8 @@ foreach ($cssLine in @(
         '.key.collision .badge { display: block; }',
         '.key.many .badge { display: none; }',
         '.caption { position: absolute; color: #94a3b8; font-size: 10px; }',
+        '.mouse-panel { position: absolute; }',
+        '.board.filtering .mouse-panel { opacity: 0.35; }',
         '.tables { max-width: 1100px; padding: 0 24px 48px; }',
         '.tables h2 { margin: 28px 0 8px; font-size: 20px; }',
         '.tables h3 { margin: 20px 0 6px; font-size: 15px; color: #cbd5e1; }',
@@ -1061,20 +1178,29 @@ foreach ($extraCap in $extraCaps) {
         $maxBottom = $extraCap.Y + $extraCap.H
     }
 }
+if (($mousePanelY + $mousePanelHeight) -gt $maxBottom) {
+    $maxBottom = $mousePanelY + $mousePanelHeight
+}
 $boardHeight = [int]($maxBottom - $keyboardTop + 16)
 
 $html.Add('<div class="board-wrap">')
 $html.Add(('  <div class="board" id="board" style="width:{0}px;height:{1}px">' -f $width, $boardHeight))
-$html.Add(('    <span class="caption" style="left:{0}px;top:{1}px">Mouse</span>' -f $pad, ($mouseTop - 8 - $keyboardTop)))
 if ($extraCaps.Count -gt 0) {
     $html.Add(('    <span class="caption" style="left:{0}px;top:{1}px">Other keys</span>' -f $pad, ($extraTop - $keyboardTop)))
 }
-foreach ($cap in @($caps.Values | Sort-Object -Property Y, X)) {
+foreach ($cap in @($caps.Values | Where-Object { $mouseCapIds -notcontains $_.Id } | Sort-Object -Property Y, X)) {
     Add-HtmlKey $html $cap $keyboardTop
 }
 foreach ($extraCap in @($extraCaps | Sort-Object -Property Y, X)) {
     Add-HtmlKey $html $extraCap $keyboardTop
 }
+$html.Add(('    <div class="mouse-panel" style="left:{0}px;top:{1}px">' -f $mousePanelX, ($mousePanelY - $keyboardTop)))
+$html.Add(('      <svg width="{0}" height="{1}" viewBox="0 0 {0} {1}" role="img" aria-label="Mouse buttons">' -f $mousePanelWidth, $mousePanelHeight))
+foreach ($mouseLine in $mousePanelLines) {
+    $html.Add('        ' + $mouseLine)
+}
+$html.Add('      </svg>')
+$html.Add('    </div>')
 $html.Add('  </div>')
 $html.Add('</div>')
 

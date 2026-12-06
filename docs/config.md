@@ -113,7 +113,7 @@ Iris and Distant Horizons do the heavy lifting, so the vanilla values stay modes
 purpose.
 
 Keybinds are set to keep keyboard keys unique. The mouse keeps its vanilla
-LMB/RMB/MMB actions, and MB5 carries both Ping Wheel and the spell cast. The
+LMB/RMB/MMB actions, MB4 is Ping Wheel and MB5 casts the spellbook spell. The
 interesting ones:
 
 | Action | Key |
@@ -126,6 +126,7 @@ interesting ones:
 | World map / minimap settings / waypoints | `M` / `Y` / `U` |
 | Waypoint at cursor / enlarge minimap | `B` / `Tab` |
 | Spell wheel / cast spellbook spell | `R` / `MB5` |
+| Ping location | `MB4` |
 | Cataclysm ability, helmet, chest, boots | `C`, `Ctrl+C`, `Alt+C`, `Shift+C` |
 | Iris shaders toggle, reload, pack screen | `F7`, `F8`, `F9` |
 | Voice chat push-to-talk, mute | `O`, `N` |

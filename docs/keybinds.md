@@ -13,7 +13,7 @@ generated from that file, so it cannot drift: change a binding there, run
 every binding that combines with it. It is generated as well and needs JavaScript;
 the picture above stays the static view for GitHub.
 
-62 bindings, 13 of them with a modifier, 7 colliding combinations.
+62 bindings, 13 of them with a modifier, 6 colliding combinations.
 The picture labels single-key bindings and outlines a key in red when two
 bindings share the same combination; modifier bindings are listed under
 [Combinations](#combinations) because one key cap cannot show them. Untouched vanilla
@@ -125,7 +125,7 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 | Link item to chat | `Shift+T` | Apotheosis |
 | Narrate Jade info | `Numpad 5` | Jade 🔍 |
 | Pick block | `Mouse Middle` | - |
-| Ping location | `Mouse 5` | Ping Wheel |
+| Ping location | `Mouse 4` | Ping Wheel |
 | Reload artifacts | `F10` | Iron's Arms 'n Artifice |
 | Reload shaders | `F8` | Iris Shaders |
 | Shader packs | `F9` | Iris Shaders |
@@ -194,5 +194,3 @@ uses; check the controls screen before moving one.
 | `Left Shift` | Compare equipment | Apotheosis |
 | `Left Shift` | Jade details | Jade 🔍 |
 | `Left Shift` | Research relic | Relics |
-| `Mouse 5` | Cast spell | Iron's Spells 'n Spellbooks |
-| `Mouse 5` | Ping location | Ping Wheel |

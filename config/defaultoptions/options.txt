@@ -231,7 +231,7 @@ key_key.simplyswords.offhand_ability:key.keyboard.unknown
 key_key.simplytooltips.cycle_tab:key.keyboard.unknown
 key_key.simplytooltips.capture_gif=key.keyboard.unknown
 key_key.kubejs.kubedex=key.keyboard.unknown
-key_key.pingwheel.ping_location:key.mouse.5
+key_key.pingwheel.ping_location:key.mouse.4
 key_key.pingwheel.open_settings:key.keyboard.unknown
 key_create.keyinfo.toolmenu:key.keyboard.left.alt
 key_create.keyinfo.toolbelt:key.keyboard.left.alt
