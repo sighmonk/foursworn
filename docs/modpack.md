@@ -62,9 +62,10 @@ that directory is the authoritative list. The pieces that matter:
   Relics, Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic
   Attributes, Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Wither
   Reincarnated and Second Chance.
-- **Recipe viewers and UI**: JEI with MezzConfig driving Polymorph, EMI with the
-  Enchanting, Loot, Ores, Professions and Emiffect addons, Roughly Enough
-  Resources, Jade with JadeAddons, Controlling, Searchables, Mouse Tweaks,
+- **Recipe viewers and UI**: EMI with the
+  Enchanting, Loot, Ores, Professions and Emiffect addons, Polymorph with
+  MezzConfig, Roughly Enough Resources, Jade with JadeAddons, Controlling,
+  Searchables, Mouse Tweaks,
   AppleSkin, Chat Heads, Better Advancements, Better Third Person, Explorer's
   Compass, Nature's Compass, Xaero's Minimap and World Map, damage indicators,
   better mods button, smart completion, villager names, Ping Wheel and No Chat
@@ -85,15 +86,18 @@ pack.
 
 - **Structory: Towers 1.0.16** - the 1.0.17 NeoForge build has no `modLoader` in
   `neoforge.mods.toml`, so FML rejects it (`Stardust-Labs-MC/Structory-Towers#9`).
-- **Sodium 0.6.13, Distant Horizons 2.4.3-b and MoreCulling 1.0.7 are pinned on
-  request** - the owner runs this exact set. **Iris is not in the pack**: every
-  1.21.1 Iris build that ships with this Sodium generation is compiled against
-  Sodium 0.8.x (`mixins.iris.compat.sodium.json` targets
+- **Sodium 0.6.13, Iris 1.8.12, Distant Horizons 2.4.3-b and MoreCulling 1.0.7
+  are pinned on request** - the owner runs this exact set. The Iris/Sodium pair
+  has to match the Sodium generation: newer Iris builds (`1.8.14-beta` and up)
+  mix into Sodium 0.8.x only (`mixins.iris.compat.sodium.json` targets
   `net.caffeinemc.mods.sodium.client.gui.SodiumOptions$PerformanceSettings`,
-  a class that does not exist in 0.6.x), so loading Iris next to Sodium 0.6.13
-  dies with `MixinPreProcessorException` / `ClassNotFoundException`. Shaders come
-  back only when Sodium moves to 0.8.x, at which point Iris 1.8.14-beta.1 can be
-  re-added as both must be bumped together.
+  a class that does not exist in 0.6.x), which kills startup with
+  `MixinPreProcessorException` / `ClassNotFoundException`. `1.8.12` is the build
+  that still works next to Sodium 0.6.13, so bumping Sodium to 0.8.x means
+  bumping Iris in the same commit.
+  **JEI is not shipped**: EMI is the recipe viewer, so nothing needs Just Enough
+  Items any more. Keeping an old JEI broke Polymorph and Sophisticated Core,
+  which demand 19.32+ while the removed Thermal bundle pinned 19.27.
   **ModernFix is not shipped**: the beta Sodium jars export
   `net.caffeinemc.mods.sodium.client.console.message` from both `sodium` and
   `sodium_service` to `module modernfix`, and JPMS refuses to resolve the layer
