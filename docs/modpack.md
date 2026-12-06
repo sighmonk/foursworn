@@ -39,7 +39,7 @@ value matters for the pack.
 
 ## Mods
 
-184 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+195 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -65,14 +65,15 @@ that directory is the authoritative list. The pieces that matter:
 - **Recipe viewers and UI**: JEI with MezzConfig driving Polymorph, EMI with the
   Enchanting, Loot, Ores, Professions and Emiffect addons, Roughly Enough
   Resources, Jade with JadeAddons, Controlling, Searchables, Mouse Tweaks,
-  AppleSkin, Chat Heads, Better Advancements, Better Third Person, Xaero's
-  Minimap and World Map, damage indicators, better mods button, smart
-  completion, villager names, Ping Wheel and No Chat Reports.
-- **Performance and rendering**: Sodium 0.8.13, Lithium, c2me, FerriteCore,
-  ModernFix, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
-  AllTheLeaks, OBE, Distant Horizons, LambDynamicLights, Sound Physics, Cubes
-  Without Borders and Not Enough Animations; KubeJS, Rhino and Architectury for
-  scripts.
+  AppleSkin, Chat Heads, Better Advancements, Better Third Person, Explorer's
+  Compass, Nature's Compass, Xaero's Minimap and World Map, damage indicators,
+  better mods button, smart completion, villager names, Ping Wheel and No Chat
+  Reports.
+- **Performance and rendering**: Sodium 0.8.13 with Iris Shaders 1.8.12, spark,
+  Lithium, c2me, FerriteCore, ModernFix, Entity Culling, ImmediatelyFast, More
+  Culling, ScalableLux, AllTheLeaks, OBE, Distant Horizons, LambDynamicLights,
+  Sound Physics, Cubes Without Borders and Not Enough Animations; KubeJS, Rhino
+  and Architectury for scripts.
 
 `side` decides what goes into the two release artifacts: client-only mods carry
 `side = "client"`, `NetherPortalFix` is `server`, everything else is `both`.
