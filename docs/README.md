@@ -24,6 +24,9 @@ reaches a player.
 - [install.md](install.md) - how a player installs the pack.
 - [modpack.md](modpack.md) - pins, shipped versus local files, and what each mod
   in the pack is for.
+- [config.md](config.md) - day length, death rules, map and Jade fairness, villager
+  names: every behavioural file the pack ships.
+- [quests.md](quests.md) - the quest outline: chapters, ids, objectives, rewards.
 - [progression.md](progression.md) - the Pufferfish Skills v3 tree, its file
   format, and the rules for adding or changing skills.
 - [tooling.md](tooling.md) - what each script does, packwiz commands for adding

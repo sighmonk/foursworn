@@ -108,7 +108,9 @@ and a hosted install in agreement.
 push to `main` (and on manual dispatch):
 
 1. `scripts/set-next-version.ps1` bumps the patch of `pack.toml`, taking the
-   higher of the file's version and the latest `v*` tag: `0.1.0` -> `0.1.1`.
+   higher of the file's version and the latest `v*` tag: `0.1.0` -> `0.1.1`. When
+   `pack.toml` is already ahead of the tags - a hand-written `0.2.0` - the script
+   keeps that version instead of adding a patch.
 2. `scripts/validate.ps1` checks the pack.
 3. `scripts/export-mrpack.ps1` exports the pack twice, filtered by the `side`
    field: `sighmonk-pack-v<version>-client.mrpack` for players and
@@ -121,8 +123,8 @@ trigger workflow runs, so the release does not loop. Merge a pull request and th
 release happens by itself.
 
 To cut one by hand: Actions -> `release` -> Run workflow. To go to a minor or
-major version, set `version` in `pack.toml` before merging; the script takes the
-higher of that and the latest tag and still adds a patch.
+major version, set `version` in `pack.toml` before merging - for example `0.2.0` -
+and the script releases exactly that version instead of bumping a patch.
 
 Local export, the same artifacts the workflow builds:
 
