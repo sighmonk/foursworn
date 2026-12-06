@@ -7,7 +7,7 @@ Incendium, Nullscape, Structory).
 
 ## Play
 
-1. Download `Sighmonk-vX.Y.Z.mrpack` from
+1. Download `sighmonk-pack-vX.Y.Z.mrpack` from
    [Releases](https://github.com/sighmonk/sighmonk-modpack/releases).
 2. Prism Launcher -> **Add Instance** -> **Import from file**.
 

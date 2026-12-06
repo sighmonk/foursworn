@@ -1,0 +1,13 @@
+name = "Better Mods Button"
+filename = "bettermodsbutton-v21.1.1-mc1.21.1+neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/KUZAAwdD/versions/rUhhAuse/bettermodsbutton-v21.1.1-mc1.21.1%2Bneoforge.jar"
+hash-format = "sha512"
+hash = "c0a635d161c122b98be4170aff2c0a67eea97ff85f504106ec64d8d7ad646c100c15484c41b15039ccb6f9aa9458046eee53211f5bc3dfe11bb3ca065e5ddf87"
+
+[update]
+[update.modrinth]
+mod-id = "KUZAAwdD"
+version = "rUhhAuse"

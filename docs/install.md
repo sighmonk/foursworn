@@ -1,18 +1,18 @@
 # Installing Sighmonk
 
-The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 79 mods.
+The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 177 mods.
 
 ## What you need
 
 - Minecraft: Java Edition with a Microsoft account
 - Java 21, 64-bit (Temurin is the safe pick)
-- 6 GB of RAM assigned to the instance - Distant Horizons and 79 mods do not fit
+- 6 GB of RAM assigned to the instance - Distant Horizons and 177 mods do not fit
   comfortably in the default 2 GB
 - Roughly 3 GB of free disk after the first launch
 
 ## Fastest: Prism Launcher
 
-1. Download `Sighmonk-vX.Y.Z.mrpack` from the repository Releases page.
+1. Download `sighmonk-pack-vX.Y.Z.mrpack` from the repository Releases page.
 2. Prism Launcher -> **Add Instance** -> **Import from file** -> pick the
    `.mrpack` -> **OK**.
 3. Prism creates a 1.21.1 NeoForge instance. If it asks for a Java runtime, pick
@@ -32,8 +32,8 @@ Every release ships two files:
 
 | File | For |
 | --- | --- |
-| `Sighmonk-vX.Y.Z-client.mrpack` | players, singleplayer |
-| `Sighmonk-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
+| `sighmonk-pack-vX.Y.Z-client.mrpack` | players, singleplayer |
+| `sighmonk-pack-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
 
 The server file drops the eleven client-only mods (Sodium, EntityCulling,
 ImmediatelyFast, Xaero's maps, AppleSkin, ...); the client file drops

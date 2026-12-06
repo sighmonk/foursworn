@@ -39,168 +39,58 @@ value matters for the pack.
 
 ## Mods
 
-80 mods, all pinned to exact versions in `mods/*.pw.toml`. Most come from
-Modrinth; `alltheleaks`, `irons-lib` and `summon-guard` come from CurseForge.
+177 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+that directory is the authoritative list. The pieces that matter:
 
-The tables say what each mod is for. Pinned version, hash and update channel live
-in the metadata file, which is the only place they should be read from.
+- **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
+  Iron's Spells 'n Spellbooks with Iron's Lib, Dynamic Skill Trees, Iron's Arms
+  'n Artifice, Spells Gone Wrong and Summon Guard; L_Ender's Cataclysm with
+  Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib.
+- **World generation**: Terralith, Tectonic, Incendium, Nullscape, Structory,
+  Structory: Towers and Lithostitched.
+- **Creatures and content**: Alex's Mobs and Alex's Caves (Continued) with
+  CodxLib, the Apotheosis suite, Mowzie's Mobs and Cataclysm, Boss Checklist and
+  its Incendium addon, Gateways to Eternity, Heracles, End Remastered, Nyf's
+  Spiders, Chested Companions, the cat and wolf overhauls, the golem mods,
+  SereneSeasons, Immersive Weathering and TreeChop.
+- **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
+  the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
+  integration, Waystones with teleport-companion, Xaero and Create recipes,
+  Lootr, Comforts, Easy Anvils, Easy Magic, Visual Workbench, Universal Bone
+  Meal, Clickable Advancements and Cupboard.
+- **Combat and RPG**: Better Combat, Simply Swords, Bows and Tooltips, Artifacts,
+  Relics, Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic
+  Attributes, Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Wither
+  Reincarnated and Second Chance.
+- **Recipe viewers and UI**: JEI with MezzConfig driving Polymorph, EMI with the
+  Enchanting, Loot, Ores, Professions and Emiffect addons, Roughly Enough
+  Resources, Jade with JadeAddons, Controlling, Searchables, Mouse Tweaks,
+  AppleSkin, Chat Heads, Better Advancements, Xaero's Minimap and World Map,
+  damage indicators, better mods button, smart completion, villager names, Ping
+  Wheel and No Chat Reports.
+- **Performance and rendering**: Sodium 0.8.13, Lithium, c2me, FerriteCore,
+  ModernFix, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
+  AllTheLeaks, OBE, Distant Horizons, LambDynamicLights, Sound Physics, Cubes
+  Without Borders and Not Enough Animations; KubeJS, Rhino and Architectury for
+  scripts.
 
-`side` decides what goes into the two release artifacts: `client` for client-only
-mods, `server` for `NetherPortalFix`, `both` for the rest. CodxLib and
-Lithostitched report server-only upstream, but Alex's Mobs and Terralith declare
-them as `side=BOTH` dependencies, so they must stay in the client pack;
-Pufferfish's Unofficial Additions is harmless on both sides and stays `both` too.
+`side` decides what goes into the two release artifacts: client-only mods carry
+`side = "client"`, `NetherPortalFix` is `server`, everything else is `both`.
+CodxLib and Lithostitched report server-only upstream, but Alex's Mobs and
+Terralith declare them as `side=BOTH` dependencies, so they stay in the client
+pack.
 
-### Progression engine
+### Pins that must not drift
 
-| Mod | Role |
-| --- | --- |
-| Pufferfish's Skills | skill tree engine that renders `config/puffish_skills` |
-| Pufferfish's Attributes | attribute modifiers behind the skill rewards |
-| Pufferfish's Unofficial Additions | extra Pufferfish rewards, conditions and transitions |
-
-### Magic and classes
-
-| Mod | Role |
-| --- | --- |
-| Iron's Spells 'n Spellbooks | spellcasting core the class builds on |
-| Iron's Lib | shared library for Iron's mods |
-| Iron's Spells Dynamic Skill Trees | links spell progression into the Pufferfish trees |
-| Iron's Arms 'n Artifice | firearms and artificer gear driven by spell resources |
-| Spells Gone Wrong | configurable self-damage and extra rules for Iron's spells |
-| Cataclysm: Spellbooks | Cataclysm spell content for Iron's Spells |
-| L_Ender's Cataclysm | bosses and dungeons, the pack's main threat source |
-| Summon Guard | summon spell addon for Iron's Spells |
-| Alshanex's Familiars | summonable familiars, the visual core of the Summoner |
-| Familiarslib | library required by Alshanex's Familiars |
-| Ace's Spell Utils | spell helper utilities shared by the spell addons |
-| Lionfish API | entity animation API used by the summon mods |
-| GeckoLib | entity animation library |
-| AzureLib | second animation library, used by Cataclysm: Spellbooks |
-| playerAnimator | player animation library |
-
-### World generation
-
-| Mod | Role |
-| --- | --- |
-| Terralith | overworld biome overhaul, NeoForge build |
-| Incendium | nether biomes and structures |
-| Nullscape | end biome overhaul |
-| Structory | structures |
-| Structory: Towers | tower add-on for Structory |
-| Tectonic | terrain shaping |
-| Lithostitched | worldgen library required by Terralith and Tectonic |
-
-Terralith, Tectonic and Lithostitched are `javafml` mods. Incendium, Nullscape,
-Structory and Structory: Towers ship as `lowcodefml` datapack mods, which NeoForge
-21.1 loads from `mods/`.
-
-Structory: Towers stays on **1.0.16**: the 1.0.17 NeoForge build has a
-`META-INF/neoforge.mods.toml` without `modLoader` or `loaderVersion`, so FML
-rejects it with `File ... is not a valid mod file` and the client dies in the
-loading overlay (upstream issue `Stardust-Labs-MC/Structory-Towers#9`). Do not
-bump it until that is fixed.
-
-### Creatures and biomes
-
-| Mod | Role |
-| --- | --- |
-| Alex's Mobs Continued | extra animals and mobs across the world |
-| Alex's Caves Continued | cave biomes, mobs and blocks underground |
-| CodxLib | library required by Alex's Mobs Continued |
-
-### Libraries
-
-| Mod | Role |
-| --- | --- |
-| Balm | shared library, required by Waystones and NetherPortalFix |
-| Bookshelf | shared library used by Darkhax mods |
-| Cloth Config | config screen library, required by MoreCulling |
-| Curios API | accessory slots for caster gear |
-| JinxedLib | multi-loader helper library |
-| MezzConfig | config library for JEI |
-| Prickle | JSON config format used by mods that need structures beyond `.toml` |
-
-### World, storage and quality of life
-
-| Mod | Role |
-| --- | --- |
-| Create | mechanical automation, the tech half of the pack |
-| Create Addition | extra Create machines and recipes |
-| Sophisticated Core | shared library for the Sophisticated storage mods |
-| Sophisticated Backpacks | upgradable backpacks |
-| Sophisticated Storage | upgradable chests and barrels |
-| Sophisticated Backpacks Create Integration | couples backpacks with Create contraptions |
-| Waystones | teleport waystones |
-| Lootr | per-player loot in generated chests |
-| Polymorph | picks a recipe when several mods claim the same grid |
-| Comforts | sleeping bags and hammocks |
-| NetherPortalFix | links portals the way you built them, server-side logic |
-| Chested Companions | pets carry chests |
-| Cozy's Improved Cats | cat model and behaviour overhaul |
-| Cozy's Improved Wolves | wolf model and behaviour overhaul |
-| More Wolf Armors | iron, gold, diamond and netherite wolf armor |
-| Late Game Golems | upgradeable iron golems with gear and new AI |
-| Villager Heal Golem | villagers repair iron golems |
-| Golem Spawn Fix | fixes iron golem spawning |
-
-`Hourglass` is deliberately not shipped. Its only 1.21.1 build (1.3.0.0-beta1)
-throws `Cannot get config value before config is loaded` from
-`SleepGui.onClientTick` the first time a player sleeps, and its day-length control
-overlaps SereneSeasons. Re-add it when a fixed build exists.
-
-### Performance and rendering
-
-| Mod | Role |
-| --- | --- |
-| Sodium | renderer |
-| Lithium | game logic optimisation |
-| Concurrent Chunk Management Engine | chunk load and save threading |
-| Ferrite Core | memory use of block and item models |
-| ModernFix | startup time and memory |
-| Entity Culling | skips rendering hidden entities |
-| ImmediatelyFast | immediate-mode rendering |
-| MoreCulling | extra block and entity culling |
-| ScalableLux | light engine |
-| AllTheLeaks | memory leak fixes across mods |
-| OBE (Optimized Block Entities) | faster block entity rendering |
-| Distant Horizons | level-of-detail render distance |
-| LambDynamicLights | dynamic light sources |
-| Sound Physics Remastered | sound occlusion and reverb |
-| Cubes Without Borders | borderless fullscreen |
-| Not Enough Animations | third-person player animations |
-
-### Combat and stability
-
-| Mod | Role |
-| --- | --- |
-| Better Combat | Minecraft Dungeons-style melee swings and attack animations |
-| Better Compatibility Checker | compares pack versions instead of registry contents when joining a server |
-| Not Enough Crashes | returns to the title screen after a crash instead of restarting the client |
-
-Sodium stays on **0.8.13** (stable): the 0.8.14 betas declare Iceberg below
-1.3.3 incompatible, and Iceberg 1.3.2 is the newest 1.21.1 NeoForge build, which
-Highlighter requires. Do not move Sodium to a 0.8.14 beta while that Iceberg is
-in the pack.
-
-### Interface
-
-| Mod | Role |
-| --- | --- |
-| Just Enough Items (JEI) | recipe and item lookup; Polymorph and the Sophisticated mods integrate with it |
-| Xaero's Minimap | minimap and waypoints |
-| Xaero's World Map | full-screen world map |
-| AppleSkin | hunger and saturation overlays |
-| Chat Heads | player heads in chat |
-| Better Advancements | advancement screen |
-| Enchantment Descriptions | enchantment tooltips |
-| Mouse Tweaks | inventory drag and scroll behaviour |
-
-The content spine is Pufferfish's Skills + Attributes for progression, Iron's
-Spells 'n Spellbooks for magic and L_Ender's Cataclysm for enemies. A mod that
-looks unused in `config/` is usually a library or a dependency of one of those:
-check its dependents before removing it.
-
+- **Structory: Towers 1.0.16** - the 1.0.17 NeoForge build has no `modLoader` in
+  `neoforge.mods.toml`, so FML rejects it (`Stardust-Labs-MC/Structory-Towers#9`).
+- **Sodium 0.8.13** - 0.8.14-beta.3 fails JPMS resolution against ModernFix
+  (`Modules sodium and sodium_service export package ... to module modernfix`).
+- **Hourglass is not shipped** - 1.3.0.0-beta1 throws `Cannot get config value
+  before config is loaded` from `SleepGui.onClientTick` the first time a player
+  sleeps. SereneSeasons owns day length now.
+- **Traveloptics is not in the pack** - it is an All Rights Reserved jar with no
+  public download, so it cannot be pinned. Keep it manually in the instance.
 ## Adding, bumping, removing
 
 Always go through packwiz so the hash and the `[update]` block stay consistent:
