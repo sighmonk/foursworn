@@ -9,10 +9,17 @@ because the next sync overwrites them.
 | --- | --- |
 | `config/betterdays-common.toml` | day and night length |
 | `config/defaultoptions/options.txt` | graphics and keybinds a fresh install starts with |
+| `config/cwb.json` | borderless fullscreen for Cubes Without Borders |
 | `config/reliable_requiem.json` | what a player keeps and loses on death, and how they respawn |
+| `config/tectonic.json` | terrain height, ocean depth and snow line |
+| `config/terralith.json` | Terralith modules and its one-time chat notice |
+| `config/streamsreflowing.properties` | Streams Reflowing river tuning and its one-time chat notice |
+| `config/alexscaves-general.toml` | Alex's Caves world-generation warnings |
+| `config/alexscaves-client.toml` | Alex's Caves visuals that clash with Distant Horizons |
+| `config/DistantHorizons.toml` | Distant Horizons chat warnings and cave culling |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
 | `config/xaero/minimap/profiles/info_display_config/default.cfg.txt` | which lines the minimap HUD shows |
-| `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal |
+| `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal, and its zoom limits |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
@@ -52,6 +59,44 @@ Experience is the only real cost of dying. The mod ignores the `keepInventory`
 gamerule and applies the percentages itself, so a player who joins with the gamerule
 off still keeps their gear.
 
+## Terrain height
+
+Tectonic's `vertical_scale` is the one knob that decides how far terrain rises above
+sea level: doubling it doubles the surface height at a given point. The pack ships
+`0.6` instead of the shipped `1.125`, which makes hills and mountains roughly 47%
+shorter. The values that depend on height follow it down:
+
+| Setting | Shipped | Was | Why |
+| --- | --- | --- | --- |
+| `global_terrain.vertical_scale` | `0.6` | `1.125` | flatter world, same horizontal scale |
+| `general.snow_start_offset` | `64` | `128` | snow line drops with the terrain |
+| `oceans.ocean_depth` | `-0.15` | `-0.22` | oceans stay proportional to the lower land |
+| `oceans.deep_ocean_depth` | `-0.3` | `-0.45` | same for deep oceans |
+| `oceans.monument_offset` | `-20` | `-30` | ocean monuments sit on the shallower floor |
+
+`min_y`/`max_y` (`-64`/`320`), `elevation_boost` and `ore_fix` stay at their
+defaults, because the world height is not lowered, only compressed.
+
+The file is written as plain JSON, without the `//` comments Tectonic generates:
+`validate.ps1` parses every `*.json` in the repository, and those comments break
+strict JSON parsing.
+
+Terrain height is world generation, not a runtime toggle: chunks generated before a
+change keep their old height, so an existing world gets a visible cliff at the
+border of the new chunks. The pack assumes a new world.
+
+## Alex's Caves and Distant Horizons
+
+Alex's Caves tints ambient light per biome (`biome_ambient_light_coloring`), and
+Distant Horizons cannot build matching LODs while that is on. The DH mod-support
+wiki and the Alex's Caves issue for it both point at the same fix, so
+`config/alexscaves-client.toml` ships `biome_ambient_light_coloring = false`.
+
+The cave-biome fronts are still underground, and DH's cave culling keeps LODs out of
+0-light areas. `config/DistantHorizons.toml` lowers `caveCullingHeight` from `60` to
+`30` to match the shorter terrain; turn `enableCaveCulling` off if you want the cave
+biomes themselves visible in the distance at the cost of GPU time.
+
 ## Maps: Xaero's minimap and world map
 
 The point is to keep navigation and waypoints while removing anything that reads
@@ -68,9 +113,12 @@ the world for you:
 | `load_new_chunks` (world map) | `false` | the map only records chunks the client actually had loaded, so chunk preloading and Distant Horizons cannot fill in terrain nobody visited |
 | `map_teleport_allowed` | `true` | the map may run its `/tp` format, which only works for players with operator rights |
 | `discovered_waystone_waypoints`, `other_waystone_waypoints` | `false` | Waystones no longer add their own map waypoints, because the Waystones2Waypoints2 mod already does, and both together produced duplicates |
+| `unlimited_zoom_in`, `unlimited_zoom_out` | `true` | the world map zooms as far in and out as the player wants, instead of stopping at the default limits |
 
 Coordinates, waypoints, deathpoints, biome names and the explored-terrain map stay
 enabled - those are navigation tools, not information the player has not earned.
+Unlimited zoom-out does not reveal unvisited terrain either: `load_new_chunks` is
+still off, so the map only has the chunks the client actually loaded.
 The minimap HUD shows coordinates, biome and real-world time
 (`info_display_config/default.cfg.txt`); the corner it sits in is a drag position
 Xaero keeps in the HUD layout, so it is set in game, not in the shipped files.
@@ -107,10 +155,15 @@ a sync; no mod rebuild is involved.
 Options. It applies on a fresh install, or when a player runs
 `/defaultoptions load`; an existing instance keeps its own file.
 
-Graphics baseline: `renderDistance 12`, `simulationDistance 10`, `maxFps 144`,
-`guiScale 3`, `bobView false`, fancy graphics with ambient occlusion on. Sodium,
-Iris and Distant Horizons do the heavy lifting, so the vanilla values stay modest on
-purpose.
+Graphics baseline: `renderDistance 12`, `simulationDistance 10`, `maxFps 160`,
+`guiScale 3`, `bobView false`, fancy graphics with ambient occlusion on, vsync off,
+brightness 100, directional audio and subtitles on. Sodium, Iris and Distant
+Horizons do the heavy lifting, so the vanilla values stay modest on purpose.
+
+Fullscreen is borderless: `fullscreen:true` in `options.txt` and
+`config/cwb.json` pinning `fullscreenMode = BORDERLESS` with the
+`minecraft:windowed` window type, so `F11` fills the screen without grabbing it
+exclusively and alt-tab keeps working.
 
 Keybinds are set to keep keyboard keys unique. The mouse keeps its vanilla
 LMB/RMB/MMB actions, MB4 is Ping Wheel and MB5 casts the spellbook spell. The
@@ -139,12 +192,28 @@ map is in [keybinds.md](keybinds.md); regenerate it with
 
 ## Load chatter
 
-Two datapack mods print to chat when a world loads: `End fight remastered loaded.`
-and `[Villager Heal Golem] 1.8.x Reloaded!!!`. Paxi ships
-`config/paxi/datapacks/sighmonk-quiet-load/`, which overrides
-`endfight:load` with an empty function and `villager_heal_golem:load` with the same
-scoreboard setup minus the `tellraw`. It is listed last in
-`config/paxi/datapack_load_order.json` so the override wins.
+Five mods announce themselves in chat when a world loads. Four of them ship a
+switch, so the value lives in the shipped config and the message never appears:
+
+| Mod | Shipped setting | Message it drops |
+| --- | --- | --- |
+| StreamsReflowing | `welcomeMessage = false` in `config/streamsreflowing.properties` | the one-time stream notice |
+| Terralith | `modules.intro_message = false` in `config/terralith.json` | its intro text |
+| Alex's Caves | `generation.warn_generation_incompatibility = false` in `config/alexscaves-general.toml` | the "incompatible generation mod detected" warning, which fires for the shipped Tectonic/Terralith pair |
+| Distant Horizons | `common.logging.warning.showModCompatibilityWarningsOnStartup = false` in `config/DistantHorizons.toml` | "partially incompatible mod detected: Alex's Caves" |
+
+Horde Nights talks through a datapack function instead, so Paxi overrides it. The
+same datapack already silences the two mods that used to be the only ones:
+
+| Function | Override |
+| --- | --- |
+| `endfight:load` | empty function |
+| `villager_heal_golem:load` | the same scoreboard setup minus the `tellraw` |
+| `h-nigh:ref/tellraw/load` | empty function; Horde Nights' own `h-nigh:load` init still runs |
+
+They live in `config/paxi/datapacks/sighmonk-quiet-load/` and are listed in
+`config/paxi/datapack_load_order.json`, so the override loads after the mod
+datapacks and wins.
 
 ## Mindful Darkness
 

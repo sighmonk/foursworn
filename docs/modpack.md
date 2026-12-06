@@ -39,7 +39,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-198 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+228 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -47,21 +47,30 @@ that directory is the authoritative list. The pieces that matter:
   'n Artifice, Spells Gone Wrong and Summon Guard; L_Ender's Cataclysm with
   Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib.
 - **World generation**: Terralith, Tectonic, Incendium, Nullscape, Structory,
-  Structory: Towers and Lithostitched.
+  Structory: Towers and Lithostitched; the structure overhauls: YUNG's Better
+  Dungeons, Desert Temples, Jungle Temples, Mineshafts, Nether Fortresses, Ocean
+  Monuments and Witch Huts, YUNG's Bridges and Extras, Cataclysm x YUNG's Better
+  Nether Fortresses, Luki's Strongholds, Tax' Tree Giant and Create: Structures
+  Arise.
 - **Creatures and content**: Alex's Mobs and Alex's Caves (Continued) with
   CodxLib, the Apotheosis suite, Mowzie's Mobs and Cataclysm, Boss Checklist and
   its Incendium addon, Gateways to Eternity, Heracles, End Remastered, Nyf's
-  Spiders, Chested Companions, the cat and wolf overhauls, the golem mods,
-  SereneSeasons, Immersive Weathering and TreeChop.
+  Spiders, Chested Companions, Critters and Companions, the cat and wolf
+  overhauls, Born in Chaos with Mutant Monsters and Illager Invasion, Horde
+  Nights with Eternal Hunts and Raids: Enhanced, the golem mods, SereneSeasons,
+  Immersive Weathering and TreeChop.
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration, Waystones with teleport-companion, Xaero and Create recipes,
-  Lootr, Comforts, Easy Anvils, Easy Magic, Visual Workbench, Universal Bone
-  Meal, Clickable Advancements and Cupboard.
+  Every Compat, Lootr, Comforts, Easy Anvils, Easy Magic, Visual Workbench,
+  Universal Bone Meal, Clickable Advancements and Cupboard.
 - **Combat and RPG**: Better Combat, Simply Swords, Bows and Tooltips, Artifacts,
   Relics, Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic
   Attributes, Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Wither
   Reincarnated and Second Chance.
+- **Quality of life and libraries**: Quark with Zeta, Snow! Real Magic! with
+  Kiwi, FDLib for Raids: Enhanced, Born In Configuration and Explosive
+  Enhancement.
 - **Recipe viewers and UI**: EMI with the
   Enchanting, Loot, Ores, Professions and Emiffect addons, Polymorph with
   MezzConfig, Roughly Enough Resources, Jade with JadeAddons, Controlling,
