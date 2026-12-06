@@ -66,8 +66,18 @@ hash = "74861362fa4cd4d10b2d9f07937526e00c8a2c978ef548f5a7037ba4715261f2"
 metafile = true
 
 [[files]]
+file = "mods/alexs-caves-continued-delight.pw.toml"
+hash = "071d10230ec984007489aadd6df82a6ddf3982bfc8fbb8ead6251b9845ed678f"
+metafile = true
+
+[[files]]
 file = "mods/alexs-caves-continued.pw.toml"
 hash = "42871bdf93a10da25f0c036ff87b924259b4025f4f4b8e0350fac9541a2c107e"
+metafile = true
+
+[[files]]
+file = "mods/alexs-mobs-continued-delight.pw.toml"
+hash = "88d2fabeace0763014bb9c618d4a1c45d8c4cd1350a55812d4be0dca08263556"
 metafile = true
 
 [[files]]
@@ -236,6 +246,11 @@ hash = "80455b28c3010ad153ccabc2998cb445b9854b26b386628243a9c8160b8d7e8e"
 metafile = true
 
 [[files]]
+file = "mods/chefs-delight.pw.toml"
+hash = "114dcc3cdc8283320c4a22a586cb9f826490fc2332e0d7b1b88b78043fda5634"
+metafile = true
+
+[[files]]
 file = "mods/chested-companions.pw.toml"
 hash = "043fe303c5ae3066c099b81c1d8406470e7dff341a1d560a4c341e834a0a1bc5"
 metafile = true
@@ -286,8 +301,18 @@ hash = "a471c795bb2587fc360ca3af20841117b325acd7b26ad8f26e119b87e164a7ce"
 metafile = true
 
 [[files]]
+file = "mods/create-central-kitchen.pw.toml"
+hash = "3752b1dcdfebbb1e79c97c847095153155d64636576a9c0ac11ffa6506c62922"
+metafile = true
+
+[[files]]
 file = "mods/create-curios-jetpack.pw.toml"
 hash = "b8e662516d509fc3fcc6036955373de4760e3c43093f31117cef927fb7e4e619"
+metafile = true
+
+[[files]]
+file = "mods/create-dragons-plus.pw.toml"
+hash = "dcbb37e828a2f915e64a2ef839a742761a553a2e3b923b000ffba95db7503ac3"
 metafile = true
 
 [[files]]
@@ -308,6 +333,11 @@ metafile = true
 [[files]]
 file = "mods/createaddition.pw.toml"
 hash = "e5052e0fcba9af1e3c6c0734829b441bc5a23012108bf203ca01825ca12ff6b1"
+metafile = true
+
+[[files]]
+file = "mods/ct-overhaul-village.pw.toml"
+hash = "c5fca9eb7028486e6d9f71823077465e22946031968f8cc0ede491d317978394"
 metafile = true
 
 [[files]]
@@ -408,6 +438,11 @@ metafile = true
 [[files]]
 file = "mods/familiarslib.pw.toml"
 hash = "f59a5d28c796ad0f4e263d261710632954ca887cba5a892c3487c3480889ff5f"
+metafile = true
+
+[[files]]
+file = "mods/farmers-delight.pw.toml"
+hash = "97347efd9e808841d72fe3599da8a11add8422e97f89ae1c85cdfc0acfa18f96"
 metafile = true
 
 [[files]]
