@@ -179,6 +179,14 @@ relies on:
 - `config/irons_spellbooks-server.toml`: `[Misc] canAttackOwnSummons = false` - a
   player cannot damage their own summons.
 
+Player control comes from `sighmonk_summons` 0.2.1 with its `sighmonk_core` 0.1.0
+library: `/summons follow|stay|attack|goto|guard|passive|recall` orders and a radial
+order wheel on `V`. The mod registers a `COMMON` config and generates
+`config/sighmonk_summons-common.toml` on first launch; the pack does not ship that
+file, so the instance keeps the mod defaults. `summon_guard` is not shipped: it
+rewrites every summon target each tick and conflicts with per-summon orders, which
+is why the Sighmonk mod marks it `discouraged`.
+
 ## Point source
 
 `experience.json` is not present in any category, so the trees define no XP source of
