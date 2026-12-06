@@ -112,7 +112,9 @@ Graphics baseline: `renderDistance 12`, `simulationDistance 10`, `maxFps 144`,
 Iris and Distant Horizons do the heavy lifting, so the vanilla values stay modest on
 purpose.
 
-Keybinds are set to keep single keys unique. The interesting ones:
+Keybinds are set to keep keyboard keys unique. The mouse keeps its vanilla
+LMB/RMB/MMB actions, and MB5 carries both Ping Wheel and the spell cast. The
+interesting ones:
 
 | Action | Key |
 | --- | --- |
@@ -123,7 +125,7 @@ Keybinds are set to keep single keys unique. The interesting ones:
 | Skills (Pufferfish) | `K` |
 | World map / minimap settings / waypoints | `M` / `Y` / `U` |
 | Waypoint at cursor / enlarge minimap | `B` / `Tab` |
-| Spell wheel / cast spellbook spell | `R` / `V` |
+| Spell wheel / cast spellbook spell | `R` / `MB5` |
 | Cataclysm ability, helmet, chest, boots | `C`, `Ctrl+C`, `Alt+C`, `Shift+C` |
 | Iris shaders toggle, reload, pack screen | `F7`, `F8`, `F9` |
 | Voice chat push-to-talk, mute | `O`, `N` |

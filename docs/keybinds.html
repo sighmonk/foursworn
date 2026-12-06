@@ -55,7 +55,7 @@
 <body>
 <header>
 <h1>Sighmonk keybinds</h1>
-<p>Generated from <code>config/defaultoptions/options.txt</code> by <code>scripts/generate-keybind-map.ps1</code>. The page starts with the single-key bindings; pick a modifier to see every binding that uses it, including the combinations a key cap cannot show. A red outline marks two bindings on one combination.</p>
+<p>Generated from <code>config/defaultoptions/options.txt</code> by <code>scripts/generate-keybind-map.ps1</code>. The page starts with the single-key bindings; pick a modifier to see every binding that uses it, including the combinations a key cap cannot show. LMB, RMB and MMB keep their vanilla actions so the mouse panel is complete; a red outline marks two bindings on one combination.</p>
 <div class="filters" role="group" aria-label="Filter by modifier">
   <button type="button" data-mod="" aria-pressed="true">All</button>
   <button type="button" data-mod="Ctrl" aria-pressed="false">Ctrl</button>
@@ -66,6 +66,7 @@
 <p id="status" aria-live="polite">Showing single-key bindings. Pick Ctrl, Alt or Shift to see what combines with it.</p>
 </header>
 <ul class="legend">
+  <li><i style="background:#b91c1c"></i>Combat</li>
   <li><i style="background:#0f766e"></i>Inventory</li>
   <li><i style="background:#6d28d9"></i>Skills</li>
   <li><i style="background:#a16207"></i>Quests</li>
@@ -541,10 +542,9 @@
       </div>
       <span class="badge" aria-hidden="true">!</span>
     </div>
-    <div class="key" data-key="V" style="left:392px;top:264px;width:64px;height:60px;background:#a21caf;">
+    <div class="key empty" data-key="V" style="left:392px;top:264px;width:64px;height:60px;">
       <span class="keyname">V</span>
       <div class="labels">
-        <span class="binding visible" data-mods="" data-combo="false" data-binding="V" data-base-mod="" title="Cast spell (V) - Iron's Spells 'n Spellbooks"><b>Cast spell</b><em>V</em></span>
       </div>
       <span class="badge" aria-hidden="true">!</span>
     </div>
@@ -688,27 +688,31 @@
       </div>
       <span class="badge" aria-hidden="true">!</span>
     </div>
-    <div class="key empty" data-key="MouseLeft" style="left:24px;top:414px;width:64px;height:60px;">
+    <div class="key" data-key="MouseLeft" style="left:24px;top:414px;width:64px;height:60px;background:#b91c1c;">
       <span class="keyname">LMB</span>
       <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Mouse Left" data-base-mod="" title="Attack (Mouse Left) - -"><b>Attack</b><em>Mouse Left</em></span>
       </div>
       <span class="badge" aria-hidden="true">!</span>
     </div>
-    <div class="key empty" data-key="MouseMiddle" style="left:94px;top:414px;width:64px;height:60px;">
+    <div class="key" data-key="MouseMiddle" style="left:94px;top:414px;width:64px;height:60px;background:#475569;">
       <span class="keyname">MMB</span>
       <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Mouse Middle" data-base-mod="" title="Pick block (Mouse Middle) - -"><b>Pick block</b><em>Mouse Middle</em></span>
       </div>
       <span class="badge" aria-hidden="true">!</span>
     </div>
-    <div class="key empty" data-key="MouseRight" style="left:164px;top:414px;width:64px;height:60px;">
+    <div class="key" data-key="MouseRight" style="left:164px;top:414px;width:64px;height:60px;background:#b91c1c;">
       <span class="keyname">RMB</span>
       <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Mouse Right" data-base-mod="" title="Use item (Mouse Right) - -"><b>Use item</b><em>Mouse Right</em></span>
       </div>
       <span class="badge" aria-hidden="true">!</span>
     </div>
-    <div class="key" data-key="Mouse5" style="left:234px;top:414px;width:64px;height:60px;background:#475569;">
+    <div class="key collision" data-key="Mouse5" style="left:234px;top:414px;width:64px;height:60px;background:#a21caf;">
       <span class="keyname">M5</span>
       <div class="labels">
+        <span class="binding visible" data-mods="" data-combo="false" data-binding="Mouse 5" data-base-mod="" title="Cast spell (Mouse 5) - Iron's Spells 'n Spellbooks"><b>Cast spell</b><em>Mouse 5</em></span>
         <span class="binding visible" data-mods="" data-combo="false" data-binding="Mouse 5" data-base-mod="" title="Ping location (Mouse 5) - Ping Wheel"><b>Ping location</b><em>Mouse 5</em></span>
       </div>
       <span class="badge" aria-hidden="true">!</span>
@@ -717,6 +721,16 @@
 </div>
 <main class="tables">
 <h2 id="bindings">Bindings</h2>
+  <section class="table-group" data-group="combat">
+    <h3>Combat</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
+      <tbody>
+        <tr data-mods="" data-combo="false" data-binding="Mouse Left" data-base-mod=""><td>Attack</td><td><code>Mouse Left</code></td><td>-</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Mouse Right" data-base-mod=""><td>Use item</td><td><code>Mouse Right</code></td><td>-</td></tr>
+      </tbody>
+    </table></div>
+  </section>
   <section class="table-group" data-group="inventory">
     <h3>Inventory</h3>
     <div class="table-wrap"><table>
@@ -753,7 +767,7 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Action</th><th>Binding</th><th>Mod</th></tr></thead>
       <tbody>
-        <tr data-mods="" data-combo="false" data-binding="V" data-base-mod=""><td>Cast spell</td><td><code>V</code></td><td>Iron's Spells 'n Spellbooks</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Mouse 5" data-base-mod=""><td>Cast spell</td><td><code>Mouse 5</code></td><td>Iron's Spells 'n Spellbooks</td></tr>
         <tr data-mods="" data-combo="false" data-binding="Left Alt" data-base-mod="Alt"><td>Spell bar modifier</td><td><code>Left Alt</code></td><td>Iron's Spells 'n Spellbooks</td></tr>
         <tr data-mods="" data-combo="false" data-binding="R" data-base-mod=""><td>Spell wheel</td><td><code>R</code></td><td>Iron's Spells 'n Spellbooks</td></tr>
       </tbody>
@@ -839,6 +853,7 @@
         <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td>Jade details</td><td><code>Left Shift</code></td><td>Jade 🔍</td></tr>
         <tr data-mods="Shift" data-combo="true" data-binding="Shift+T" data-base-mod=""><td>Link item to chat</td><td><code>Shift+T</code></td><td>Apotheosis</td></tr>
         <tr data-mods="" data-combo="false" data-binding="Numpad 5" data-base-mod=""><td>Narrate Jade info</td><td><code>Numpad 5</code></td><td>Jade 🔍</td></tr>
+        <tr data-mods="" data-combo="false" data-binding="Mouse Middle" data-base-mod=""><td>Pick block</td><td><code>Mouse Middle</code></td><td>-</td></tr>
         <tr data-mods="" data-combo="false" data-binding="Mouse 5" data-base-mod=""><td>Ping location</td><td><code>Mouse 5</code></td><td>Ping Wheel</td></tr>
         <tr data-mods="" data-combo="false" data-binding="F10" data-base-mod=""><td>Reload artifacts</td><td><code>F10</code></td><td>Iron's Arms 'n Artifice</td></tr>
         <tr data-mods="" data-combo="false" data-binding="F8" data-base-mod=""><td>Reload shaders</td><td><code>F8</code></td><td>Iris Shaders</td></tr>
@@ -896,7 +911,7 @@
 </section>
 <section class="table-group" data-table="collisions">
 <h2 id="collisions">Collisions</h2>
-<p>Two pack bindings share the combination below. Vanilla defaults are filtered from this page, so a pack binding can still land on a key vanilla uses; check the controls screen before moving one.</p>
+<p>Two pack bindings share the combination below. Vanilla defaults are filtered from this page except the three mouse buttons, so a pack binding can still land on a key vanilla uses; check the controls screen before moving one.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Binding</th><th>Action</th><th>Mod</th></tr></thead>
   <tbody>
@@ -916,6 +931,8 @@
     <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td><code>Left Shift</code></td><td>Compare equipment</td><td>Apotheosis</td></tr>
     <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td><code>Left Shift</code></td><td>Jade details</td><td>Jade 🔍</td></tr>
     <tr data-mods="" data-combo="false" data-binding="Left Shift" data-base-mod="Shift"><td><code>Left Shift</code></td><td>Research relic</td><td>Relics</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Mouse 5" data-base-mod=""><td><code>Mouse 5</code></td><td>Cast spell</td><td>Iron's Spells 'n Spellbooks</td></tr>
+    <tr data-mods="" data-combo="false" data-binding="Mouse 5" data-base-mod=""><td><code>Mouse 5</code></td><td>Ping location</td><td>Ping Wheel</td></tr>
   </tbody>
 </table></div>
 </section>

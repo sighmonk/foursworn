@@ -17,8 +17,8 @@
     { "id": "other", "title": "Other", "color": "#4b5563" }
   ],
   "vanilla": {
-    "key.attack": { "default": "key.mouse.left", "label": "Attack", "group": "combat" },
-    "key.use": { "default": "key.mouse.right", "label": "Use item", "group": "combat" },
+    "key.attack": { "default": "key.mouse.left", "label": "Attack", "group": "combat", "show": true },
+    "key.use": { "default": "key.mouse.right", "label": "Use item", "group": "combat", "show": true },
     "key.forward": { "default": "key.keyboard.w", "label": "Walk forward", "group": "movement" },
     "key.left": { "default": "key.keyboard.a", "label": "Strafe left", "group": "movement" },
     "key.back": { "default": "key.keyboard.s", "label": "Walk backward", "group": "movement" },
@@ -30,7 +30,7 @@
     "key.inventory": { "default": "key.keyboard.e", "label": "Inventory", "group": "inventory" },
     "key.chat": { "default": "key.keyboard.t", "label": "Chat", "group": "interface" },
     "key.playerlist": { "default": "key.keyboard.tab", "label": "Player list", "group": "interface" },
-    "key.pickItem": { "default": "key.mouse.middle", "label": "Pick block", "group": "interface" },
+    "key.pickItem": { "default": "key.mouse.middle", "label": "Pick block", "group": "interface", "show": true },
     "key.command": { "default": "key.keyboard.slash", "label": "Command", "group": "interface" },
     "key.socialInteractions": { "default": "key.keyboard.p", "label": "Social interactions", "group": "interface" },
     "key.screenshot": { "default": "key.keyboard.f2", "label": "Screenshot", "group": "interface" },
