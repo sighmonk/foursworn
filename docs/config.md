@@ -1,14 +1,14 @@
 # Shipped configuration
 
-Everything under `config/` - plus `kubejs/` - is behavioural content: it reaches
-every player and is treated like code. Edit it here, run
-`.\scripts\validate.ps1`, then `.\scripts\sync-instance.ps1`; never edit the copies
-inside the Prism instance, because the next sync overwrites them.
+Everything under `config/` is behavioural content: it reaches every player and is
+treated like code. Edit it here, run `.\scripts\validate.ps1`, then
+`.\scripts\sync-instance.ps1`; never edit the copies inside the Prism instance,
+because the next sync overwrites them.
 
 | Path | What it decides |
 | --- | --- |
 | `config/betterdays-common.toml` | day and night length |
-| `kubejs/server_scripts/sighmonk_death_rules.js` | what a player keeps and loses on death, and how they respawn |
+| `config/reliable_requiem.json` | what a player keeps and loses on death, and how they respawn |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
@@ -29,20 +29,25 @@ speed up crops or buffs.
 
 ## Death and respawn
 
-The rules live in one KubeJS server script
-(`kubejs/server_scripts/sighmonk_death_rules.js`):
+Reliable Requiem owns death. The gamerule route and the former KubeJS script are
+gone; `config/reliable_requiem.json` is the only place these rules live:
 
-- `keepInventory` is forced on when the world loads - items, armour and hotbar are
-  kept, nothing is dropped.
-- `doImmediateRespawn` is forced off, so the death screen stays.
-- On respawn the player gets **10 HP (5 hearts)**, **full hunger (20)**, **zero
-  saturation** and **zero experience** - experience is the only real cost of dying.
-- Returning from the End (`isEndConquered`) skips the penalties, because that trip
-  is progress, not a death.
+| Setting | Value | Effect |
+| --- | --- | --- |
+| `keepMainInventoryChance`, `keepHotbarChance`, `keepArmorChance`, `keepOffhandChance`, `keepAccessoriesChance` | `1.0` | inventory, hotbar, armour, offhand and curios are always kept |
+| `keepDurabilityLoss` | `0.0` | kept items are not damaged |
+| `lostXpPercent` | `1.0` | all experience is lost on death |
+| `droppedXpPerLevel`, `maxDroppedXp` | `0` | no experience orbs, so nothing can be recovered |
+| `scaleRespawnHealth`, `respawnHealthPercent`, `maxRespawnHealth` | `true`, `0.5`, `20.0` | respawn at 10 HP (5 hearts) |
+| `keepFood`, `minFood`, `maxFood` | `false`, `20`, `20` | respawn with a full hunger bar |
+| `keepSaturation` | `false` | respawn with zero saturation |
+| `enableHealthReductionOnDeath` | `false` | max health never shrinks permanently |
+| `applyMementoMori` | `false` | no post-death debuff |
+| `respawnRandomRadius` | `0` | respawn exactly at the bed or anchor |
 
-Tested only by reading the KubeJS API (`PlayerEvents.respawned`,
-`PlayerKJS.kjs$setFoodLevel` / `kjs$setSaturation` / `kjs$setXp` / `kjs$setXpLevel`);
-in-game verification is still open.
+Experience is the only real cost of dying. The mod ignores the `keepInventory`
+gamerule and applies the percentages itself, so a player who joins with the gamerule
+off still keeps their gear.
 
 ## Maps: Xaero's minimap and world map
 
@@ -73,9 +78,11 @@ inventories or stats from a distance:
 | --- | --- |
 | `item_storage`, `fluid_storage`, `energy_storage` | no peeking into chests, tanks or batteries |
 | `furnace`, `brewing_stand`, `lectern`, `chiseled_bookshelf`, `jukebox`, `item_frame`, `armor_stand` | no container contents through walls |
-| `entity_health` | no exact mob HP, boss bars still work |
 | `entity_armor`, `horse_stats`, `mob_breeding`, `mob_growth`, `next_entity_drop` | no hidden stats for animals and mobs |
 | `player_head` | no player head icons |
+
+`entity_health` stays on: mob health is visible, which the owner wants for the RPG
+combat. Container contents and hidden stats remain hidden.
 
 ## Villager names
 
