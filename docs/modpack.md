@@ -31,7 +31,9 @@ Only files listed in `index.toml` are installed into an instance. The pack ships
 `mods/` holds metadata only. The jar is fetched from the mod host at install
 time: Modrinth entries carry a direct `cdn.modrinth.com` URL with a `sha512` hash,
 CurseForge entries use `mode = "metadata:curseforge"` with a `sha1` hash and are
-resolved through the API.
+resolved through the API. The two Sighmonk mods are pinned to the public
+`sighmonk-mods` GitHub release URL with a `sha256` hash, because they are not
+published to either platform.
 
 `config/` holds only files the pack deliberately controls, and their values are
 documented in [config.md](config.md). Defaults a mod generates on first launch stay
@@ -39,13 +41,14 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-233 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+235 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
   Iron's Spells 'n Spellbooks with Iron's Lib, Dynamic Skill Trees, Iron's Arms
-  'n Artifice, Spells Gone Wrong, Summon Guard, KubeJS Iron's Spells,
-  Reliquified Iron's Spells and Dark Doppelganger; L_Ender's Cataclysm with
+  'n Artifice, Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, KubeJS
+  Iron's Spells, Reliquified Iron's Spells and Dark Doppelganger; L_Ender's
+  Cataclysm with
   Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib.
 - **World generation**: Terralith, Tectonic, Incendium, Nullscape, Structory,
   Structory: Towers and Lithostitched; the structure overhauls: YUNG's Better
@@ -83,9 +86,9 @@ that directory is the authoritative list. The pieces that matter:
   Reports.
 - **Performance and rendering**: Sodium 0.6.13, spark, Lithium, c2me,
   FerriteCore, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
-  AllTheLeaks, OBE, Distant Horizons, LambDynamicLights, Sound Physics, Cubes
-  Without Borders and Not Enough Animations; KubeJS, Rhino and Architectury for
-  scripts.
+  AllTheLeaks, OBE, CreateBetterFps, Distant Horizons, LambDynamicLights, Sound
+  Physics, Cubes Without Borders and Not Enough Animations; KubeJS, Rhino and
+  Architectury for scripts.
 
 `side` decides what goes into the two release artifacts: client-only mods carry
 `side = "client"`, `NetherPortalFix` is `server`, everything else is `both`.
@@ -123,6 +126,10 @@ pack.
   `UnsupportedOperationException`; joining a world then dies encoding
   `fabric:accepted_attachments_v1`. `distraction-free-recipes` was its only
   dependent, so both are gone.
+- **Summon Guard is not shipped** - `sighmonk_summons` declares it `discouraged`
+  because it rewrites every summon target each tick and conflicts with per-summon
+  orders. The Sighmonk pair is pinned to the public v0.2.1 release
+  (`sighmonk_summons` 0.2.1 plus `sighmonk_core` 0.1.0); bump both together.
 - **Traveloptics is not in the pack** - All Rights Reserved jar with no public
   download. Its only 1.21.1 build (4.4.0.1) registers `KeyLootModifier` twice,
   throws `Adding duplicate value` during `RegisterEvent`, rolls the game back to
