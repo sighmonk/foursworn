@@ -1,9 +1,9 @@
 # Tooling
 
-Three scripts do all the work: one fetches packwiz, one validates, one syncs. They
-are PowerShell, use `Set-StrictMode -Version Latest` and `$ErrorActionPreference =
-'Stop'`, and expect PowerShell 5.1 or newer. Java 21 must be on `PATH` or in
-`JAVA_HOME` for the sync.
+The scripts do all the work: fetch packwiz, validate, generate the keybind map, sync,
+and export release artifacts. They are PowerShell, use `Set-StrictMode -Version Latest`
+and `$ErrorActionPreference = 'Stop'`, and expect PowerShell 5.1 or newer. Java 21
+must be on `PATH` or in `JAVA_HOME` for the sync.
 
 ## [get-tools.ps1](../scripts/get-tools.ps1)
 
@@ -34,8 +34,35 @@ Run this after every change to `config/`, `mods/` or `pack.toml`.
    its SHA-256 matches, every file under `config/` and `mods/` is listed, and
    `pack.toml`'s `[index] hash` matches `index.toml`. CI has no packwiz binary,
    so this step is what proves the index there.
-5. Exits `1` if any check failed, `0` otherwise. Without `tools/` it prints
-   `skip packwiz refresh` and still checks JSON, mod metadata and the index.
+5. Runs `scripts/generate-keybind-map.ps1 -Check` and fails when
+   `docs/keybinds.md` or `docs/keybinds.svg` no longer matches
+   `config/defaultoptions/options.txt`.
+6. Exits `1` if any check failed, `0` otherwise. Without `tools/` it prints
+   `skip packwiz refresh` and still checks JSON, mod metadata, the keybind map and
+   the index.
+
+## [generate-keybind-map.ps1](../scripts/generate-keybind-map.ps1)
+
+Turns the keybind section of `config/defaultoptions/options.txt` into the generated
+files under `docs/`:
+
+| Input | Output |
+| --- | --- |
+| `key_*` lines in `config/defaultoptions/options.txt` | `docs/keybinds.svg` and `docs/keybinds.md` |
+| `scripts/keybind-map.json` | labels, groups, mod slugs and excluded actions |
+
+```powershell
+.\scripts\generate-keybind-map.ps1          # writes the page when it changed
+.\scripts\generate-keybind-map.ps1 -Check   # fails when the page is stale
+```
+
+Only bindings that differ from the vanilla default and are not `key.keyboard.unknown`
+reach the output. A modifier suffix (`:SHIFT`, `:CONTROL`, `:ALT`) becomes a combo
+such as `Shift+E`. Mod display names are read from `mods/<slug>.pw.toml`, so a renamed
+mod shows up renamed; an action with no entry in the mapping file is grouped as Other
+and the script prints its id so the mapping can be extended. The script writes nothing
+when the generated text is identical, and `validate.ps1` runs it with `-Check` so a
+binding changed without regenerating fails CI.
 
 ## [sync-instance.ps1](../scripts/sync-instance.ps1)
 
@@ -92,8 +119,8 @@ sync, then launch the instance.
 [.github/workflows/validate.yml](../.github/workflows/validate.yml) runs on every
 push to `main` and on every pull request, on `windows-latest`:
 
-1. `./scripts/validate.ps1` - JSON, mod metadata and the full index, without
-   downloading packwiz.
+1. `./scripts/validate.ps1` - JSON, mod metadata, the keybind map and the full
+   index, without downloading packwiz.
 2. `git ls-files -- '*.jar' '*.mrpack'` must be empty, so a jar cannot slip into
    the repository.
 

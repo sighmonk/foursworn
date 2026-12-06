@@ -31,6 +31,22 @@ foreach ($file in $pwFiles) {
 }
 Write-Output "checked $($jsonFiles.Count) json files and $($pwFiles.Count) mod metadata files"
 
+# The keybind page is generated from config/defaultoptions/options.txt. Failing here
+# means a binding changed without running scripts/generate-keybind-map.ps1.
+$keybindMap = Join-Path $root 'scripts\generate-keybind-map.ps1'
+if (Test-Path -LiteralPath $keybindMap) {
+    try {
+        & $keybindMap -Check
+        Write-Output 'ok   docs/keybinds.md'
+    } catch {
+        Write-Output "FAIL keybind map: $($_.Exception.Message)"
+        $failed++
+    }
+} else {
+    Write-Output 'FAIL scripts/generate-keybind-map.ps1 is missing'
+    $failed++
+}
+
 $packwiz = Join-Path $root 'tools\packwiz.exe'
 if (Test-Path -LiteralPath $packwiz) {
     & $packwiz refresh

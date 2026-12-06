@@ -33,6 +33,9 @@ the source.
 # JSON + mod metadata check, then packwiz refresh
 .\scripts\validate.ps1
 
+# regenerate the keybind map after editing config/defaultoptions/options.txt
+.\scripts\generate-keybind-map.ps1
+
 # push the pack into the Prism instance (starts a local packwiz server, runs the installer)
 .\scripts\sync-instance.ps1 -DryRun
 .\scripts\sync-instance.ps1
@@ -87,7 +90,9 @@ tier.
 
 ## Verification
 
-- `.\scripts\validate.ps1` must exit 0 before any commit.
+- `.\scripts\validate.ps1` must exit 0 before any commit. It also fails when
+  `docs/keybinds.md` or `docs/keybinds.svg` are stale, so run
+  `.\scripts\generate-keybind-map.ps1` after changing a binding.
 - CI runs the same script plus a jar guard on every push to `main` and every
   pull request (`.github/workflows/validate.yml`).
 - Merging to `main` bumps the patch version, tags `v<version>` and publishes
