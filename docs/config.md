@@ -24,6 +24,7 @@ because the next sync overwrites them.
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
+| `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
 | `config/puffish_skills/**` | classes and skill trees, see [progression.md](progression.md) |
 
 ## Day and night
@@ -222,3 +223,25 @@ screens) with `texture_darkness = 0.5`. The per-menu dark/light switch is not
 persisted by the mod, so there is no file that pre-selects dark for every container:
 each screen remembers nothing across restarts and the shipped value only covers the
 mod's own UI.
+
+## Advancement backgrounds
+
+Cozy's Improved Wolves 2.3 and Cozy's Improved Cats 2.3 both point their advancement
+tab background at `minecraft:gui/advancements/backgrounds/adventure`. The client uses
+that id verbatim as a texture location, so it resolves to
+`assets/minecraft/gui/advancements/backgrounds/adventure` and adds neither a folder
+nor an extension. A working reference spells out the full
+`minecraft:textures/gui/advancements/backgrounds/<name>.png` path instead. Nothing
+shipped at either path, so both tabs rendered as blank holes.
+
+`config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` ships exactly that path:
+a PNG with no file extension, because the lookup has none to add. The texture is the
+vanilla stone background darkened to 50%, the value Mindful Darkness uses for the
+vanilla GUI textures, so the tabs match the dark theme instead of glaring. Both mods
+use the same id, so one texture covers both tabs.
+
+Paxi force-loads every pack in `config/paxi/resourcepacks`, so no `options.txt` entry
+and no manual pack selection is involved; `config/paxi/resourcepack_load_order.json`
+holds the ordering file Paxi reads on startup. The unusual asset path is deliberate.
+If a mod update fixes its reference to a proper `minecraft:textures/...` path, the tab
+stops using this file and the override can be deleted.

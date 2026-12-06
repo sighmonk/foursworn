@@ -89,6 +89,18 @@ file = "config/paxi/datapacks/sighmonk-quiet-load/pack.mcmeta"
 hash = "9021882e54503b3f764861308709162783f127f53d320c4722088541f0533702"
 
 [[files]]
+file = "config/paxi/resourcepack_load_order.json"
+hash = "5f2a1b0e8f82c9cfa08b303fc2798b94a75f6ebc578e843b976302c6e4c3f7bb"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/assets/minecraft/gui/advancements/backgrounds/adventure"
+hash = "8991f15896d9baf5fc31a8c9aac5b1975920bf1dd8f4a2f043678231e5d91464"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/pack.mcmeta"
+hash = "4bce772404f7543707604d1b33ad7a75c8fe88e34c9aee3bcc4a539194e4ed56"
+
+[[files]]
 file = "config/puffish_skills/categories/summoner/category.json"
 hash = "def343dc373bbccc9e76963257295be667f8490764739f4c192ad62b31aefef5"
 
