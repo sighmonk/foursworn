@@ -946,11 +946,6 @@ hash = "dd1c16cefb9a8f5f3f529c370702dbd86184e571aa89e75da77a9fbb03416e5c"
 metafile = true
 
 [[files]]
-file = "mods/wither-reincarnated.pw.toml"
-hash = "4c763ea5adfeb8f39d057c499ae5ace236c2e3691e2f48a38461aaf73983ea53"
-metafile = true
-
-[[files]]
 file = "mods/wits.pw.toml"
 hash = "86cc50d0858d32dcc3739a610cdcafd32f3cedd2f89bf81a87df7f3346a25760"
 metafile = true
