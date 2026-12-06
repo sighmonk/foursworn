@@ -1,0 +1,14 @@
+[General]
+	# Every spawner ages, whether a player placed it or the world generated it, and
+	# the cap below is what eventually breaks it.
+	spawnerMode = "BLACKLIST"
+	playerPlacedOnly = false
+	# Spawns count, not only kills, so a farm that leaves mobs alive still wears the
+	# spawner down.
+	onlyCountKilled = false
+
+[Blacklist]
+	# 50 spawns per spawner. Enough to use a dungeon spawner as a resource, low
+	# enough that an AFK farm cannot run forever.
+	blacklistMaxSpawnCount = 50
+	blacklist = [""]

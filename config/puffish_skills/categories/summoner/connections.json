@@ -7,5 +7,13 @@
   ["minion_health_2", "minion_health_3"],
   ["root_summoner", "caster_speed_1"],
   ["caster_speed_1", "caster_speed_2"],
-  ["caster_speed_2", "caster_speed_3"]
+  ["caster_speed_2", "caster_speed_3"],
+  ["root_summoner", "roll_distance_1"],
+  ["roll_distance_1", "roll_distance_2"],
+  ["roll_distance_2", "roll_distance_3"],
+  ["root_summoner", "roll_recharge_1"],
+  ["roll_recharge_1", "roll_recharge_2"],
+  ["roll_recharge_2", "roll_recharge_3"],
+  ["root_summoner", "roll_count_1"],
+  ["roll_count_1", "roll_count_2"]
 ]

@@ -63,6 +63,7 @@
     "key.irons_spellbooks.spell_wheel": { "label": "Spell wheel", "group": "spells", "mod": "irons-spells-n-spellbooks" },
     "key.irons_spellbooks.spellbook_cast": { "label": "Cast spell", "group": "spells", "mod": "irons-spells-n-spellbooks" },
     "key.irons_spellbooks.spell_bar_modifier": { "label": "Spell bar modifier", "group": "spells", "mod": "irons-spells-n-spellbooks" },
+    "keybinds.combat_roll.roll": { "label": "Combat roll", "group": "combat", "mod": "combat-roll" },
     "key.cataclysm.ability": { "label": "Cataclysm ability", "group": "abilities", "mod": "l_enders-cataclysm" },
     "key.cataclysm.helmet_ability": { "label": "Helmet ability", "group": "abilities", "mod": "l_enders-cataclysm" },
     "key.cataclysm.chestplate_ability": { "label": "Chestplate ability", "group": "abilities", "mod": "l_enders-cataclysm" },

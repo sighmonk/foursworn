@@ -39,12 +39,13 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-228 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+233 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
   Iron's Spells 'n Spellbooks with Iron's Lib, Dynamic Skill Trees, Iron's Arms
-  'n Artifice, Spells Gone Wrong and Summon Guard; L_Ender's Cataclysm with
+  'n Artifice, Spells Gone Wrong, Summon Guard, KubeJS Iron's Spells,
+  Reliquified Iron's Spells and Dark Doppelganger; L_Ender's Cataclysm with
   Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib.
 - **World generation**: Terralith, Tectonic, Incendium, Nullscape, Structory,
   Structory: Towers and Lithostitched; the structure overhauls: YUNG's Better
@@ -63,13 +64,13 @@ that directory is the authoritative list. The pieces that matter:
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration, Waystones with teleport-companion, Xaero and Create recipes,
   Every Compat, Lootr, Comforts, Easy Anvils, Easy Magic, Visual Workbench,
-  Universal Bone Meal, Clickable Advancements and Cupboard.
-- **Combat and RPG**: Better Combat, Simply Swords, Bows and Tooltips, Artifacts,
-  Relics, Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic
-  Attributes, Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Wither
-  Reincarnated and Second Chance.
-- **Quality of life and libraries**: Quark with Zeta, Snow! Real Magic! with
-  Kiwi, FDLib for Raids: Enhanced, Born In Configuration and Explosive
+  Universal Bone Meal, Better Beacons, Clickable Advancements and Cupboard.
+- **Combat and RPG**: Better Combat, Combat Roll, Simply Swords, Bows and
+  Tooltips, Artifacts, Relics, Charm of Undying, Elytra Slot, Caelus,
+  AttributeFix, Apothic Attributes, Enchanting and Spawners, Scaling Mobs,
+  Multiplayer Bosses, Wither Reincarnated and Second Chance.
+- **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
+  for Raids: Enhanced, Ageing Spawners, Born In Configuration and Explosive
   Enhancement.
 - **Recipe viewers and UI**: EMI with the
   Enchanting, Loot, Ores, Professions and Emiffect addons, Polymorph with
@@ -107,6 +108,8 @@ pack.
   **JEI is not shipped**: EMI is the recipe viewer, so nothing needs Just Enough
   Items any more. Keeping an old JEI broke Polymorph and Sophisticated Core,
   which demand 19.32+ while the removed Thermal bundle pinned 19.27.
+  **Quark is not shipped** - removed on request; Zeta, its library, stays so a
+  future re-add is one entry, and nothing else in the pack depends on it.
   **ModernFix is back, only because Sodium is 0.6.13.** The beta Sodium jars
   (0.8.x) exported `net.caffeinemc.mods.sodium.client.console.message` from both
   `sodium` and `sodium_service` to `module modernfix`, and JPMS refused to resolve
