@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:spawner"
+      }
+    },
+    "title": "Just a Few Tweaks",
+    "subtitle": "Beneath the Stone",
+    "description": [
+      "A spawner is a machine, not a monster.",
+      "Hold a spawner modifier in your main hand and right-click a spawner. Sugar shortens the delay, a fermented spider eye raises the spawn count, a soul lantern ignores light."
+    ],
+    "groups": {
+      "Beneath the Stone": {
+        "position": [
+          192,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "stone_enchant"
+  ],
+  "tasks": {
+    "modifier": {
+      "type": "heracles:advancement",
+      "title": "Modify a spawner",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:spawner"
+        }
+      },
+      "advancements": [
+        "apothic_spawners:modifier"
+      ]
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:stone_spawner"
+    },
+    "modifiers": {
+      "type": "heracles:item",
+      "title": "4 spawn count modifiers",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:fermented_spider_eye"
+        }
+      },
+      "item": {
+        "id": "minecraft:fermented_spider_eye",
+        "count": 4
+      }
+    }
+  }
+}
