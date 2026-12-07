@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:cogwheel"
+      }
+    },
+    "title": "The Factory Floor",
+    "subtitle": "Mastery",
+    "description": [
+      "A contraption is a toy. A factory is a line that keeps running.",
+      "Produce and collect 1000 andesite alloy. Production counts over time, not one craft."
+    ],
+    "groups": {
+      "Mastery": {
+        "position": [
+          192,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "factory": {
+      "type": "heracles:dummy",
+      "title": "Produce 1000 andesite alloy",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:andesite_alloy"
+        }
+      },
+      "value": "sighmonk_factory_output",
+      "description": "Collect 1000 andesite alloy from a working Create line."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "3 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 3 heracles:mastery_factory"
+    },
+    "blueprint": {
+      "type": "heracles:item",
+      "title": "Factory blueprint",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:crafting_blueprint"
+        }
+      },
+      "item": {
+        "id": "create:crafting_blueprint",
+        "count": 1
+      }
+    }
+  }
+}

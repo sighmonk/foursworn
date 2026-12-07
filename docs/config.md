@@ -54,6 +54,19 @@ quest each. The id is the file name, so it cannot contain `/`; see
 pack root and reaches players through the same sync. If `irons_spells_js` is ever
 removed, the script must go with it, otherwise those two quests become impossible.
 
+`kubejs/server_scripts/sighmonk_quests.js` is the second quest bridge. It counts
+blaze rods and `create:andesite_alloy` pickups per player, reads the Summoner tree
+through `SkillsAPI`, and fires the `sighmonk_blaze_rods`, `sighmonk_factory_output`,
+`sighmonk_summoner_complete` and `sighmonk_first_pickup` dummies. The counters live
+in `player.persistentData`, so they survive a relog. The script has no client
+dependency and is safe on a dedicated server.
+
+The `sighmonk-quest-data` datapack also carries the signals Heracles cannot read:
+`#sighmonk:incendium` for the Incendium structures, `sighmonk:finish_gateway` for
+the Gateways trigger, and `sighmonk:mythic_affix` for the Apotheosis mythic rarity.
+They are plain JSON under `data/sighmonk/`; a broken advancement shows up in the
+server log at load time.
+
 ## Day and night
 
 Better Days runs in `MINUTES` mode with `daySpeedMinutes = 15` and
@@ -302,6 +315,24 @@ The eye drop is deliberately outside `LivingDropsEvent`. Multiplayer Bosses
 cancels that event for bosses in co-op and rolls per-player loot instead; an eye
 inside the event would disappear. The KubeJS drop keeps one eye per boss while
 Multiplayer Bosses keeps its per-player loot bags.
+
+## Raids and illagers
+
+Illager Invasion and Raids: Enhanced are the two raid-content mods; they are pinned
+in `mods/` and shipped with explicit configs instead of generated defaults.
+
+- `config/illagerinvasion-server.toml` - nine illager types. Eight join village
+  raids (`alchemist`, `sorcerer`, `illusioner`, `basher`, `necromancer`,
+  `inquisitor`, `provoker`, `archivist`); `invoker` stays out because it is a boss
+  with its own bar. `platinum_trim_effects = true` keeps the trim bonuses.
+- `config/raidsenhanced/raidsenhanced.json` - raid drills and the zapper staff and
+  handcannon. Drills spawn at most two raiders per burrow and burrow twice, so the
+  extra variety does not turn a raid into a spawn-fest. Weapon damage and cooldowns
+  keep their defaults.
+
+The two mods fill the gap left by vanilla raids: Illager Invasion adds the missing
+illager roster and Raids: Enhanced adds a mid-raid encounter. Bosses and the Eye
+Hunt remain the difficulty ceiling; the raid configs deliberately stay below it.
 
 ## Classes and summons
 

@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "waystones:waystone"
+      }
+    },
+    "title": "Waystones",
+    "subtitle": "Tutorials",
+    "description": [
+      "A Waystone is a permanent teleport point once you activate it.",
+      "Find one in a village or craft one, then right-click it to add it to your network.",
+      "On Xaero: §eM§r opens the map, §eU§r opens the waypoint list, §eB§r creates a waypoint at your feet."
+    ],
+    "groups": {
+      "Tutorials": {
+        "position": [
+          960,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "activate": {
+      "type": "heracles:stat",
+      "title": "Activate a Waystone",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "waystones:waystone"
+        }
+      },
+      "stat": "waystones:waystone_activated",
+      "target": 1
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:command",
+      "title": "2 experience levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "xp add @s 2 levels"
+    }
+  }
+}

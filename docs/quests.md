@@ -63,6 +63,15 @@ by `spent_points_limit` and the chapters already pay more points than the cap.
 | `tutorial_backpack` | obtain a Sophisticated Backpack, open it with Shift+E | 2 levels |
 | `tutorial_spyglass` | obtain a spyglass, zoom with `` ` `` | 2 levels |
 | `tutorial_spellbook` | obtain any Iron's Spells spell book (`#curios:spellbook`), equip it on G | 2 levels |
+| `tutorial_curios` | obtain a curio (`#curios:curio`), equip it on G | 2 levels |
+| `tutorial_skills` | open the skills screen with K and buy the Summoner root | 2 levels |
+| `tutorial_waystones` | activate a Waystone and read the Xaero map with M/U/B | 2 levels |
+| `tutorial_jade_emi` | pick up an item, then inspect a block with Jade and open EMI with E | 2 levels |
+
+The last two tutorials have no server-side keybind signal. `tutorial_skills` reuses
+the `sighmonk_pick_summoner` dummy that the Pufferfish root reward already sets, and
+`tutorial_jade_emi` completes on the first item pickup through the quest bridge.
+Both are informational cards; neither gates anything.
 
 The quest text quotes keybinds from `config/defaultoptions/options.txt`; change the
 binding there and the text has to change with it.
@@ -250,16 +259,22 @@ of a second click.
 
 ### State bridges
 
-Heracles has no task that reads Pufferfish or Iron's Spells state. The pack bridges
-that state with `heracles:dummy` tasks; `/heracles dummy <value>` only progresses
-quests that are currently unlocked (`CompletableQuests`), so dependencies stay
-honest.
+Heracles has no task that reads Pufferfish, Iron's Spells or cumulative pickups.
+The pack bridges that state with `heracles:dummy` tasks; `/heracles dummy <value>`
+only progresses quests that are currently unlocked (`CompletableQuests`), so
+dependencies stay honest. `sighmonk_quests.js` keeps a per-player counter for blaze
+rods and andesite alloy in `persistentData`, so the two counting quests are not
+limited to a full stack in the inventory at one moment.
 
 | Value | Source | Quest |
 | --- | --- | --- |
-| `sighmonk_pick_summoner` | `puffish_skills:command` reward on `root_summoner` | `awakening_class` |
+| `sighmonk_pick_summoner` | `puffish_skills:command` reward on `root_summoner` | `awakening_class`, `tutorial_skills` |
 | `sighmonk_summon_cast` | `kubejs/server_scripts/sighmonk_awakening.js` on a summon spell | `awakening_first_summon` |
 | `sighmonk_spell_cast` | the same script on any Iron's Spells cast | `awakening_spell` |
+| `sighmonk_blaze_rods` | `kubejs/server_scripts/sighmonk_quests.js` on blaze rod pickups | `nether_blaze` |
+| `sighmonk_factory_output` | the same script on `create:andesite_alloy` pickups | `mastery_factory` |
+| `sighmonk_summoner_complete` | the same script reading Pufferfish `SkillsAPI` | `mastery_summoner` |
+| `sighmonk_first_pickup` | the same script on the first item pickup | `tutorial_jade_emi` |
 
 The Pufferfish command reward runs with `function-permission-level` (default `2`).
 Do not lower it below `2`, or the class bridge stops working. The KubeJS bridge
@@ -402,6 +417,122 @@ dummy value, set by the final boss reward command in
 The reward currency is XP, not a class skill point, because the chapter is
 class-agnostic. Skill points stay in the class chapters; the boss chapter gives
 1 XP level per boss, 3 for entering the End, and 5 for each dragon.
+
+### Chapter 4 status
+
+Chapter 4 ships in `config/heracles/quests/burninggate/` as five quests:
+`nether_portal` (enter the Nether), `nether_fortress` (find a fortress),
+`nether_blaze` (twelve blaze rods), `nether_incendium` (find any Incendium
+structure) and `nether_boss` (defeat Ignis). Every quest is `hidden: IN_PROGRESS`
+with no dependencies, so a portal or a kill made before the player opens the book
+still counts.
+
+| Quest | Signal |
+| --- | --- |
+| `nether_portal` | `heracles:changed_dimension` Overworld → Nether |
+| `nether_fortress` | `heracles:structure` `#betterfortresses:better_fortresses`, the tag YUNG's Better Nether Fortresses fills |
+| `nether_blaze` | `heracles:dummy` `sighmonk_blaze_rods`, counted by `sighmonk_quests.js` across pickups |
+| `nether_incendium` | `heracles:structure` `#sighmonk:incendium`, a tag over the nine Incendium structures |
+| `nether_boss` | `heracles:kill_entity` `cataclysm:ignis` |
+
+The outline's "Incendium map" does not exist as an item. The quest pays a
+`minecraft:recovery_compass` instead, which is obtainable elsewhere and useful on
+the way back. The boss reward is the only Cataclysm weapon in the chapter
+(`cataclysm:black_steel_sword`).
+
+Smoke test in a fresh world:
+
+1. Light a Nether portal, step through, and find a fortress.
+2. Pick up twelve blaze rods over several trips; the card completes on the twelfth
+   pickup even if the rods were used or stored in between.
+3. Enter any Incendium structure and kill Ignis.
+4. Confirm 8 points from the chapter, then relog and confirm the rods counter did
+   not reset.
+
+### Chapter 5 status
+
+Chapter 5 ships in `config/heracles/quests/longnight/` as five quests:
+`end_eyes`, `end_stronghold`, `end_dragon`, `end_elytra` and `end_shulker`. All are
+`hidden: IN_PROGRESS` with no dependencies.
+
+| Quest | Signal |
+| --- | --- |
+| `end_eyes` | `heracles:composite` with `amount: 12` over sixteen `heracles:item` tasks, one per End Remastered eye |
+| `end_stronghold` | `heracles:structure` `minecraft:stronghold`; Luki's Strongholds replaces the layout but keeps the vanilla structure id |
+| `end_dragon` | `heracles:kill_entity` `minecraft:ender_dragon`; Ender Dragon Fight Remastered rebuilds the fight but keeps the vanilla entity |
+| `end_elytra` | `heracles:item` `minecraft:elytra` |
+| `end_shulker` | `heracles:item` `#minecraft:shulker_boxes`, so any colour counts |
+
+Each eye sub-task has `amount: 1`, so twelve duplicates cannot complete the quest;
+only twelve different eye types can. The outline's "End Remastered journal" does
+not exist as an item, so the quest pays eight ender pearls instead.
+
+Smoke test in a fresh world:
+
+1. Collect twelve different End Remastered eyes.
+2. Locate a stronghold, defeat the remastered dragon, take an elytra from an End
+   ship and bring back a shulker box.
+3. Confirm 11 points from the chapter and that `end_eyes` needs exactly twelve
+   distinct eyes.
+
+### Chapter 6 status
+
+Chapter 6 ships in `config/heracles/quests/mastery/` as five quests:
+`mastery_create`, `mastery_factory`, `mastery_gateway`, `mastery_cataclysm` and
+`mastery_summoner`. All are `hidden: IN_PROGRESS` with no dependencies.
+
+| Quest | Signal |
+| --- | --- |
+| `mastery_create` | `heracles:advancement` `create:mechanical_press`, which fires when a Mechanical Press is built |
+| `mastery_factory` | `heracles:dummy` `sighmonk_factory_output`, counted by `sighmonk_quests.js` from `create:andesite_alloy` pickups |
+| `mastery_gateway` | `heracles:advancement` `sighmonk:finish_gateway`, backed by the `gateways:finish_gateway` trigger |
+| `mastery_cataclysm` | `heracles:kill_entity` `cataclysm:maledictus`, the Frosted Prison finale |
+| `mastery_summoner` | `heracles:dummy` `sighmonk_summoner_complete`, set only when `SkillsAPI` reports every Summoner skill unlocked |
+
+The factory outline asks for "1000 of one Create item per hour". Heracles and the
+bridge have no rate window, so the shipped card is 1000 `create:andesite_alloy`
+collected over time, not a one-off craft. The Summoner card reads the Pufferfish
+tree directly; the dummy exists only to carry that state into Heracles, so a
+command cannot satisfy the quest on its own. The outline's "Summoner cape" has no
+item, so the reward is a red banner.
+
+Smoke test in a fresh world:
+
+1. Build a Mechanical Press and a line that produces andesite alloy.
+2. Collect 1000 andesite alloy from the line.
+3. Clear a Gateways wave, defeat Maledictus and unlock all nine Summoner skills.
+4. Confirm 17 points from the chapter, and that relogging does not reset the
+   factory counter.
+
+### Collector status
+
+The Collector side chapter ships in `config/heracles/quests/collector/` as three
+quests: `collector_relic`, `collector_artifact` and `collector_apotheosis`. All are
+`hidden: IN_PROGRESS` with no dependencies, so the side chapter is independent of
+the main route.
+
+| Quest | Signal |
+| --- | --- |
+| `collector_relic` | `heracles:item` `#relics:relic`, amount 5 |
+| `collector_artifact` | `heracles:item` `#artifacts:artifacts`, amount 10 |
+| `collector_apotheosis` | `heracles:advancement` `sighmonk:mythic_affix`, a custom `inventory_changed` advancement using `apotheosis:item_with_rarity` with `rarities: ["apotheosis:mythic"]` |
+
+Both item tasks read the main inventory, not the Curios slots, so the quest text
+asks the player to keep the set in the inventory until the card completes. The
+outline's "1 point each five relics" is shipped as one five-relic card because the
+idempotent `points set` source cannot pay again on a repeat; the count itself is
+the scaling.
+
+The two custom advancements live in
+`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/`. The
+`#sighmonk:incendium` tag lives next to the existing `#sighmonk:villages` tag.
+
+Smoke test in a fresh world:
+
+1. Hold five Relics and ten Artifacts in the inventory at the same time.
+2. Roll or find one mythic Apotheosis item.
+3. Confirm 4 points from the side chapter and that the Collector tab is visible
+   without finishing any main chapter.
 
 Smoke test in a fresh world:
 

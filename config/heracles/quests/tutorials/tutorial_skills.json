@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:soul_lantern"
+      }
+    },
+    "title": "The Skill Tree",
+    "subtitle": "Tutorials",
+    "description": [
+      "Progress is spent on a class tree, not on a level-up menu.",
+      "Press §eK§r to open the skills screen. Earn a point by surviving the night, then buy the Summoner root.",
+      "Pick one class: the root is the only node that asks you to choose."
+    ],
+    "groups": {
+      "Tutorials": {
+        "position": [
+          768,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "buy_root": {
+      "type": "heracles:dummy",
+      "title": "Buy the Summoner root",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:soul_lantern"
+        }
+      },
+      "value": "sighmonk_pick_summoner",
+      "description": "Open the skills screen with K and spend a point on the Summoner root."
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:command",
+      "title": "2 experience levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "xp add @s 2 levels"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:book"
+      }
+    },
+    "title": "Looking at Things",
+    "subtitle": "Tutorials",
+    "description": [
+      "Jade puts a tooltip on whatever block you look at: what it is, what it stores and what it drops.",
+      "Press §ekeypad 1§r to toggle the overlay and hold §eShift§r for details.",
+      "EMI is the recipe viewer: press §eE§r in any inventory, click an item to see its recipes, and click a recipe to fill the crafting grid."
+    ],
+    "groups": {
+      "Tutorials": {
+        "position": [
+          1152,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "first_pickup": {
+      "type": "heracles:dummy",
+      "title": "Pick up your first item",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:book"
+        }
+      },
+      "value": "sighmonk_first_pickup",
+      "description": "Pick up any item, then look at a block and open your inventory."
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:command",
+      "title": "2 experience levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "xp add @s 2 levels"
+    }
+  }
+}
