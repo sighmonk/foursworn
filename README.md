@@ -5,7 +5,9 @@ by Pufferfish's Skills (Summoner first), Iron's Spells 'n Spellbooks, L_Ender's
 Cataclysm, Create, and a full world generation set (Terralith, Tectonic,
 Incendium, Nullscape, Structory). Progression runs through a sixteen-boss eye
 hunt: twelve different End Remastered eyes open the End, the first dragon sits at
-roughly two-thirds of the route, and a custom Ender Dragon Reborn ends it.
+roughly two-thirds of the route, and a custom Ender Dragon Reborn ends it. Every
+eye boss has its own arena; the Wither's is the underground Wither Mausoleum,
+and `/sighmonk locate` finds all sixteen structures.
 
 ## Play
 
