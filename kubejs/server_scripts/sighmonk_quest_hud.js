@@ -1,6 +1,6 @@
 // Keeps the Heracles pinned-quest HUD on the active quest. The mod only shows
-// quests the player pins by hand; this script pins the first available quest of
-// the current chapter and moves the pin when that quest completes.
+// quests the player pins by hand; this script pins the deepest available quest
+// of the current chapter and moves the pin when that quest completes.
 
 const CHAPTERS = [
   'Awakening',
@@ -56,7 +56,7 @@ function depth(quests, id, seen) {
 }
 
 function activeQuest(player, api) {
-  const progress = api.progress.getProgress(player.server, player.uuid)
+  const progress = api.progress.getProgress(player.server, player.getUUID())
   const quests = api.quests.quests()
 
   for (const group of CHAPTERS) {
