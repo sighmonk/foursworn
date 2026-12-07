@@ -142,20 +142,39 @@ The spawn is defensive:
   the `minecraft:end/kill_dragon` advancement, so a world that killed the dragon
   before this script existed still gets the reborn fight.
 
+## The reborn ritual
+
+Four end crystals are not enough. The second dragon is a ritual:
+
+| Trophy | Boss | Drop |
+| --- | --- | --- |
+| Nether Star | The Wither | guaranteed |
+| `cataclysm:monstrous_horn` | Netherite Monstrosity | guaranteed |
+| `bosses_of_mass_destruction:ancient_anima` | Night Lich | guaranteed, count 2 |
+| `mowziesmobs:wrought_helmet` | Ferrous Wroughtnaut | guaranteed on a player kill |
+
+The player who triggers the respawn must carry one of each. KubeJS checks the
+nearest player within 80 blocks, tells them what is missing when something is
+absent, and otherwise consumes one of each and spawns the boss. A failed ritual
+still costs the crystals, which is the point: the trophies are the gate, not the
+quartz.
+
+The quest `bosses_ritual` tracks the four kills, and `bosses_final_dragon`
+depends on `bosses_first_dragon` and `bosses_ritual`, so the book mirrors the
+gameplay gate.
+
 ## The End island
 
-The central island is still vanilla: a flat disc, ten obsidian pillars and an exit
-portal. The strongest candidate to replace it is **YUNG's Better End Island**
-(Modrinth `yungs-better-end-island`, 1.21.1 NeoForge `3.1.2`). It rebuilds the
-central island, gives the pillars structure and changes how the dragon fight
-starts. The pack already ships YUNG's API and seven other YUNG structures, so the
-dependency is present.
+The central island is rebuilt by **YUNG's Better End Island**
+(`yungs-better-end-island`, 1.21.1 NeoForge `3.1.2`). It replaces the flat disc
+and the plain pillars with a designed arena and changes how the fight starts. The
+pack already ships YUNG's API and seven other YUNG structures, so nothing else was
+needed.
 
-It is not installed yet because it touches the same fight EDF Remastered scripts:
-adding it needs an in-game check that the EDF scoreboards, the vanilla respawn
-ritual and the KubeJS replacement still fire in that order. `Ender Dragon Destroys
-End Island` is a second option if the goal is destruction during the fight rather
-than a better island, but running both is redundant.
+EDF Remastered still owns the first dragon: the Better End Island layout changes
+the terrain, not the dragon entity, so the scoreboards and the Mad phase keep
+working. The KubeJS replacement runs on top of both, and the Ender Dragon Reborn
+keeps the island as its arena.
 
 ## Tuning
 

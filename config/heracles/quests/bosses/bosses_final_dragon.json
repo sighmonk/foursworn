@@ -9,8 +9,8 @@
     "title": "The Dragon Reborn",
     "subtitle": "Bosses",
     "description": [
-      "The first dragon is dead; the ritual can bring it back wrong.",
-      "Place four end crystals and kill the Ender Dragon Reborn. This one needs the first kill."
+      "The trophies are spent and the dragon answers wrong.",
+      "Place four end crystals and kill the Ender Dragon Reborn."
     ],
     "groups": {
       "Bosses": {
@@ -58,6 +58,7 @@
     }
   },
   "dependencies": [
-    "bosses_first_dragon"
+    "bosses_first_dragon",
+    "bosses_ritual"
   ]
 }

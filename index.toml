@@ -134,11 +134,11 @@ hash = "2036120a943f06818191890e5b4c62618564d0865dfc98395238ca31c2e2f953"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ender_guardian.json"
-hash = "0c74cdce57fa8cebd51e094861bc3d16ba54db76bf2cb001867b5505e5d42ef5"
+hash = "eced46bb394b8e2d7ffe6e65af354f974620d2b15bed157c241e95094b55b446"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_final_dragon.json"
-hash = "101752c665569e0b5ce0da4e348d1828edf2253e21ecda7013cad64e5b4772e6"
+hash = "f5b2eb3f80cacc63fd6d4e07b88c33af2e99f66b7d1475f25812db4b1977f217"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_first_dragon.json"
@@ -185,6 +185,10 @@ file = "config/heracles/quests/bosses/bosses_obsidilith.json"
 hash = "ead1e231dec33f886da7fed2c06b3b6203fb148bcccac56a085765869da2b5bd"
 
 [[files]]
+file = "config/heracles/quests/bosses/bosses_ritual.json"
+hash = "d59a6d2d3a38a003f0a0a3bec15dca5633f61432706c5ecf82a4cb3b0b4ca06d"
+
+[[files]]
 file = "config/heracles/quests/bosses/bosses_sculptor.json"
 hash = "bfd10a80e48eb96b3e1624a74bb02d8d189ba88262db8bad7f72ae97dee08ef3"
 
@@ -198,7 +202,7 @@ hash = "80dce3b631b8bbd963e2595c774ba96ca6a8d363f5e5adcd07e06108d2db7a20"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_twelve_eyes.json"
-hash = "a9e833c6630bc67cfdfcbfad394f072e11c0b5e35865d4117660587b75aab9c7"
+hash = "20278b9bbdb7904eba8aa7e8ffe6d19b78b921d2645dd3acb89dac3eec681b83"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_umvuthi.json"
@@ -278,7 +282,7 @@ hash = "0819966cb9a39f98c961a97f18d7fbfe291ef8969b0a1b609e0c964c77fd80bf"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/structure/wither_mausoleum.nbt"
-hash = "a807ab3449428d8d7b05abc33f21859ca0eeabbf578997b607b27b076d889208"
+hash = "d5e68f049c175812c8793b856e1b91c512d412e00a1fa42a37ea3d4e6fd111cd"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/tags/worldgen/biome/has_structure/wither_mausoleum.json"
@@ -442,7 +446,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "f5fc5bd38edeac7f5ef5e9bdb02c0229267fd9924f78db8ace23fe5a80624621"
+hash = "9c558143d44905d0787beb62a6a49656716042c6c5a54fd2d8dca96a55417105"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
@@ -1587,6 +1591,11 @@ metafile = true
 [[files]]
 file = "mods/yungs-better-dungeons.pw.toml"
 hash = "1496ffa30020676979e65921b91e583a2fdc77e50001e2ed55f99edf1a0ae880"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-end-island.pw.toml"
+hash = "03d964cba45be30fbcbef52f89f3953185737f55c8934d12e199b67194c2b368"
 metafile = true
 
 [[files]]
