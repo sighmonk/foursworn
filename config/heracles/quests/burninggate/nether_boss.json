@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "cataclysm:ignitium_ingot"
+      }
+    },
+    "title": "Ignis",
+    "subtitle": "The Burning Gate",
+    "description": [
+      "The soul blacksmith guards the Nether's last forge.",
+      "Defeat Ignis in the Soul Black Smith."
+    ],
+    "groups": {
+      "The Burning Gate": {
+        "position": [
+          384,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "ignis": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat Ignis",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:ignitium_ingot"
+        }
+      },
+      "entity": {
+        "type": "cataclysm:ignis"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "3 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 3 heracles:nether_boss"
+    },
+    "weapon": {
+      "type": "heracles:item",
+      "title": "Black steel sword",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:black_steel_sword"
+        }
+      },
+      "item": {
+        "id": "cataclysm:black_steel_sword",
+        "count": 1
+      }
+    }
+  }
+}

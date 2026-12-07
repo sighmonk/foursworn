@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "gateways:gate_pearl"
+      }
+    },
+    "title": "Clear the Wave",
+    "subtitle": "Mastery",
+    "description": [
+      "Gateways to Eternity opens a portal and sends waves through it.",
+      "Craft an Overworldian Nights Gate Pearl, place the gateway, and clear every wave."
+    ],
+    "groups": {
+      "Mastery": {
+        "position": [
+          384,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "gateway": {
+      "type": "heracles:advancement",
+      "title": "Clear a gateway",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "gateways:gate_pearl"
+        }
+      },
+      "advancements": [
+        "sighmonk:finish_gateway"
+      ]
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "2 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 2 heracles:mastery_gateway"
+    }
+  }
+}

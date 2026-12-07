@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dragon_head"
+      }
+    },
+    "title": "The Remastered Dragon",
+    "subtitle": "The Long Night",
+    "description": [
+      "Ender Dragon Fight Remastered rebuilds the fight, but it is still the same dragon.",
+      "Defeat the Ender Dragon and take its head."
+    ],
+    "groups": {
+      "The Long Night": {
+        "position": [
+          384,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "dragon": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat the Ender Dragon",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:dragon_head"
+        }
+      },
+      "entity": {
+        "type": "minecraft:ender_dragon"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "5 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 5 heracles:end_dragon"
+    },
+    "head": {
+      "type": "heracles:item",
+      "title": "Dragon head",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:dragon_head"
+        }
+      },
+      "item": {
+        "id": "minecraft:dragon_head",
+        "count": 1
+      }
+    }
+  }
+}

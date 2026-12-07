@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "cataclysm:monstrous_horn"
+      }
+    },
+    "title": "The Frosted Prison",
+    "subtitle": "Mastery",
+    "description": [
+      "Maledictus waits in the Frosted Prison under the snowy plains.",
+      "Defeat the Cataclysm finale and take its horn."
+    ],
+    "groups": {
+      "Mastery": {
+        "position": [
+          576,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "maledictus": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat Maledictus",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:monstrous_horn"
+        }
+      },
+      "entity": {
+        "type": "cataclysm:maledictus"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "5 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 5 heracles:mastery_cataclysm"
+    },
+    "horn": {
+      "type": "heracles:item",
+      "title": "Cataclysm relic",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:monstrous_horn"
+        }
+      },
+      "item": {
+        "id": "cataclysm:monstrous_horn",
+        "count": 1
+      }
+    }
+  }
+}

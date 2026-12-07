@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:shulker_box"
+      }
+    },
+    "title": "Bring It Back",
+    "subtitle": "The Long Night",
+    "description": [
+      "A shulker box is a backpack that survives the trip home.",
+      "Obtain any shulker box; any colour counts."
+    ],
+    "groups": {
+      "The Long Night": {
+        "position": [
+          576,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "shulker": {
+      "type": "heracles:item",
+      "title": "Obtain a shulker box",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:shulker_box"
+        }
+      },
+      "item": "#minecraft:shulker_boxes",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:end_shulker"
+    },
+    "shells": {
+      "type": "heracles:item",
+      "title": "2 shulker shells",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:shulker_shell"
+        }
+      },
+      "item": {
+        "id": "minecraft:shulker_shell",
+        "count": 2
+      }
+    }
+  }
+}
