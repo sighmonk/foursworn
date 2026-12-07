@@ -29,6 +29,10 @@ because the next sync overwrites them.
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
 | `config/puffish_skills/**` | classes and skill trees, see [progression.md](progression.md) |
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
+| `config/eyeconfig.json` | strips every default End Remastered eye source so only bosses drop eyes |
+| `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources and keeps the 10% throw-break chance |
+| `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phases, attacks, loot and quest hook |
+| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes and swaps the respawned dragon |
 
 ## Quests and the KubeJS bridge
 
@@ -252,6 +256,25 @@ biomes are placed with continentalness and depth noise that Tectonic remaps. The
 pack only hides that message; if Alex's Caves biomes never show up in a world, the
 fix is the placement ranges in `config/alexscaves_biome_generation/*.json`, not this
 toggle.
+
+## Bosses and the Eye Hunt
+
+The full route is in [bosses.md](bosses.md). The behavioural files are:
+
+- `config/eyeconfig.json` - every End Remastered eye has `remove_defaults: true`,
+  so no chest, structure or vanilla mob supplies it.
+- `config/EndRemastered-NeoForge/endrem.json` - `IS_CRYPTIC_EYE_OBTAINABLE` and
+  `IS_EVIL_EYE_OBTAINABLE` are off; `EYE_BREAK_PROBABILITY` stays `10`.
+- `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
+  spawns the boss eye item on the boss death, sets the first-dragon flag and
+  replaces every later vanilla dragon with `sighmonk_ender_dragon_reborn`.
+- `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
+  dragon. Fiw Bosses validates it at load time; `/boss validate` reports problems.
+
+The eye drop is deliberately outside `LivingDropsEvent`. Multiplayer Bosses
+cancels that event for bosses in co-op and rolls per-player loot instead; an eye
+inside the event would disappear. The KubeJS drop keeps one eye per boss while
+Multiplayer Bosses keeps its per-player loot bags.
 
 ## Classes and summons
 

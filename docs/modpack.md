@@ -41,7 +41,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-235 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+237 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -49,7 +49,8 @@ that directory is the authoritative list. The pieces that matter:
   'n Artifice, Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, KubeJS
   Iron's Spells, Reliquified Iron's Spells and Dark Doppelganger; L_Ender's
   Cataclysm with
-  Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib.
+  Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib; the sixteen-boss
+  Eye Hunt, see [bosses.md](bosses.md).
 - **World generation**: Terralith, Tectonic, Incendium, Nullscape, Structory,
   Structory: Towers and Lithostitched; the structure overhauls: YUNG's Better
   Dungeons, Desert Temples, Jungle Temples, Mineshafts, Nether Fortresses, Ocean
@@ -58,8 +59,9 @@ that directory is the authoritative list. The pieces that matter:
   Arise.
 - **Creatures and content**: Alex's Mobs and Alex's Caves (Continued) with
   CodxLib, the Apotheosis suite, Mowzie's Mobs and Cataclysm, Boss Checklist and
-  its Incendium addon, Gateways to Eternity, Heracles, End Remastered, Nyf's
-  Spiders, Chested Companions, Critters and Companions, the cat and wolf
+  its Incendium addon, Gateways to Eternity, Heracles, End Remastered with its
+  Eye Config addon, Nyf's Spiders, Chested Companions, Critters and Companions,
+  the cat and wolf
   overhauls, Born in Chaos with Mutant Monsters and Illager Invasion, Horde
   Nights with Eternal Hunts and Raids: Enhanced, the golem mods, SereneSeasons,
   Immersive Weathering and TreeChop.
@@ -71,8 +73,8 @@ that directory is the authoritative list. The pieces that matter:
 - **Combat and RPG**: Better Combat, Cataclysmic Combat (Better Combat for
   Cataclysm's bosses), Simply Swords, Bows and Tooltips, Artifacts, Relics,
   Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic Attributes,
-  Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Wither Reincarnated
-  and Second Chance.
+  Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Fiw Bosses for the
+  custom final dragon, Wither Reincarnated and Second Chance.
 - **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
   for Raids: Enhanced, Ageing Spawners, Born In Configuration and Explosive
   Enhancement.

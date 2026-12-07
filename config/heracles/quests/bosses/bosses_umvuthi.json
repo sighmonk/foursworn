@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "mowziesmobs:sol_visage"
+      }
+    },
+    "title": "The Sunbird",
+    "subtitle": "Bosses",
+    "description": [
+      "Overworld, Umvuthana Grove.",
+      "Defeat Umvuthi to claim the Evil Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          576,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat The Sunbird",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "mowziesmobs:sol_visage"
+        }
+      },
+      "entity": {
+        "type": "mowziesmobs:umvuthi"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "endrem:old_eye"
+      }
+    },
+    "title": "The Eye Hunt",
+    "subtitle": "Bosses",
+    "description": [
+      "Twelve different eyes open the End.",
+      "Sixteen bosses carry one eye each. Choose twelve; the other four are spares."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "hearth_network"
+  ],
+  "tasks": {
+    "diamond": {
+      "type": "heracles:advancement",
+      "title": "Mine a diamond",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:diamond"
+        }
+      },
+      "advancements": [
+        "minecraft:story/mine_diamond"
+      ]
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}

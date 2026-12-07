@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "bosses_of_mass_destruction:ancient_anima"
+      }
+    },
+    "title": "Night Vanquisher",
+    "subtitle": "Bosses",
+    "description": [
+      "Overworld, Lich Tower in cold biomes.",
+      "Defeat the Night Lich to claim the Undead Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          192,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat Night Vanquisher",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "bosses_of_mass_destruction:ancient_anima"
+        }
+      },
+      "entity": {
+        "type": "bosses_of_mass_destruction:lich"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}
