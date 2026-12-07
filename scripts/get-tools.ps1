@@ -54,5 +54,48 @@ function Get-Jar {
     Write-Output "+ created $target"
 }
 
-Get-Tool -Name 'packwiz.exe' -Url 'https://nightly.link/packwiz/packwiz/workflows/go/main/Windows%2064-bit.zip' -ZipEntry 'packwiz.exe'
+function Get-PackwizFromSource {
+    # nightly.link mirrors the packwiz CI artifact but has no SLA; when it is
+    # down, build the same binary from the module proxy instead.
+    $go = Get-Command go -ErrorAction SilentlyContinue
+    if (-not $go) {
+        throw 'packwiz download failed and the Go toolchain is not on PATH'
+    }
+
+    $previousGoBin = $env:GOBIN
+    try {
+        $env:GOBIN = $toolsDir
+        Write-Output "! nightly.link failed, building packwiz with go install"
+        & $go.Source install 'github.com/packwiz/packwiz@latest'
+        if ($LASTEXITCODE -ne 0) { throw "go install exited with $LASTEXITCODE" }
+    } finally {
+        $env:GOBIN = $previousGoBin
+    }
+
+    $target = Join-Path $toolsDir 'packwiz.exe'
+    if (-not (Test-Path -LiteralPath $target)) {
+        throw "go install did not produce $target"
+    }
+    Write-Output "+ created $target"
+}
+
+$packwizTarget = Join-Path $toolsDir 'packwiz.exe'
+if (Test-Path -LiteralPath $packwizTarget) {
+    Write-Output "= unchanged $packwizTarget"
+} else {
+    $downloaded = $false
+    foreach ($attempt in 1..3) {
+        try {
+            Get-Tool -Name 'packwiz.exe' -Url 'https://nightly.link/packwiz/packwiz/workflows/go/main/Windows%2064-bit.zip' -ZipEntry 'packwiz.exe'
+            $downloaded = $true
+            break
+        } catch {
+            Write-Output "! packwiz download attempt $attempt failed: $($_.Exception.Message)"
+            if ($attempt -lt 3) { Start-Sleep -Seconds (5 * $attempt) }
+        }
+    }
+    if (-not $downloaded) {
+        Get-PackwizFromSource
+    }
+}
 Get-Jar -Name 'packwiz-installer-bootstrap.jar' -Url 'https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar'
