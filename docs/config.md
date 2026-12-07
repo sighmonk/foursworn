@@ -26,6 +26,8 @@ because the next sync overwrites them.
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
+| `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
+| `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
 | `config/puffish_skills/**` | classes and skill trees, see [progression.md](progression.md) |
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
@@ -271,6 +273,11 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   replaces every later vanilla dragon with `sighmonk_ender_dragon_reborn`.
 - `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
   dragon. Fiw Bosses validates it at load time; `/boss validate` reports problems.
+- `config/paxi/datapacks/sighmonk-boss-arenas/` - the Wither Mausoleum structure,
+  its loot and the `/trigger sighmonk_locate` boss locator.
+- `config/sparsestructures.json5` - keeps the global structure spread at `2` but
+  gives the boss structure sets their own factors; the Nether arenas use `0.5`.
+  The full table is in [boss-arenas.md](boss-arenas.md).
 
 The eye drop is deliberately outside `LivingDropsEvent`. Multiplayer Bosses
 cancels that event for bosses in co-op and rolls per-player loot instead; an eye
