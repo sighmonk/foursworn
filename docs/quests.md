@@ -221,6 +221,12 @@ summon dealt the damage.
   never hidden, so the map shows the whole route, every dependency arrow is
   drawn, and the opening camera can be centred on the chapter (see
   [Quest map layout](#quest-map-layout)).
+- **`title` and `subtitle` are JSON text wrapped in a JSON string.** Heracles
+  decodes them with `ComponentSerialization.FLAT_CODEC`, which parses the field
+  value as JSON. A plain `"title": "Answer the Call"` stops parsing at the first
+  space, the field falls back to its default, and the card shows *New Quest*.
+  Write `"title": "\"Answer the Call\""`; the in-game editor saves the same
+  form. A single-word title only looks right because lenient JSON parses it.
 - Rewards may not depend on `side`: a server must be able to grant everything a
   client-only mod would have shown.
 
