@@ -89,7 +89,7 @@ KubeJS drop happens outside that event, so every boss still gives exactly one
 eye while Multiplayer Bosses keeps its per-player loot.
 
 The portal needs distinct eyes, so duplicate eyes do not help. Eyes do not break
-on throw (`EYE_BREAK_PROBABILITY: 0`), so every dropped eye stays available. Most
+on throw (`EYE_BREAK_PROBABILITY: 100`), so every dropped eye stays available. Most
 eye bosses can be fought again: Eternal Hunts has summoning effigies for the
 Cataclysm, Mowzie's and Born in Chaos bosses, BOMD has Brimstone Nectar, and
 Cataclysm bosses have their own respawners. The four optional bosses are the main
