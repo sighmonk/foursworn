@@ -29,6 +29,8 @@ because the next sync overwrites them.
 | `config/serilum/villagernames.json` | villager naming rules |
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
+| `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
+| `heracles_options.json` | quest book client settings; ships `showTutorial: false` |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
 | `config/puffish_skills/**` | classes and skill trees, see [progression.md](progression.md) |

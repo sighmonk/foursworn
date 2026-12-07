@@ -92,12 +92,12 @@ does, the reward is what they get.
 
 ### Bosses (Eye Hunt)
 
-The shipped chapter is `config/heracles/quests/bosses/`. All sixteen boss quests
-depend only on `bosses_start`, so a kill made out of order still counts; the
-positions on the quest map show the recommended route. The real gate is the
-twelve different eyes accepted by End Remastered, not a quest dependency.
+The shipped chapter is `config/heracles/quests/bosses/`. No boss quest has a
+dependency and every one is `hidden: IN_PROGRESS`, so a kill counts the moment it
+happens; the positions on the quest map show the recommended route. The real gate
+is the twelve different eyes accepted by End Remastered, not a quest dependency.
 
-`bosses_start` depends on `awakening_claim` and completes on
+`bosses_start` is an optional intro that completes on
 `minecraft:story/mine_diamond`. The sixteen boss quests use
 `heracles:kill_entity`; the dragon and optional End quests follow.
 
@@ -183,8 +183,20 @@ summon dealt the damage.
   can be reviewed and merged alone.
 - Each chapter needs a smoke test: a fresh world, `/give` the prerequisites, walk
   the chapter, confirm no quest is stuck on an item the pack cannot produce.
+- **Never gate a kill, a visit or an interaction.** Heracles only records task
+  progress for an unlocked quest, so a quest behind a dependency silently drops
+  the kill or the visit and the player has to repeat it. Action quests carry no
+  `dependencies` and use `hidden: IN_PROGRESS`; only narrative prerequisites may
+  chain, and they must be a quest the player can finish at any time.
 - Rewards may not depend on `side`: a server must be able to grant everything a
   client-only mod would have shown.
+
+### Quest book settings
+
+`heracles_options.json` at the pack root is the client-side quest book settings.
+It ships `showTutorial: false`, so a fresh instance opens the book without the
+tutorial overlay; `config/paxi/datapacks/sighmonk-quest-data/` holds the structure
+tags the quests match against.
 
 ### Skill point rewards
 
@@ -273,7 +285,11 @@ Two outline rewards do not exist as items and are substituted:
 | Guard Villagers banner | the mod has spawn eggs and a `guards_made` stat, no banner item | `minecraft:white_banner` |
 
 `hearth_village` uses the vanilla `minecraft:talked_to_villager` stat, which counts
-interactions, not distinct villagers. `hearth_guard` counts a pillager kill anywhere
+interactions, not distinct villagers. Its structure task points at
+`#sighmonk:villages`, a tag in the `sighmonk-quest-data` datapack that unions
+`#minecraft:village` with `#ctov:village`; CTOV already injects its own villages
+into `#minecraft:village`, so the pack tag is the explicit safety net for any
+village mod that does not. `hearth_guard` counts a pillager kill anywhere
 as the raid proxy; the quest text asks for a raid. Both are the closest signals the
 engine can read without a new mod or script.
 
@@ -329,16 +345,17 @@ The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-two quest
 `bosses_start`, sixteen `heracles:kill_entity` boss quests, `bosses_twelve_eyes`,
 `bosses_first_dragon`, two optional End bosses and `bosses_final_dragon`.
 
-Every boss quest depends only on `bosses_start`; that way a player who kills a
-boss before the quest is visible is not punished. The map positions show the
-recommended route, while `docs/bosses.md` explains why the route is ordered that
-way. The chapter does not require all sixteen kills: the End Remastered portal
-accepts twelve different eyes, and `bosses_twelve_eyes` completes on entering the
-End.
+Every boss quest is independent: no dependencies, `hidden: IN_PROGRESS`. Heracles
+only records task progress for an unlocked quest, so a dependency chain would
+silently swallow a kill made before the prerequisite was finished. The map
+positions show the recommended route, while `docs/bosses.md` explains why the
+route is ordered that way. The chapter does not require all sixteen kills: the
+End Remastered portal accepts twelve different eyes, and `bosses_twelve_eyes`
+completes on entering the End.
 
-`bosses_start` uses the vanilla `minecraft:story/mine_diamond` advancement and
-depends on `awakening_claim`, so every class sees the chapter after setting up a
-base. `bosses_twelve_eyes` uses `changed_dimension`
+`bosses_start` is an optional intro that uses the vanilla
+`minecraft:story/mine_diamond` advancement and gates nothing. `bosses_twelve_eyes`
+uses `changed_dimension`
 (Overworld → End). `bosses_first_dragon` uses a `kill_entity` task for
 `minecraft:ender_dragon`; `bosses_final_dragon` uses the `sighmonk_final_dragon`
 dummy value, set by the final boss reward command in

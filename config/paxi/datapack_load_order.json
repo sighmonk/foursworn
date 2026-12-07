@@ -1,6 +1,7 @@
 {
   "loadOrder": [
     "sighmonk-boss-arenas",
+    "sighmonk-quest-data",
     "sighmonk-quiet-load"
   ]
 }
