@@ -74,11 +74,11 @@ hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
 
 [[files]]
 file = "config/heracles/group_settings.json"
-hash = "d2fd96f6adeb582330bc5cde66f23837ebcd68b5d4540d9be99e456fc19f57be"
+hash = "298281237388304c24db09165e8694e65bd0fb076c364b6b761666fae7d394d5"
 
 [[files]]
 file = "config/heracles/groups.txt"
-hash = "aa58bb8600177c4e207c1f236a4ee27b311331e7dbe6b331dab953775866b12f"
+hash = "15a76e92d42c9553fcecb319dfd0f6b7a1fb049f150bdfa36be08bf2a2fd43c0"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
@@ -217,6 +217,38 @@ file = "config/heracles/quests/bosses/bosses_wroughtnaut.json"
 hash = "ee024c0ffdefc91e1a6270d76652ce74d07aa76ad6cae0c643973d940e689b78"
 
 [[files]]
+file = "config/heracles/quests/burninggate/nether_blaze.json"
+hash = "2c589130a187ddc2901a08d90fa5df9b9612cda61ed6b2a0253f75f87b1b623a"
+
+[[files]]
+file = "config/heracles/quests/burninggate/nether_boss.json"
+hash = "9a8ad6b3da44da13e6a89f417b466a69270a22153aabf033ca6b693fcd4ce4e7"
+
+[[files]]
+file = "config/heracles/quests/burninggate/nether_fortress.json"
+hash = "b5cf2fa4641d1e2cd5a3cfa48456a2a0ce282a72f996b857a3966ac4ad3e5925"
+
+[[files]]
+file = "config/heracles/quests/burninggate/nether_incendium.json"
+hash = "1ea50988159b3fc30f85ebe76e0a613b57c783a357dc313e914acac4d34197e1"
+
+[[files]]
+file = "config/heracles/quests/burninggate/nether_portal.json"
+hash = "5df32ca61f55ae3b575b376446c723a6e006fde4f1469ca377c85af4b328cb17"
+
+[[files]]
+file = "config/heracles/quests/collector/collector_apotheosis.json"
+hash = "e189eedfc492c130b2f8e5ca34ae8dd24a45e236ea333e3db87e9ae9d4b0dcf8"
+
+[[files]]
+file = "config/heracles/quests/collector/collector_artifact.json"
+hash = "7af50303733f024f496088a39c29dbaf2446f08456640af1eb01ba353b24d95f"
+
+[[files]]
+file = "config/heracles/quests/collector/collector_relic.json"
+hash = "b9cd0970b25a073fd2d4bf1af29a0dc9e4f1f20c874e76fc7cd9f20ead61427a"
+
+[[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_cure.json"
 hash = "9d5fc4489d32d5dc04fdb2c11c200e3f72e8e250ed2abe413b9cf138606c330a"
 
@@ -241,8 +273,60 @@ file = "config/heracles/quests/hearthandtrade/hearth_waystone.json"
 hash = "aeea36e13b7f58f0ccd99d50a8ecc8151c63e3c566c3ad6b93cbdf4ec2346076"
 
 [[files]]
+file = "config/heracles/quests/longnight/end_dragon.json"
+hash = "2e7b7863232973d2379c80065aeb9114e6de4bbd616a2c14c9fc47de3231e35e"
+
+[[files]]
+file = "config/heracles/quests/longnight/end_elytra.json"
+hash = "715f0cbc5d2d34934544ec0d8f74b5c487d9e67102dfee198640ff308d6cdd57"
+
+[[files]]
+file = "config/heracles/quests/longnight/end_eyes.json"
+hash = "b1eafb164a53eb05eed2619516b192150c215374a0b80e415baacdd909adebe5"
+
+[[files]]
+file = "config/heracles/quests/longnight/end_shulker.json"
+hash = "10e157cc9c27f9fc1022789eeb44cedba38ee6dfc5f287869c99b0ae0f1c8e20"
+
+[[files]]
+file = "config/heracles/quests/longnight/end_stronghold.json"
+hash = "0fb360a36ce5786e8b1cca4367affec5316e45f94a7379b72e4b6584ffde76aa"
+
+[[files]]
+file = "config/heracles/quests/mastery/mastery_cataclysm.json"
+hash = "1715f2fc928756c0781b037fda9448c3a81e43b366e772b7bc95f29e0307cbc8"
+
+[[files]]
+file = "config/heracles/quests/mastery/mastery_create.json"
+hash = "a12337b09b4bdb714c4d7034f0c88cd3aa8b35cb5604e86f431afe223266e43e"
+
+[[files]]
+file = "config/heracles/quests/mastery/mastery_factory.json"
+hash = "8bb3ea6ee66b9cb7086bcedb3c1fc454470a0889e586cf00c118cb204b177b36"
+
+[[files]]
+file = "config/heracles/quests/mastery/mastery_gateway.json"
+hash = "f9d7ba9a59cf744d78b17553559735161bb48c220c6aa2e611d297e38b3e7a24"
+
+[[files]]
+file = "config/heracles/quests/mastery/mastery_summoner.json"
+hash = "21c7f8ddaaae13188d890753a7d17d9dedb60899b901d8e2885040c7e21918a1"
+
+[[files]]
 file = "config/heracles/quests/tutorials/tutorial_backpack.json"
 hash = "14544736baf47deab7553383a85339e592017b5b784413c95eb8c9e8ef89ccaf"
+
+[[files]]
+file = "config/heracles/quests/tutorials/tutorial_curios.json"
+hash = "412f3cfce51d955cb748aff3e2cb3435299ff02746d9c678d697326860e26d15"
+
+[[files]]
+file = "config/heracles/quests/tutorials/tutorial_jade_emi.json"
+hash = "eb19ba3d5b6a82c23b8330df513e4fa106d8836951577f9cd379169144350f40"
+
+[[files]]
+file = "config/heracles/quests/tutorials/tutorial_skills.json"
+hash = "cf9f583b5f494bf480bb5ffdd3d774d95bb36463f1c0f29c1ee479459e3f1318"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_spellbook.json"
@@ -251,6 +335,14 @@ hash = "da95dee5fe7a69e0330f52d4fb5f4c4729bed59c3b9a8fda3800eea5f4d99a22"
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_spyglass.json"
 hash = "5d7d93526ed40e20fa4ea5ba9b66a05d2deccf28ac90f74545841dc2544245b2"
+
+[[files]]
+file = "config/heracles/quests/tutorials/tutorial_waystones.json"
+hash = "f3f11f5aa9dd05782cc1f55ce8103b84573c2d9b9df6257f4aff00e59cd6cab2"
+
+[[files]]
+file = "config/illagerinvasion-server.toml"
+hash = "82de1c857bdfa233b180df2555e168c2d5d4dec63c32d9ea6aa094eea9f77bad"
 
 [[files]]
 file = "config/irons_spellbooks-client.toml"
@@ -315,6 +407,18 @@ hash = "be73e2f18fdc6ae7c9dfc2b7e3392e36a51283d5a1cc3d61f2ff446ab1ca863a"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/pack.mcmeta"
 hash = "35354a3d44a9efeab0040a8c71aaaf66737bb1545a286c4eb8c8bc8f24e54928"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/finish_gateway.json"
+hash = "7554161f61ed4251396bc31a1bad38517c77017a2d71178f3f8a6648f5c7dc0a"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/mythic_affix.json"
+hash = "f0e0b74935f1972f58d056bc2616eb0812d04498e2ec8d17f6a5e4ff3f71fc65"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/structure/incendium.json"
+hash = "7de18f0f0b03458679480ad741037a0ea291b9d0446abeed8f9f141e80e2221a"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/structure/villages.json"
@@ -405,6 +509,10 @@ file = "config/puffish_skills/config.json"
 hash = "463cc64cfa82ba53bdff164b81672413a31f2cfcbc33b316814cbbfc581b04df"
 
 [[files]]
+file = "config/raidsenhanced/raidsenhanced.json"
+hash = "968c5dafa23eca5a0fc6f76b1ef6f1bf3fc6b786c0a0d0bd4411ffd7319c3928"
+
+[[files]]
 file = "config/reliable_requiem.json"
 hash = "bf4d84f55fc936d1718e3a6d525f8a3a9c67b4e94c3d5565786d44c1844dc991"
 
@@ -459,6 +567,10 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
 hash = "e31c7224c2ffa35ebe5b1ce8ce867315d32b9e163799ef59ed943da9373cffcc"
+
+[[files]]
+file = "kubejs/server_scripts/sighmonk_quests.js"
+hash = "fd9a321d21108ae24f83c7af9327ad9efe0422925a382d32bf68f9fb83b47ecc"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"

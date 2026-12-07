@@ -1,0 +1,73 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:magma_block"
+      }
+    },
+    "title": "A Different Nether",
+    "subtitle": "The Burning Gate",
+    "description": [
+      "Incendium hides its castles in the ash.",
+      "Find any Incendium structure: a forbidden castle, a sanctum, a reactor, a ruined lab, a pipeline, a quartz kitchen, a piglin village, an infernal altar or an abandoned tower."
+    ],
+    "groups": {
+      "The Burning Gate": {
+        "position": [
+          576,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "incendium": {
+      "type": "heracles:structure",
+      "title": "Find an Incendium structure",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:magma_block"
+        }
+      },
+      "structures": "#sighmonk:incendium"
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "2 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 2 heracles:nether_incendium"
+    },
+    "compass": {
+      "type": "heracles:item",
+      "title": "Way back compass",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:recovery_compass"
+        }
+      },
+      "item": {
+        "id": "minecraft:recovery_compass",
+        "count": 1
+      }
+    }
+  }
+}

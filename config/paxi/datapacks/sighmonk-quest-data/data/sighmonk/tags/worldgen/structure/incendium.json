@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "incendium:abandoned_tower",
+    "incendium:forbidden_castle",
+    "incendium:infernal_altar",
+    "incendium:nether_reactor",
+    "incendium:piglin_village",
+    "incendium:pipeline",
+    "incendium:quartz_kitchen",
+    "incendium:ruined_lab",
+    "incendium:sanctum"
+  ]
+}

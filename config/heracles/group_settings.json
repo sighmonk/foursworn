@@ -28,5 +28,29 @@
     "iconEnabled": true,
     "background": "",
     "backgroundOpacity": 100
+  },
+  "The Burning Gate": {
+    "icon": "minecraft:blaze_powder",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "The Long Night": {
+    "icon": "minecraft:ender_eye",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Mastery": {
+    "icon": "create:cogwheel",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Collector": {
+    "icon": "minecraft:chest",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
   }
 }

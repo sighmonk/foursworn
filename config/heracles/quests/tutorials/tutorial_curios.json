@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "artifacts:crystal_heart"
+      }
+    },
+    "title": "Curios",
+    "subtitle": "Tutorials",
+    "description": [
+      "Curios are equipment that does not use an armour slot.",
+      "Press §eG§r to open the Curios panel and drop a trinket into a matching slot.",
+      "Early picks: Crystal Heart for health, Running Shoes for speed, and a Charm of Shrinking for tight caves."
+    ],
+    "groups": {
+      "Tutorials": {
+        "position": [
+          576,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "get_curio": {
+      "type": "heracles:item",
+      "title": "Obtain a curio",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "artifacts:crystal_heart"
+        }
+      },
+      "item": "#curios:curio",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:command",
+      "title": "2 experience levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "xp add @s 2 levels"
+    }
+  }
+}

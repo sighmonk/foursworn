@@ -1,0 +1,73 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:stone_bricks"
+      }
+    },
+    "title": "The Stronghold",
+    "subtitle": "The Long Night",
+    "description": [
+      "Twelve eyes are only half of a door.",
+      "Locate a stronghold with an Eye of Ender or a explorer's compass, then find its portal room."
+    ],
+    "groups": {
+      "The Long Night": {
+        "position": [
+          192,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "stronghold": {
+      "type": "heracles:structure",
+      "title": "Locate a stronghold",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:stone_bricks"
+        }
+      },
+      "structures": "minecraft:stronghold"
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:end_stronghold"
+    },
+    "pearls": {
+      "type": "heracles:item",
+      "title": "16 ender pearls",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:ender_pearl"
+        }
+      },
+      "item": {
+        "id": "minecraft:ender_pearl",
+        "count": 16
+      }
+    }
+  }
+}

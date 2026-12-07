@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:elytra"
+      }
+    },
+    "title": "Wings",
+    "subtitle": "The Long Night",
+    "description": [
+      "An End ship is the only place an elytra grows.",
+      "Obtain an elytra, then use firework rockets to stay in the air."
+    ],
+    "groups": {
+      "The Long Night": {
+        "position": [
+          576,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "elytra": {
+      "type": "heracles:item",
+      "title": "Obtain an elytra",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:elytra"
+        }
+      },
+      "item": "minecraft:elytra",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:end_elytra"
+    },
+    "rockets": {
+      "type": "heracles:item",
+      "title": "64 firework rockets",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:firework_rocket"
+        }
+      },
+      "item": {
+        "id": "minecraft:firework_rocket",
+        "count": 64
+      }
+    }
+  }
+}

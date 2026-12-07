@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    },
+    "title": "Twelve Rods",
+    "subtitle": "The Burning Gate",
+    "description": [
+      "Blaze rods are the spark of every brewing stand.",
+      "Collect twelve blaze rods. They count as you pick them up, so you do not have to carry all twelve at once."
+    ],
+    "groups": {
+      "The Burning Gate": {
+        "position": [
+          384,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "rods": {
+      "type": "heracles:dummy",
+      "title": "Collect twelve blaze rods",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:blaze_rod"
+        }
+      },
+      "value": "sighmonk_blaze_rods",
+      "description": "Twelve blaze rods across pickups."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:nether_blaze"
+    },
+    "burner": {
+      "type": "heracles:item",
+      "title": "Blaze burner",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:blaze_burner"
+        }
+      },
+      "item": {
+        "id": "create:blaze_burner",
+        "count": 1
+      }
+    }
+  }
+}
