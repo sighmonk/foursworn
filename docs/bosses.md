@@ -131,6 +131,32 @@ after the first kill; the KubeJS script removes the vanilla dragon and runs
 sighmonk_final_dragon`, so every nearby player gets quest credit, including a
 Summoner whose summons did the damage.
 
+The spawn is defensive:
+
+- the KubeJS script clamps the spawn to `y >= 80` so the boss cannot appear below
+  the island and fall into the void,
+- the definition carries `arena.radius: 72`, so the fight is pulled back to the
+  island instead of drifting off,
+- `fluid.fireImmune` and `drownImmune` are on, and `floats` is off,
+- `sighmonk_first_dragon_defeated` is set by a dragon death in the End **and** by
+  the `minecraft:end/kill_dragon` advancement, so a world that killed the dragon
+  before this script existed still gets the reborn fight.
+
+## The End island
+
+The central island is still vanilla: a flat disc, ten obsidian pillars and an exit
+portal. The strongest candidate to replace it is **YUNG's Better End Island**
+(Modrinth `yungs-better-end-island`, 1.21.1 NeoForge `3.1.2`). It rebuilds the
+central island, gives the pillars structure and changes how the dragon fight
+starts. The pack already ships YUNG's API and seven other YUNG structures, so the
+dependency is present.
+
+It is not installed yet because it touches the same fight EDF Remastered scripts:
+adding it needs an in-game check that the EDF scoreboards, the vanilla respawn
+ritual and the KubeJS replacement still fire in that order. `Ender Dragon Destroys
+End Island` is a second option if the goal is destruction during the fight rather
+than a better island, but running both is redundant.
+
 ## Tuning
 
 | Mod | File | What it controls |
@@ -172,7 +198,8 @@ attribute mod rather than adding a second boss framework.
 4. Open the End portal with twelve different eyes.
 5. Kill the first dragon: EDF health bar, Mad phase and miniboss.
 6. Place four end crystals in the End: the vanilla dragon is replaced by Ender
-   Dragon Reborn with its own boss bar.
+   Dragon Reborn with its own boss bar. `logs/latest.log` shows
+   `[sighmonk] replacing dragon with sighmonk_ender_dragon_reborn at ...`.
 7. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter.
 8. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
 9. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the

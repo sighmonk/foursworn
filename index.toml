@@ -66,7 +66,7 @@ hash = "9a8c853952434abb7d84f30abf89b3e91203379aa0ab26df17369c173f6a2c01"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json"
-hash = "18ae395b8ea50aa94b6ea495eeb778cdf931b462fc22be1c90a45c01502748b7"
+hash = "bdce3d96b43f729fbe40be37f16d3bcc9f142b514ee771dde0d48327466ab138"
 
 [[files]]
 file = "config/fml.toml"
@@ -442,7 +442,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "882d7f526ed9a6456cf25d1118ea393c3860ed69d925b057136cae408b2cd0aa"
+hash = "f5fc5bd38edeac7f5ef5e9bdb02c0229267fd9924f78db8ace23fe5a80624621"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
