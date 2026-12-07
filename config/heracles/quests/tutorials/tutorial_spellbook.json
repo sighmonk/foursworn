@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:copper_spell_book"
+      }
+    },
+    "title": "Your First Spell Book",
+    "subtitle": "Tutorials",
+    "description": [
+      "Any Iron's Spells spell book counts, and the cheapest is the Copper Spell Book: one book plus copper ingots at a crafting table.",
+      "Press §eG§r to open the Curios panel and put the book into the spell book slot. It casts from there and does not need a hotbar slot.",
+      "Hold §eR§r for the spell wheel, then cast with §emouse button 4§r, or with right click while holding the book in your hand. Mana regenerates on its own."
+    ],
+    "groups": {
+      "Tutorials": {
+        "position": [
+          384,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "tasks": {
+    "get_spell_book": {
+      "type": "heracles:item",
+      "title": "Obtain any spell book",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "irons_spellbooks:copper_spell_book"
+        }
+      },
+      "item": "#curios:spellbook",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:command",
+      "title": "2 experience levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "xp add @s 2 levels"
+    }
+  }
+}
