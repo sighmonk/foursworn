@@ -5,7 +5,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:iron_sword"
+        "item": "mowziesmobs:earthrend_gauntlet"
       }
     },
     "cost": 1,
@@ -16,7 +16,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:feather"
+        "item": "irons_spellbooks:evasion_elixir"
       }
     },
     "cost": 1,
@@ -36,7 +36,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:rabbit_foot"
+        "item": "irons_spellbooks:greater_evasion_elixir"
       }
     },
     "cost": 1,
@@ -56,7 +56,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:golden_sword"
+        "item": "cataclysm:ring_of_grudged"
       }
     },
     "cost": 1,
@@ -76,7 +76,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:sugar"
+        "item": "irons_spellbooks:cast_time_ring"
       }
     },
     "cost": 1,
@@ -96,7 +96,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:iron_chestplate"
+        "item": "cataclysm:gauntlet_of_bulwark"
       }
     },
     "cost": 1,
@@ -116,7 +116,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:diamond_chestplate"
+        "item": "cataclysm:gauntlet_of_guard"
       }
     },
     "cost": 1,
@@ -136,7 +136,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:golden_apple"
+        "item": "apotheosis:sigil_of_rebirth"
       }
     },
     "cost": 1,
@@ -156,7 +156,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:netherite_sword"
+        "item": "irons_spellbooks:dreadsword"
       }
     },
     "cost": 1,
