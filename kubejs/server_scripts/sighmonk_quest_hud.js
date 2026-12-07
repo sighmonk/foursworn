@@ -16,6 +16,7 @@ const CHAPTERS = [
 
 let handlers
 let hudWarned = false
+const depths = new Map()
 
 function heracles() {
   if (handlers) return handlers
@@ -33,6 +34,27 @@ function earlier(candidate, current) {
   return candidate.x < current.x
 }
 
+// Longest chain of prerequisites below a quest. The HUD prefers the deepest
+// available quest, so the main route wins over the side branches of a chapter.
+function depth(quests, id, seen) {
+  if (depths.has(id)) return depths.get(id)
+  const quest = quests.get(id)
+  if (!quest || quest.dependencies().isEmpty()) {
+    depths.set(id, 0)
+    return 0
+  }
+  if (!seen) seen = new Set()
+  if (seen.has(id)) return 0
+  seen.add(id)
+
+  let value = 0
+  quest.dependencies().forEach(dependency => {
+    value = Math.max(value, depth(quests, dependency, seen) + 1)
+  })
+  depths.set(id, value)
+  return value
+}
+
 function activeQuest(player, api) {
   const progress = api.progress.getProgress(player.server, player.uuid)
   const quests = api.quests.quests()
@@ -48,14 +70,17 @@ function activeQuest(player, api) {
       if (progress.isComplete(id)) return
 
       const position = quest.display().position(group)
-      const candidate = { id: id, x: position.x(), y: position.y() }
+      const candidate = { id: id, x: position.x(), y: position.y(), depth: depth(quests, id) }
       if (earlier(candidate, fallback)) fallback = candidate
 
       let dependenciesDone = true
       quest.dependencies().forEach(dependency => {
         if (!progress.isComplete(dependency)) dependenciesDone = false
       })
-      if (dependenciesDone && earlier(candidate, ready)) ready = candidate
+      if (!dependenciesDone) return
+      if (!ready || candidate.depth > ready.depth || (candidate.depth === ready.depth && earlier(candidate, ready))) {
+        ready = candidate
+      }
     })
 
     if (ready) return ready.id

@@ -259,10 +259,11 @@ cross-chapter gates (`hearth_village` -> `awakening_spell`,
 
 Heracles pins quests to a HUD overlay. The pack ships
 `kubejs/server_scripts/sighmonk_quest_hud.js`, which pins the active quest for
-you: the first available, incomplete quest of the current chapter, following the
-chapter order Awakening, Hearth and Trade, Beneath the Stone, The Burning Gate,
-The Long Night, Mastery, then the side chapters. The pin moves on when the tracked
-quest completes; a manual pin is never overwritten.
+you: the deepest available, incomplete quest of the current chapter, so the main
+route wins over side branches, following the chapter order Awakening, Hearth and
+Trade, Beneath the Stone, The Burning Gate, The Long Night, Mastery, then the side
+chapters. The pin moves on when the tracked quest completes; a manual pin is never
+overwritten.
 
 Manual control still works:
 
