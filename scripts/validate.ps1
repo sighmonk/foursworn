@@ -29,7 +29,23 @@ foreach ($file in $pwFiles) {
         $failed++
     }
 }
-Write-Output "checked $($jsonFiles.Count) json files and $($pwFiles.Count) mod metadata files"
+$nbtFiles = Get-ChildItem -LiteralPath (Join-Path $root 'config\paxi\datapacks') -Recurse -File -Filter '*.nbt' |
+    Where-Object { $_.FullName -notmatch '\\tools\\|\\dist\\|\\\.git\\' }
+
+foreach ($file in $nbtFiles) {
+    $relative = $file.FullName.Substring($root.Length + 1)
+    try {
+        $magic = @(Get-Content -LiteralPath $file.FullName -AsByteStream -TotalCount 2)
+        if ($magic.Count -ne 2 -or $magic[0] -ne 0x1f -or $magic[1] -ne 0x8b) {
+            throw 'not a gzip-compressed NBT file'
+        }
+        Write-Output "ok   $relative"
+    } catch {
+        Write-Output "FAIL $relative : $($_.Exception.Message)"
+        $failed++
+    }
+}
+Write-Output "checked $($jsonFiles.Count) json files, $(@($nbtFiles).Count) nbt files and $($pwFiles.Count) mod metadata files"
 
 # The keybind page is generated from config/defaultoptions/options.txt. Failing here
 # means a binding changed without running scripts/generate-keybind-map.ps1.

@@ -68,6 +68,21 @@ and the script prints its id so the mapping can be extended. The script writes n
 when the generated text is identical, and `validate.ps1` runs it with `-Check` so a
 binding changed without regenerating fails CI.
 
+## [generate-wither-mausoleum.py](../scripts/generate-wither-mausoleum.py)
+
+Generates the Wither Mausoleum structure template used by the
+`sighmonk-boss-arenas` Paxi datapack. The script has no third-party
+dependencies and writes the structure NBT directly:
+
+```powershell
+python scripts\generate-wither-mausoleum.py
+```
+
+The output is deterministic; re-running it without a layout change leaves the
+NBT byte-identical. `validate.ps1` checks that every datapack `.nbt` file is
+gzip-compressed, and `/place structure sighmonk:wither_mausoleum` is the visual
+check.
+
 ## [sync-instance.ps1](../scripts/sync-instance.ps1)
 
 Installs the pack into the Prism instance, using the pack as the source.

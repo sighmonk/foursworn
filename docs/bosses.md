@@ -44,7 +44,7 @@ kill made out of order still counts.
 | 7 | Invoker | Illager Invasion | Overworld, Illager Fort | Witch Eye | optional |
 | 8 | Netherite Monstrosity | Cataclysm | Nether, Burning Arena | Cursed Eye | core |
 | 9 | Ignis | Cataclysm | Nether, Soul Black Smith | Nether Eye | core |
-| 10 | The Wither | Vanilla | summoned in the Nether or Overworld | Wither Eye | core |
+| 10 | The Wither | Vanilla | summoned; custom Wither Mausoleum in the Overworld | Wither Eye | core |
 | 11 | The Harbinger | Cataclysm | Overworld, Ancient Factory; wake it with a Nether Star | Rogue Eye | core |
 | 12 | Ancient Remnant | Cataclysm | Overworld, Cursed Pyramid in the desert | Old Eye | core |
 | 13 | Luxtructosaurus | Alex's Caves | Overworld, Primordial Caves | Exotic Eye | optional |
@@ -55,6 +55,12 @@ kill made out of order still counts.
 The core twelve are 1-6, 8-12 and 14. The four optional bosses are 7, 13, 15 and
 16. A player who skips all four still has twelve eyes. The optional bosses are
 also the spare source if an eye is lost.
+
+Fifteen of the sixteen bosses already have a mod structure. The Wither is the
+exception: the pack adds the **Wither Mausoleum**, an underground obsidian
+capsule with a two-skull statue, a missing third skull and a soul sand altar.
+The full structure table, range tuning and locator are in
+[boss-arenas.md](boss-arenas.md).
 
 Why this order:
 
@@ -169,3 +175,6 @@ attribute mod rather than adding a second boss framework.
    Dragon Reborn with its own boss bar.
 7. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter.
 8. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
+9. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
+   two skulls and the empty third neck; details in [boss-arenas.md](boss-arenas.md).
+10. Run `/trigger sighmonk_locate` and confirm all sixteen structures are found.

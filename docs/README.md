@@ -33,6 +33,8 @@ reaches a player.
   format, and the rules for adding or changing skills.
 - [bosses.md](bosses.md) - the sixteen-boss eye route, the 12-eye End gate and
   the custom final dragon.
+- [boss-arenas.md](boss-arenas.md) - the structure or arena for every eye boss,
+  the Wither Mausoleum, the range tuning and the locator.
 - [tooling.md](tooling.md) - what each script does, packwiz commands for adding
   and bumping mods, and troubleshooting.
 

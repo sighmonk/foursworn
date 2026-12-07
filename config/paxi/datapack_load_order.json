@@ -1,5 +1,6 @@
 {
   "loadOrder": [
+    "sighmonk-boss-arenas",
     "sighmonk-quiet-load"
   ]
 }
