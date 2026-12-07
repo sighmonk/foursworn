@@ -177,4 +177,4 @@ attribute mod rather than adding a second boss framework.
 8. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
 9. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
    two skulls and the empty third neck; details in [boss-arenas.md](boss-arenas.md).
-10. Run `/trigger sighmonk_locate` and confirm all sixteen structures are found.
+10. Run `/sighmonk locate` and confirm all sixteen structures are found.

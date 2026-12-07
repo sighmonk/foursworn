@@ -7,7 +7,7 @@ Incendium, Nullscape, Structory). Progression runs through a sixteen-boss eye
 hunt: twelve different End Remastered eyes open the End, the first dragon sits at
 roughly two-thirds of the route, and a custom Ender Dragon Reborn ends it. Every
 eye boss has its own arena; the Wither's is the underground Wither Mausoleum,
-and `/trigger sighmonk_locate` finds all sixteen structures.
+and `/sighmonk locate` finds all sixteen structures.
 
 ## Play
 

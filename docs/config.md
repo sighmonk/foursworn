@@ -274,7 +274,7 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
 - `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
   dragon. Fiw Bosses validates it at load time; `/boss validate` reports problems.
 - `config/paxi/datapacks/sighmonk-boss-arenas/` - the Wither Mausoleum structure,
-  its loot and the `/trigger sighmonk_locate` boss locator.
+  its loot and the `/sighmonk locate` boss locator.
 - `config/sparsestructures.json5` - keeps the global structure spread at `2` but
   gives the boss structure sets their own factors; the Nether arenas use `0.5`.
   The full table is in [boss-arenas.md](boss-arenas.md).

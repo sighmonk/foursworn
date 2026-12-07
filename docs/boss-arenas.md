@@ -89,13 +89,14 @@ not contain an End Remastered eye.
 ## Locator
 
 Because vanilla `random_spread` and biome restrictions cannot guarantee an exact
-distance for every seed, the datapack adds a locator:
+distance for every seed, the pack adds a locator:
 
-- player: `/trigger sighmonk_locate`
+- player: `/sighmonk locate`
 - operator: `/function sighmonk:locate_bosses`
 
-Both print the nearest instance of all sixteen structures. The trigger is
-created by the datapack's `load` function. The locator is intentionally a
+The command runs sixteen `locate structure` calls with operator permission and
+sends the coordinates to the player. The datapack function is the fallback for
+operators; its output goes to the server source. The locator is intentionally a
 structure finder, not a teleport; the player still has to travel.
 
 ## Limits
@@ -120,6 +121,6 @@ structure finder, not a teleport; the player still has to travel.
    skulls, empty third neck, soul sand altar, chest.
 4. `/locate structure` for all sixteen entries on at least three seeds; record
    Overworld and Nether distances.
-5. `/trigger sighmonk_locate` prints sixteen lines without an error.
+5. `/sighmonk locate` prints sixteen coordinates without an error.
 6. Summon the Wither from the two statue skulls plus one brought skull; confirm
    the capsule contains the fight and the eye still drops from the KubeJS hook.

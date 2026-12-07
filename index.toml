@@ -237,24 +237,8 @@ file = "config/paxi/datapack_load_order.json"
 hash = "1187577237474e4295842a9fa9be001529f093adc5108114df4fb451775621dd"
 
 [[files]]
-file = "config/paxi/datapacks/sighmonk-boss-arenas/data/minecraft/tags/function/load.json"
-hash = "6325e1bba1f5d15ddb986d5cf817cd4f79fe929334a259961aaef5091e195f81"
-
-[[files]]
-file = "config/paxi/datapacks/sighmonk-boss-arenas/data/minecraft/tags/function/tick.json"
-hash = "1ddd80581da6858f57444c9b245c24f75e603e4ddb984fe70f6c262fe64db102"
-
-[[files]]
-file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/function/load.mcfunction"
-hash = "2977bdc49291b387b326232739b1cf0e6146aaf636ba6e1200ea1db4849eff75"
-
-[[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/function/locate_bosses.mcfunction"
 hash = "5a79ade587faa3ed4ec92909a3ecac255540490556d1234e74004e55aa241c0e"
-
-[[files]]
-file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/function/tick.mcfunction"
-hash = "5f099672e1d8af3fa7dd6382a1305cd9f8b2ed8df5eeb64b86a67a870aa352c3"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/loot_table/chests/wither_mausoleum.json"
@@ -403,6 +387,10 @@ hash = "759218cf7f74cf3dc9dc029038f4c4905cd692454de71fceff13edfafcb428f7"
 [[files]]
 file = "config/xaero/world-map/profiles/default.cfg"
 hash = "2d8515cb28467de2bd1ae942adab95489af841c5b912b438ec97e46b96bdbda5"
+
+[[files]]
+file = "kubejs/server_scripts/sighmonk_arenas.js"
+hash = "28039222d8553693b706b6a530ee8519995e3fb31a331da7576251da692f5063"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_awakening.js"
