@@ -1,0 +1,4 @@
+# Shipped by the pack so an older local config cannot keep the mute off.
+[client]
+	mute_summon_idle_sounds = true
+	muted_summon_sound_patterns = ["*.ambient", "*_ambient", "*idle*", "*.pant", "*.whine", "*.purr"]

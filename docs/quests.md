@@ -52,9 +52,10 @@ does, the reward is what they get.
 
 ### Side. Tutorials
 
-`config/heracles/quests/tutorials/`, group `Tutorials`. Visible from the first join:
-no dependencies, `hidden: IN_PROGRESS`, and every task is a plain "obtain this
-item", so progress is recorded before the player even finds the quest book. Rewards
+`config/heracles/quests/tutorials/`, group `Tutorials`. Every quest is
+`hidden: LOCKED`, so the whole side chapter is on the map from the first join, and
+every task is a plain "obtain this item", so progress is recorded before the player
+even finds the quest book. Rewards
 are experience levels only, never skill points, because the Summoner tree is capped
 by `spent_points_limit` and the chapters already pay more points than the cap.
 
@@ -120,8 +121,9 @@ binding there and the text has to change with it.
 ### Bosses (Eye Hunt)
 
 The shipped chapter is `config/heracles/quests/bosses/`. No boss quest has a
-dependency and every one is `hidden: IN_PROGRESS`, so a kill counts the moment it
-happens; the positions on the quest map show the recommended route. The real gate
+dependency and every one is `hidden: LOCKED`, so the whole route is drawn and a
+kill counts the moment it happens; the positions on the quest map show the
+recommended route. The real gate
 is the twelve different eyes accepted by End Remastered, not a quest dependency.
 
 `bosses_start` is an optional intro that completes on
@@ -213,8 +215,12 @@ summon dealt the damage.
 - **Never gate a kill, a visit or an interaction.** Heracles only records task
   progress for an unlocked quest, so a quest behind a dependency silently drops
   the kill or the visit and the player has to repeat it. Action quests carry no
-  `dependencies` and use `hidden: IN_PROGRESS`; only narrative prerequisites may
-  chain, and they must be a quest the player can finish at any time.
+  `dependencies`; only narrative prerequisites may chain, and they must be a quest
+  the player can finish at any time.
+- **Every quest is `hidden: LOCKED`.** `LOCKED` is the Heracles value that is
+  never hidden, so the map shows the whole route, every dependency arrow is
+  drawn, and the opening camera can be centred on the chapter (see
+  [Quest map layout](#quest-map-layout)).
 - Rewards may not depend on `side`: a server must be able to grant everything a
   client-only mod would have shown.
 
@@ -225,9 +231,42 @@ It ships `showTutorial: false`, so a fresh instance opens the book without the
 tutorial overlay; `config/paxi/datapacks/sighmonk-quest-data/` holds the structure
 tags the quests match against.
 
+### Quest map layout
+
+Odyssey Quests 2.0.3 has a centring bug: `OffsetBounds.center` stores
+`(maxX - minX) / 2` instead of `-(maxX + minX) / 2`, so a chapter laid out from
+`(0, 0)` opens with its top-left corner at the screen centre. The pack compensates
+in data, not code:
+
+- every chapter is drawn on a landscape grid: `192 x 192` for story chapters
+  (3 columns x 2 rows, snake order), `96 x 192` for Bosses (8 columns x 3 rows),
+  and one row for Collector;
+- every group is translated so the maximum x and y of its quest positions are
+  exactly `-100`, which is where the buggy offset puts the chapter centre;
+- every quest is `hidden: LOCKED`, so the visible bounding box is always the whole
+  chapter and the camera lands on the same centre whenever Heracles re-centres:
+  on a fresh client and after switching chapters.
+
+The result is 408 x 216 px for story chapters, 600 x 216 for Tutorials and
+696 x 408 for Bosses, all inside the 720 x 527 quest pane at GUI scale 2. When
+Odyssey Quests fixes the offset, remove the translations and re-centre the grids;
+until then, a new quest must keep the group's maximum corner at `(-100, -100)`.
+
+Dependency arrows are drawn only between quests of the same group. The two
+cross-chapter gates (`hearth_village` -> `awakening_spell`,
+`stone_cave` -> `hearth_network`) are real dependencies but have no arrow.
+
 ### Tracking a quest
 
-Heracles pins quests to a HUD overlay:
+Heracles pins quests to a HUD overlay. The pack ships
+`kubejs/server_scripts/sighmonk_quest_hud.js`, which pins the active quest for
+you: the deepest available, incomplete quest of the current chapter, so the main
+route wins over side branches, following the chapter order Awakening, Hearth and
+Trade, Beneath the Stone, The Burning Gate, The Long Night, Mastery, then the side
+chapters. The pin moves on when the tracked quest completes; a manual pin is never
+overwritten.
+
+Manual control still works:
 
 - open the book with `J`, select a quest and use its pin button, or
 - run `/heracles pin <quest-id>` (for example `/heracles pin bosses_first_dragon`);
@@ -254,8 +293,9 @@ reward cannot pay twice, and the points survive a relog because Pufferfish store
 them per source. Heracles runs command rewards as the player with permission 2, and
 `/puffish_skills points` requires the same. Chapter 1 pays into `summoner`; later
 chapters should pay into the class the chapter assumes, and must document it here.
-`autoClaimRewards: true` on every quest makes the grant part of completion instead
-of a second click.
+`autoClaimRewards: false` on every quest: a completed quest lists its rewards in
+the Rewards tab as Available, and the player clicks each one to claim it. Odyssey
+Quests 2.0.3 has no claim-all button, so this is one click per reward.
 
 ### State bridges
 
@@ -390,13 +430,13 @@ The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-three que
 `bosses_start`, sixteen `heracles:kill_entity` boss quests, `bosses_twelve_eyes`,
 `bosses_first_dragon`, two optional End bosses and `bosses_final_dragon`.
 
-Every boss quest is independent: no dependencies, `hidden: IN_PROGRESS`. Heracles
+Every boss quest is independent: no dependencies, `hidden: LOCKED`. Heracles
 only records task progress for an unlocked quest, so a dependency chain would
 silently swallow a kill made before the prerequisite was finished. The map
 positions show the recommended route, while `docs/bosses.md` explains why the
 route is ordered that way. Each boss node uses the eye it drops as its icon, and
-the sixteen eyes sit in a grid above the dragon node so the chapter reads as one
-tree feeding the dragon.
+the sixteen eyes sit in one wide grid with the End sequence after them, so the
+chapter reads as one tree feeding the dragon.
 
 `bosses_ritual` tracks the four trophies the reborn ritual consumes (Wither,
 Netherite Monstrosity, Night Lich, Ferrous Wroughtnaut). `bosses_final_dragon`
@@ -423,9 +463,9 @@ class-agnostic. Skill points stay in the class chapters; the boss chapter gives
 Chapter 4 ships in `config/heracles/quests/burninggate/` as five quests:
 `nether_portal` (enter the Nether), `nether_fortress` (find a fortress),
 `nether_blaze` (twelve blaze rods), `nether_incendium` (find any Incendium
-structure) and `nether_boss` (defeat Ignis). Every quest is `hidden: IN_PROGRESS`
-with no dependencies, so a portal or a kill made before the player opens the book
-still counts.
+structure) and `nether_boss` (defeat Ignis). Every quest is `hidden: LOCKED` with
+no dependencies, so a portal or a kill made before the player opens the book still
+counts.
 
 | Quest | Signal |
 | --- | --- |
@@ -453,7 +493,7 @@ Smoke test in a fresh world:
 
 Chapter 5 ships in `config/heracles/quests/longnight/` as five quests:
 `end_eyes`, `end_stronghold`, `end_dragon`, `end_elytra` and `end_shulker`. All are
-`hidden: IN_PROGRESS` with no dependencies.
+`hidden: LOCKED` with no dependencies.
 
 | Quest | Signal |
 | --- | --- |
@@ -479,7 +519,7 @@ Smoke test in a fresh world:
 
 Chapter 6 ships in `config/heracles/quests/mastery/` as five quests:
 `mastery_create`, `mastery_factory`, `mastery_gateway`, `mastery_cataclysm` and
-`mastery_summoner`. All are `hidden: IN_PROGRESS` with no dependencies.
+`mastery_summoner`. All are `hidden: LOCKED` with no dependencies.
 
 | Quest | Signal |
 | --- | --- |
@@ -508,8 +548,8 @@ Smoke test in a fresh world:
 
 The Collector side chapter ships in `config/heracles/quests/collector/` as three
 quests: `collector_relic`, `collector_artifact` and `collector_apotheosis`. All are
-`hidden: IN_PROGRESS` with no dependencies, so the side chapter is independent of
-the main route.
+`hidden: LOCKED` with no dependencies, so the side chapter is independent of the
+main route.
 
 | Quest | Signal |
 | --- | --- |
