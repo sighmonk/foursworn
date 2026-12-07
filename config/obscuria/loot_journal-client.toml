@@ -36,7 +36,7 @@
 
 [layout]
 	#Allowed Values: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
-	screen_anchor = "TOP_RIGHT"
+	screen_anchor = "BOTTOM_RIGHT"
 	#Allowed Values: NATURAL, UP, DOWN
 	growth_direction = "NATURAL"
 	# Default: 0

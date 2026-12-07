@@ -23,7 +23,8 @@ because the next sync overwrites them.
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
 | `config/xaero/minimap/profiles/info_display_config/default.cfg.txt` | which lines the minimap HUD shows |
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal, and its zoom limits |
-| `config/obscuria/loot_journal-client.toml` | pickup notifier anchored top-right so it clears the subtitle box |
+| `config/xaerohud.txt` | Xaero HUD layout: the minimap is pinned to the top-right corner |
+| `config/obscuria/loot_journal-client.toml` | pickup notifier anchored bottom-right so it sits beside the hotbar and clears the subtitle box |
 | `config/mindfuldarkness-client.toml` | dark theme and the screens excluded from text recoloring |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
@@ -39,7 +40,7 @@ because the next sync overwrites them.
 | `config/eyeconfig.json` | strips every default End Remastered eye source so only bosses drop eyes |
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
 | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phases, attacks, loot and quest hook |
-| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes and swaps the respawned dragon |
+| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, watches the four end crystals and runs the reborn ritual |
 
 ## Quests and the KubeJS bridge
 
@@ -53,6 +54,13 @@ quest each. The id is the file name, so it cannot contain `/`; see
 `irons_spells_js`) and marks the Awakening spell and summon quests. It ships at the
 pack root and reaches players through the same sync. If `irons_spells_js` is ever
 removed, the script must go with it, otherwise those two quests become impossible.
+
+`kubejs/server_scripts/sighmonk_quest_hud.js` keeps the Heracles pinned-quest HUD
+on the active quest. It reads the quest progress through the mod's own
+`QuestProgressHandler`/`PinnedQuestHandler` classes, picks the first available
+incomplete quest in chapter order, and syncs that pin to the player. A manual pin
+is left alone; if the mod ever moves those classes, the script logs a warning and
+the HUD simply stops auto-updating.
 
 `kubejs/server_scripts/sighmonk_quests.js` is the second quest bridge. It counts
 blaze rods and `create:andesite_alloy` pickups per player, reads the Summoner tree
@@ -190,8 +198,12 @@ enabled - those are navigation tools, not information the player has not earned.
 Unlimited zoom-out does not reveal unvisited terrain either: `load_new_chunks` is
 still off, so the map only has the chunks the client actually loaded.
 The minimap HUD shows coordinates, biome and real-world time
-(`info_display_config/default.cfg.txt`); the corner it sits in is a drag position
-Xaero keeps in the HUD layout, so it is set in game, not in the shipped files.
+(`info_display_config/default.cfg.txt`). Its corner comes from
+`config/xaerohud.txt`, the file Xaero writes when a HUD module is dragged or a
+placement preset is applied; it ships the minimap as
+`x=0;y=0;fromRight=true;fromBottom=false`, which is the top-right preset. The
+file holds the confirmed transform per module, so dragging the minimap in game
+and syncing the resulting file back into `config/` is how the default changes.
 
 ## Jade
 
@@ -301,8 +313,9 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   `IS_EVIL_EYE_OBTAINABLE` are off, vanilla Eye of Ender insertion/throwing is
   disabled, and `EYE_BREAK_PROBABILITY` is `100` so eyes always survive a throw.
 - `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
-  spawns the boss eye item on the boss death, sets the first-dragon flag and
-  replaces every later vanilla dragon with `sighmonk_ender_dragon_reborn`.
+  spawns the boss eye item on the boss death, sets the first-dragon flag, watches
+  the four end crystals at the exit portal and replaces every later vanilla
+  dragon with `sighmonk_ender_dragon_reborn`.
 - `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
   dragon. Fiw Bosses validates it at load time; `/boss validate` reports problems.
 - `config/paxi/datapacks/sighmonk-boss-arenas/` - the Wither Mausoleum structure,
@@ -351,10 +364,12 @@ from a separate dodge mod, so `combat_roll` is not shipped.
 ## Mindful Darkness
 
 `config/mindfuldarkness-client.toml` ships `dark_theme = true` (its own config
-screens) with `texture_darkness = 0.5`. The per-menu dark/light switch is not
-persisted by the mod, so there is no file that pre-selects dark for every container:
-each screen remembers nothing across restarts and the shipped value only covers the
-mod's own UI.
+screens) with `texture_darkness = 0.5` and `hide_in_game_switcher = true`, so the
+dark/light switch does not sit on top of every container, including the inventory.
+The switch state is not persisted by the mod, so there is no file that pre-selects
+dark for every container: each screen remembers nothing across restarts and the
+shipped value only covers the mod's own UI. The title and pause screen toggles stay
+available through `dark_mode_toggle_screens = "BOTH"`.
 
 The wolf bed and wolf food bowl screens from Cozy's Improved Wolves are listed in
 `font_color_blacklist` as `menu.cozys-improved-wolves.wolf_bed` and

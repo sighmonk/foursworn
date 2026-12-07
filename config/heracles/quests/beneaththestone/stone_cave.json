@@ -15,8 +15,8 @@
     "groups": {
       "Beneath the Stone": {
         "position": [
-          0,
-          0
+          -484,
+          -292
         ]
       }
     }
@@ -27,7 +27,7 @@
     "unlockNotification": true,
     "showDependencyArrow": true,
     "repeatable": false,
-    "autoClaimRewards": true
+    "autoClaimRewards": false
   },
   "dependencies": [
     "hearth_network"

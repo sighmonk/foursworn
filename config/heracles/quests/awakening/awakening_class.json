@@ -15,8 +15,8 @@
     "groups": {
       "Awakening": {
         "position": [
-          0,
-          160
+          -484,
+          -100
         ]
       }
     }
@@ -27,7 +27,7 @@
     "unlockNotification": true,
     "showDependencyArrow": true,
     "repeatable": false,
-    "autoClaimRewards": true
+    "autoClaimRewards": false
   },
   "dependencies": [],
   "tasks": {

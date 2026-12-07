@@ -15,19 +15,19 @@
     "groups": {
       "Awakening": {
         "position": [
-          192,
-          0
+          -292,
+          -292
         ]
       }
     }
   },
   "settings": {
     "individual_progress": false,
-    "hidden": "DEPENDENCIES_VISIBLE",
+    "hidden": "LOCKED",
     "unlockNotification": true,
     "showDependencyArrow": true,
     "repeatable": false,
-    "autoClaimRewards": true
+    "autoClaimRewards": false
   },
   "dependencies": [
     "awakening_survive"

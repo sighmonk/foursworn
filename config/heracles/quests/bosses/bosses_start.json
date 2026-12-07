@@ -15,19 +15,19 @@
     "groups": {
       "Bosses": {
         "position": [
-          0,
-          -740
+          -772,
+          -484
         ]
       }
     }
   },
   "settings": {
     "individual_progress": false,
-    "hidden": "IN_PROGRESS",
+    "hidden": "LOCKED",
     "unlockNotification": true,
     "showDependencyArrow": true,
     "repeatable": false,
-    "autoClaimRewards": true
+    "autoClaimRewards": false
   },
   "tasks": {
     "diamond": {
