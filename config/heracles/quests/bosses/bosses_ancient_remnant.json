@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "cataclysm:remnant_skull"
+      }
+    },
+    "title": "Ancient Remnant",
+    "subtitle": "Bosses",
+    "description": [
+      "Overworld, Cursed Pyramid in the desert.",
+      "Defeat the Ancient Remnant to claim the Old Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          768,
+          640
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat Ancient Remnant",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:remnant_skull"
+        }
+      },
+      "entity": {
+        "type": "cataclysm:ancient_remnant"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dragon_egg"
+      }
+    },
+    "title": "The Dragon Reborn",
+    "subtitle": "Bosses",
+    "description": [
+      "Every respawn after the first is the custom Ender Dragon Reborn.",
+      "1500 HP, three phases and new attacks. Kill it to finish the hunt."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          768,
+          1280
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_first_dragon"
+  ],
+  "tasks": {
+    "final": {
+      "type": "heracles:dummy",
+      "title": "Defeat the Ender Dragon Reborn",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:dragon_egg"
+        }
+      },
+      "value": "sighmonk_final_dragon",
+      "description": "Kill the custom boss spawned by the dragon respawn ritual."
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "5 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 5
+    }
+  }
+}

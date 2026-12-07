@@ -1,0 +1,217 @@
+{
+  "id": "sighmonk_ender_dragon_reborn",
+  "displayName": "&5&lEnder Dragon Reborn",
+  "health": 1500.0,
+  "baseEntity": "custom",
+  "renderEntity": "minecraft:ender_dragon",
+  "scale": 1.0,
+  "armor": 20.0,
+  "speed": 0.35,
+  "movement": "hover",
+  "knockbackResistance": 1.0,
+  "attackDamage": 20.0,
+  "bossBar": {
+    "color": "PURPLE",
+    "overlay": "NOTCHED_10",
+    "showHealth": true
+  },
+  "protection": {
+    "minecraft:mace": 0.5,
+    "projectile": 0.7,
+    "magic": 0.9
+  },
+  "idleTimeout": -1,
+  "despawn": false,
+  "spawnLimits": {
+    "maxAlive": 1
+  },
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        {
+          "type": "fire_arrow",
+          "cooldownTicks": 100,
+          "params": {
+            "chargeTime": 20,
+            "damage": 18.0,
+            "explosionRadius": 5.0,
+            "speed": 2.5,
+            "range": 30.0
+          }
+        },
+        {
+          "type": "tracking_orb",
+          "cooldownTicks": 200,
+          "params": {
+            "damage": 10.0,
+            "duration": 220,
+            "fireRate": 35
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 300,
+          "params": {
+            "taunt": "&5&lThe End answers."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "cataclysm:endermaptera",
+          "count": 4,
+          "maxAlive": 8,
+          "spawnRadius": 8.0
+        },
+        {
+          "entityType": "minecraft:shulker",
+          "count": 2,
+          "maxAlive": 4,
+          "spawnRadius": 10.0
+        }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.66,
+      "speedMultiplier": 1.15,
+      "damageMultiplier": 1.2,
+      "abilities": [
+        {
+          "type": "meteor",
+          "cooldownTicks": 180,
+          "params": {
+            "count": 6,
+            "height": 25.0,
+            "type": "fireball"
+          }
+        },
+        {
+          "type": "lightning_radial",
+          "cooldownTicks": 220,
+          "params": {
+            "bladeCount": 24,
+            "bladeRange": 14.0,
+            "damage": 16.0,
+            "channelTime": 16
+          }
+        },
+        {
+          "type": "pull",
+          "cooldownTicks": 200,
+          "params": {
+            "radius": 16.0,
+            "strength": 1.2,
+            "duration": 30
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 280,
+          "params": {
+            "taunt": "&5&lThe sky is falling."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "cataclysm:ender_golem",
+          "count": 1,
+          "maxAlive": 2,
+          "spawnRadius": 10.0
+        },
+        {
+          "entityType": "cataclysm:endermaptera",
+          "count": 6,
+          "maxAlive": 12,
+          "spawnRadius": 8.0
+        }
+      ],
+      "transitionMessage": "&5&lThe dragon sheds its mortal form."
+    },
+    {
+      "hpThresholdPercent": 0.33,
+      "speedMultiplier": 1.3,
+      "damageMultiplier": 1.4,
+      "abilities": [
+        {
+          "type": "sonic_boom",
+          "cooldownTicks": 180,
+          "params": {
+            "damage": 30.0,
+            "radius": 24.0,
+            "coneAngle": 120.0,
+            "chargeTime": 30,
+            "knockback": 3.0,
+            "darkness": true
+          }
+        },
+        {
+          "type": "gravity_well",
+          "cooldownTicks": 200,
+          "params": {
+            "radius": 12.0,
+            "pullStrength": 0.8,
+            "levitationAmplifier": 2,
+            "duration": 50,
+            "impactDamage": 8.0
+          }
+        },
+        {
+          "type": "shield",
+          "cooldownTicks": 300,
+          "params": {
+            "durationTicks": 100,
+            "damageReduction": 0.5
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 240,
+          "params": {
+            "taunt": "&5&lThe End has no mercy."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "cataclysm:ender_golem",
+          "count": 2,
+          "maxAlive": 3,
+          "spawnRadius": 10.0
+        },
+        {
+          "entityType": "minecraft:shulker",
+          "count": 4,
+          "maxAlive": 8,
+          "spawnRadius": 10.0
+        }
+      ],
+      "transitionMessage": "&5&lOnly the dragon remains."
+    }
+  ],
+  "loot": [
+    {
+      "item": "minecraft:dragon_head",
+      "count": 1,
+      "chance": 1.0
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 2,
+      "chance": 1.0
+    },
+    {
+      "item": "minecraft:elytra",
+      "count": 1,
+      "chance": 0.5
+    }
+  ],
+  "rewards": {
+    "lootMode": "shared",
+    "minDamagePercent": 0.0,
+    "commands": [
+      "execute at {x} {y} {z} as @a[distance=..64] run heracles dummy sighmonk_final_dragon"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dragon_head"
+      }
+    },
+    "title": "The First Dragon",
+    "subtitle": "Bosses",
+    "description": [
+      "Ender Dragon Fight Remastered: 500 HP and a Mad phase.",
+      "The first kill opens the exit portal."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          768,
+          960
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_twelve_eyes"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat the first Ender Dragon",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:dragon_head"
+        }
+      },
+      "entity": {
+        "type": "minecraft:ender_dragon"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "5 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 5
+    }
+  }
+}

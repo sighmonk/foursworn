@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:necronomicon_spell_book"
+      }
+    },
+    "title": "The Dead King",
+    "subtitle": "Bosses",
+    "description": [
+      "Overworld, Catacombs.",
+      "Defeat the Dead King to claim the Magical Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          384,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat The Dead King",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "irons_spellbooks:necronomicon_spell_book"
+        }
+      },
+      "entity": {
+        "type": "irons_spellbooks:dead_king"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}

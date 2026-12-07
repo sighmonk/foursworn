@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:end_portal_frame"
+      }
+    },
+    "title": "Twelve Different Eyes",
+    "subtitle": "Bosses",
+    "description": [
+      "End Remastered accepts only twelve different eyes.",
+      "Sixteen bosses carry one each. Skip four or use them as spares."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          768,
+          800
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "enter_end": {
+      "type": "heracles:changed_dimension",
+      "title": "Open the End portal",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:end_portal_frame"
+        }
+      },
+      "from": "minecraft:overworld",
+      "to": "minecraft:the_end"
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "3 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 3
+    }
+  }
+}
