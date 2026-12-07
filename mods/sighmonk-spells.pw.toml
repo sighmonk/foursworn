@@ -1,8 +1,8 @@
 name = "Sighmonk Spells"
-filename = "sighmonk_spells-0.3.2.jar"
+filename = "sighmonk_spells-0.3.3.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.13.2/sighmonk_spells-0.3.2.jar"
+url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.13.3/sighmonk_spells-0.3.3.jar"
 hash-format = "sha256"
-hash = "fd31248784dc0bc73d599bdec8723cebc4d33d1400e56a29ddebdecbe7a643f0"
+hash = "3ab17f32aefb923ebba0a4bc4200b5bb018fa76ad444b7633fb0df268a8a5174"
