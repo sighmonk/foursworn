@@ -97,7 +97,7 @@ depend only on `bosses_start`, so a kill made out of order still counts; the
 positions on the quest map show the recommended route. The real gate is the
 twelve different eyes accepted by End Remastered, not a quest dependency.
 
-`bosses_start` depends on `hearth_network` and completes on
+`bosses_start` depends on `awakening_claim` and completes on
 `minecraft:story/mine_diamond`. The sixteen boss quests use
 `heracles:kill_entity`; the dragon and optional End quests follow.
 
@@ -299,7 +299,8 @@ accepts twelve different eyes, and `bosses_twelve_eyes` completes on entering th
 End.
 
 `bosses_start` uses the vanilla `minecraft:story/mine_diamond` advancement and
-depends on `hearth_network`. `bosses_twelve_eyes` uses `changed_dimension`
+depends on `awakening_claim`, so every class sees the chapter after setting up a
+base. `bosses_twelve_eyes` uses `changed_dimension`
 (Overworld → End). `bosses_first_dragon` uses a `kill_entity` task for
 `minecraft:ender_dragon`; `bosses_final_dragon` uses the `sighmonk_final_dragon`
 dummy value, set by the final boss reward command in

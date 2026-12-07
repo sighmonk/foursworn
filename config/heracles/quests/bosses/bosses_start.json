@@ -30,7 +30,7 @@
     "autoClaimRewards": true
   },
   "dependencies": [
-    "hearth_network"
+    "awakening_claim"
   ],
   "tasks": {
     "diamond": {
