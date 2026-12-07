@@ -23,15 +23,12 @@
   },
   "settings": {
     "individual_progress": false,
-    "hidden": "LOCKED",
+    "hidden": "IN_PROGRESS",
     "unlockNotification": true,
     "showDependencyArrow": true,
     "repeatable": false,
     "autoClaimRewards": true
   },
-  "dependencies": [
-    "awakening_claim"
-  ],
   "tasks": {
     "diamond": {
       "type": "heracles:advancement",

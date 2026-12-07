@@ -23,15 +23,12 @@
   },
   "settings": {
     "individual_progress": false,
-    "hidden": "DEPENDENCIES_VISIBLE",
+    "hidden": "IN_PROGRESS",
     "unlockNotification": true,
     "showDependencyArrow": true,
     "repeatable": false,
     "autoClaimRewards": true
   },
-  "dependencies": [
-    "bosses_start"
-  ],
   "tasks": {
     "kill": {
       "type": "heracles:kill_entity",

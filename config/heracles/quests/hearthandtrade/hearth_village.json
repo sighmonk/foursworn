@@ -42,7 +42,7 @@
           "id": "minecraft:bell"
         }
       },
-      "structures": "#minecraft:village"
+      "structures": "#sighmonk:villages"
     },
     "talk": {
       "type": "heracles:stat",
