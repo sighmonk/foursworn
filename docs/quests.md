@@ -566,6 +566,9 @@ the scaling.
 The two custom advancements live in
 `config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/`. The
 `#sighmonk:incendium` tag lives next to the existing `#sighmonk:villages` tag.
+Both carry a `display` block even though they stay `hidden`. Heracles 2.0.3 builds
+the task icon from `Advancement.display()` and calls `Optional.get()` on it, so an
+advancement without a display crashes the client the moment its quest card opens.
 
 Smoke test in a fresh world:
 

@@ -69,7 +69,7 @@ function consumeOne(player, id) {
 EntityEvents.death('minecraft:ender_dragon', event => {
   const server = event.entity.server
   if (!server) return
-  if (event.entity.level.dimension().location().toString() !== 'minecraft:the_end') return
+  if (String(event.entity.level.dimension) !== 'minecraft:the_end') return
   server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
 })
 
@@ -141,7 +141,7 @@ EntityEvents.spawned('minecraft:ender_dragon', event => {
   const server = event.entity.server
   if (!server) return
   if (!server.persistentData.getBoolean(FIRST_DRAGON_FLAG)) return
-  if (event.entity.level.dimension().location().toString() !== END_DIMENSION) return
+  if (String(event.entity.level.dimension) !== END_DIMENSION) return
   if (event.entity.persistentData.getBoolean('sighmonk_reborn_spawned')) return
 
   event.entity.persistentData.putBoolean('sighmonk_reborn_spawned', true)
@@ -171,7 +171,7 @@ EntityEvents.spawned('minecraft:end_crystal', event => {
   const level = event.entity.level
   const server = level.server
   if (!server) return
-  if (level.dimension().location().toString() !== END_DIMENSION) return
+  if (String(level.dimension) !== END_DIMENSION) return
   if (!server.persistentData.getBoolean(FIRST_DRAGON_FLAG)) return
 
   // The crystal is not in the level yet while the event fires.
