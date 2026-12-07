@@ -6,7 +6,7 @@ hash = "f0a5cde25a3d967c0880ec9a47a352f999fbfccb4fc57caf39c8769930bd7034"
 
 [[files]]
 file = "config/EndRemastered-NeoForge/endrem.json"
-hash = "51cb3413d83d7c40a5a2a1af7e60312182466f7d8f9a4cd2aa222ecf22d4339e"
+hash = "2d08df06cdd92f63b0f2507de20c3ebf6ac67100f411675198d176d25f39e8a2"
 
 [[files]]
 file = "config/aces_spell_utils-client.toml"

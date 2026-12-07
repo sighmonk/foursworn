@@ -30,7 +30,7 @@ because the next sync overwrites them.
 | `config/puffish_skills/**` | classes and skill trees, see [progression.md](progression.md) |
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
 | `config/eyeconfig.json` | strips every default End Remastered eye source so only bosses drop eyes |
-| `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources and keeps the 10% throw-break chance |
+| `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
 | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phases, attacks, loot and quest hook |
 | `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes and swaps the respawned dragon |
 
@@ -264,7 +264,8 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
 - `config/eyeconfig.json` - every End Remastered eye has `remove_defaults: true`,
   so no chest, structure or vanilla mob supplies it.
 - `config/EndRemastered-NeoForge/endrem.json` - `IS_CRYPTIC_EYE_OBTAINABLE` and
-  `IS_EVIL_EYE_OBTAINABLE` are off; `EYE_BREAK_PROBABILITY` stays `10`.
+  `IS_EVIL_EYE_OBTAINABLE` are off, vanilla Eye of Ender insertion/throwing is
+  disabled, and `EYE_BREAK_PROBABILITY` is `0` so eyes cannot be lost on throw.
 - `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
   spawns the boss eye item on the boss death, sets the first-dragon flag and
   replaces every later vanilla dragon with `sighmonk_ender_dragon_reborn`.
