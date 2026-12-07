@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "bosses_of_mass_destruction:ancient_anima"
+        "id": "endrem:undead_eye"
       }
     },
     "title": "Night Vanquisher",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          192,
-          160
+          -144,
+          -540
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "bosses_of_mass_destruction:ancient_anima"
+          "id": "endrem:undead_eye"
         }
       },
       "entity": {

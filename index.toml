@@ -126,91 +126,91 @@ hash = "0673812924c48047e70b28fa0fdc2e9feb7741701225cd601bf21021b348d0d3"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ancient_remnant.json"
-hash = "e98524e0d88e896fc0b45be174dc21868a3d6d4c7870be2002c30d1715784edc"
+hash = "29f6c6c9755d9f85603708d29b41eae4a692f356f1af2b6174cd038d9b45dd1f"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_dead_king.json"
-hash = "d74cad1fab723fbeef879b56241700769b843f08d2b1ababe8fc79f9d1509f8c"
+hash = "2036120a943f06818191890e5b4c62618564d0865dfc98395238ca31c2e2f953"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ender_guardian.json"
-hash = "207f162f7d7773acf3a5dd9a600f2a1aaad0b16e2168c7d9eb75b7c6fa8e67f9"
+hash = "0c74cdce57fa8cebd51e094861bc3d16ba54db76bf2cb001867b5505e5d42ef5"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_final_dragon.json"
-hash = "2c4783fb2f87ae4b10a2b43bda390b340ff2e803af37ce88bd504ba303e769fd"
+hash = "101752c665569e0b5ce0da4e348d1828edf2253e21ecda7013cad64e5b4772e6"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_first_dragon.json"
-hash = "c3722f320e19d465c0bae13fe963feff84ccc4cc6b14f126ce138b1eb37404a6"
+hash = "2a1bff92a7d63992efbd0b9434a0cde3b71611b099eed254191a77f2a8d0eaa0"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_frostmaw.json"
-hash = "24c40df1f02a49f64b21fd76c092ac7a797f40b1537bf9b2262fdc85fdcd722a"
+hash = "3739104a586fbd2602c1014b77d3d0770fde3c7658cbcd67aa92880406559273"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_harbinger.json"
-hash = "3c932789cefc3f3350e34f1d0f5f568b4cc303282ac8437306e0336542fb7b4f"
+hash = "c160df0e2a7f071245e7e5a608e7b3b702fd820590b65291bb650cb149020610"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ignis.json"
-hash = "822f517aca24f3a6fb717934eae7a08d467c035d12b219e003139758811d9e9c"
+hash = "b90247094b2c342704132ac5712a9f36a5a8867aa5f12d54f860955c0a3cea13"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_invoker.json"
-hash = "fa10f16d71feceee55f954a9314f7198b013bb8c3a400332f960ea21251b3f4a"
+hash = "32555d675097576276935b2ee788ce161c5808c6e75625a36ccfc3e6a8f37020"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_leviathan.json"
-hash = "eb78ef9577505f47799db4dd70e7c8407dcc8a933c33d4b577a7487e292bdca1"
+hash = "cafdd09d84531dc4d93e3cb28e23c49f9aae9114795b443849869c8da9398456"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_luxtructosaurus.json"
-hash = "9c63a392020b3c2862a4fefe51313f09e870bdfadf13841dff067fba35251b4b"
+hash = "f2f6686f3306afa9df873d6360a8ef8b313e70703dec291baf3bdd2225c120bb"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_maledictus.json"
-hash = "53c9d96d2349bd601fb3e29c4c280ff34b90938c0b8ec9aeca598264e96e7ae9"
+hash = "deabf9f72a204f9c46d46e3e05543215ca95181579aed76ec76153273773e8b4"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_monstrosity.json"
-hash = "2847ba53a1c1b48db95298981fdac231dc5852303a76d7b1083526ad8fee6db2"
+hash = "7dd669f59d9d65ef4863e50e8819cd0ca699da3d2220e4b05d86b2314dff5565"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_night_lich.json"
-hash = "b232bf4db4d9b93f0ebb6789792657d912b9d3e09e00aa8cafa10c3ec6c218e2"
+hash = "c9d02d10f2899748fbb5388acaa2b11fbf8a3ea47e72ab33bddc4bf77fc8d76a"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_obsidilith.json"
-hash = "79360b652ab277aeb9e64f5d3aa8b417e439da2d0c8f224f2aacbebdaace3847"
+hash = "ead1e231dec33f886da7fed2c06b3b6203fb148bcccac56a085765869da2b5bd"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_sculptor.json"
-hash = "c16d95fa9227850aee21a4c2d95b2dae04f66c5283ba7df2adbcdb071e09debe"
+hash = "bfd10a80e48eb96b3e1624a74bb02d8d189ba88262db8bad7f72ae97dee08ef3"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_scylla.json"
-hash = "47bb0e99d90672a775a601805f7029d78806766f04e2d26dd0536d4d02af9e2a"
+hash = "792603c8f797cb48905ee24792cc0e4c41f319be42c9b76a1f282232a360e246"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_start.json"
-hash = "de51f4cd929d8722cf7c5ab9aad3dcd477969e73c374f6bb1ce585824057010f"
+hash = "80dce3b631b8bbd963e2595c774ba96ca6a8d363f5e5adcd07e06108d2db7a20"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_twelve_eyes.json"
-hash = "e12e93ba86b3792eef918e8b68419adfd119e11c051e07ee15dec99819483a40"
+hash = "a9e833c6630bc67cfdfcbfad394f072e11c0b5e35865d4117660587b75aab9c7"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_umvuthi.json"
-hash = "f0f46161b8ac6e1dd660350b23abf3be7bcc74638ea4340fc0c2dec8ff7d02f6"
+hash = "4efb0e490003e2f7121c7a72b9fc521a960514e661287838450a9a0423a26cdb"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_wither.json"
-hash = "0ddcb66e766a108a585568f49101ce3d6cf3eee95b4710864a030510dd9b318a"
+hash = "ea9365834734a33138f56e334205ce6550e81f4df8c0310b2d058cb5dfe5eab6"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_wroughtnaut.json"
-hash = "15cb8782f396ee0f84cce6856387a25b55b2f0badb08a665b5f78068176b400b"
+hash = "ee024c0ffdefc91e1a6270d76652ce74d07aa76ad6cae0c643973d940e689b78"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_cure.json"
@@ -259,6 +259,10 @@ hash = "a5f0eb38f8daf8574f7672a8393a0ab5c668d6ec6e7ae43fc8669e928786929d"
 [[files]]
 file = "config/neoforge-common.toml"
 hash = "0f6d56b78517db000f8326f434f10c3c6ebcb5504fe632123e8e740df397805b"
+
+[[files]]
+file = "config/obscuria/loot_journal-client.toml"
+hash = "abcfd15d386de0f5216a990d0774ddaf910ccf78dcb722a1332ed72d7415b061"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
@@ -334,7 +338,7 @@ hash = "4bce772404f7543707604d1b33ad7a75c8fe88e34c9aee3bcc4a539194e4ed56"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/category.json"
-hash = "92d559a1332e704f53df99514ab9d139e62db8f9a5f191c37602a4a945aadc95"
+hash = "8c25b673cc371b02680b66af9607963651b5882cd0965333a1bd713711015a78"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/connections.json"
@@ -342,7 +346,7 @@ hash = "9b4c8076cb9bad46d656955bcd31f50d0972be95989ccbc079b0cc1c7d5d50f2"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/definitions.json"
-hash = "56f9313106e32b4b4b9c86291e620eccd3eb600fa65655abbed3b2e975f7a338"
+hash = "c2209e9d40fd2e704f958620789701fda1923ab6f54f88198fa8fbd93a8a0a7f"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/skills.json"
@@ -350,7 +354,7 @@ hash = "d62d956ea8e11c856dc96c7b5ce1521ce929eb14b4fcf80c213fa138c641d6b0"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/category.json"
-hash = "7f2492c352866460e59aefdfbd753b2731000c205f82ecbfdc3445aa41229a9d"
+hash = "4a6a5849869637aa7800d78f43b8a5db5c493eb715cae1136ab468c6a0bef5bc"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/connections.json"
@@ -366,7 +370,7 @@ hash = "03d42c3b50038d5664c6885f31eea85958c0c70b877f43ca8cffef053bf87c51"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/category.json"
-hash = "8abc35689d85715e966494cb7dd4fade0c6e3e7667d5b1fab81c2771028286fc"
+hash = "e0f0751239d1e28e103d5d1f1a75c10ea7fb61065ac60e29681c085b50cda7a8"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/connections.json"

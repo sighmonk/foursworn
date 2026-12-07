@@ -37,7 +37,7 @@ player's progress is stored against, so it is permanent.
 | `background` | texture path for the tree background, currently the vanilla stone advancement background |
 | `unlocked_by_default` | `true`: all three classes are visible without an unlock step |
 | `exclusive_root` | `true`: once a class root is bought, the other roots of that category are locked |
-| `starting_points` | `1`: what a fresh player has to spend, exactly one class root |
+| `starting_points` | `0`: every point comes from a quest reward, so the first quest must be finished before a root can be bought |
 | `spent_points_limit` | `13`: the cap, so points earned past it are wasted |
 
 Every class tree is nine nodes costing nine points, so the cap leaves four points
@@ -195,13 +195,13 @@ is why the Sighmonk mod marks it `discouraged`.
 
 ## Point source
 
-Points come from two places, neither of them vanilla XP:
+Points come from quests only, never from vanilla XP:
 
-1. `starting_points: 1` in each `category.json`, so a fresh character can buy the
-   class root.
+1. `starting_points: 0` in each `category.json`, so a fresh character owns nothing.
 2. Heracles quest rewards. Every class chapter pays through
    `puffish_skills points set @s summoner <n> heracles:<quest-id>`, which is
-   idempotent per source, so reclaiming a reward cannot pay twice.
+   idempotent per source, so reclaiming a reward cannot pay twice. `awakening_survive`
+   pays the first point, which is what buys the class root.
 
 There is no XP-to-point conversion. `experience.json` is absent from every
 category, so killing mobs or mining blocks does not feed the tree; a player who
@@ -209,6 +209,9 @@ wants more points finishes quests. Adding a gameplay source is a new
 `experience.json` in the category folder (Pufferfish supports break block, mine
 block, kill entity, craft, smelt, enchant, fish, take damage and heal sources), not
 a new mod, but it changes the economy and needs its own balance pass.
+
+Only the Summoner chapter pays points today. The melee and ranger trees stay empty
+until their own chapters ship a reward that targets those categories.
 
 ## Icon sources
 

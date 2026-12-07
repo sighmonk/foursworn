@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "mowziesmobs:earthrend_gauntlet"
+        "id": "endrem:cryptic_eye"
       }
     },
     "title": "The Sculptor",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          768,
-          320
+          -144,
+          -300
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "mowziesmobs:earthrend_gauntlet"
+          "id": "endrem:cryptic_eye"
         }
       },
       "entity": {

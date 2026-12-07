@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "illagerinvasion:primal_essence"
+        "id": "endrem:witch_eye"
       }
     },
     "title": "The Invoker",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          960,
-          320
+          144,
+          -300
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "illagerinvasion:primal_essence"
+          "id": "endrem:witch_eye"
         }
       },
       "entity": {

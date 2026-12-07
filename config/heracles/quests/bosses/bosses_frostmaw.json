@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "mowziesmobs:ice_crystal"
+        "id": "endrem:cold_eye"
       }
     },
     "title": "Frostmaw",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          576,
-          320
+          -432,
+          -300
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "mowziesmobs:ice_crystal"
+          "id": "endrem:cold_eye"
         }
       },
       "entity": {

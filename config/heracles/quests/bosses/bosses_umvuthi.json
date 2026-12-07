@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "mowziesmobs:sol_visage"
+        "id": "endrem:evil_eye"
       }
     },
     "title": "The Sunbird",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          576,
-          160
+          432,
+          -540
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "mowziesmobs:sol_visage"
+          "id": "endrem:evil_eye"
         }
       },
       "entity": {

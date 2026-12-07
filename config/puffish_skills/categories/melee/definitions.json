@@ -156,7 +156,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:dreadsword"
+        "item": "cataclysm:soul_render"
       }
     },
     "cost": 1,

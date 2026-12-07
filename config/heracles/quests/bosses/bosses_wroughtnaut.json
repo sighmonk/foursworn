@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "mowziesmobs:wrought_axe"
+        "id": "endrem:lost_eye"
       }
     },
     "title": "The Iron Guardian",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          0,
-          160
+          -432,
+          -540
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "mowziesmobs:wrought_axe"
+          "id": "endrem:lost_eye"
         }
       },
       "entity": {

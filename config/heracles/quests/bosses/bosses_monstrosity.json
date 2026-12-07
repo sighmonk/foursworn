@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "cataclysm:monstrous_horn"
+        "id": "endrem:cursed_eye"
       }
     },
     "title": "Netherite Monstrosity",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          960,
-          480
+          432,
+          -300
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "cataclysm:monstrous_horn"
+          "id": "endrem:cursed_eye"
         }
       },
       "entity": {

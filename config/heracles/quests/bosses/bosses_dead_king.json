@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "irons_spellbooks:necronomicon_spell_book"
+        "id": "endrem:magical_eye"
       }
     },
     "title": "The Dead King",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          384,
-          160
+          144,
+          -540
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "irons_spellbooks:necronomicon_spell_book"
+          "id": "endrem:magical_eye"
         }
       },
       "entity": {
