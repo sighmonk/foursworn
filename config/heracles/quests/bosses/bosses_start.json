@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "endrem:old_eye"
+        "id": "minecraft:ender_eye"
       }
     },
     "title": "The Eye Hunt",
@@ -16,7 +16,7 @@
       "Bosses": {
         "position": [
           0,
-          0
+          -740
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "minecraft:diamond"
+          "id": "minecraft:ender_eye"
         }
       },
       "advancements": [

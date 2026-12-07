@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "cataclysm:cursium_ingot"
+        "id": "endrem:corrupted_eye"
       }
     },
     "title": "Maledictus",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          1152,
-          640
+          -144,
+          180
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "cataclysm:cursium_ingot"
+          "id": "endrem:corrupted_eye"
         }
       },
       "entity": {

@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "alexscaves:tectonic_shard"
+        "id": "endrem:exotic_eye"
       }
     },
     "title": "Luxtructosaurus",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          960,
-          640
+          -432,
+          180
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "alexscaves:tectonic_shard"
+          "id": "endrem:exotic_eye"
         }
       },
       "entity": {

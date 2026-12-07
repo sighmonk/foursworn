@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "cataclysm:tidal_claws"
+        "id": "endrem:black_eye"
       }
     },
     "title": "The Leviathan",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          1536,
-          640
+          432,
+          180
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "cataclysm:tidal_claws"
+          "id": "endrem:black_eye"
         }
       },
       "entity": {

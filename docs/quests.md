@@ -198,6 +198,18 @@ It ships `showTutorial: false`, so a fresh instance opens the book without the
 tutorial overlay; `config/paxi/datapacks/sighmonk-quest-data/` holds the structure
 tags the quests match against.
 
+### Tracking a quest
+
+Heracles pins quests to a HUD overlay:
+
+- open the book with `J`, select a quest and use its pin button, or
+- run `/heracles pin <quest-id>` (for example `/heracles pin bosses_first_dragon`);
+- the pinned list is drawn on screen and can be moved; `/heracles pin <quest-id>`
+  again unpins it.
+
+Pinning is server-synced, so it survives a relog and works on a dedicated server.
+There is no keybind for it by default; `J` only opens the book.
+
 ### Skill point rewards
 
 Chapter rewards pay into Pufferfish, not into a second currency, using the existing
@@ -349,9 +361,17 @@ Every boss quest is independent: no dependencies, `hidden: IN_PROGRESS`. Heracle
 only records task progress for an unlocked quest, so a dependency chain would
 silently swallow a kill made before the prerequisite was finished. The map
 positions show the recommended route, while `docs/bosses.md` explains why the
-route is ordered that way. The chapter does not require all sixteen kills: the
-End Remastered portal accepts twelve different eyes, and `bosses_twelve_eyes`
-completes on entering the End.
+route is ordered that way. Each boss node uses the eye it drops as its icon, and
+the sixteen eyes sit in a grid above the dragon node so the chapter reads as one
+tree feeding the dragon.
+
+The one dependency in the chapter is `bosses_final_dragon` →
+`bosses_first_dragon`: the reborn fight only exists after the first kill. Nothing
+else blocks anything, and the dragon quest does not require a single eye boss; the
+twelve-eye gate is gameplay, not a quest requirement.
+
+The chapter does not require all sixteen kills: the End Remastered portal accepts
+twelve different eyes, and `bosses_twelve_eyes` completes on entering the End.
 
 `bosses_start` is an optional intro that uses the vanilla
 `minecraft:story/mine_diamond` advancement and gates nothing. `bosses_twelve_eyes`

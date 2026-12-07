@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "cataclysm:ignitium_ingot"
+        "id": "endrem:nether_eye"
       }
     },
     "title": "Ignis",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          768,
-          480
+          -432,
+          -60
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "cataclysm:ignitium_ingot"
+          "id": "endrem:nether_eye"
         }
       },
       "entity": {

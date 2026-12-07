@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "cataclysm:witherite_block"
+        "id": "endrem:rogue_eye"
       }
     },
     "title": "The Harbinger",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          576,
-          640
+          144,
+          -60
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "cataclysm:witherite_block"
+          "id": "endrem:rogue_eye"
         }
       },
       "entity": {
