@@ -21,6 +21,15 @@
     "magic": 0.9
   },
   "idleTimeout": -1,
+  "arena": {
+    "radius": 72.0,
+    "resetMessage": "&5&lThe dragon returns to the island."
+  },
+  "fluid": {
+    "drownImmune": true,
+    "fireImmune": true,
+    "floats": false
+  },
   "spawnLimits": {
     "maxAlive": 1
   },

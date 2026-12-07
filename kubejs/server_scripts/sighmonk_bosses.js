@@ -51,6 +51,13 @@ EntityEvents.death('minecraft:ender_dragon', event => {
   server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
 })
 
+// A world that killed the dragon before this script existed still has the
+// advancement, so the flag can be rebuilt from it.
+PlayerEvents.advancement('minecraft:end/kill_dragon', event => {
+  const server = event.player.server
+  if (server) server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
+})
+
 // The first dragon stays on EDF. Every later respawn is replaced by the custom
 // final boss, because EDF only owns vanilla ender_dragon entities.
 EntityEvents.spawned('minecraft:ender_dragon', event => {
@@ -63,9 +70,12 @@ EntityEvents.spawned('minecraft:ender_dragon', event => {
   event.entity.persistentData.putBoolean('sighmonk_reborn_spawned', true)
 
   const x = Math.floor(event.entity.x)
-  const y = Math.floor(event.entity.y)
+  // The central island surface is around y=65; spawning lower drops the boss
+  // into the void when the vanilla dragon dies above the portal.
+  const y = Math.max(Math.floor(event.entity.y), 80)
   const z = Math.floor(event.entity.z)
 
+  console.info(`[sighmonk] replacing dragon with ${REBORN_BOSS_ID} at ${x} ${y} ${z}`)
   event.entity.discard()
   server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID} ${x} ${y} ${z}`)
 })
