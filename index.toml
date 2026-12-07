@@ -58,7 +58,7 @@ hash = "0c2ef9154c04bafae5af6196d61e96fb016894f2b28512416064aa18189143cd"
 
 [[files]]
 file = "config/eyeconfig.json"
-hash = "f787b40bc48963fda4cb5ae1214c90272cdffd1ae71ea4190e4c4dec2dd398c0"
+hash = "9a8c853952434abb7d84f30abf89b3e91203379aa0ab26df17369c173f6a2c01"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json"
