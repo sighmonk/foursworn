@@ -126,91 +126,91 @@ hash = "0673812924c48047e70b28fa0fdc2e9feb7741701225cd601bf21021b348d0d3"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ancient_remnant.json"
-hash = "04262ae0393a226c18149d7aff832c00de9925bed33f7bc7043b7f973b079330"
+hash = "e98524e0d88e896fc0b45be174dc21868a3d6d4c7870be2002c30d1715784edc"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_dead_king.json"
-hash = "cf95124fcf964d759c4e751a9f0412b6678b3a5bc758710935ea38053732435a"
+hash = "d74cad1fab723fbeef879b56241700769b843f08d2b1ababe8fc79f9d1509f8c"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ender_guardian.json"
-hash = "e5dc7a4ab8836c71e2163509a9394196eaaf41908da10704705d191b7aa9720a"
+hash = "207f162f7d7773acf3a5dd9a600f2a1aaad0b16e2168c7d9eb75b7c6fa8e67f9"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_final_dragon.json"
-hash = "4ce8e9d03f877bfd9d7c143deb4f4763fb4c5345d998bea2e8ba275cee081554"
+hash = "2c4783fb2f87ae4b10a2b43bda390b340ff2e803af37ce88bd504ba303e769fd"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_first_dragon.json"
-hash = "7a870d98bbc7cdad9f73e97d6f727d6dc5d8b5e55a560dfc8d325ebc611754bd"
+hash = "c3722f320e19d465c0bae13fe963feff84ccc4cc6b14f126ce138b1eb37404a6"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_frostmaw.json"
-hash = "1b30cf484a2309916ba403c0291702de002137fb7cd8068436e6d1169d3712cb"
+hash = "24c40df1f02a49f64b21fd76c092ac7a797f40b1537bf9b2262fdc85fdcd722a"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_harbinger.json"
-hash = "a80e3d7669b6d6fa8e6886212cd0dda38083d237aae2efec9643b20251a232b2"
+hash = "3c932789cefc3f3350e34f1d0f5f568b4cc303282ac8437306e0336542fb7b4f"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ignis.json"
-hash = "81fb098447dda597d468b1ea58597181418b2d35a17ff080840b8cbf6e9276d9"
+hash = "822f517aca24f3a6fb717934eae7a08d467c035d12b219e003139758811d9e9c"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_invoker.json"
-hash = "42f14ba0aae60528bf3c1bab2b923ea5e49182a4164bd88a24693ae1f771fe33"
+hash = "fa10f16d71feceee55f954a9314f7198b013bb8c3a400332f960ea21251b3f4a"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_leviathan.json"
-hash = "7afac1a4edaf1f7866d02144526b98db154ab24b516bcdd5a611497dc5e45084"
+hash = "eb78ef9577505f47799db4dd70e7c8407dcc8a933c33d4b577a7487e292bdca1"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_luxtructosaurus.json"
-hash = "3acd00bd38c98be64ee63d125f58e928b7df53db3d4dea18657196b9161e1e2d"
+hash = "9c63a392020b3c2862a4fefe51313f09e870bdfadf13841dff067fba35251b4b"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_maledictus.json"
-hash = "8d2e12b3f8d8229068303f45cad8e740417117c75436dec55aedf24292d575c9"
+hash = "53c9d96d2349bd601fb3e29c4c280ff34b90938c0b8ec9aeca598264e96e7ae9"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_monstrosity.json"
-hash = "1f7ff057d24acaeb10779deac08854af0b092ab424e2c5d4b0546bff24ad79c3"
+hash = "2847ba53a1c1b48db95298981fdac231dc5852303a76d7b1083526ad8fee6db2"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_night_lich.json"
-hash = "ecf541b3dc9346008e5c81c2d63afcaae80fbd893b517c5864e6c417bfaf3957"
+hash = "b232bf4db4d9b93f0ebb6789792657d912b9d3e09e00aa8cafa10c3ec6c218e2"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_obsidilith.json"
-hash = "6041b164dac40b5e0cd76511e70b8ab8c49582c24ef1823e450c284cd2a5ec98"
+hash = "79360b652ab277aeb9e64f5d3aa8b417e439da2d0c8f224f2aacbebdaace3847"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_sculptor.json"
-hash = "731b82a1421014b0de515b9692ceeedb8510cc869236ae5f7d30bfd83b2785ee"
+hash = "c16d95fa9227850aee21a4c2d95b2dae04f66c5283ba7df2adbcdb071e09debe"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_scylla.json"
-hash = "037de8db6383c709de688a22cdb5ba1b4813f87f3f4688b033847908a98b4d14"
+hash = "47bb0e99d90672a775a601805f7029d78806766f04e2d26dd0536d4d02af9e2a"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_start.json"
-hash = "9e134f50e7dc775cda6da0149eece4f89fe89cd63e63aeab7d42b0f1443842ad"
+hash = "de51f4cd929d8722cf7c5ab9aad3dcd477969e73c374f6bb1ce585824057010f"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_twelve_eyes.json"
-hash = "d654c8103bf38419ecb29b3e0b8a1257159945da4569421eec04f36a44fe4438"
+hash = "e12e93ba86b3792eef918e8b68419adfd119e11c051e07ee15dec99819483a40"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_umvuthi.json"
-hash = "5f19711f20c02428b102f855943121239c705b327b4aee5213a02ceb757b27a7"
+hash = "f0f46161b8ac6e1dd660350b23abf3be7bcc74638ea4340fc0c2dec8ff7d02f6"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_wither.json"
-hash = "73a84b4daf7f8da65ab7a35088410b7abd792abaeaaffe11e5ef182ca04bbe5c"
+hash = "0ddcb66e766a108a585568f49101ce3d6cf3eee95b4710864a030510dd9b318a"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_wroughtnaut.json"
-hash = "0b060df8ec49ea8fac24de2b1b93f524fe7318a1d180a8379f633319da34f661"
+hash = "15cb8782f396ee0f84cce6856387a25b55b2f0badb08a665b5f78068176b400b"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_cure.json"
@@ -230,7 +230,7 @@ hash = "cdd632f7dc9ebbf431558bd47e6ab6005eda843338540aeea27d5fefafcf3c4f"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_village.json"
-hash = "d0717962d12974f0baaf302213ef685cefd02f4a76c69d8f54f01482d7221bd6"
+hash = "29378394333b93ee11be0dbae054efd9d95d30c72c8de2ed6c1aee0f3cab3c44"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_waystone.json"
@@ -262,7 +262,7 @@ hash = "0f6d56b78517db000f8326f434f10c3c6ebcb5504fe632123e8e740df397805b"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "1187577237474e4295842a9fa9be001529f093adc5108114df4fb451775621dd"
+hash = "4819cf53d675c190489d700a389e6aab7ff56bb274d131666ba33b9cd7c53cc8"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/function/locate_bosses.mcfunction"
@@ -295,6 +295,14 @@ hash = "be73e2f18fdc6ae7c9dfc2b7e3392e36a51283d5a1cc3d61f2ff446ab1ca863a"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/pack.mcmeta"
 hash = "35354a3d44a9efeab0040a8c71aaaf66737bb1545a286c4eb8c8bc8f24e54928"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/structure/villages.json"
+hash = "7c3871f2bcb9aeb42550f731b94743f5c7cc85b956576d1bd4e0f93e512ac888"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/pack.mcmeta"
+hash = "6ee6f6c7a14b40a66bcb40c47736ac58dc62623077d9326a34c3e02f872e348a"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quiet-load/data/endfight/function/load.mcfunction"
@@ -415,6 +423,10 @@ hash = "759218cf7f74cf3dc9dc029038f4c4905cd692454de71fceff13edfafcb428f7"
 [[files]]
 file = "config/xaero/world-map/profiles/default.cfg"
 hash = "2d8515cb28467de2bd1ae942adab95489af841c5b912b438ec97e46b96bdbda5"
+
+[[files]]
+file = "heracles_options.json"
+hash = "19c3815de7e94f8d255f1073b31dbb7380a3adf94a50ea82c142dd7ca0d08d25"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_arenas.js"
