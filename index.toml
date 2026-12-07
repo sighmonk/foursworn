@@ -41,6 +41,10 @@ file = "config/cataclysm-common.toml"
 hash = "31dc938bcb1455ad20589f3083ed03dc74b0df260d1fa61d451407c9ff97dce6"
 
 [[files]]
+file = "config/chunksmith/config.json"
+hash = "091986f22fc9bdd05cd48802e7560830141850e367ae4b5ecb3a0f880d096db5"
+
+[[files]]
 file = "config/curios-client.toml"
 hash = "f1e31eed2ff11e1c6eda6517dc8b24dabd5b752ba1f8a3503c5ce750af1fc7b4"
 
@@ -54,7 +58,7 @@ hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "0c2ef9154c04bafae5af6196d61e96fb016894f2b28512416064aa18189143cd"
+hash = "875ed48b687451bcdc0d1af05d4521f2d3e49724914b9420de0d0aa96a5b5958"
 
 [[files]]
 file = "config/eyeconfig.json"
@@ -223,6 +227,10 @@ hash = "d03bccc6ba88c41354e7050111dd029f315ce42873b48c5a811218b06e4c5717"
 [[files]]
 file = "config/jade/plugins.json"
 hash = "be9bccb67187cbd8c13471769f9070bf66f361b93ed52a83e680e7594a41eed9"
+
+[[files]]
+file = "config/mindfuldarkness-client.toml"
+hash = "4a4d20fef976b362bf3e31369dca1544d418a79125ef1771ed36a14a27ac9ea4"
 
 [[files]]
 file = "config/neoforge-client.toml"
