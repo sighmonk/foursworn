@@ -5,7 +5,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:crossbow"
+        "item": "irons_artifice:musket"
       }
     },
     "cost": 1,
@@ -16,7 +16,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:gunpowder"
+        "item": "irons_artifice:bullet"
       }
     },
     "cost": 1,
@@ -36,7 +36,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:arrow"
+        "item": "irons_artifice:bullet_box"
       }
     },
     "cost": 1,
@@ -56,7 +56,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:redstone"
+        "item": "irons_artifice:gun_oil_modifier"
       }
     },
     "cost": 1,
@@ -76,7 +76,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:fire_charge"
+        "item": "irons_artifice:scattershot_modifier"
       }
     },
     "cost": 1,
@@ -96,7 +96,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:enchanted_book"
+        "item": "irons_spellbooks:lightning_rune"
       }
     },
     "cost": 1,
@@ -116,7 +116,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:clock"
+        "item": "irons_spellbooks:cast_time_ring"
       }
     },
     "cost": 1,
@@ -136,7 +136,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:amethyst_shard"
+        "item": "irons_spellbooks:cooldown_ring"
       }
     },
     "cost": 1,
@@ -156,7 +156,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:lightning_rod"
+        "item": "irons_spellbooks:lightning_upgrade_orb"
       }
     },
     "cost": 1,
