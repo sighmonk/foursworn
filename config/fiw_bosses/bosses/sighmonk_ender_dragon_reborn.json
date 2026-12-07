@@ -21,7 +21,6 @@
     "magic": 0.9
   },
   "idleTimeout": -1,
-  "despawn": false,
   "spawnLimits": {
     "maxAlive": 1
   },
