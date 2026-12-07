@@ -41,7 +41,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-237 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+238 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;

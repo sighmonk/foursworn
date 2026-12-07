@@ -74,8 +74,9 @@ python scripts\generate-wither-mausoleum.py
 
 Layout:
 
-- a rounded obsidian capsule with crying obsidian veins,
-- a 3x3 ladder shaft from a broken blackstone platform on the surface,
+- a rounded obsidian capsule, 45 x 40 x 45 blocks with a 34-block floor diameter,
+  lined with crying obsidian veins,
+- a 5x5 ladder shaft from a broken blackstone platform on the surface,
 - blackstone ribs, chains, soul lanterns and soul fire inside,
 - a central three-necked Wither statue with **two wither skeleton skulls** and an
   empty third neck,

@@ -353,7 +353,7 @@ Smoke test in a fresh world:
 
 ### Bosses status
 
-The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-two quests:
+The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-three quests:
 `bosses_start`, sixteen `heracles:kill_entity` boss quests, `bosses_twelve_eyes`,
 `bosses_first_dragon`, two optional End bosses and `bosses_final_dragon`.
 
@@ -365,10 +365,10 @@ route is ordered that way. Each boss node uses the eye it drops as its icon, and
 the sixteen eyes sit in a grid above the dragon node so the chapter reads as one
 tree feeding the dragon.
 
-The one dependency in the chapter is `bosses_final_dragon` →
-`bosses_first_dragon`: the reborn fight only exists after the first kill. Nothing
-else blocks anything, and the dragon quest does not require a single eye boss; the
-twelve-eye gate is gameplay, not a quest requirement.
+`bosses_ritual` tracks the four trophies the reborn ritual consumes (Wither,
+Netherite Monstrosity, Night Lich, Ferrous Wroughtnaut). `bosses_final_dragon`
+depends on `bosses_first_dragon` and `bosses_ritual`, because the ritual and the
+first kill are genuine prerequisites; every other node stays free.
 
 The chapter does not require all sixteen kills: the End Remastered portal accepts
 twelve different eyes, and `bosses_twelve_eyes` completes on entering the End.

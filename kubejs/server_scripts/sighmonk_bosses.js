@@ -44,6 +44,28 @@ EntityEvents.death(event => {
 const FIRST_DRAGON_FLAG = 'sighmonk_first_dragon_defeated'
 const REBORN_BOSS_ID = 'sighmonk_ender_dragon_reborn'
 
+// Trophies the reborn ritual consumes. Each one is a guaranteed drop from a
+// different boss, so the second dragon needs real progression, not four crystals.
+const RITUAL_ITEMS = [
+  ['minecraft:nether_star', 'Nether Star from the Wither'],
+  ['cataclysm:monstrous_horn', 'Monstrous Horn from the Netherite Monstrosity'],
+  ['bosses_of_mass_destruction:ancient_anima', 'Ancient Anima from the Night Lich'],
+  ['mowziesmobs:wrought_helmet', 'Wrought Helmet from the Ferrous Wroughtnaut']
+]
+
+function consumeOne(player, id) {
+  const inventory = player.inventory
+  for (let slot = 0; slot < inventory.slots; slot++) {
+    const stack = inventory.getStackInSlot(slot)
+    if (stack && !stack.empty && stack.id === id) {
+      stack.shrink(1)
+      inventory.setChanged()
+      return true
+    }
+  }
+  return false
+}
+
 EntityEvents.death('minecraft:ender_dragon', event => {
   const server = event.entity.server
   if (!server) return
@@ -59,7 +81,7 @@ PlayerEvents.advancement('minecraft:end/kill_dragon', event => {
 })
 
 // The first dragon stays on EDF. Every later respawn is replaced by the custom
-// final boss, because EDF only owns vanilla ender_dragon entities.
+// final boss, but only when the player at the ritual has all four trophies.
 EntityEvents.spawned('minecraft:ender_dragon', event => {
   const server = event.entity.server
   if (!server) return
@@ -75,7 +97,22 @@ EntityEvents.spawned('minecraft:ender_dragon', event => {
   const y = Math.max(Math.floor(event.entity.y), 80)
   const z = Math.floor(event.entity.z)
 
-  console.info(`[sighmonk] replacing dragon with ${REBORN_BOSS_ID} at ${x} ${y} ${z}`)
+  const player = event.entity.level.getNearestPlayer(x, y, z, 80, false)
   event.entity.discard()
+
+  if (!player) {
+    console.info('[sighmonk] dragon respawn with no player nearby; ritual skipped')
+    return
+  }
+
+  const missing = RITUAL_ITEMS.filter(([id]) => player.inventory.count(id) < 1)
+  if (missing.length > 0) {
+    missing.forEach(([id, label]) => player.tell(Text.of(`The ritual still needs: ${label}`)))
+    console.info(`[sighmonk] ritual refused for ${player.username}: missing ${missing.map(m => m[0]).join(', ')}`)
+    return
+  }
+
+  RITUAL_ITEMS.forEach(([id]) => consumeOne(player, id))
+  console.info(`[sighmonk] replacing dragon with ${REBORN_BOSS_ID} at ${x} ${y} ${z} for ${player.username}`)
   server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID} ${x} ${y} ${z}`)
 })
