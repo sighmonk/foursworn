@@ -244,7 +244,8 @@ in data, not code:
 - every group is translated so the maximum x and y of its quest positions are
   exactly `-100`, which is where the buggy offset puts the chapter centre;
 - every quest is `hidden: LOCKED`, so the visible bounding box is always the whole
-  chapter and the camera lands on the same centre on every open.
+  chapter and the camera lands on the same centre whenever Heracles re-centres:
+  on a fresh client and after switching chapters.
 
 The result is 408 x 216 px for story chapters, 600 x 216 for Tutorials and
 696 x 408 for Bosses, all inside the 720 x 527 quest pane at GUI scale 2. When
