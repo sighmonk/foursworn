@@ -105,9 +105,24 @@ EntityEvents.spawned('minecraft:ender_dragon', event => {
     return
   }
 
-  const missing = RITUAL_ITEMS.filter(([id]) => player.inventory.count(id) < 1)
+  let missing
+  try {
+    missing = RITUAL_ITEMS.filter(([id]) => player.inventory.count(id) < 1)
+  } catch (err) {
+    // Never let a broken inventory read block the fight.
+    console.warn(`[sighmonk] ritual check failed, spawning anyway: ${err}`)
+    server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID} ${x} ${y} ${z}`)
+    return
+  }
+
   if (missing.length > 0) {
-    missing.forEach(([id, label]) => player.tell(Text.of(`The ritual still needs: ${label}`)))
+    missing.forEach(([id, label]) => {
+      try {
+        player.tell(Text.of(`The ritual still needs: ${label}`))
+      } catch (err) {
+        console.warn(`[sighmonk] could not message ${player.username}: ${err}`)
+      }
+    })
     console.info(`[sighmonk] ritual refused for ${player.username}: missing ${missing.map(m => m[0]).join(', ')}`)
     return
   }
