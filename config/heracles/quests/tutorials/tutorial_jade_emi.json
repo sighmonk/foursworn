@@ -6,8 +6,8 @@
         "id": "minecraft:book"
       }
     },
-    "title": "Looking at Things",
-    "subtitle": "Tutorials",
+    "title": "\"Looking at Things\"",
+    "subtitle": "\"Tutorials\"",
     "description": [
       "Jade puts a tooltip on whatever block you look at: what it is, what it stores and what it drops.",
       "Press §ekeypad 1§r to toggle the overlay and hold §eShift§r for details.",

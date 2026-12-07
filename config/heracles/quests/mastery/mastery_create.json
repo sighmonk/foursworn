@@ -6,8 +6,8 @@
         "id": "create:mechanical_press"
       }
     },
-    "title": "The First Machine",
-    "subtitle": "Mastery",
+    "title": "\"The First Machine\"",
+    "subtitle": "\"Mastery\"",
     "description": [
       "Create turns rotation into production.",
       "Build and place a Mechanical Press; the advancement fires when the press is placed and powered."
