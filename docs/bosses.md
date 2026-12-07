@@ -54,7 +54,7 @@ kill made out of order still counts.
 
 The core twelve are 1-6, 8-12 and 14. The four optional bosses are 7, 13, 15 and
 16. A player who skips all four still has twelve eyes. The optional bosses are
-also the spare source if an eye breaks.
+also the spare source if an eye is lost.
 
 Why this order:
 
@@ -88,12 +88,12 @@ with per-player loot rolls. An eye added to that event would be lost. The
 KubeJS drop happens outside that event, so every boss still gives exactly one
 eye while Multiplayer Bosses keeps its per-player loot.
 
-The portal needs distinct eyes, so duplicate eyes do not help. A duplicate can
-replace the same eye lost to the 10% throw-break chance. Most eye bosses can be
-fought again: Eternal Hunts has summoning effigies for the Cataclysm, Mowzie's and
-Born in Chaos bosses, BOMD has Brimstone Nectar, and Cataclysm bosses have their
-own respawners. The four optional bosses are the main safety margin if a
-non-respawnable eye breaks.
+The portal needs distinct eyes, so duplicate eyes do not help. Eyes do not break
+on throw (`EYE_BREAK_PROBABILITY: 0`), so every dropped eye stays available. Most
+eye bosses can be fought again: Eternal Hunts has summoning effigies for the
+Cataclysm, Mowzie's and Born in Chaos bosses, BOMD has Brimstone Nectar, and
+Cataclysm bosses have their own respawners. The four optional bosses are the main
+safety margin if an eye is somehow lost.
 
 ## After the first dragon
 
