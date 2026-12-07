@@ -1,0 +1,104 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:nether_star"
+      }
+    },
+    "title": "The Reborn Ritual",
+    "subtitle": "Bosses",
+    "description": [
+      "Four crystals alone bring back a corpse. The dragon needs anchors.",
+      "Collect one trophy from each boss: Nether Star, Monstrous Horn, Ancient Anima and Wrought Helmet. The ritual consumes them."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          0,
+          580
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "tasks": {
+    "wither": {
+      "type": "heracles:kill_entity",
+      "title": "The Wither",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:nether_star"
+        }
+      },
+      "entity": {
+        "type": "minecraft:wither"
+      },
+      "amount": 1
+    },
+    "monstrosity": {
+      "type": "heracles:kill_entity",
+      "title": "Netherite Monstrosity",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:monstrous_horn"
+        }
+      },
+      "entity": {
+        "type": "cataclysm:netherite_monstrosity"
+      },
+      "amount": 1
+    },
+    "lich": {
+      "type": "heracles:kill_entity",
+      "title": "Night Lich",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "bosses_of_mass_destruction:ancient_anima"
+        }
+      },
+      "entity": {
+        "type": "bosses_of_mass_destruction:lich"
+      },
+      "amount": 1
+    },
+    "wroughtnaut": {
+      "type": "heracles:kill_entity",
+      "title": "Ferrous Wroughtnaut",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "mowziesmobs:wrought_helmet"
+        }
+      },
+      "entity": {
+        "type": "mowziesmobs:ferrous_wroughtnaut"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "3 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 3
+    }
+  }
+}
