@@ -35,6 +35,8 @@ reaches a player.
   the custom final dragon.
 - [boss-arenas.md](boss-arenas.md) - the structure or arena for every eye boss,
   the Wither Mausoleum, the range tuning and the locator.
+- [performance.md](performance.md) - memory budget, Distant Horizons and
+  Chunksmith chunk counts, how to read AllTheLeaks, known third-party exceptions.
 - [tooling.md](tooling.md) - what each script does, packwiz commands for adding
   and bumping mods, and troubleshooting.
 
