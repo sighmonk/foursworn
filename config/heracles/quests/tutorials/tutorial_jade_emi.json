@@ -16,19 +16,19 @@
     "groups": {
       "Tutorials": {
         "position": [
-          1152,
-          0
+          -100,
+          -100
         ]
       }
     }
   },
   "settings": {
     "individual_progress": false,
-    "hidden": "IN_PROGRESS",
+    "hidden": "LOCKED",
     "unlockNotification": true,
     "showDependencyArrow": true,
     "repeatable": false,
-    "autoClaimRewards": true
+    "autoClaimRewards": false
   },
   "dependencies": [],
   "tasks": {

@@ -15,19 +15,19 @@
     "groups": {
       "Mastery": {
         "position": [
-          192,
-          0
+          -292,
+          -292
         ]
       }
     }
   },
   "settings": {
     "individual_progress": false,
-    "hidden": "IN_PROGRESS",
+    "hidden": "LOCKED",
     "unlockNotification": true,
     "showDependencyArrow": true,
     "repeatable": false,
-    "autoClaimRewards": true
+    "autoClaimRewards": false
   },
   "dependencies": [],
   "tasks": {

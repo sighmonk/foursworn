@@ -124,9 +124,10 @@ The last third is the End and the optional endgame:
 The final boss is **Ender Dragon Reborn**, defined in
 `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`. It is a Fiw Bosses
 custom encounter that renders as an Ender Dragon, hovers, has 1500 HP, three
-phases and new attacks. It spawns when the vanilla dragon respawn ritual is used
-after the first kill; the KubeJS script removes the vanilla dragon and runs
-`/boss spawn sighmonk_ender_dragon_reborn`. On death, Fiw Bosses runs
+phases and new attacks. It spawns when four end crystals are placed at the exit
+portal after the first kill; the KubeJS script removes any vanilla dragon Better
+End Island manages to summon and runs `/boss spawn sighmonk_ender_dragon_reborn`.
+On death, Fiw Bosses runs
 `execute at {x} {y} {z} as @a[distance=..64] run heracles dummy
 sighmonk_final_dragon`, so every nearby player gets quest credit, including a
 Summoner whose summons did the damage.
@@ -155,9 +156,17 @@ Four end crystals are not enough. The second dragon is a ritual:
 
 The player who triggers the respawn must carry one of each. KubeJS checks the
 nearest player within 80 blocks, tells them what is missing when something is
-absent, and otherwise consumes one of each and spawns the boss. A failed ritual
-still costs the crystals, which is the point: the trophies are the gate, not the
-quartz.
+absent, and otherwise consumes one of each and spawns the boss. On success the
+four crystals are consumed with the trophies; on a failed check they stay in place,
+so the player can fetch the missing trophy and place another crystal to try again.
+
+Better End Island only recognises four crystals at its own spots (7 blocks out
+from the exit portal at `portalY + 1`) or at the vanilla fallback (2 blocks out at
+`portalY - 2`). A normal-looking ring on the portal frame does not match either and
+the mod fails silently, so the script also watches crystal placement: every
+crystal placed in the End after the first dragon reports `x/4` in chat, and the
+fourth one runs the ritual itself. `/boss list` shows the live boss; the script
+skips the check while a `fiw_bosses:boss` is already in the End.
 
 The quest `bosses_ritual` tracks the four kills, and `bosses_final_dragon`
 depends on `bosses_first_dragon` and `bosses_ritual`, so the book mirrors the

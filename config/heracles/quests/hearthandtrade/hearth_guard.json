@@ -15,19 +15,19 @@
     "groups": {
       "Hearth and Trade": {
         "position": [
-          192,
-          160
+          -292,
+          -100
         ]
       }
     }
   },
   "settings": {
     "individual_progress": false,
-    "hidden": "DEPENDENCIES_VISIBLE",
+    "hidden": "LOCKED",
     "unlockNotification": true,
     "showDependencyArrow": true,
     "repeatable": false,
-    "autoClaimRewards": true
+    "autoClaimRewards": false
   },
   "dependencies": [
     "hearth_village"
