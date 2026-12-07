@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "apothic_enchanting:apothic_enchanting_table"
+      }
+    },
+    "title": "Thirty and Rising",
+    "subtitle": "Beneath the Stone",
+    "description": [
+      "The Apotheosis table reads more than the vanilla one.",
+      "Enchant one item at level 30 or higher with Eterna, Quanta and Arcana shelves in place."
+    ],
+    "groups": {
+      "Beneath the Stone": {
+        "position": [
+          192,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "stone_cave"
+  ],
+  "tasks": {
+    "enchant_30": {
+      "type": "heracles:advancement",
+      "title": "Enchant at level 30",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:enchanted_book"
+        }
+      },
+      "advancements": [
+        "apothic_enchanting:30ench"
+      ]
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:stone_enchant"
+    },
+    "tome": {
+      "type": "heracles:item",
+      "title": "Apothic Enchanting tome",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "apothic_enchanting:other_tome"
+        }
+      },
+      "item": {
+        "id": "apothic_enchanting:other_tome",
+        "count": 1
+      }
+    }
+  }
+}

@@ -16,5 +16,11 @@
     "iconEnabled": true,
     "background": "",
     "backgroundOpacity": 100
+  },
+  "Beneath the Stone": {
+    "icon": "minecraft:deepslate_diamond_ore",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
   }
 }

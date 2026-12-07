@@ -1,0 +1,182 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:netherite_sword"
+      }
+    },
+    "title": "The First Dungeon",
+    "subtitle": "Beneath the Stone",
+    "description": [
+      "A dungeon is only a dungeon once something guards it.",
+      "Defeat any Bosses of Mass Destruction boss (Night Lich, Void Blossom, Nether Gauntlet, Obsidilith) or any Mowzie's Mobs boss (Ferrous Wroughtnaut, Umvuthi, Frostmaw, Tongbi the Sculptor)."
+    ],
+    "groups": {
+      "Beneath the Stone": {
+        "position": [
+          384,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "stone_loot"
+  ],
+  "tasks": {
+    "boss": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "lich": {
+          "type": "heracles:kill_entity",
+          "title": "Night Lich",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:soul_lantern"
+            }
+          },
+          "entity": {
+            "type": "bosses_of_mass_destruction:lich"
+          },
+          "amount": 1
+        },
+        "void_blossom": {
+          "type": "heracles:kill_entity",
+          "title": "Void Blossom",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:spore_blossom"
+            }
+          },
+          "entity": {
+            "type": "bosses_of_mass_destruction:void_blossom"
+          },
+          "amount": 1
+        },
+        "nether_gauntlet": {
+          "type": "heracles:kill_entity",
+          "title": "Nether Gauntlet",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:gilded_blackstone"
+            }
+          },
+          "entity": {
+            "type": "bosses_of_mass_destruction:gauntlet"
+          },
+          "amount": 1
+        },
+        "obsidilith": {
+          "type": "heracles:kill_entity",
+          "title": "Obsidilith",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:obsidian"
+            }
+          },
+          "entity": {
+            "type": "bosses_of_mass_destruction:obsidilith"
+          },
+          "amount": 1
+        },
+        "ferrous_wroughtnaut": {
+          "type": "heracles:kill_entity",
+          "title": "Ferrous Wroughtnaut",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:iron_block"
+            }
+          },
+          "entity": {
+            "type": "mowziesmobs:ferrous_wroughtnaut"
+          },
+          "amount": 1
+        },
+        "umvuthi": {
+          "type": "heracles:kill_entity",
+          "title": "Umvuthi, the Sunbird",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:sunflower"
+            }
+          },
+          "entity": {
+            "type": "mowziesmobs:umvuthi"
+          },
+          "amount": 1
+        },
+        "frostmaw": {
+          "type": "heracles:kill_entity",
+          "title": "Frostmaw",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:ice"
+            }
+          },
+          "entity": {
+            "type": "mowziesmobs:frostmaw"
+          },
+          "amount": 1
+        },
+        "sculptor": {
+          "type": "heracles:kill_entity",
+          "title": "Tongbi the Sculptor",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:smooth_stone"
+            }
+          },
+          "entity": {
+            "type": "mowziesmobs:sculptor"
+          },
+          "amount": 1
+        }
+      }
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "2 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 2 heracles:stone_first_boss"
+    },
+    "trophy": {
+      "type": "heracles:item",
+      "title": "Boss trophy",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:wither_skeleton_skull"
+        }
+      },
+      "item": {
+        "id": "minecraft:wither_skeleton_skull",
+        "count": 1
+      }
+    }
+  }
+}

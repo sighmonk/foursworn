@@ -74,11 +74,11 @@ hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
 
 [[files]]
 file = "config/heracles/group_settings.json"
-hash = "19964c0e376ff3e1c4e759b7f4ac9f83d3f503d5b5a833e447cbcdae30fa9112"
+hash = "6eda5ee4d2e675172f4ad43e0a8721086455430f266dadb7dbd74c94587851b0"
 
 [[files]]
 file = "config/heracles/groups.txt"
-hash = "c382072c6894111f001e5d70eb1e0bc5e1ccbb7b1eed93ec7cc69948eb18ef63"
+hash = "d2b72d536bf730a56542b66cc0e37da8ea10a066b9a3cba3b6d68c1b6d02253b"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
@@ -103,6 +103,26 @@ hash = "c0d658c8f05192fc9b785ee01f0babb51c91d4769fdc2a7ff9eb751575f53c95"
 [[files]]
 file = "config/heracles/quests/awakening/awakening_survive.json"
 hash = "fb781b5d00087160065ce55f79f2a0097d726b2d68b269825cb236e1760d1b3c"
+
+[[files]]
+file = "config/heracles/quests/beneaththestone/stone_cave.json"
+hash = "a0288d7825c59a255ebe203862156621922048220f6289848e7cdb6e8dfd666a"
+
+[[files]]
+file = "config/heracles/quests/beneaththestone/stone_enchant.json"
+hash = "69a015ff327e81d5eb591131fa5bc0eee1d3b89d5e171263ccfa39f6cf333c80"
+
+[[files]]
+file = "config/heracles/quests/beneaththestone/stone_first_boss.json"
+hash = "56ddedfed7a0ecfcb9c6e7caadd95fee9d22aac30ac30e58d10ba43ff163e262"
+
+[[files]]
+file = "config/heracles/quests/beneaththestone/stone_loot.json"
+hash = "d5d7cafbdb68aa17c9ddc2df6093c50ae3362fdc136f0834e9082d2083e556da"
+
+[[files]]
+file = "config/heracles/quests/beneaththestone/stone_spawner.json"
+hash = "0673812924c48047e70b28fa0fdc2e9feb7741701225cd601bf21021b348d0d3"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ancient_remnant.json"
