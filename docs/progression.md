@@ -195,11 +195,29 @@ is why the Sighmonk mod marks it `discouraged`.
 
 ## Point source
 
-`experience.json` is not present in any category, so the trees define no XP source of
-their own. A player starts with `starting_points` and currently has no in-pack way
-to earn more; any extra points would have to come from an integration such as Iron's
-Spells Dynamic Skill Trees or Pufferfish's Unofficial Additions. Adding a point
-source is a new `experience.json` in the category folder, not a new mod.
+Points come from two places, neither of them vanilla XP:
+
+1. `starting_points: 1` in each `category.json`, so a fresh character can buy the
+   class root.
+2. Heracles quest rewards. Every class chapter pays through
+   `puffish_skills points set @s summoner <n> heracles:<quest-id>`, which is
+   idempotent per source, so reclaiming a reward cannot pay twice.
+
+There is no XP-to-point conversion. `experience.json` is absent from every
+category, so killing mobs or mining blocks does not feed the tree; a player who
+wants more points finishes quests. Adding a gameplay source is a new
+`experience.json` in the category folder (Pufferfish supports break block, mine
+block, kill entity, craft, smelt, enchant, fish, take damage and heal sources), not
+a new mod, but it changes the economy and needs its own balance pass.
+
+## Icon sources
+
+Node icons use items the pack already ships so a node reads at a glance: Iron's
+Spellbooks runes, upgrade orbs and rings for magic, Cataclysm gauntlets and cores
+for melee, Mowzie's staves for the melee root, Iron's Artifice guns, bullets and
+modifiers for the ranger. Both the category icon and the root node use the same
+item. Any change must keep the id valid: a missing item shows as a broken texture
+rather than failing loudly.
 
 ## Changing a tree safely
 

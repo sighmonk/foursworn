@@ -4,7 +4,7 @@
   "icon": {
     "type": "item",
     "data": {
-      "item": "minecraft:crossbow"
+      "item": "irons_artifice:musket"
     }
   },
   "background": "textures/gui/advancements/backgrounds/stone.png",
