@@ -1364,6 +1364,11 @@ hash = "fb6f5947512876e1bccbe397f64b78166af7fe1607653a5d45e93680f46c56e7"
 metafile = true
 
 [[files]]
+file = "mods/sighmonk-spells.pw.toml"
+hash = "b2cf12c7f874080e82d2bd64d420afbd43e32424f690429c9fd75e1bf37492d7"
+metafile = true
+
+[[files]]
 file = "mods/sighmonk-summons.pw.toml"
 hash = "f3901c2b92bf3c1ac43324049b5fd2518292aa0d1061335fa7deba8f6a42c635"
 metafile = true
