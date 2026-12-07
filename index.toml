@@ -370,7 +370,7 @@ hash = "0f6d56b78517db000f8326f434f10c3c6ebcb5504fe632123e8e740df397805b"
 
 [[files]]
 file = "config/obscuria/loot_journal-client.toml"
-hash = "abcfd15d386de0f5216a990d0774ddaf910ccf78dcb722a1332ed72d7415b061"
+hash = "f1e4349dbdb404ad09ea08343a0cf4240ad3f6673ae138ea6f47f6a4dbf636b4"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
@@ -551,6 +551,10 @@ hash = "759218cf7f74cf3dc9dc029038f4c4905cd692454de71fceff13edfafcb428f7"
 [[files]]
 file = "config/xaero/world-map/profiles/default.cfg"
 hash = "2d8515cb28467de2bd1ae942adab95489af841c5b912b438ec97e46b96bdbda5"
+
+[[files]]
+file = "config/xaerohud.txt"
+hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 
 [[files]]
 file = "heracles_options.json"

@@ -23,7 +23,8 @@ because the next sync overwrites them.
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
 | `config/xaero/minimap/profiles/info_display_config/default.cfg.txt` | which lines the minimap HUD shows |
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal, and its zoom limits |
-| `config/obscuria/loot_journal-client.toml` | pickup notifier anchored top-right so it clears the subtitle box |
+| `config/xaerohud.txt` | Xaero HUD layout: the minimap is pinned to the top-right corner |
+| `config/obscuria/loot_journal-client.toml` | pickup notifier anchored bottom-right so it sits beside the hotbar and clears the subtitle box |
 | `config/mindfuldarkness-client.toml` | dark theme and the screens excluded from text recoloring |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
@@ -197,8 +198,12 @@ enabled - those are navigation tools, not information the player has not earned.
 Unlimited zoom-out does not reveal unvisited terrain either: `load_new_chunks` is
 still off, so the map only has the chunks the client actually loaded.
 The minimap HUD shows coordinates, biome and real-world time
-(`info_display_config/default.cfg.txt`); the corner it sits in is a drag position
-Xaero keeps in the HUD layout, so it is set in game, not in the shipped files.
+(`info_display_config/default.cfg.txt`). Its corner comes from
+`config/xaerohud.txt`, the file Xaero writes when a HUD module is dragged or a
+placement preset is applied; it ships the minimap as
+`x=0;y=0;fromRight=true;fromBottom=false`, which is the top-right preset. The
+file holds the confirmed transform per module, so dragging the minimap in game
+and syncing the resulting file back into `config/` is how the default changes.
 
 ## Jade
 
