@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "minecraft:nether_star"
+        "id": "endrem:wither_eye"
       }
     },
     "title": "The Wither",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          576,
-          480
+          -144,
+          -60
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "minecraft:nether_star"
+          "id": "endrem:wither_eye"
         }
       },
       "entity": {

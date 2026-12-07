@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "cataclysm:remnant_skull"
+        "id": "endrem:old_eye"
       }
     },
     "title": "Ancient Remnant",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          768,
-          640
+          432,
+          -60
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "cataclysm:remnant_skull"
+          "id": "endrem:old_eye"
         }
       },
       "entity": {

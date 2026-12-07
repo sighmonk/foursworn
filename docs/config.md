@@ -23,6 +23,7 @@ because the next sync overwrites them.
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
 | `config/xaero/minimap/profiles/info_display_config/default.cfg.txt` | which lines the minimap HUD shows |
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal, and its zoom limits |
+| `config/obscuria/loot_journal-client.toml` | pickup notifier anchored top-right so it clears the subtitle box |
 | `config/mindfuldarkness-client.toml` | dark theme and the screens excluded from text recoloring |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |

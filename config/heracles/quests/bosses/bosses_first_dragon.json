@@ -9,14 +9,14 @@
     "title": "The First Dragon",
     "subtitle": "Bosses",
     "description": [
-      "Ender Dragon Fight Remastered: 500 HP and a Mad phase.",
-      "The first kill opens the exit portal."
+      "Twelve eyes open the gate; the dragon waits on the other side.",
+      "Defeat the remastered Ender Dragon. It does not require every eye boss."
     ],
     "groups": {
       "Bosses": {
         "position": [
-          768,
-          960
+          0,
+          420
         ]
       }
     }

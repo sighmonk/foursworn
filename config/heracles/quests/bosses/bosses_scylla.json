@@ -3,7 +3,7 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "cataclysm:essence_of_the_storm"
+        "id": "endrem:guardian_eye"
       }
     },
     "title": "Scylla",
@@ -15,8 +15,8 @@
     "groups": {
       "Bosses": {
         "position": [
-          1344,
-          640
+          144,
+          180
         ]
       }
     }
@@ -36,7 +36,7 @@
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "cataclysm:essence_of_the_storm"
+          "id": "endrem:guardian_eye"
         }
       },
       "entity": {
