@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "lootr:lootr_chest"
+      }
+    },
+    "title": "Everything Is Instanced",
+    "subtitle": "Beneath the Stone",
+    "description": [
+      "Lootr gives every player their own roll of every chest.",
+      "Open twenty-five Lootr containers: chests, barrels, minecarts, shulkers or pots."
+    ],
+    "groups": {
+      "Beneath the Stone": {
+        "position": [
+          0,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "stone_cave"
+  ],
+  "tasks": {
+    "loot_25": {
+      "type": "heracles:advancement",
+      "title": "Open 25 Lootr containers",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "lootr:lootr_chest"
+        }
+      },
+      "advancements": [
+        "lootr:25loot"
+      ]
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:stone_loot"
+    },
+    "trophy": {
+      "type": "heracles:item",
+      "title": "Lootr trophy",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "lootr:trophy"
+        }
+      },
+      "item": {
+        "id": "lootr:trophy",
+        "count": 1
+      }
+    }
+  }
+}

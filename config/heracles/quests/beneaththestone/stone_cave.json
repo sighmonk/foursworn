@@ -1,0 +1,141 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:glow_lichen"
+      }
+    },
+    "title": "Beneath the Stone",
+    "subtitle": "Beneath the Stone",
+    "description": [
+      "The surface keeps its secrets in the dark.",
+      "Visit any three Alex's Caves biomes: Primordial Caves, Toxic Caves, Abyssal Chasm, Forlorn Hollows, Candy Cavity or Magnetic Caves."
+    ],
+    "groups": {
+      "Beneath the Stone": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "hearth_network"
+  ],
+  "tasks": {
+    "biomes": {
+      "type": "heracles:composite",
+      "amount": 3,
+      "tasks": {
+        "primordial_caves": {
+          "type": "heracles:biome",
+          "title": "Primordial Caves",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:bone_block"
+            }
+          },
+          "biomes": "alexscaves:primordial_caves"
+        },
+        "toxic_caves": {
+          "type": "heracles:biome",
+          "title": "Toxic Caves",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:slime_block"
+            }
+          },
+          "biomes": "alexscaves:toxic_caves"
+        },
+        "abyssal_chasm": {
+          "type": "heracles:biome",
+          "title": "Abyssal Chasm",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:prismarine_bricks"
+            }
+          },
+          "biomes": "alexscaves:abyssal_chasm"
+        },
+        "forlorn_hollows": {
+          "type": "heracles:biome",
+          "title": "Forlorn Hollows",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:moss_block"
+            }
+          },
+          "biomes": "alexscaves:forlorn_hollows"
+        },
+        "candy_cavity": {
+          "type": "heracles:biome",
+          "title": "Candy Cavity",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:honey_block"
+            }
+          },
+          "biomes": "alexscaves:candy_cavity"
+        },
+        "magnetic_caves": {
+          "type": "heracles:biome",
+          "title": "Magnetic Caves",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:iron_block"
+            }
+          },
+          "biomes": "alexscaves:magnetic_caves"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "2 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 2 heracles:stone_cave"
+    },
+    "night_vision": {
+      "type": "heracles:item",
+      "title": "Night vision potion",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:potion"
+        }
+      },
+      "item": {
+        "id": "minecraft:potion",
+        "count": 1,
+        "components": {
+          "minecraft:potion_contents": {
+            "potion": "minecraft:night_vision"
+          }
+        }
+      }
+    }
+  }
+}

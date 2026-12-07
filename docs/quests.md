@@ -285,6 +285,44 @@ Smoke test in a fresh world:
 4. Confirm 7 points from the chapter and that `hearth_network` is complete; chapter 3
    can then depend on it.
 
+### Chapter 3 status
+
+Chapter 3 ships in `config/heracles/quests/beneaththestone/` as five quests:
+`stone_cave` (three Alex's Caves biomes), `stone_enchant` (Apotheosis level 30),
+`stone_loot` (25 Lootr containers), `stone_spawner` (a spawner modifier) and
+`stone_first_boss` (a BOMD or Mowzie's boss). `stone_cave` depends on
+`hearth_network`; `stone_enchant` and `stone_loot` branch from it, `stone_spawner`
+follows `stone_enchant`, and `stone_first_boss` is the capstone behind `stone_loot`.
+
+The chapter leans on the advancements the three mods already ship, so no custom
+counter or KubeJS bridge is involved:
+
+| Quest | Signal |
+| --- | --- |
+| `stone_cave` | `heracles:biome` tasks for the six `alexscaves` biomes, wrapped in a `heracles:composite` with `amount: 3` |
+| `stone_enchant` | `apothic_enchanting:30ench`, which fires on an enchant at level 30 or higher |
+| `stone_loot` | `lootr:25loot`, Lootr's own 25-container milestone |
+| `stone_spawner` | `apothic_spawners:modifier`, which fires when a spawner modifier is used on a spawner |
+| `stone_first_boss` | `heracles:composite` with `amount: 1` over eight `kill_entity` tasks, so any one boss completes it |
+
+Two outline numbers had to move to an existing signal:
+
+| Outline | Reality | Shipped |
+| --- | --- | --- |
+| open twenty Lootr chests | Lootr exposes a 25-container advancement, not a counter | `lootr:25loot` |
+| convert a spawner | Apothic Spawners modifies spawners in place; the advancement is "use a modifier" | `apothic_spawners:modifier` |
+
+`stone_first_boss` is a single composite task, not eight tasks, so killing two
+bosses cannot pay the reward twice.
+
+Smoke test in a fresh world:
+
+1. Enter any three Alex's Caves biomes.
+2. Enchant one item at Apotheosis level 30, open 25 Lootr containers and apply a
+   spawner modifier.
+3. Kill one BOMD or Mowzie's boss.
+4. Confirm 7 points from the chapter, then relog and confirm they persist.
+
 ### Bosses status
 
 The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-two quests:
