@@ -46,7 +46,9 @@ const REBORN_BOSS_ID = 'sighmonk_ender_dragon_reborn'
 
 EntityEvents.death('minecraft:ender_dragon', event => {
   const server = event.entity.server
-  if (server) server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
+  if (!server) return
+  if (event.entity.level.dimension().location().toString() !== 'minecraft:the_end') return
+  server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
 })
 
 // The first dragon stays on EDF. Every later respawn is replaced by the custom

@@ -358,7 +358,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "5602949135a395ebb1bb24e2080b699b5006e1445708748a55605816469dad8b"
+hash = "882d7f526ed9a6456cf25d1118ea393c3860ed69d925b057136cae408b2cd0aa"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
