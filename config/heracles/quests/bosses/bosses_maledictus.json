@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "cataclysm:cursium_ingot"
+      }
+    },
+    "title": "Maledictus",
+    "subtitle": "Bosses",
+    "description": [
+      "Overworld, Frosted Prison in snowy plains.",
+      "Defeat Maledictus to claim the Corrupted Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          1152,
+          640
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat Maledictus",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:cursium_ingot"
+        }
+      },
+      "entity": {
+        "type": "cataclysm:maledictus"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}

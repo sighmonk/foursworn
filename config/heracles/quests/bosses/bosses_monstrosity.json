@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "cataclysm:monstrous_horn"
+      }
+    },
+    "title": "Netherite Monstrosity",
+    "subtitle": "Bosses",
+    "description": [
+      "Nether, Burning Arena.",
+      "Defeat the Netherite Monstrosity to claim the Cursed Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          960,
+          480
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat Netherite Monstrosity",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:monstrous_horn"
+        }
+      },
+      "entity": {
+        "type": "cataclysm:netherite_monstrosity"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}

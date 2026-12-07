@@ -18,7 +18,7 @@ implement.
 
 ## Shape
 
-Six chapters, unlocked in order, one optional side chapter. Every chapter has a
+Seven chapters, unlocked in order, one optional side chapter. Every chapter has a
 handful of story beats plus a "mastery" objective that sends the player back into
 the world instead of the UI.
 
@@ -27,6 +27,7 @@ the world instead of the UI.
 | 1. Awakening | 0-10 | survive, settle, pick a class | Summoner category unlocked |
 | 2. Hearth and Trade | 10-20 | villages, Waystones, first villagers, first trades | a Waystone network of three stones |
 | 3. Beneath the Stone | 20-35 | Alex's Caves, Apotheosis enchanting, first dungeon boss | one Cataclysm or BOMD boss defeated |
+| 3b. Bosses (Eye Hunt) | 20-65 | sixteen eye bosses, twelve different eyes | End portal opened |
 | 4. The Burning Gate | 35-50 | Nether, Incendium, Apothic spawners, blade of the Nether | Nether boss defeated |
 | 5. The Long Night | 50-65 | End Remastered eyes, dragon, elytra, shulkers | dragon defeated |
 | 6. Mastery | 65+ | Create industry, Cataclysm finale, Gateways, relic hunt | none, endless |
@@ -83,11 +84,54 @@ does, the reward is what they get.
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `end_eyes` | collect all End Remastered eyes | 3 points, End Remastered journal |
+| `end_eyes` | collect 12 different End Remastered eyes | 3 points, End Remastered journal |
 | `end_stronghold` | locate a stronghold | 1 point, 16 ender pearls |
 | `end_dragon` | defeat the remastered Ender Dragon | 5 points, dragon head |
 | `end_elytra` | obtain an elytra | 1 point, firework stack |
 | `end_shulker` | bring back a shulker box | 1 point, shulker shell |
+
+### Bosses (Eye Hunt)
+
+The shipped chapter is `config/heracles/quests/bosses/`. All sixteen boss quests
+depend only on `bosses_start`, so a kill made out of order still counts; the
+positions on the quest map show the recommended route. The real gate is the
+twelve different eyes accepted by End Remastered, not a quest dependency.
+
+`bosses_start` depends on `awakening_claim` and completes on
+`minecraft:story/mine_diamond`. The sixteen boss quests use
+`heracles:kill_entity`; the dragon and optional End quests follow.
+
+| id | Boss | Eye | Reward |
+| --- | --- | --- | --- |
+| `bosses_wroughtnaut` | Ferrous Wroughtnaut | Lost Eye | 1 XP level |
+| `bosses_night_lich` | Night Lich | Undead Eye | 1 XP level |
+| `bosses_dead_king` | The Dead King | Magical Eye | 1 XP level |
+| `bosses_umvuthi` | Umvuthi | Evil Eye | 1 XP level |
+| `bosses_frostmaw` | Frostmaw | Cold Eye | 1 XP level |
+| `bosses_sculptor` | Tongbi the Sculptor | Cryptic Eye | 1 XP level |
+| `bosses_invoker` | Invoker | Witch Eye | 1 XP level |
+| `bosses_monstrosity` | Netherite Monstrosity | Cursed Eye | 1 XP level |
+| `bosses_ignis` | Ignis | Nether Eye | 1 XP level |
+| `bosses_wither` | The Wither | Wither Eye | 1 XP level |
+| `bosses_harbinger` | The Harbinger | Rogue Eye | 1 XP level |
+| `bosses_ancient_remnant` | Ancient Remnant | Old Eye | 1 XP level |
+| `bosses_luxtructosaurus` | Luxtructosaurus | Exotic Eye | 1 XP level |
+| `bosses_maledictus` | Maledictus | Corrupted Eye | 1 XP level |
+| `bosses_scylla` | Scylla | Guardian Eye | 1 XP level |
+| `bosses_leviathan` | The Leviathan | Black Eye | 1 XP level |
+| `bosses_twelve_eyes` | enter the End with twelve different eyes | - | 3 XP levels |
+| `bosses_first_dragon` | first Ender Dragon (EDF Remastered) | - | 5 XP levels |
+| `bosses_ender_guardian` | Ender Guardian (optional) | - | 2 XP levels |
+| `bosses_obsidilith` | Obsidilith (optional) | - | 2 XP levels |
+| `bosses_final_dragon` | Ender Dragon Reborn (custom) | - | 5 XP levels |
+
+`bosses_twelve_eyes` uses `heracles:changed_dimension` from Overworld to the End;
+the portal itself enforces the twelve distinct eyes. `bosses_final_dragon` uses a
+`heracles:dummy` value, because the final boss is a Fiw Bosses entity rather than
+a vanilla ender dragon. Fiw Bosses runs
+`execute at {x} {y} {z} as @a[distance=..64] run heracles dummy
+sighmonk_final_dragon` on death, so every nearby player gets credit even when a
+summon dealt the damage.
 
 ### 6. Mastery
 
@@ -240,3 +284,40 @@ Smoke test in a fresh world:
 3. Kill a pillager during a raid and cure a zombie villager.
 4. Confirm 7 points from the chapter and that `hearth_network` is complete; chapter 3
    can then depend on it.
+
+### Bosses status
+
+The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-two quests:
+`bosses_start`, sixteen `heracles:kill_entity` boss quests, `bosses_twelve_eyes`,
+`bosses_first_dragon`, two optional End bosses and `bosses_final_dragon`.
+
+Every boss quest depends only on `bosses_start`; that way a player who kills a
+boss before the quest is visible is not punished. The map positions show the
+recommended route, while `docs/bosses.md` explains why the route is ordered that
+way. The chapter does not require all sixteen kills: the End Remastered portal
+accepts twelve different eyes, and `bosses_twelve_eyes` completes on entering the
+End.
+
+`bosses_start` uses the vanilla `minecraft:story/mine_diamond` advancement and
+depends on `awakening_claim`, so every class sees the chapter after setting up a
+base. `bosses_twelve_eyes` uses `changed_dimension`
+(Overworld → End). `bosses_first_dragon` uses a `kill_entity` task for
+`minecraft:ender_dragon`; `bosses_final_dragon` uses the `sighmonk_final_dragon`
+dummy value, set by the final boss reward command in
+`config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`.
+
+The reward currency is XP, not a class skill point, because the chapter is
+class-agnostic. Skill points stay in the class chapters; the boss chapter gives
+1 XP level per boss, 3 for entering the End, and 5 for each dragon.
+
+Smoke test in a fresh world:
+
+1. Complete Hearth and Trade and mine a diamond.
+2. Open the Bosses chapter and confirm the sixteen boss quests are visible.
+3. Kill one boss and confirm its quest and the eye drop (test with two players to
+   confirm the eye still appears once).
+4. Open the End portal with twelve different eyes and enter; confirm
+   `bosses_twelve_eyes` completes.
+5. Kill the first dragon; confirm `bosses_first_dragon` completes.
+6. Respawn the dragon with four end crystals; confirm the custom boss replaces the
+   vanilla dragon and `bosses_final_dragon` completes after the kill.

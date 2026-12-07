@@ -1,0 +1,53 @@
+{
+  "debug": false,
+  "eyes": {
+    "endrem:lost_eye": {
+      "remove_defaults": true
+    },
+    "endrem:undead_eye": {
+      "remove_defaults": true
+    },
+    "endrem:magical_eye": {
+      "remove_defaults": true
+    },
+    "endrem:evil_eye": {
+      "remove_defaults": true
+    },
+    "endrem:cold_eye": {
+      "remove_defaults": true
+    },
+    "endrem:cryptic_eye": {
+      "remove_defaults": true
+    },
+    "endrem:witch_eye": {
+      "remove_defaults": true
+    },
+    "endrem:cursed_eye": {
+      "remove_defaults": true
+    },
+    "endrem:nether_eye": {
+      "remove_defaults": true
+    },
+    "endrem:wither_eye": {
+      "remove_defaults": true
+    },
+    "endrem:rogue_eye": {
+      "remove_defaults": true
+    },
+    "endrem:old_eye": {
+      "remove_defaults": true
+    },
+    "endrem:exotic_eye": {
+      "remove_defaults": true
+    },
+    "endrem:corrupted_eye": {
+      "remove_defaults": true
+    },
+    "endrem:guardian_eye": {
+      "remove_defaults": true
+    },
+    "endrem:black_eye": {
+      "remove_defaults": true
+    }
+  }
+}
