@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "relics:golden_tooth"
+      }
+    },
+    "title": "Relics",
+    "subtitle": "Collector",
+    "description": [
+      "Relics are small, strange tools with one job each.",
+      "Find five Relics and keep them in your inventory until this card completes; equipped Curios do not count."
+    ],
+    "groups": {
+      "Collector": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "relics": {
+      "type": "heracles:item",
+      "title": "Find five Relics",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "relics:golden_tooth"
+        }
+      },
+      "item": "#relics:relic",
+      "amount": 5,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:collector_relic"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "clear": {
+      "trigger": "gateways:finish_gateway",
+      "conditions": {
+        "gateway": "gateways:overworldian_nights"
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:mechanical_press"
+      }
+    },
+    "title": "The First Machine",
+    "subtitle": "Mastery",
+    "description": [
+      "Create turns rotation into production.",
+      "Build and place a Mechanical Press; the advancement fires when the press is placed and powered."
+    ],
+    "groups": {
+      "Mastery": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "press": {
+      "type": "heracles:advancement",
+      "title": "Build a Mechanical Press",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:mechanical_press"
+        }
+      },
+      "advancements": [
+        "create:mechanical_press"
+      ]
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "2 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 2 heracles:mastery_create"
+    },
+    "alloy": {
+      "type": "heracles:item",
+      "title": "64 andesite alloy",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:andesite_alloy"
+        }
+      },
+      "item": {
+        "id": "create:andesite_alloy",
+        "count": 64
+      }
+    }
+  }
+}

@@ -92,6 +92,9 @@ that directory is the authoritative list. The pieces that matter:
   Physics, Cubes Without Borders and Not Enough Animations; KubeJS, Rhino and
   Architectury for scripts.
 
+The raid content is Illager Invasion 21.1.6 and Raids: Enhanced 1.0.2, both
+`side = "both"`. Their configs are in [config.md](config.md#raids-and-illagers).
+
 `side` decides what goes into the two release artifacts: client-only mods carry
 `side = "client"`, `NetherPortalFix` is `server`, everything else is `both`.
 CodxLib and Lithostitched report server-only upstream, but Alex's Mobs and

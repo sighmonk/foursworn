@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:flint_and_steel"
+      }
+    },
+    "title": "Open the Gate",
+    "subtitle": "The Burning Gate",
+    "description": [
+      "A portal is a door with a price.",
+      "Build and light a Nether portal, then step through it."
+    ],
+    "groups": {
+      "The Burning Gate": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "enter_nether": {
+      "type": "heracles:changed_dimension",
+      "title": "Enter the Nether",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:flint_and_steel"
+        }
+      },
+      "from": "minecraft:overworld",
+      "to": "minecraft:the_nether"
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:nether_portal"
+    }
+  }
+}

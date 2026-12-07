@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:evoker_spell_book"
+      }
+    },
+    "title": "The Whole Tree",
+    "subtitle": "Mastery",
+    "description": [
+      "The Summoner tree has nine nodes: the root, four fighter ranks and four artillery ranks.",
+      "Unlock every one of them. The quest reads Pufferfish directly, so it cannot be finished with a command."
+    ],
+    "groups": {
+      "Mastery": {
+        "position": [
+          384,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "summoner": {
+      "type": "heracles:dummy",
+      "title": "Unlock every Summoner skill",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "irons_spellbooks:evoker_spell_book"
+        }
+      },
+      "value": "sighmonk_summoner_complete",
+      "description": "Unlock the Summoner root and all eight upgrades."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "5 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 5 heracles:mastery_summoner"
+    },
+    "cape": {
+      "type": "heracles:item",
+      "title": "Summoner cape",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:red_banner"
+        }
+      },
+      "item": {
+        "id": "minecraft:red_banner",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:nether_bricks"
+      }
+    },
+    "title": "The Fortress",
+    "subtitle": "The Burning Gate",
+    "description": [
+      "Bastions are not the only castles.",
+      "Find a Nether fortress; YUNG's Better Nether Fortresses replaces the vanilla layout but keeps the same place in the world."
+    ],
+    "groups": {
+      "The Burning Gate": {
+        "position": [
+          192,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "fortress": {
+      "type": "heracles:structure",
+      "title": "Find a Nether fortress",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:nether_bricks"
+        }
+      },
+      "structures": "#betterfortresses:better_fortresses"
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Summoner skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 1 heracles:nether_fortress"
+    },
+    "fire_resistance": {
+      "type": "heracles:item",
+      "title": "Fire resistance potion",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:potion"
+        }
+      },
+      "item": {
+        "id": "minecraft:potion",
+        "count": 1,
+        "components": {
+          "minecraft:potion_contents": {
+            "potion": "minecraft:fire_resistance"
+          }
+        }
+      }
+    }
+  }
+}

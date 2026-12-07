@@ -1,0 +1,277 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "endrem:lost_eye"
+      }
+    },
+    "title": "Twelve Different Eyes",
+    "subtitle": "The Long Night",
+    "description": [
+      "End Remastered accepts only twelve different eyes.",
+      "Sixteen bosses carry one each. Skip four or use them as spares.",
+      "Each eye only counts once; duplicates do not open the portal."
+    ],
+    "groups": {
+      "The Long Night": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [],
+  "tasks": {
+    "eyes": {
+      "type": "heracles:composite",
+      "amount": 12,
+      "tasks": {
+        "black": {
+          "type": "heracles:item",
+          "title": "Black Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:black_eye"
+            }
+          },
+          "item": "endrem:black_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "cold": {
+          "type": "heracles:item",
+          "title": "Cold Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:cold_eye"
+            }
+          },
+          "item": "endrem:cold_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "corrupted": {
+          "type": "heracles:item",
+          "title": "Corrupted Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:corrupted_eye"
+            }
+          },
+          "item": "endrem:corrupted_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "cryptic": {
+          "type": "heracles:item",
+          "title": "Cryptic Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:cryptic_eye"
+            }
+          },
+          "item": "endrem:cryptic_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "cursed": {
+          "type": "heracles:item",
+          "title": "Cursed Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:cursed_eye"
+            }
+          },
+          "item": "endrem:cursed_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "evil": {
+          "type": "heracles:item",
+          "title": "Evil Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:evil_eye"
+            }
+          },
+          "item": "endrem:evil_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "exotic": {
+          "type": "heracles:item",
+          "title": "Exotic Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:exotic_eye"
+            }
+          },
+          "item": "endrem:exotic_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "guardian": {
+          "type": "heracles:item",
+          "title": "Guardian Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:guardian_eye"
+            }
+          },
+          "item": "endrem:guardian_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "lost": {
+          "type": "heracles:item",
+          "title": "Lost Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:lost_eye"
+            }
+          },
+          "item": "endrem:lost_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "magical": {
+          "type": "heracles:item",
+          "title": "Magical Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:magical_eye"
+            }
+          },
+          "item": "endrem:magical_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "nether": {
+          "type": "heracles:item",
+          "title": "Nether Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:nether_eye"
+            }
+          },
+          "item": "endrem:nether_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "old": {
+          "type": "heracles:item",
+          "title": "Old Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:old_eye"
+            }
+          },
+          "item": "endrem:old_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "rogue": {
+          "type": "heracles:item",
+          "title": "Rogue Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:rogue_eye"
+            }
+          },
+          "item": "endrem:rogue_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "undead": {
+          "type": "heracles:item",
+          "title": "Undead Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:undead_eye"
+            }
+          },
+          "item": "endrem:undead_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "witch": {
+          "type": "heracles:item",
+          "title": "Witch Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:witch_eye"
+            }
+          },
+          "item": "endrem:witch_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "wither": {
+          "type": "heracles:item",
+          "title": "Wither Eye",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "endrem:wither_eye"
+            }
+          },
+          "item": "endrem:wither_eye",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "3 Summoner skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "puffish_skills points set @s summoner 3 heracles:end_eyes"
+    },
+    "pearls": {
+      "type": "heracles:item",
+      "title": "8 ender pearls",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:ender_pearl"
+        }
+      },
+      "item": {
+        "id": "minecraft:ender_pearl",
+        "count": 8
+      }
+    }
+  }
+}
