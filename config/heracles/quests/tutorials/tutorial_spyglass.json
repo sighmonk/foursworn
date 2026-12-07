@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:spyglass"
+      }
+    },
+    "title": "Look Further",
+    "subtitle": "Tutorials",
+    "description": [
+      "Craft a spyglass from two copper ingots and one amethyst shard.",
+      "Hold it and press §e`§r to zoom in, without having to hold the right mouse button.",
+      "The zoom works while walking and while riding, so it is the fastest way to spot a boss arena or a village on the horizon."
+    ],
+    "groups": {
+      "Tutorials": {
+        "position": [
+          192,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "tasks": {
+    "get_spyglass": {
+      "type": "heracles:item",
+      "title": "Obtain a spyglass",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:spyglass"
+        }
+      },
+      "item": "minecraft:spyglass",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:command",
+      "title": "2 experience levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "xp add @s 2 levels"
+    }
+  }
+}

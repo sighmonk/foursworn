@@ -2,3 +2,4 @@ Awakening
 Hearth and Trade
 Beneath the Stone
 Bosses
+Tutorials

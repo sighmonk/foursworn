@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "sophisticatedbackpacks:backpack"
+      }
+    },
+    "title": "Carry More",
+    "subtitle": "Tutorials",
+    "description": [
+      "A backpack is a second inventory that follows you.",
+      "Craft one from leather and a chest, or loot one from a dungeon chest.",
+      "Press §eShift+E§r to open it anywhere, even when it sits in the backpack Curios slot.",
+      "Drop upgrades into the upgrade slots on the right, then toggle each one with the arrow on its icon."
+    ],
+    "groups": {
+      "Tutorials": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "tasks": {
+    "get_backpack": {
+      "type": "heracles:item",
+      "title": "Obtain a backpack",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "sophisticatedbackpacks:backpack"
+        }
+      },
+      "item": "sophisticatedbackpacks:backpack",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "xp": {
+      "type": "heracles:command",
+      "title": "2 experience levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "xp add @s 2 levels"
+    }
+  }
+}
