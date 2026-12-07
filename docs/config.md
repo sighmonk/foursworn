@@ -265,7 +265,7 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   so no chest, structure or vanilla mob supplies it.
 - `config/EndRemastered-NeoForge/endrem.json` - `IS_CRYPTIC_EYE_OBTAINABLE` and
   `IS_EVIL_EYE_OBTAINABLE` are off, vanilla Eye of Ender insertion/throwing is
-  disabled, and `EYE_BREAK_PROBABILITY` is `0` so eyes cannot be lost on throw.
+  disabled, and `EYE_BREAK_PROBABILITY` is `100` so eyes always survive a throw.
 - `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
   spawns the boss eye item on the boss death, sets the first-dragon flag and
   replaces every later vanilla dragon with `sighmonk_ender_dragon_reborn`.
