@@ -18,10 +18,12 @@ because the next sync overwrites them.
 | `config/alexscaves-client.toml` | Alex's Caves visuals that clash with Distant Horizons |
 | `config/DistantHorizons.toml` | Distant Horizons chat warnings and cave culling |
 | `config/ageingspawners-common.toml` | how many spawns a spawner survives |
+| `config/chunksmith/config.json` | whether joining a world starts Chunksmith's chunk pregeneration |
 | `config/irons_spellbooks-server.toml` | Iron's Spells server rules, including whether a player can hit their own summons |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
 | `config/xaero/minimap/profiles/info_display_config/default.cfg.txt` | which lines the minimap HUD shows |
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal, and its zoom limits |
+| `config/mindfuldarkness-client.toml` | dark theme and the screens excluded from text recoloring |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
@@ -132,6 +134,20 @@ with an empty blacklist, so every mob counts and every spawner ages:
 
 Apothic Spawners stays installed and keeps its own spawner controls; ageing only
 removes the block once the count is reached, it does not change spawn rates.
+
+## Chunksmith
+
+Chunksmith can start a chunk pregeneration run when a world loads. The pack ships
+`config/chunksmith/config.json` with `worldEnterPregen = false`, so joining a
+world no longer starts the 4096-block circle pregen or freezes the world while
+it runs. The log line `world-enter pregen started` should not appear any more;
+manual pregen commands still work.
+
+`worldEnterLod` only decides whether LOD is built during that world-enter run,
+so it has no effect while `worldEnterPregen` is off. The rest of the generated
+config (I/O throttle, auto-pause, LOD settings) stays at the values Chunksmith
+wrote. Per-world `tasks/` and `chunksmith-lod.properties` are runtime state and
+are not shipped.
 
 ## Maps: Xaero's minimap and world map
 
@@ -298,6 +314,14 @@ screens) with `texture_darkness = 0.5`. The per-menu dark/light switch is not
 persisted by the mod, so there is no file that pre-selects dark for every container:
 each screen remembers nothing across restarts and the shipped value only covers the
 mod's own UI.
+
+The wolf bed and wolf food bowl screens from Cozy's Improved Wolves are listed in
+`font_color_blacklist` as `menu.cozys-improved-wolves.wolf_bed` and
+`menu.cozys-improved-wolves.wolf_food_bowl`. Their panels are drawn with solid
+fills (`WolfMenuDrawing.panel`), not darkened GUI textures, so the recolored light
+text had poor contrast on the light panel. The blacklist restores the vanilla text
+colors on those screens; the mod has no per-screen switch that turns the whole dark
+theme off.
 
 ## Advancement backgrounds
 
