@@ -1,0 +1,30 @@
+// Sighmonk: keep the global structure spread, but do not apply the x2 penalty
+// to boss structures. The Nether arenas are deliberately denser so their first
+// occurrence is usually within 500-2500 blocks of the portal.
+{
+  "spreadFactor": 2,
+  "idBasedSalt": true,
+  "customSpreadFactors": [
+    // Overworld, already close to spawn.
+    { "structure": "mowziesmobs:wrought_chambers", "factor": 1.0 },
+    { "structure": "mowziesmobs:umvuthana_groves", "factor": 1.0 },
+    { "structure": "mowziesmobs:frostmaw_spawns", "factor": 1.0 },
+    { "structure": "mowziesmobs:monasteries", "factor": 1.0 },
+    { "structure": "illagerinvasion:illager_fort", "factor": 1.0 },
+    { "structure": "sighmonk:wither_mausoleum", "factor": 1.0 },
+
+    // Overworld, biome-locked or underground; slightly denser than default.
+    { "structure": "bosses_of_mass_destruction:lich_tower", "factor": 0.75 },
+    { "structure": "irons_spellbooks:catacombs", "factor": 0.75 },
+    { "structure": "cataclysm:ancient_factory", "factor": 1.0 },
+    { "structure": "cataclysm:cursed_pyramid", "factor": 1.0 },
+    { "structure": "cataclysm:frosted_prison", "factor": 1.0 },
+    { "structure": "cataclysm:acropolis", "factor": 1.0 },
+    { "structure": "cataclysm:sunken_city", "factor": 1.0 },
+    { "structure": "alexscaves:volcano", "factor": 1.0 },
+
+    // Nether, target 500-2500 blocks.
+    { "structure": "cataclysm:burning_arena", "factor": 0.5 },
+    { "structure": "cataclysm:soul_black_smith", "factor": 0.5 }
+  ]
+}

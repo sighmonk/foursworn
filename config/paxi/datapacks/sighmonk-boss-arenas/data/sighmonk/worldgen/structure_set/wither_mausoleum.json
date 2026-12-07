@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "sighmonk:wither_mausoleum",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20261207,
+    "spacing": 64,
+    "separation": 32,
+    "spread_type": "triangular",
+    "frequency": 1.0
+  }
+}
