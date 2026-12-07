@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "cataclysm:gauntlet_of_guard"
+      }
+    },
+    "title": "The Ender Guardian",
+    "subtitle": "Bosses",
+    "description": [
+      "End, Ruined Citadel. Optional boss.",
+      "Defeat the Ender Guardian after opening the End."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          576,
+          1120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_twelve_eyes"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat the Ender Guardian",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:gauntlet_of_guard"
+        }
+      },
+      "entity": {
+        "type": "cataclysm:ender_guardian"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "2 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 2
+    }
+  }
+}

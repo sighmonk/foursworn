@@ -10,5 +10,11 @@
     "iconEnabled": true,
     "background": "",
     "backgroundOpacity": 100
+  },
+  "Bosses": {
+    "icon": "endrem:old_eye",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
   }
 }

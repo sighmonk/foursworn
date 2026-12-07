@@ -5,6 +5,10 @@ file = "config/DistantHorizons.toml"
 hash = "f0a5cde25a3d967c0880ec9a47a352f999fbfccb4fc57caf39c8769930bd7034"
 
 [[files]]
+file = "config/EndRemastered-NeoForge/endrem.json"
+hash = "7901d905b60fb6d83932d6600f097ae99572342011695ebc4d26a6e8ec23dac2"
+
+[[files]]
 file = "config/aces_spell_utils-client.toml"
 hash = "7d1983267766b81762acec4d60b19ca17cfa385293e1990f00c79c61224c469e"
 
@@ -57,16 +61,24 @@ file = "config/defaultoptions/options.txt"
 hash = "875ed48b687451bcdc0d1af05d4521f2d3e49724914b9420de0d0aa96a5b5958"
 
 [[files]]
+file = "config/eyeconfig.json"
+hash = "9a8c853952434abb7d84f30abf89b3e91203379aa0ab26df17369c173f6a2c01"
+
+[[files]]
+file = "config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json"
+hash = "18ae395b8ea50aa94b6ea495eeb778cdf931b462fc22be1c90a45c01502748b7"
+
+[[files]]
 file = "config/fml.toml"
 hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
 
 [[files]]
 file = "config/heracles/group_settings.json"
-hash = "f6585addf6e6591209a38b75baaa3a42b06930cda3145df1e6b77bce941c779a"
+hash = "19964c0e376ff3e1c4e759b7f4ac9f83d3f503d5b5a833e447cbcdae30fa9112"
 
 [[files]]
 file = "config/heracles/groups.txt"
-hash = "bec33eb6ec65e161d7321612752484211b7b1f31e2bb2abf0e8a655a734d2995"
+hash = "c382072c6894111f001e5d70eb1e0bc5e1ccbb7b1eed93ec7cc69948eb18ef63"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
@@ -91,6 +103,94 @@ hash = "c0d658c8f05192fc9b785ee01f0babb51c91d4769fdc2a7ff9eb751575f53c95"
 [[files]]
 file = "config/heracles/quests/awakening/awakening_survive.json"
 hash = "fb781b5d00087160065ce55f79f2a0097d726b2d68b269825cb236e1760d1b3c"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_ancient_remnant.json"
+hash = "04262ae0393a226c18149d7aff832c00de9925bed33f7bc7043b7f973b079330"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_dead_king.json"
+hash = "cf95124fcf964d759c4e751a9f0412b6678b3a5bc758710935ea38053732435a"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_ender_guardian.json"
+hash = "e5dc7a4ab8836c71e2163509a9394196eaaf41908da10704705d191b7aa9720a"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_final_dragon.json"
+hash = "4ce8e9d03f877bfd9d7c143deb4f4763fb4c5345d998bea2e8ba275cee081554"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_first_dragon.json"
+hash = "7a870d98bbc7cdad9f73e97d6f727d6dc5d8b5e55a560dfc8d325ebc611754bd"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_frostmaw.json"
+hash = "1b30cf484a2309916ba403c0291702de002137fb7cd8068436e6d1169d3712cb"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_harbinger.json"
+hash = "a80e3d7669b6d6fa8e6886212cd0dda38083d237aae2efec9643b20251a232b2"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_ignis.json"
+hash = "81fb098447dda597d468b1ea58597181418b2d35a17ff080840b8cbf6e9276d9"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_invoker.json"
+hash = "42f14ba0aae60528bf3c1bab2b923ea5e49182a4164bd88a24693ae1f771fe33"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_leviathan.json"
+hash = "7afac1a4edaf1f7866d02144526b98db154ab24b516bcdd5a611497dc5e45084"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_luxtructosaurus.json"
+hash = "3acd00bd38c98be64ee63d125f58e928b7df53db3d4dea18657196b9161e1e2d"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_maledictus.json"
+hash = "8d2e12b3f8d8229068303f45cad8e740417117c75436dec55aedf24292d575c9"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_monstrosity.json"
+hash = "1f7ff057d24acaeb10779deac08854af0b092ab424e2c5d4b0546bff24ad79c3"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_night_lich.json"
+hash = "ecf541b3dc9346008e5c81c2d63afcaae80fbd893b517c5864e6c417bfaf3957"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_obsidilith.json"
+hash = "6041b164dac40b5e0cd76511e70b8ab8c49582c24ef1823e450c284cd2a5ec98"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_sculptor.json"
+hash = "731b82a1421014b0de515b9692ceeedb8510cc869236ae5f7d30bfd83b2785ee"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_scylla.json"
+hash = "037de8db6383c709de688a22cdb5ba1b4813f87f3f4688b033847908a98b4d14"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_start.json"
+hash = "9e134f50e7dc775cda6da0149eece4f89fe89cd63e63aeab7d42b0f1443842ad"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_twelve_eyes.json"
+hash = "d654c8103bf38419ecb29b3e0b8a1257159945da4569421eec04f36a44fe4438"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_umvuthi.json"
+hash = "5f19711f20c02428b102f855943121239c705b327b4aee5213a02ceb757b27a7"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_wither.json"
+hash = "73a84b4daf7f8da65ab7a35088410b7abd792abaeaaffe11e5ef182ca04bbe5c"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_wroughtnaut.json"
+hash = "0b060df8ec49ea8fac24de2b1b93f524fe7318a1d180a8379f633319da34f661"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_cure.json"
@@ -263,6 +363,10 @@ hash = "2d8515cb28467de2bd1ae942adab95489af841c5b912b438ec97e46b96bdbda5"
 [[files]]
 file = "kubejs/server_scripts/sighmonk_awakening.js"
 hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
+
+[[files]]
+file = "kubejs/server_scripts/sighmonk_bosses.js"
+hash = "882d7f526ed9a6456cf25d1118ea393c3860ed69d925b057136cae408b2cd0aa"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
@@ -705,6 +809,11 @@ hash = "43e084efa5f7f4d41eb1c27c998029cf79d403549c8721e7621f650558f94c6e"
 metafile = true
 
 [[files]]
+file = "mods/endremastered-eye-config.pw.toml"
+hash = "e3aebda516ca37c98717d9edb0abdd9c190434d0ac7d61301147ae344029be19"
+metafile = true
+
+[[files]]
 file = "mods/entityculling.pw.toml"
 hash = "2245e143a7f25789d22a1807aeb0b240aba3bf542fe280d5759de9c49c48c564"
 metafile = true
@@ -752,6 +861,11 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
+metafile = true
+
+[[files]]
+file = "mods/fiw-bosses.pw.toml"
+hash = "3f6a294c64609e723614889bce78f799228b90f4ce268ad9e7a09905f968276f"
 metafile = true
 
 [[files]]

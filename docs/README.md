@@ -31,6 +31,8 @@ reaches a player.
 - [quests.md](quests.md) - the quest outline: chapters, ids, objectives, rewards.
 - [progression.md](progression.md) - the three Pufferfish Skills v3 class trees, their file
   format, and the rules for adding or changing skills.
+- [bosses.md](bosses.md) - the sixteen-boss eye route, the 12-eye End gate and
+  the custom final dragon.
 - [tooling.md](tooling.md) - what each script does, packwiz commands for adding
   and bumping mods, and troubleshooting.
 

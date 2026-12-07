@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "bosses_of_mass_destruction:obsidian_heart"
+      }
+    },
+    "title": "Obsidilith",
+    "subtitle": "Bosses",
+    "description": [
+      "End, Obsidilith Arena. Optional boss.",
+      "Defeat Obsidilith after opening the End."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          960,
+          1120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_twelve_eyes"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat Obsidilith",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "bosses_of_mass_destruction:obsidian_heart"
+        }
+      },
+      "entity": {
+        "type": "bosses_of_mass_destruction:obsidilith"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "2 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 2
+    }
+  }
+}

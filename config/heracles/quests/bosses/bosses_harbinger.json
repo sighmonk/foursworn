@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "cataclysm:witherite_block"
+      }
+    },
+    "title": "The Harbinger",
+    "subtitle": "Bosses",
+    "description": [
+      "Overworld, Ancient Factory. Wake it with a Nether Star.",
+      "Defeat the Harbinger to claim the Rogue Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          576,
+          640
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat The Harbinger",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:witherite_block"
+        }
+      },
+      "entity": {
+        "type": "cataclysm:the_harbinger"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}

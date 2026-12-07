@@ -1,0 +1,171 @@
+# Boss progression and the Eye Hunt
+
+The pack turns End Remastered into a boss gate: sixteen Overworld and Nether
+bosses each carry one unique eye, and the End portal accepts twelve different
+eyes. The first Ender Dragon is the two-thirds point; every respawn after it is a
+custom final boss.
+
+## Boss sources
+
+Boss Checklist is the in-game index, but it sorts by mod, not by progression.
+This page is the authoritative order.
+
+| Mod | Bosses |
+| --- | --- |
+| L_Ender's Cataclysm | The Harbinger, Netherite Monstrosity, Ignis, The Leviathan, Ancient Remnant, Maledictus, Scylla, Ender Guardian. Mini-bosses: Amethyst Crab, Kobolediator, Wadjet, The Prowler, The Watcher, Coralssus, Clawdian, Aptrgangr, Ender Golem. |
+| Mowzie's Mobs | Ferrous Wroughtnaut, Umvuthi, Frostmaw, Tongbi the Sculptor. Mini-bosses: Naga, Bluff, Foliaath. |
+| Bosses of Mass Destruction | Night Lich, Void Blossom, Nether Gauntlet, Obsidilith. |
+| Iron's Spells 'n Spellbooks | The Dead King, Echo of Tyros (First Flamebearer). |
+| Alex's Caves | Luxtructosaurus. Tremorzilla is a mini-boss. |
+| Mutant Monsters | Mutant Zombie, Mutant Skeleton, Mutant Creeper, Mutant Enderman. |
+| Born in Chaos | Lord Pumpkinhead, Supreme Bonescaller, Nightmare Stalker, Krampus, Fallen Chaos Knight, Mother Spider, Lifestealer and the other mini-bosses. |
+| Illager Invasion | Invoker, Necromancer, Sorcerer and the other illager bosses. |
+| Incendium | Hovering Inferno. |
+| Vanilla | Wither, Elder Guardian, Warden, Evoker. |
+| Dark Doppelganger | Dark Doppelganger. |
+| Gateways to Eternity | Wave encounters, not a single named boss. |
+
+There are more than enough bosses. The sixteen below are the main eye route;
+everything else is optional.
+
+## The sixteen eye bosses
+
+The order is the recommended route. All sixteen quests unlock together, so a
+kill made out of order still counts.
+
+| # | Boss | Mod | Where | Eye | Role |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Ferrous Wroughtnaut | Mowzie's | Overworld, Wrought Chamber | Lost Eye | core |
+| 2 | Night Lich | BOMD | Overworld, Lich Tower in cold biomes | Undead Eye | core |
+| 3 | The Dead King | Iron's Spells | Overworld, Catacombs | Magical Eye | core |
+| 4 | Umvuthi, the Sunbird | Mowzie's | Overworld, Umvuthana Grove | Evil Eye | core |
+| 5 | Frostmaw | Mowzie's | Overworld, snowy biomes | Cold Eye | core |
+| 6 | Tongbi, the Sculptor | Mowzie's | Overworld, Monastery | Cryptic Eye | core |
+| 7 | Invoker | Illager Invasion | Overworld, Illager Fort | Witch Eye | optional |
+| 8 | Netherite Monstrosity | Cataclysm | Nether, Burning Arena | Cursed Eye | core |
+| 9 | Ignis | Cataclysm | Nether, Soul Black Smith | Nether Eye | core |
+| 10 | The Wither | Vanilla | summoned in the Nether or Overworld | Wither Eye | core |
+| 11 | The Harbinger | Cataclysm | Overworld, Ancient Factory; wake it with a Nether Star | Rogue Eye | core |
+| 12 | Ancient Remnant | Cataclysm | Overworld, Cursed Pyramid in the desert | Old Eye | core |
+| 13 | Luxtructosaurus | Alex's Caves | Overworld, Primordial Caves | Exotic Eye | optional |
+| 14 | Maledictus | Cataclysm | Overworld, Frosted Prison in snowy plains | Corrupted Eye | core |
+| 15 | Scylla | Cataclysm | Overworld, Acropolis above a warm ocean | Guardian Eye | optional |
+| 16 | The Leviathan | Cataclysm | Overworld, Sunken City in a deep ocean | Black Eye | optional |
+
+The core twelve are 1-6, 8-12 and 14. The four optional bosses are 7, 13, 15 and
+16. A player who skips all four still has twelve eyes. The optional bosses are
+also the spare source if an eye is lost.
+
+Why this order:
+
+- The Wither (#10) must come before the Harbinger (#11): the Ancient Factory boss
+  is dormant until it is woken with a Nether Star.
+- Act III is the Nether block: fire resistance, blaze rods and the first
+  netherite.
+- Cataclysm's ocean and desert bosses are the late Overworld block; the ocean
+  structures are the slowest to find, which is why Scylla and the Leviathan are
+  optional.
+- L_Ender's Cataclysm's Ender Guardian and BOMD's Obsidilith are End bosses, so
+  they are after the first dragon.
+
+## The eye gate
+
+End Remastered adds sixteen eyes and the End portal requires twelve different
+ones. The pack only ships one source for each eye: its boss.
+
+- `config/eyeconfig.json` runs `remove_defaults` for all sixteen eyes. This
+  strips chest loot, structure loot and mob drops.
+- `kubejs/server_scripts/sighmonk_bosses.js` removes the crafted eyes
+  (`endrem:exotic_eye`, `endrem:undead_eye`, `endrem:witch_eye`).
+- `config/EndRemastered-NeoForge/endrem.json` disables the Cryptic Eye enchanting
+  roll and the Evil Eye cleric trade.
+- The same KubeJS file drops the eye on the boss death. The drop is a separate
+  item entity, not part of `LivingDropsEvent`.
+
+The last point matters in co-op: Multiplayer Bosses cancels
+`LivingDropsEvent` for bosses when more than one player is nearby and replaces it
+with per-player loot rolls. An eye added to that event would be lost. The
+KubeJS drop happens outside that event, so every boss still gives exactly one
+eye while Multiplayer Bosses keeps its per-player loot.
+
+The portal needs distinct eyes, so duplicate eyes do not help. Eyes do not break
+on throw (`EYE_BREAK_PROBABILITY: 100`), so every dropped eye stays available. Most
+eye bosses can be fought again: Eternal Hunts has summoning effigies for the
+Cataclysm, Mowzie's and Born in Chaos bosses, BOMD has Brimstone Nectar, and
+Cataclysm bosses have their own respawners. The four optional bosses are the main
+safety margin if an eye is somehow lost.
+
+## After the first dragon
+
+The first Ender Dragon is the EDF Remastered fight: 500 HP, the Mad phase and the
+EDF miniboss. With sixteen bosses before it, it lands around two-thirds of the
+full boss list.
+
+The last third is the End and the optional endgame:
+
+| Boss | Mod | Where |
+| --- | --- | --- |
+| Ender Guardian | Cataclysm | End, Ruined Citadel |
+| Obsidilith | BOMD | End, Obsidilith Arena |
+| Void Blossom | BOMD | Overworld, underground cavern |
+| Nether Gauntlet | BOMD | Nether, Gauntlet Arena |
+| Echo of Tyros | Iron's Spells | Nether, Citadel |
+| Hovering Inferno | Incendium | Nether |
+| Cataclysm mini-bosses | Cataclysm | Ancient Factory, Cursed Pyramid, Lush Caves and other structures |
+| Mutant and Born in Chaos bosses | Mutant Monsters, Born in Chaos | various |
+| Gateways to Eternity | Gateways to Eternity | wave encounters |
+
+The final boss is **Ender Dragon Reborn**, defined in
+`config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`. It is a Fiw Bosses
+custom encounter that renders as an Ender Dragon, hovers, has 1500 HP, three
+phases and new attacks. It spawns when the vanilla dragon respawn ritual is used
+after the first kill; the KubeJS script removes the vanilla dragon and runs
+`/boss spawn sighmonk_ender_dragon_reborn`. On death, Fiw Bosses runs
+`execute at {x} {y} {z} as @a[distance=..64] run heracles dummy
+sighmonk_final_dragon`, so every nearby player gets quest credit, including a
+Summoner whose summons did the damage.
+
+## Tuning
+
+| Mod | File | What it controls |
+| --- | --- | --- |
+| Cataclysm | `config/cataclysm-common.toml` | per-boss `combat_config.health_multiplier`, `attack_multiplier`, `damage_cap` |
+| Mowzie's | Mowzie's server config | per-boss `combat_config.health_multiplier`, `attack_multiplier` |
+| BOMD | BOMD common config | per-boss `health`, `armor`, `attack` |
+| Iron's Spells | `config/irons_spellbooks-server.toml` | `["Boss Config".*]` `additionalHealth`, `additionalAttackDamage`, `additionalSpellPower` |
+| Ender Dragon | `config/endfight` scoreboards | `DragonHealth`, `DivisionConstant`, Mad threshold |
+| Final dragon | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | health, armor, damage, phases, abilities, minions, loot |
+| Co-op | ScalingMobs, Multiplayer Bosses | nearby-player health scaling and per-player boss loot |
+
+No extra difficulty mod is required for the shipped bosses. Alex's Caves'
+Luxtructosaurus and the Mutant Monsters do not expose a per-boss config; they are
+optional. If they ever need tuning, use a KubeJS spawn hook or a dedicated
+attribute mod rather than adding a second boss framework.
+
+## Multiplayer notes
+
+- Multiplayer Bosses scales boss health from nearby players and, for bosses, rolls
+  the boss loot table once per player (loot bags or plain drops).
+- Its `Should Scale Boss Drops` option is not read by the 1.0.0 drop handler; the
+  `Flat Drop Multiplier` setting is the only way to turn the extra rolls off.
+  This pack leaves the default on because the eye is dropped by KubeJS.
+- The sixteen eye bosses give one eye per kill, not one per player. One set of
+  twelve eyes opens the portal for the world. If every player needs their own
+  set, that is a different design and would duplicate eyes.
+- The custom final dragon is not in the Multiplayer Bosses boss list, so it does
+  not get extra health from player count. Its 1500 HP is tuned for a group; raise
+  `health` in its JSON if the server regularly runs more players.
+
+## In-game checks
+
+1. Open a dungeon, mineshaft or igloo chest: no End Remastered eye.
+2. Kill one eye boss: exactly one eye item appears; check it in co-op with two
+   players.
+3. Use `/eyeconfig simulate` and the `eyeconfig` debug log if a chest still has an
+   eye.
+4. Open the End portal with twelve different eyes.
+5. Kill the first dragon: EDF health bar, Mad phase and miniboss.
+6. Place four end crystals in the End: the vanilla dragon is replaced by Ender
+   Dragon Reborn with its own boss bar.
+7. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter.
+8. Run `/boss validate`; it reports any Fiw Bosses JSON problem.

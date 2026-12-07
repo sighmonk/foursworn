@@ -117,6 +117,12 @@ both directions, so the file only needs the parent as the first element:
 A node that is not connected to the root is unreachable and can never be bought,
 even if it is valid JSON.
 
+## Boss progression
+
+The class trees are only one half of progression. The sixteen-boss Eye Hunt and
+the 12-eye End gate are documented in [bosses.md](bosses.md); that route is what
+turns the class build into a journey through every boss mod in the pack.
+
 ## The three classes
 
 Every class carries an Iron's Spells spellbook in the curios slot. The trees do not

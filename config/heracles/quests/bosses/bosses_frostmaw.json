@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "mowziesmobs:ice_crystal"
+      }
+    },
+    "title": "Frostmaw",
+    "subtitle": "Bosses",
+    "description": [
+      "Overworld, snowy biomes.",
+      "Defeat Frostmaw to claim the Cold Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          576,
+          320
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat Frostmaw",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "mowziesmobs:ice_crystal"
+        }
+      },
+      "entity": {
+        "type": "mowziesmobs:frostmaw"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}

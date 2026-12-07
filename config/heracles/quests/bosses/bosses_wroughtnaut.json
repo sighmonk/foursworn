@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "mowziesmobs:wrought_axe"
+      }
+    },
+    "title": "The Iron Guardian",
+    "subtitle": "Bosses",
+    "description": [
+      "Overworld, Wrought Chamber.",
+      "Defeat the Ferrous Wroughtnaut to claim the Lost Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          0,
+          160
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat The Iron Guardian",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "mowziesmobs:wrought_axe"
+        }
+      },
+      "entity": {
+        "type": "mowziesmobs:ferrous_wroughtnaut"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}

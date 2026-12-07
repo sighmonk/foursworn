@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "cataclysm:tidal_claws"
+      }
+    },
+    "title": "The Leviathan",
+    "subtitle": "Bosses",
+    "description": [
+      "Overworld, Sunken City in a deep ocean. Optional boss.",
+      "Defeat the Leviathan to claim the Black Eye."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          1536,
+          640
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "DEPENDENCIES_VISIBLE",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": true
+  },
+  "dependencies": [
+    "bosses_start"
+  ],
+  "tasks": {
+    "kill": {
+      "type": "heracles:kill_entity",
+      "title": "Defeat The Leviathan",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:tidal_claws"
+        }
+      },
+      "entity": {
+        "type": "cataclysm:the_leviathan"
+      },
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "1 XP level",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 1
+    }
+  }
+}
