@@ -170,7 +170,7 @@ hash = "037de8db6383c709de688a22cdb5ba1b4813f87f3f4688b033847908a98b4d14"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_start.json"
-hash = "4c7389e01fef3c92344e3a18d12fb6a43125372cc015d76bbdd9af572b9ab223"
+hash = "9e134f50e7dc775cda6da0149eece4f89fe89cd63e63aeab7d42b0f1443842ad"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_twelve_eyes.json"
