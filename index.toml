@@ -410,11 +410,11 @@ hash = "35354a3d44a9efeab0040a8c71aaaf66737bb1545a286c4eb8c8bc8f24e54928"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/finish_gateway.json"
-hash = "7554161f61ed4251396bc31a1bad38517c77017a2d71178f3f8a6648f5c7dc0a"
+hash = "f92861550ddc6ca0bc84cf19e851340565c1251a7665182858f700734fe5f9a3"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/mythic_affix.json"
-hash = "f0e0b74935f1972f58d056bc2616eb0812d04498e2ec8d17f6a5e4ff3f71fc65"
+hash = "5ffaef1c6d0faa3102a91bf9b3dcf1b95d170923d2fe098efb68700a776209fc"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/structure/incendium.json"
@@ -574,7 +574,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "6bf33f149541a0f6a81769ba2d7ce1f230390c9f3c8cc92ff137dc80fd980da2"
+hash = "75915916e0732545d262f1494e768c280281b1721c55c81e3ac920e7a8fb2726"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
