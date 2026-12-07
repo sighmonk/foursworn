@@ -11,8 +11,13 @@ Creates `tools/` and downloads:
 
 | Target | Source |
 | --- | --- |
-| `tools/packwiz.exe` | nightly build archive from the packwiz Go workflow |
+| `tools/packwiz.exe` | nightly build archive from the packwiz Go workflow, with `go install github.com/packwiz/packwiz@latest` as a fallback |
 | `tools/packwiz-installer-bootstrap.jar` | latest release of `packwiz-installer-bootstrap` |
+
+The nightly archive comes from `nightly.link`, which has no uptime guarantee.
+The script retries the download three times with a growing delay and then builds
+packwiz from the Go module proxy, so the release workflow only needs the Go
+toolchain that GitHub runners already ship.
 
 It is idempotent: an existing file is reported as `= unchanged` and skipped. To
 refresh a stale tool, delete that file and run the script again. `tools/` is
