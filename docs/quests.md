@@ -18,7 +18,7 @@ implement.
 
 ## Shape
 
-Seven chapters, unlocked in order, one optional side chapter. Every chapter has a
+Seven chapters, unlocked in order, plus two optional side chapters. Every chapter has a
 handful of story beats plus a "mastery" objective that sends the player back into
 the world instead of the UI.
 
@@ -31,6 +31,7 @@ the world instead of the UI.
 | 4. The Burning Gate | 35-50 | Nether, Incendium, Apothic spawners, blade of the Nether | Nether boss defeated |
 | 5. The Long Night | 50-65 | End Remastered eyes, dragon, elytra, shulkers | dragon defeated |
 | 6. Mastery | 65+ | Create industry, Cataclysm finale, Gateways, relic hunt | none, endless |
+| Side. Tutorials | any | backpack, spyglass, spell book, keybinds | none |
 | Side. Collector | any | Relics, Artifacts, Apotheosis affixes | none |
 
 ## Chapter contents
@@ -48,6 +49,23 @@ does, the reward is what they get.
 | `awakening_class` | open the skills screen and buy the Summoner root | 2 skill points |
 | `awakening_first_summon` | summon your first familiar | 1 skill point, 5 levels |
 | `awakening_spell` | cast a spell from Iron's Spellbooks | 1 skill point, Summon Vex scroll |
+
+### Side. Tutorials
+
+`config/heracles/quests/tutorials/`, group `Tutorials`. Visible from the first join:
+no dependencies, `hidden: IN_PROGRESS`, and every task is a plain "obtain this
+item", so progress is recorded before the player even finds the quest book. Rewards
+are experience levels only, never skill points, because the Summoner tree is capped
+by `spent_points_limit` and the chapters already pay more points than the cap.
+
+| id | Objective | Reward |
+| --- | --- | --- |
+| `tutorial_backpack` | obtain a Sophisticated Backpack, open it with Shift+E | 2 levels |
+| `tutorial_spyglass` | obtain a spyglass, zoom with `` ` `` | 2 levels |
+| `tutorial_spellbook` | obtain any Iron's Spells spell book (`#curios:spellbook`), equip it on G | 2 levels |
+
+The quest text quotes keybinds from `config/defaultoptions/options.txt`; change the
+binding there and the text has to change with it.
 
 ### 2. Hearth and Trade
 

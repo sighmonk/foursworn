@@ -74,11 +74,11 @@ hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
 
 [[files]]
 file = "config/heracles/group_settings.json"
-hash = "6eda5ee4d2e675172f4ad43e0a8721086455430f266dadb7dbd74c94587851b0"
+hash = "d2fd96f6adeb582330bc5cde66f23837ebcd68b5d4540d9be99e456fc19f57be"
 
 [[files]]
 file = "config/heracles/groups.txt"
-hash = "d2b72d536bf730a56542b66cc0e37da8ea10a066b9a3cba3b6d68c1b6d02253b"
+hash = "aa58bb8600177c4e207c1f236a4ee27b311331e7dbe6b331dab953775866b12f"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
@@ -239,6 +239,18 @@ hash = "29378394333b93ee11be0dbae054efd9d95d30c72c8de2ed6c1aee0f3cab3c44"
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_waystone.json"
 hash = "aeea36e13b7f58f0ccd99d50a8ecc8151c63e3c566c3ad6b93cbdf4ec2346076"
+
+[[files]]
+file = "config/heracles/quests/tutorials/tutorial_backpack.json"
+hash = "14544736baf47deab7553383a85339e592017b5b784413c95eb8c9e8ef89ccaf"
+
+[[files]]
+file = "config/heracles/quests/tutorials/tutorial_spellbook.json"
+hash = "da95dee5fe7a69e0330f52d4fb5f4c4729bed59c3b9a8fda3800eea5f4d99a22"
+
+[[files]]
+file = "config/heracles/quests/tutorials/tutorial_spyglass.json"
+hash = "5d7d93526ed40e20fa4ea5ba9b66a05d2deccf28ac90f74545841dc2544245b2"
 
 [[files]]
 file = "config/irons_spellbooks-client.toml"

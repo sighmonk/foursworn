@@ -22,5 +22,11 @@
     "iconEnabled": true,
     "background": "",
     "backgroundOpacity": 100
+  },
+  "Tutorials": {
+    "icon": "minecraft:knowledge_book",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
   }
 }
