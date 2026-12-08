@@ -402,7 +402,7 @@ Smoke test in a fresh world:
 4. Cast `summon_vex` (or another summon spell), then any spell.
 5. Confirm the chapter points land in the Adventurer pool, buy a class gate and
    confirm the class pool gets 7 points, then pick a subclass gate and confirm
-   the subclass pool gets 7 points. Relog and confirm they are still there.
+   the subclass pool gets 14 points. Relog and confirm they are still there.
    No step uses a player command.
 
 ### Chapter 2 status
