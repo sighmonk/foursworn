@@ -73,7 +73,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s summoner_fighter 7 sighmonk:summoner_fighter",
+          "unlock_command": "puffish_skills points set @s summoner_fighter 14 sighmonk:summoner_fighter",
           "lock_command": "puffish_skills points set @s summoner_fighter 0 sighmonk:summoner_fighter"
         }
       },
@@ -101,7 +101,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s summoner_artillery 7 sighmonk:summoner_artillery",
+          "unlock_command": "puffish_skills points set @s summoner_artillery 14 sighmonk:summoner_artillery",
           "lock_command": "puffish_skills points set @s summoner_artillery 0 sighmonk:summoner_artillery"
         }
       },
