@@ -92,6 +92,26 @@
     ]
   },
   "ranger_gunner_5": {
+    "title": "+10% Fire Rate",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:bullet_box"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_6": {
     "title": "+5% Gun Damage",
     "icon": {
       "type": "item",
@@ -100,7 +120,6 @@
       }
     },
     "cost": 1,
-    "description": "+5% Gun Damage",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -112,17 +131,84 @@
       }
     ]
   },
-  "ranger_gunner_6": {
-    "title": "+5% Fire Rate",
+  "ranger_gunner_7": {
+    "title": "+10% Reload Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_8": {
+    "title": "+15% Gun Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:scattershot_modifier"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.15,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_9": {
+    "title": "+15% Fire Rate",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_artifice:bullet_box"
       }
     },
-    "cost": 1,
-    "description": "+5% Fire Rate",
+    "cost": 2,
     "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.15,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_10": {
+    "title": "Deadeye",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.2,
+          "operation": "multiply_base"
+        }
+      },
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -133,44 +219,58 @@
       }
     ]
   },
-  "ranger_gunner_7": {
-    "title": "+5% Reload Speed",
+  "ranger_gunner_11": {
+    "title": "Gunslinger",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_artifice:gun_oil_modifier"
+        "item": "irons_artifice:musket"
       }
     },
-    "cost": 1,
-    "description": "+5% Reload Speed",
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.2,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
           "value": 0.05,
           "operation": "multiply_base"
         }
       }
     ]
   },
-  "ranger_gunner_8": {
-    "title": "+3% Movement Speed",
+  "ranger_gunner_12": {
+    "title": "Gunner's Discipline",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:feather"
+        "item": "irons_artifice:musket"
       }
     },
-    "cost": 1,
-    "description": "+3% Movement Speed",
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.003,
-          "operation": "addition"
+          "attribute": "irons_artifice:damage",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.1,
+          "operation": "multiply_base"
         }
       }
     ]

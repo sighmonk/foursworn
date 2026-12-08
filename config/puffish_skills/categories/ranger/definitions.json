@@ -65,7 +65,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s ranger_gunner 7 sighmonk:ranger_gunner",
+          "unlock_command": "puffish_skills points set @s ranger_gunner 14 sighmonk:ranger_gunner",
           "lock_command": "puffish_skills points set @s ranger_gunner 0 sighmonk:ranger_gunner"
         }
       },
@@ -93,7 +93,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s ranger_spellshot 7 sighmonk:ranger_spellshot",
+          "unlock_command": "puffish_skills points set @s ranger_spellshot 14 sighmonk:ranger_spellshot",
           "lock_command": "puffish_skills points set @s ranger_spellshot 0 sighmonk:ranger_spellshot"
         }
       },

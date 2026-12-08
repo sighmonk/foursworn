@@ -6,68 +6,65 @@
         "ranger_spellshot_1"
       ],
       [
-        "ranger_spellshot_root",
+        "ranger_spellshot_1",
+        "ranger_spellshot_2"
+      ],
+      [
+        "ranger_spellshot_2",
+        "ranger_spellshot_3"
+      ],
+      [
+        "ranger_spellshot_3",
+        "ranger_spellshot_4"
+      ],
+      [
+        "ranger_spellshot_3",
         "ranger_spellshot_5"
       ],
       [
-        "ranger_spellshot_1",
-        "ranger_spellshot_2"
-      ],
-      [
-        "ranger_spellshot_1",
+        "ranger_spellshot_4",
         "ranger_spellshot_6"
       ],
       [
-        "ranger_spellshot_5",
-        "ranger_spellshot_6"
+        "ranger_spellshot_6",
+        "ranger_spellshot_8"
+      ],
+      [
+        "ranger_spellshot_8",
+        "ranger_spellshot_10"
       ],
       [
         "ranger_spellshot_5",
-        "ranger_spellshot_2"
-      ],
-      [
-        "ranger_spellshot_2",
-        "ranger_spellshot_3"
-      ],
-      [
-        "ranger_spellshot_2",
         "ranger_spellshot_7"
       ],
       [
-        "ranger_spellshot_6",
-        "ranger_spellshot_7"
-      ],
-      [
-        "ranger_spellshot_6",
-        "ranger_spellshot_3"
-      ],
-      [
-        "ranger_spellshot_3",
-        "ranger_spellshot_4"
-      ],
-      [
-        "ranger_spellshot_3",
-        "ranger_spellshot_8"
-      ],
-      [
         "ranger_spellshot_7",
-        "ranger_spellshot_8"
+        "ranger_spellshot_9"
       ],
       [
-        "ranger_spellshot_7",
-        "ranger_spellshot_4"
+        "ranger_spellshot_9",
+        "ranger_spellshot_11"
       ],
       [
-        "ranger_spellshot_2",
-        "ranger_spellshot_8"
+        "ranger_spellshot_10",
+        "ranger_spellshot_12"
       ],
       [
-        "ranger_spellshot_6",
-        "ranger_spellshot_4"
+        "ranger_spellshot_11",
+        "ranger_spellshot_12"
       ]
     ]
   },
   "exclusive": {
-    "bidirectional": []
+    "bidirectional": [
+      [
+        "ranger_spellshot_4",
+        "ranger_spellshot_5"
+      ],
+      [
+        "ranger_spellshot_10",
+        "ranger_spellshot_11"
+      ]
+    ]
   }
 }
