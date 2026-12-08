@@ -63,7 +63,10 @@ function summonerComplete(player) {
     if (!resourceLocation) resourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
 
     if (!allUnlocked(player, 'summoner', SUMMONER_SHARED)) return false
-    return SUMMONER_BRANCHES.some(branch => allUnlocked(player, branch.category, branch.skills))
+    for (const branch of SUMMONER_BRANCHES) {
+      if (allUnlocked(player, branch.category, branch.skills)) return true
+    }
+    return false
   } catch (error) {
     if (!summonerBridgeWarned) {
       console.warn(`[sighmonk] Summoner quest bridge unavailable: ${error}`)
