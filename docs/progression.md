@@ -355,8 +355,9 @@ gate restores its 14-point budget. The handler is
 `sighmonk_advancements`. Recipe advancements are ignored. On first join it seeds the
 counter from the advancements the player already has; on every later advancement it
 increments and fires `heracles dummy sighmonk_adv_<n>` for every threshold reached.
-The same check runs on a 100-tick timer so a quest still completes after its reward
-is claimed even if the player earns no new advancement in that moment.
+The same check runs on a 200-tick timer so a quest still completes after its reward
+is claimed even if the player earns no new advancement in that moment. A full recount
+every 1200 ticks raises the stored counter if the advancement event was ever missed.
 
 The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855. Each
 quest pays one Adventurer point through `sighmonk:skillpoints`. After removing

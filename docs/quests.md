@@ -330,9 +330,10 @@ through `sighmonk:skillpoints`.
 `kubejs/server_scripts/sighmonk_advancements.js` counts displayed advancements in
 `persistentData`, ignores recipe advancements, seeds the counter from the player's
 existing advancements on first join, and fires every reached dummy on each
-advancement, on login and on a 100-tick timer. The timer is what completes the next
-quest after the previous reward is claimed even if no new advancement is earned in
-that moment.
+advancement, on login and on a 200-tick timer. A full recount runs every 1200 ticks
+and only ever raises the counter, so a missed event cannot stall the chain. The
+timer is what completes the next quest after the previous reward is claimed even if
+no new advancement is earned in that moment.
 
 Debug commands for a test world:
 

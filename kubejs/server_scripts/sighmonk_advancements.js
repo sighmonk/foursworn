@@ -1,37 +1,56 @@
 // Counts every displayed advancement and feeds the Heracles threshold chain.
 // Recipe advancements are ignored so the counter follows the advancement screen.
+// The advancement event is instant; the periodic recount self-heals if the event
+// never fires.
 const THRESHOLDS = [
   5, 15, 30, 50, 75, 105, 140, 180, 225, 275,
   330, 390, 450, 510, 570, 630, 690, 750, 805, 855
 ]
 const KEY = 'sighmonk_advancements'
 const INIT = 'sighmonk_adv_init'
+const QUEST_INTERVAL = 200
+const RECOUNT_INTERVAL = 1200
+
+let warnedEvent = false
+let warnedRecount = false
+
+function isCounted(holder) {
+  let id
+  try {
+    id = String(holder.id())
+  } catch (error) {
+    return false
+  }
+  if (id.includes(':recipes/')) return false
+
+  // display() is an Optional. If a mapping is missing, count the advancement
+  // instead of dropping it: a too-high count is harmless, a missing one stalls.
+  try {
+    const display = holder.value().display()
+    if (display == null) return true
+    return display.isPresent()
+  } catch (error) {
+    return true
+  }
+}
 
 function countExisting(player) {
   let count = 0
   try {
     player.server.advancements.allAdvancements.forEach(holder => {
       try {
-        if (!holder.value().display().isPresent()) return
+        if (!isCounted(holder)) return
         if (player.advancements.getOrStartProgress(holder).isDone()) count++
       } catch (ignored) {
       }
     })
   } catch (error) {
-    console.warn(`[sighmonk] Could not seed the advancement count: ${error}`)
-    return 0
+    if (!warnedRecount) {
+      console.warn(`[sighmonk] Could not recount advancements: ${error}`)
+      warnedRecount = true
+    }
   }
   return count
-}
-
-function ensureSeeded(player, currentAdvancement) {
-  const data = player.persistentData
-  if (data.getBoolean(INIT)) return
-
-  let count = countExisting(player)
-  if (currentAdvancement) count = Math.max(0, count - 1)
-  data.putInt(KEY, count)
-  data.putBoolean(INIT, true)
 }
 
 function progressQuests(player) {
@@ -45,28 +64,41 @@ function progressQuests(player) {
   })
 }
 
-let warned = false
+function seed(player, currentAdvancement) {
+  const data = player.persistentData
+  if (data.getBoolean(INIT)) return
+
+  let count = countExisting(player)
+  if (currentAdvancement) count = Math.max(0, count - 1)
+  data.putInt(KEY, count)
+  data.putBoolean(INIT, true)
+}
+
+function resync(player) {
+  seed(player, false)
+  const data = player.persistentData
+  const counted = countExisting(player)
+  if (counted > (data.getInt(KEY) || 0)) {
+    data.putInt(KEY, counted)
+    progressQuests(player)
+  }
+}
 
 PlayerEvents.advancement(event => {
   const player = event.entity
   if (!player || !player.isServerPlayer()) return
 
-  let id
-  let displayed
   try {
-    id = String(event.advancement.holder().id())
-    displayed = event.advancement.advancement().display().isPresent()
+    if (!isCounted(event.advancement.holder())) return
   } catch (error) {
-    if (!warned) {
+    if (!warnedEvent) {
       console.warn(`[sighmonk] Advancement bridge unavailable: ${error}`)
-      warned = true
+      warnedEvent = true
     }
     return
   }
 
-  if (!displayed || id.includes(':recipes/')) return
-
-  ensureSeeded(player, true)
+  seed(player, true)
   const data = player.persistentData
   data.putInt(KEY, (data.getInt(KEY) || 0) + 1)
   progressQuests(player)
@@ -76,7 +108,7 @@ PlayerEvents.loggedIn(event => {
   const player = event.entity
   if (!player || !player.isServerPlayer()) return
 
-  ensureSeeded(player, false)
+  resync(player)
   progressQuests(player)
 })
 
@@ -84,11 +116,15 @@ let ticks = 0
 
 ServerEvents.tick(event => {
   ticks++
-  if (ticks % 100 !== 0) return
+  if (ticks % QUEST_INTERVAL !== 0) return
 
+  const recount = ticks % RECOUNT_INTERVAL === 0
   event.server.players.forEach(player => {
     if (!player || !player.isServerPlayer()) return
-    ensureSeeded(player, false)
-    progressQuests(player)
+    if (recount) {
+      resync(player)
+    } else {
+      progressQuests(player)
+    }
   })
 })
