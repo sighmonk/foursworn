@@ -32,8 +32,8 @@ reaches a player.
 - [quests.md](quests.md) - the quest outline: chapters, ids, objectives, rewards.
 - [progression.md](progression.md) - the three Pufferfish Skills v3 class trees, their file
   format, and the rules for adding or changing skills.
-- [bosses.md](bosses.md) - the sixteen-boss eye route, the 12-eye End gate and
-  the custom final dragon.
+- [bosses.md](bosses.md) - the sixteen-boss eye route, the 12-eye End gate, the
+  four apocalypse bosses and the Dragon Crystal ritual that brings back the dragon.
 - [boss-arenas.md](boss-arenas.md) - the structure or arena for every eye boss,
   the Wither Mausoleum, the range tuning and the locator.
 - [performance.md](performance.md) - memory budget, Distant Horizons and
@@ -43,3 +43,4 @@ reaches a player.
 
 Repository-wide rules live in [AGENTS.md](../AGENTS.md). This folder only carries
 the detail that does not belong in the root file.
+

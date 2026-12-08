@@ -1,0 +1,199 @@
+{
+  "id": "sighmonk_apocalypse_red",
+  "displayName": "&c&lEcho of Tyros, the Crimson Flame",
+  "health": 900.0,
+  "baseEntity": "custom",
+  "renderEntity": "irons_spellbooks:fire_boss",
+  "scale": 1.0,
+  "armor": 12.0,
+  "speed": 0.3,
+  "movement": "sniper",
+  "knockbackResistance": 0.9,
+  "attackDamage": 16.0,
+  "bossBar": {
+    "color": "RED",
+    "overlay": "NOTCHED_10",
+    "showHealth": true
+  },
+  "protection": {
+    "minecraft:mace": 0.5,
+    "projectile": 0.8,
+    "magic": 0.7
+  },
+  "idleTimeout": 6000,
+  "idleAction": "despawn",
+  "arena": {
+    "radius": 48.0,
+    "resetMessage": "&c&lThe flame retreats into the ash."
+  },
+  "fluid": {
+    "drownImmune": true,
+    "fireImmune": true,
+    "floats": false
+  },
+  "summon": [
+    {
+      "item": "kubejs:apocalypse_sigil_red",
+      "consume": true,
+      "message": "&c{player}&7 breaks the crimson sigil. {boss}&7 takes the field!"
+    }
+  ],
+  "spawnLimits": {
+    "maxAlive": 1
+  },
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        {
+          "type": "fire_arrow",
+          "cooldownTicks": 90,
+          "params": {
+            "chargeTime": 18,
+            "damage": 16.0,
+            "explosionRadius": 4.0,
+            "speed": 2.5,
+            "range": 32.0
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 260,
+          "params": {
+            "taunt": "&c&lEverything burns."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "minecraft:blaze",
+          "count": 2,
+          "maxAlive": 4,
+          "spawnRadius": 6.0
+        }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.6,
+      "speedMultiplier": 1.15,
+      "damageMultiplier": 1.2,
+      "abilities": [
+        {
+          "type": "meteor",
+          "cooldownTicks": 170,
+          "params": {
+            "count": 5,
+            "height": 22.0,
+            "type": "fireball"
+          }
+        },
+        {
+          "type": "tracking_orb",
+          "cooldownTicks": 200,
+          "params": {
+            "damage": 10.0,
+            "duration": 200,
+            "fireRate": 30
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 240,
+          "params": {
+            "taunt": "&c&lThe First Flamebearer remembers."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "minecraft:blaze",
+          "count": 3,
+          "maxAlive": 6,
+          "spawnRadius": 7.0
+        },
+        {
+          "entityType": "minecraft:wither_skeleton",
+          "count": 2,
+          "maxAlive": 4,
+          "spawnRadius": 7.0
+        }
+      ],
+      "transitionMessage": "&c&lTyros calls the old fire."
+    },
+    {
+      "hpThresholdPercent": 0.3,
+      "speedMultiplier": 1.25,
+      "damageMultiplier": 1.35,
+      "abilities": [
+        {
+          "type": "lightning_radial",
+          "cooldownTicks": 200,
+          "params": {
+            "bladeCount": 20,
+            "bladeRange": 13.0,
+            "damage": 14.0,
+            "channelTime": 16
+          }
+        },
+        {
+          "type": "fire_arrow",
+          "cooldownTicks": 80,
+          "params": {
+            "chargeTime": 12,
+            "damage": 20.0,
+            "explosionRadius": 5.0,
+            "speed": 3.0,
+            "range": 34.0
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 220,
+          "params": {
+            "taunt": "&c&lBurn with me."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "minecraft:blaze",
+          "count": 4,
+          "maxAlive": 8,
+          "spawnRadius": 8.0
+        },
+        {
+          "entityType": "minecraft:wither_skeleton",
+          "count": 3,
+          "maxAlive": 6,
+          "spawnRadius": 8.0
+        }
+      ],
+      "transitionMessage": "&c&lThe crimson flame devours the field."
+    }
+  ],
+  "loot": [
+    {
+      "item": "kubejs:apocalypse_core_red",
+      "count": 1,
+      "chance": 1.0
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "minCount": 4,
+      "maxCount": 8,
+      "chance": 1.0
+    },
+    {
+      "item": "minecraft:fire_charge",
+      "count": 4,
+      "chance": 0.5
+    }
+  ],
+  "rewards": {
+    "lootMode": "shared",
+    "minDamagePercent": 0.0,
+    "commands": [
+      "execute at {x} {y} {z} as @a[distance=..64] run heracles dummy sighmonk_apocalypse_red"
+    ]
+  }
+}
