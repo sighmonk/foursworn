@@ -14,6 +14,9 @@ concurrency:
 
 jobs:
   release:
+    # The version commit is pushed with a deploy key, so this push does trigger
+    # a new run; the message check stops it from releasing itself again.
+    if: ${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'Release v') }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
@@ -49,13 +52,30 @@ jobs:
         shell: pwsh
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          RELEASE_DEPLOY_KEY: ${{ secrets.RELEASE_DEPLOY_KEY }}
         run: |
+          # main is protected by a ruleset, so the push goes through the deploy
+          # key listed as its bypass actor instead of the workflow token.
+          if (-not $env:RELEASE_DEPLOY_KEY) {
+            throw 'The RELEASE_DEPLOY_KEY secret is missing: the release cannot push the version commit to main.'
+          }
+          $keyPath = Join-Path $env:RUNNER_TEMP 'release_key'
+          Set-Content -LiteralPath $keyPath -Value $env:RELEASE_DEPLOY_KEY -NoNewline
+          icacls $keyPath /inheritance:r /grant:r "$($env:USERNAME):(R)" | Out-Null
+          $env:GIT_SSH_COMMAND = "ssh -i `"$keyPath`" -o StrictHostKeyChecking=accept-new"
+          git remote set-url origin "git@github.com:${{ github.repository }}.git"
+
           $identity = @('-c', 'user.name=sajmon', '-c', 'user.email=116080178+sighmonk@users.noreply.github.com')
           git add pack.toml index.toml
           git @identity commit -m "Release v$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { throw "git commit failed with exit code $LASTEXITCODE" }
+
           git push origin HEAD:main
+          if ($LASTEXITCODE -ne 0) { throw "Push to main failed with exit code $LASTEXITCODE" }
+
           git @identity tag -a "v$env:VERSION" -m "Sighmonk v$env:VERSION"
           git push origin "refs/tags/v$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { throw "Tag push failed with exit code $LASTEXITCODE" }
 
       - name: Publish release
         shell: pwsh

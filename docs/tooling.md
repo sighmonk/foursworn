@@ -192,9 +192,15 @@ push to `main` (and on manual dispatch):
 4. The bump is committed to `main`, tagged `v<version>`, and both files are
    attached to a new release with generated notes.
 
-The commit is pushed with `GITHUB_TOKEN`, and pushes made with that token do not
-trigger workflow runs, so the release does not loop. Merge a pull request and the
-release happens by itself.
+`main` is protected by a ruleset that requires a pull request and the `validate`
+check, so the version commit is pushed with a write-enabled deploy key (title
+`sighmonk release push`) stored as the `RELEASE_DEPLOY_KEY` secret and listed in
+the ruleset's bypass actors. A deploy-key push does trigger workflow runs, so the
+release job skips any commit whose message starts with `Release v` and does not
+release itself again. Merge a pull request and the release happens by itself.
+
+If the secret is missing or the push is rejected, the job fails on the exit code
+instead of publishing a tag that never reached `main`.
 
 To cut one by hand: Actions -> `release` -> Run workflow. To go to a minor or
 major version, set `version` in `pack.toml` before merging - for example `0.2.0` -
