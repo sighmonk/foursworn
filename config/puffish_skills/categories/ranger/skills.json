@@ -5,44 +5,24 @@
     "definition": "root_ranger",
     "root": true
   },
-  "ranger_gunner_1": {
-    "x": -128,
+  "ranger_core_1": {
+    "x": 0,
     "y": 96,
-    "definition": "ranger_gunner_1"
+    "definition": "ranger_core_1"
   },
-  "ranger_gunner_2": {
-    "x": -128,
+  "ranger_core_2": {
+    "x": 0,
     "y": 192,
-    "definition": "ranger_gunner_2"
+    "definition": "ranger_core_2"
   },
-  "ranger_gunner_3": {
-    "x": -128,
+  "ranger_gunner": {
+    "x": -96,
     "y": 288,
-    "definition": "ranger_gunner_3"
+    "definition": "ranger_gunner"
   },
-  "ranger_gunner_4": {
-    "x": -128,
-    "y": 384,
-    "definition": "ranger_gunner_4"
-  },
-  "ranger_spellshot_1": {
-    "x": 128,
-    "y": 96,
-    "definition": "ranger_spellshot_1"
-  },
-  "ranger_spellshot_2": {
-    "x": 128,
-    "y": 192,
-    "definition": "ranger_spellshot_2"
-  },
-  "ranger_spellshot_3": {
-    "x": 128,
+  "ranger_spellshot": {
+    "x": 96,
     "y": 288,
-    "definition": "ranger_spellshot_3"
-  },
-  "ranger_spellshot_4": {
-    "x": 128,
-    "y": 384,
-    "definition": "ranger_spellshot_4"
+    "definition": "ranger_spellshot"
   }
 }

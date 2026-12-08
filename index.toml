@@ -74,11 +74,11 @@ hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
 
 [[files]]
 file = "config/heracles/group_settings.json"
-hash = "298281237388304c24db09165e8694e65bd0fb076c364b6b761666fae7d394d5"
+hash = "ffad531dbf1ee0dd359e3ff220208b8cf1eea27a45039bc15c658bc5013c3f67"
 
 [[files]]
 file = "config/heracles/groups.txt"
-hash = "15a76e92d42c9553fcecb319dfd0f6b7a1fb049f150bdfa36be08bf2a2fd43c0"
+hash = "c0e869d14f6c81317afd09452b66d03de7c5d46da818a5b267b94197fdd29128"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
@@ -86,43 +86,43 @@ hash = "5c5fe07139594f2dec2c0355309f0d8cbd9f5985ed928726d44f3d140e45f8ec"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_class.json"
-hash = "982368db1946da9062b60527f883e0009059acf5503c6de9f7f97ab9454b5099"
+hash = "070573386a9c19277546d3d41fcc43bb2cdd802876ea47429510458cad0acf70"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_first_summon.json"
-hash = "fbaf90feef788106539e498271782c04db5690463c6bfe8dde0184add7427eb7"
+hash = "29deef9ce9e2ac7224219de74e53d7583912d5230086cdcb4fe61529be408b49"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_gather.json"
-hash = "df037e978955f210e288707d84ffa8c779df4425cde831724e002cc054277dad"
+hash = "72ec20c3d8cd01ddef773f86839494cd4bb51cea44f567ff78f8184dafc687d1"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_spell.json"
-hash = "bcf1fdb65dd0c208edf46ee021e74934153a7c41dc0feee0ecf2443d6c416215"
+hash = "0ba9ffddc7c0a6f75c656efe29716de46faaab4751809e08758a8b400b6bd6ea"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_survive.json"
-hash = "bd7b0d427ca5bc149dfc60a9c6589509e549c9a5be1f54880fbd32d68e221429"
+hash = "e5abc107c67b0da756dde5fdc87217bd41afeaf2593e22ef5d3fec8ab43c7ad9"
 
 [[files]]
 file = "config/heracles/quests/beneaththestone/stone_cave.json"
-hash = "75bbc27bc55cfc9289d492f88f04409e4675e1fe8afebf8c18862e6ac59bfa9e"
+hash = "2f723eb76adffb4c2204681963c1db36481a79ac2ade604b93321f50867b5842"
 
 [[files]]
 file = "config/heracles/quests/beneaththestone/stone_enchant.json"
-hash = "9865586d924494540856c2ff5d7c94127ab2da85c168f78e61ec81a22769565f"
+hash = "9260d5959c436a2236d24e5d7f7badff1721ad658e05f4d81e7194ffd3649812"
 
 [[files]]
 file = "config/heracles/quests/beneaththestone/stone_first_boss.json"
-hash = "f1f626852aa3b0ebd18c226b385e28285395a7e4327ecefc8b94717d9f3ebba4"
+hash = "fa127cddad11836b809957b11a01974cdf9fe24d43733e724fa545a14736e2c8"
 
 [[files]]
 file = "config/heracles/quests/beneaththestone/stone_loot.json"
-hash = "fb8118a3e2bbe182ddccf5717880b84903c20582e7e7e16cdf1ffd4ddcd7a4c1"
+hash = "7e7d927b118aaa4b2131012fc6139c1df2b1b1f1a0143a49c5642695accca3ad"
 
 [[files]]
 file = "config/heracles/quests/beneaththestone/stone_spawner.json"
-hash = "f1f95bfe21a19c4b10db519ce7583de63d1554266e5b07d71001277b6ab502ae"
+hash = "4ef20bfa08bd681727ad7a487f4f27fe8d2b838b3b8ba66c0ceff638d0729f46"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ancient_remnant.json"
@@ -142,7 +142,7 @@ hash = "5667886e4597b390183d677dc66db7dd8cbdd33b06f206a3638718ba19e807e7"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_first_dragon.json"
-hash = "b02700af5051e2c33d09c8b133089f3e4305637d6e2d64b4243e8e978e26fa5e"
+hash = "f5ac361b297e75362f40a13eb856882f05675707cfd2fdaf3310a46ccfec3465"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_frostmaw.json"
@@ -218,127 +218,123 @@ hash = "d573591dc9c0f5dad49eea4cb0abbd32d070888a9e51d59473efd9d405620cc0"
 
 [[files]]
 file = "config/heracles/quests/burninggate/nether_blaze.json"
-hash = "4d7587c7bb2dfde5e8e9a90abf2677ea874e19bb70ef581bbb855b0506945792"
+hash = "8dba4bde21cdbdd4aec18a2813e4a9f2f45225ac810347e1471c192ee9be1d4e"
 
 [[files]]
 file = "config/heracles/quests/burninggate/nether_boss.json"
-hash = "6b304c5333ffb4c3172919d3ac5836437f52d4a2cfd0bfaf04de574d10b0d446"
+hash = "89ae61c9e6e15597a378a94d6a0e5c3f75675e6ea2a4412aa55e54d2aebe3adc"
 
 [[files]]
 file = "config/heracles/quests/burninggate/nether_fortress.json"
-hash = "6cc7c4899a6cf5dff503421ad2332ba36da1369d6b31eba37aacccee80fe6122"
+hash = "a74bef7c086a7d506dd156c78b7ec2aedf7aaf41f25b5c3b80d72559f6488b3e"
 
 [[files]]
 file = "config/heracles/quests/burninggate/nether_incendium.json"
-hash = "d4381b975c64439f476453e69d1a1bf0e5b26b47b3ea73bf2d2aee7ebf747280"
+hash = "7ccdb1ece1c8b8ff7196fa04ad383b8b3d2a6623cb2afaa3160fb9c7b7dd9619"
 
 [[files]]
 file = "config/heracles/quests/burninggate/nether_portal.json"
-hash = "460beeae8573eaba53ee017a8269841d55112404993e2a4095ccbf1442c9a06d"
+hash = "93df01c8b29e29510502675250e94121f679a98112d634a48de7f2e7fefdf9a0"
 
 [[files]]
 file = "config/heracles/quests/collector/collector_apotheosis.json"
-hash = "474f28664a5eb49450f5894d4b3433ebac5dd7b0485d9ec2214d2df4d5961e19"
+hash = "c6eee82e18ffa5de1be48d3952c71c4b75b36f7b0a61530e7cfa4994056bc5f4"
 
 [[files]]
 file = "config/heracles/quests/collector/collector_artifact.json"
-hash = "cb1a63d5fb357397966f3851fe7c054bfcde2730d20f9a161261222e13409681"
+hash = "31ce4f434678762af8387472d7da9decb89653f097a4217f820000e14b79d3d6"
 
 [[files]]
 file = "config/heracles/quests/collector/collector_relic.json"
-hash = "43fc45b3ba17f4b20b6e1cfb20a0471277003e03061ef01fd9797d04560da4cf"
+hash = "e1b4962286e1679cf1c9508cbdc8dc81d592456670bb123f2eabcdfc325aa8b9"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_cure.json"
-hash = "312c5f370196e2ee365feb72499511ae582894173f52ea5ff7db70d8f23dc029"
+hash = "5d5ff27ab3a3607e73d96a7dcca2fbee4c7aefa56971e484d05728a6eb4f0497"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_guard.json"
-hash = "387cba69da9ba8a9e65ae0206a89454ebd367bad6f3466f532a83a97718fe85a"
+hash = "6691c4677b96d96188300d75fa48071f0f25bbc4947863fd331463a9c0f8524b"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_network.json"
-hash = "fb31e5dfe9327bf28a6c2d6a454ff1a1fa499700505eac8d20798419d0169ada"
+hash = "c69bea81128a6d0a5165e647679783a2466aaf92c20c49c2e0f1b18880734ab5"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_trade.json"
-hash = "5a9264dc94f739664181994777d0f9f0b5c2e54fc988cb622d4ff33188122fee"
+hash = "67d0e37c526cc3fe741fe8fa8aed35eefa827116e6ee4d91d81355e501079afc"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_village.json"
-hash = "2fa1ee5d623d8477919ce579a3aebd418911b4a9c5224694487adafc1a7895dd"
+hash = "76b28efe58622dd4256e0cf3fe5dd898defe83e9c2dfaab12e71f084191514ea"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_waystone.json"
-hash = "172bcf7f4fa0573e47b7bff7db4e07cc101761a88e7e64545276e8e3abb8962d"
-
-[[files]]
-file = "config/heracles/quests/longnight/end_dragon.json"
-hash = "2ed21dcf85bd5e1bb1231f5412074968fd11fea397baea0ee6696b947b494278"
+hash = "e2ccfd8c64efd4260577bd05b26ec07701cac6933b13d8cba905157e2d8d8e7a"
 
 [[files]]
 file = "config/heracles/quests/longnight/end_elytra.json"
-hash = "707586fd4311c334cbacb07cac7e11b3d82a7ff63f306c7c0f24fbd7927f4b2b"
+hash = "5bfc8430ca3a2c94be918f403953eda6c17deab58262882779d3c77052823653"
 
 [[files]]
 file = "config/heracles/quests/longnight/end_eyes.json"
-hash = "aebd50003a39442e27a2647bca955c96f6a1748f41e2d8af861b2dfc88d36490"
+hash = "e43f94c54ec6fe775482eea1ea0c40801318d893f402e71c6b46734c595ed899"
 
 [[files]]
 file = "config/heracles/quests/longnight/end_shulker.json"
-hash = "da83b541851608a8e41666c6b48f0f2ebee4aaf843799d490d3190427d7a355a"
+hash = "77db403b04cc8f79fadfd50480e4f36093395916617c5be1dd12ab96d9a5330f"
 
 [[files]]
 file = "config/heracles/quests/longnight/end_stronghold.json"
-hash = "298a18ba8e3c171c7f2a8c08a333a585b342b9c536ec39156bd095a0115545ed"
+hash = "9dea85894ca7251702ffdf47d0fe368a443da3e5e13dd5fcde3f08d23d6986c2"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_cataclysm.json"
-hash = "36d931d7047fa655115718a16b9516261b6221260939d3498d38c77f3d3b21f7"
+hash = "a4fd557da866553b53603c09fe4d2eb1ab9d4e38d3e076a6907df0cb9de38ec7"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_create.json"
-hash = "86e52b2616fef0abfb127f7a252e92a08aa00bdc4a37ef0156b8a30a01fe82d4"
+hash = "c7349d17ec166cfdeb063c0a52263ad61dbbfbd5dd95ab389a44e198999788f9"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_factory.json"
-hash = "27fa26a008353f17926a7c2fa4905b5925f472e45948ccd027f7238a8c465cd0"
+hash = "b9ae403d709dd4c3a831c9ceb96f4d34fa6e60752ef30e8b686c680bc2cdd910"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_gateway.json"
-hash = "9cecaa657e38e6ff2073a2cb256a89b70478b89c70c4821868e4ec89c3841cb8"
+hash = "d487edb2bed2124dd092ab033dcf2df4e97229f0f148beb94138ed3bc4930248"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_summoner.json"
-hash = "e174f0a009c771ba54ca8e85fe200a825c171213bef20988d0e5a5b4a375a8bc"
+hash = "022b0110ad1e5c6a20a8519523d6909629fc411b42905b711d5eb3ba9bfe2fec"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_backpack.json"
-hash = "12280c287bf0ecdb611218f1b581a3b076e270b62cba2af053163b200faecbee"
+hash = "2a27f550552ce312f1319f1460b64760078738ad94bb17200c473f382b49fbcf"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_curios.json"
-hash = "75900652a6f213d4a23a4d74a68cbb318a409c4a4ffcc1b122ead3e3ddbc2706"
+hash = "fef97e8f118b6c5b5e4b86875c17431fbf4106ababdfd8c399b8bfcceaf96e55"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_jade_emi.json"
-hash = "049e95e4064f82121e43b2bc666b9ed752d865d95bbdc01f1f9c9f681efe6278"
+hash = "218243aa178d410a564693540f89f4fee2e67f820c8c3d71bd5df420e4f718ef"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_skills.json"
-hash = "5b642515e8b9c970bf6ebf318b7495d2cc17cef82a34f12afe3cac470306d651"
+hash = "283af6ecbcb68f7269b948ae39da75f67f99c89d8919e9b0764ad8fa2d3a47f1"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_spellbook.json"
-hash = "64e1c60d92a63b2bd949def71daab4d77e656fd11958a788b51d7547ef719fcf"
+hash = "f1faaf12ebbe91440144e306222d184dbdadc344a12249b7f21587bda4d25ebf"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_spyglass.json"
-hash = "5783fc9409fa9626c09bad6ea9d75a2bbbf9f19bf04f47cdff47c735aac444af"
+hash = "5d4495b65ea6fdc437bdb1e85d99a87f52b4a63db381b4cf2bb6960dbcbf967a"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_waystones.json"
-hash = "7b1cfb96aebd6b51eb172dad41e0b57ee9c3b2b0c46c4f21463e1baa95b4dd96"
+hash = "710427e1b3356b968edc07c150e7c71d1a40372f6629a1a349de5b53d24c2494"
 
 [[files]]
 file = "config/illagerinvasion-server.toml"
@@ -417,6 +413,10 @@ file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/myth
 hash = "5ffaef1c6d0faa3102a91bf9b3dcf1b95d170923d2fe098efb68700a776209fc"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/classpoints.mcfunction"
+hash = "242e501c0338990c9acc59473159b5a8667b2c993540e2e0b0445a6151bb4912"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/structure/incendium.json"
 hash = "7de18f0f0b03458679480ad741037a0ea291b9d0446abeed8f9f141e80e2221a"
 
@@ -446,7 +446,7 @@ hash = "9021882e54503b3f764861308709162783f127f53d320c4722088541f0533702"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "5f2a1b0e8f82c9cfa08b303fc2798b94a75f6ebc578e843b976302c6e4c3f7bb"
+hash = "1b8f85f57fa4d6959ad65b291b205d2fc2543519df37692bf4e51fd2025176dc"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/assets/minecraft/gui/advancements/backgrounds/adventure"
@@ -457,56 +457,212 @@ file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/pack.mcmeta"
 hash = "4bce772404f7543707604d1b33ad7a75c8fe88e34c9aee3bcc4a539194e4ed56"
 
 [[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/base.png"
+hash = "fb41c9ac9d431a516e6e993a9df9a4eb3bb581689081536ed43862b663782dbe"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/melee.png"
+hash = "bae90ccb8d5b1939476ed39712b916451c92e4085929ccdae0cc80ebad1c5781"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/melee_juggernaut.png"
+hash = "a4d4c8ab3faec1e9c78c3c1fedd259f68bef24ae6dab1dcc3fce307a2fea4154"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/melee_skirmisher.png"
+hash = "b67ff90d56dfe2656a7ab4eebc6e83587db0ebd1ae53cf84efbbf5cda2f62593"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/ranger.png"
+hash = "e29d9a6c18e4a8ed4af7ce84796ef436413aaf7e372678040d15b682ad696bec"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/ranger_gunner.png"
+hash = "dcf4c5088e4553088182c593583974a4f797fcc6508b7449b67a7567407f7ccd"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/ranger_spellshot.png"
+hash = "0197224833b75c996b4ff3538a216818085a295bff3e2e2103faffdc2e2fafa1"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/summoner.png"
+hash = "1d9afbb9822e2dc5295d0cb84f2311831c86e884c62b60de9820e81d7dda7476"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/summoner_artillery.png"
+hash = "33c0d0263b939c52dd3f77a2d570f9ef740d2ca11afe88f3ecf2dfadec47acb4"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/summoner_fighter.png"
+hash = "2abef14339acefb33872c4a30adee1457957813cc779d4b8d418544c4c25323f"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/pack.mcmeta"
+hash = "efd1f0b4be64b25353202d1e42f15fc39f49a035f1ff18a277c99edbeff59915"
+
+[[files]]
+file = "config/puffish_skills/categories/base/category.json"
+hash = "552f4f5699e63b558773c54ffa0b1e02c250c5f449055849c40262e3ca9f8aa7"
+
+[[files]]
+file = "config/puffish_skills/categories/base/connections.json"
+hash = "c8c6d43077ed6b46275b5b4a02e5fd107b7004351d2f9206ca9d21fccc5933bf"
+
+[[files]]
+file = "config/puffish_skills/categories/base/definitions.json"
+hash = "ff3ddf652878c9d9984afca9138f9d948be9737d4dd54a2ffed3eeb18068d52b"
+
+[[files]]
+file = "config/puffish_skills/categories/base/skills.json"
+hash = "d27f1c191467f0f7908b6061198e0a20b004e03dfb054390b09aa7994eafffc7"
+
+[[files]]
 file = "config/puffish_skills/categories/melee/category.json"
-hash = "8c25b673cc371b02680b66af9607963651b5882cd0965333a1bd713711015a78"
+hash = "9f09f4c5ee16e2cd2beee7edaf4313d805394021e25a178199ebdb5feaf64c29"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/connections.json"
-hash = "9b4c8076cb9bad46d656955bcd31f50d0972be95989ccbc079b0cc1c7d5d50f2"
+hash = "d2ff8919274f66e97b2d8537e9deb4d183503ea3cf7eac0286d3cd02054544f1"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/definitions.json"
-hash = "c2209e9d40fd2e704f958620789701fda1923ab6f54f88198fa8fbd93a8a0a7f"
+hash = "a2d8038d1edfc010ea162dd7862d20bb44bd54977506285dbb9ce23a9a3255ab"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/skills.json"
-hash = "d62d956ea8e11c856dc96c7b5ce1521ce929eb14b4fcf80c213fa138c641d6b0"
+hash = "6540b2f941fa0d87d6091c49d4b1a987cb69e9f936a76df241dc3e201f414b25"
+
+[[files]]
+file = "config/puffish_skills/categories/melee_juggernaut/category.json"
+hash = "957aae7f62b34f543108613d622310eed50aeedb58cd6a2ea1e3bed575cb19a7"
+
+[[files]]
+file = "config/puffish_skills/categories/melee_juggernaut/connections.json"
+hash = "4b706d7d384a1efcba973d1cc0292d7cb59453469af9d83d870d62a470e47980"
+
+[[files]]
+file = "config/puffish_skills/categories/melee_juggernaut/definitions.json"
+hash = "2c3f0aa09712aa3ff60595aa112ada6b7b830cee89eeb212d409ac9a72d9374e"
+
+[[files]]
+file = "config/puffish_skills/categories/melee_juggernaut/skills.json"
+hash = "6468e182471d61279c351dd149b5f33f2fa77b71bd348ecc593f6c362a97cd80"
+
+[[files]]
+file = "config/puffish_skills/categories/melee_skirmisher/category.json"
+hash = "a41f8a2478f299ca7441cc20d0f16c0ef685311506d9451179e18ba9afeb99af"
+
+[[files]]
+file = "config/puffish_skills/categories/melee_skirmisher/connections.json"
+hash = "4b260a1723558765ee2800dd373f3e38badee307b8c55ad8173390e72987fa26"
+
+[[files]]
+file = "config/puffish_skills/categories/melee_skirmisher/definitions.json"
+hash = "70115655b8b86aaa2285cd924166644f3350152ff134174154bc8269129396f3"
+
+[[files]]
+file = "config/puffish_skills/categories/melee_skirmisher/skills.json"
+hash = "5ee5d0646b22c90dd908330b0deb6346c852ad1715cce6db4789e94a0d452ba1"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/category.json"
-hash = "4a6a5849869637aa7800d78f43b8a5db5c493eb715cae1136ab468c6a0bef5bc"
+hash = "5308235e859fd57bdc7a02e0201417bd87fd6db8c7475517c9c2804fcc9681b9"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/connections.json"
-hash = "ec7471a45942d27ddf264c3565213e5a9a335d8ce7b6fb5f8c6331a2bc573259"
+hash = "4bba91c44ffcf334b2d068d5a7a7147b378adacba262af98a362ac93c8294085"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/definitions.json"
-hash = "07516671092e02c02efa442316f2f8712c01d5d204e13573e59c4e9dcd5f1206"
+hash = "f70da36019d450df1d3f1e2db351a7ec55fe44f9b1e7d4dc206cd0f45fd8095a"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/skills.json"
-hash = "03d42c3b50038d5664c6885f31eea85958c0c70b877f43ca8cffef053bf87c51"
+hash = "2314e0c4e987021a69272055ef74e34e427259b9295831de34163279d61377f0"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger_gunner/category.json"
+hash = "e184d0e65a7547426458743176ced342e9bda67bd3532c4c48bfba54fe4a1980"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger_gunner/connections.json"
+hash = "96130a84b3684083363da2f814c31b4f5f04a594f73243355dcc0e9e49ddfb27"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger_gunner/definitions.json"
+hash = "7085e0987d6f0e4d249d48091ff583c4192909de15018653629c87c55c8b99ad"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger_gunner/skills.json"
+hash = "f63dbc4f1e1e0be5387fa31478d757bc47aaf4b43285469bdc3307d88f3d854b"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger_spellshot/category.json"
+hash = "d3cbde1c6134ca5a769a868c94472f764880a6cc83feb502b5aba46d51176344"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger_spellshot/connections.json"
+hash = "ed71bd6b19ce5390c15158574c7dcc5e0230c26df6b18769137c559e91bde3dd"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger_spellshot/definitions.json"
+hash = "eaf2d4abd1793ec64ce2d5d9b772ee28b7b4beacca28716680a58cf6b96f9fa8"
+
+[[files]]
+file = "config/puffish_skills/categories/ranger_spellshot/skills.json"
+hash = "6355a5207f0ff6eb426533a28b6927773ad8dbc18179829ab5b3f2b57e49d6a6"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/category.json"
-hash = "e0f0751239d1e28e103d5d1f1a75c10ea7fb61065ac60e29681c085b50cda7a8"
+hash = "ad2555e7c6cd2295798af01b37f8131111c19baed341d6b79e8a5547372c2267"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/connections.json"
-hash = "484bdb32a51dc5a7b5561284cdf842d42dee511d870e420752e9d4c87f0bda75"
+hash = "7e32edb39fd21c68b52b7501ad8131f6e0e8eb02e0619759a45a3fa043ba134a"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/definitions.json"
-hash = "77effbf196d95d843d55288d12d5c91f2ff055f48334f928199a368c902bf02f"
+hash = "cd57c4945ee8cd8846d107d152177aff5c9e0cfca576b21302940ceddcab8d2c"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/skills.json"
-hash = "a262fa7275fa96c4f51d40623453c4c0102f7459b61674a14074698c983f204f"
+hash = "4ae133b117c560c8e25788de3b0091ac2afd44478389b0887629d40529b543e2"
+
+[[files]]
+file = "config/puffish_skills/categories/summoner_artillery/category.json"
+hash = "2451ab4ebe6627ad15b6392192873f3f963f22a137083a84bca70ff7f7336793"
+
+[[files]]
+file = "config/puffish_skills/categories/summoner_artillery/connections.json"
+hash = "82856ed362552d6dbbfc793614af3dde6075d97246f813d6398343e2e59d7dfa"
+
+[[files]]
+file = "config/puffish_skills/categories/summoner_artillery/definitions.json"
+hash = "8c30f091e1c814f9cab52c0c675f93f9c4820e5aefd9f2cc3aaea0785b595d7d"
+
+[[files]]
+file = "config/puffish_skills/categories/summoner_artillery/skills.json"
+hash = "10d3c072cf9310a4d27b67bbc8dc9bad47f1de2527e330ff39cf15111f8bc8cc"
+
+[[files]]
+file = "config/puffish_skills/categories/summoner_fighter/category.json"
+hash = "787b3ce659db93977982769eff1215a56c6da00282a247590265c2f67db7ea46"
+
+[[files]]
+file = "config/puffish_skills/categories/summoner_fighter/connections.json"
+hash = "c6aeea788e5226cba2a0163b37974a718c1da6b96aa431deaa5853034f206e78"
+
+[[files]]
+file = "config/puffish_skills/categories/summoner_fighter/definitions.json"
+hash = "450564c82c8a3f3f3bb8150a98a597b4a3ac5f74cc46bbb39d194090270acc61"
+
+[[files]]
+file = "config/puffish_skills/categories/summoner_fighter/skills.json"
+hash = "20b246c2cc4a0f2dd1fb6942d2c53a6c752e639840633b59edbe5c5ccab98be4"
 
 [[files]]
 file = "config/puffish_skills/config.json"
-hash = "463cc64cfa82ba53bdff164b81672413a31f2cfcbc33b316814cbbfc581b04df"
+hash = "c453c1df31e33043d4fbc275aee5f8a0907774c872cc9bf8070634702f8360c4"
 
 [[files]]
 file = "config/raidsenhanced/raidsenhanced.json"
@@ -578,7 +734,7 @@ hash = "ce0b8948acf49128001076d6a68c76567859f0edc729aa2e72a4c5ab978bb6d2"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quests.js"
-hash = "fd9a321d21108ae24f83c7af9327ad9efe0422925a382d32bf68f9fb83b47ecc"
+hash = "097f01d9b7ee6b9020d1b5cbd77119cfd1ebd248caf0f0dc2c94e3f1af1f2075"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
@@ -1153,11 +1309,6 @@ metafile = true
 [[files]]
 file = "mods/irons-lib.pw.toml"
 hash = "01e7bccb2e9592d445afa073b52ef4d83c3dc02f1d9269a0b7e937a16245023c"
-metafile = true
-
-[[files]]
-file = "mods/irons-spells-n-spellbooks-dynamic-skill-trees.pw.toml"
-hash = "16d067a8f294335dcf3f4858b7285e90f4da66d081e2cf941106c97a10baef80"
 metafile = true
 
 [[files]]

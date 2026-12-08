@@ -1,0 +1,94 @@
+{
+  "melee_juggernaut_root": {
+    "title": "Juggernaut",
+    "description": "Wear the hit and keep the line.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 0
+  },
+  "melee_juggernaut_1": {
+    "title": "+2 Armor",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_2": {
+    "title": "+2 Armor",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_guard"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_3": {
+    "title": "+2 Max Health",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "apotheosis:sigil_of_rebirth"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_4": {
+    "title": "+2 Attack Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  }
+}

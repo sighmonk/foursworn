@@ -63,8 +63,9 @@ is left alone; if the mod ever moves those classes, the script logs a warning an
 the HUD simply stops auto-updating.
 
 `kubejs/server_scripts/sighmonk_quests.js` is the second quest bridge. It counts
-blaze rods and `create:andesite_alloy` pickups per player, reads the Summoner tree
-through `SkillsAPI`, and fires the `sighmonk_blaze_rods`, `sighmonk_factory_output`,
+blaze rods and `create:andesite_alloy` pickups per player, reads the Summoner
+shared nodes and one complete branch through `SkillsAPI`, and fires the
+`sighmonk_blaze_rods`, `sighmonk_factory_output`,
 `sighmonk_summoner_complete` and `sighmonk_first_pickup` dummies. The counters live
 in `player.persistentData`, so they survive a relog. The script has no client
 dependency and is safe on a dedicated server.
@@ -349,9 +350,12 @@ Hunt remain the difficulty ceiling; the raid configs deliberately stay below it.
 
 ## Classes and summons
 
-The three Pufferfish categories (`summoner`, `melee`, `ranger`) are documented in
-[progression.md](progression.md). The part that is behavioural config is the summon
-setup that makes the Summoner class readable:
+The ten Pufferfish categories (one base tree, three class trees and six subclass
+trees) are documented in [progression.md](progression.md). The quest reward bridge
+is the macro function
+`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/classpoints.mcfunction`,
+which writes quest points into every subclass pool. The part that is behavioural
+config here is the summon setup that makes the Summoner class readable:
 
 | File | Setting | Why |
 | --- | --- | --- |
@@ -394,6 +398,11 @@ a PNG with no file extension, because the lookup has none to add. The texture is
 vanilla stone background darkened to 50%, the value Mindful Darkness uses for the
 vanilla GUI textures, so the tabs match the dark theme instead of glaring. Both mods
 use the same id, so one texture covers both tabs.
+
+`config/paxi/resourcepacks/sighmonk-skill-backgrounds/` is the same Paxi mechanism
+for the skill trees: ten 16x16 tiles under `assets/sighmonk/textures/gui/skills/`,
+referenced by `category.json` as `sighmonk:textures/gui/skills/<id>.png`. Both packs
+are listed in `resourcepack_load_order.json`.
 
 Paxi force-loads every pack in `config/paxi/resourcepacks`, so no `options.txt` entry
 and no manual pack selection is involved; `config/paxi/resourcepack_load_order.json`

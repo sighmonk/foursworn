@@ -1,0 +1,28 @@
+{
+  "melee_juggernaut_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "melee_juggernaut_root",
+    "root": true
+  },
+  "melee_juggernaut_1": {
+    "x": 0,
+    "y": 96,
+    "definition": "melee_juggernaut_1"
+  },
+  "melee_juggernaut_2": {
+    "x": 0,
+    "y": 192,
+    "definition": "melee_juggernaut_2"
+  },
+  "melee_juggernaut_3": {
+    "x": 0,
+    "y": 288,
+    "definition": "melee_juggernaut_3"
+  },
+  "melee_juggernaut_4": {
+    "x": 0,
+    "y": 384,
+    "definition": "melee_juggernaut_4"
+  }
+}

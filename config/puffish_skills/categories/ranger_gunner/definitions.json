@@ -1,0 +1,94 @@
+{
+  "ranger_gunner_root": {
+    "title": "Gunner",
+    "description": "Guns, bullets and reload speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 0
+  },
+  "ranger_gunner_1": {
+    "title": "+5% Gun Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:bullet"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_2": {
+    "title": "+5% Fire Rate",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:bullet_box"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_3": {
+    "title": "+10% Reload Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_4": {
+    "title": "+10% Gun Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:scattershot_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  }
+}

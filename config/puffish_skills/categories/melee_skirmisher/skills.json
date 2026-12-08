@@ -1,0 +1,28 @@
+{
+  "melee_skirmisher_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "melee_skirmisher_root",
+    "root": true
+  },
+  "melee_skirmisher_1": {
+    "x": 0,
+    "y": 96,
+    "definition": "melee_skirmisher_1"
+  },
+  "melee_skirmisher_2": {
+    "x": 0,
+    "y": 192,
+    "definition": "melee_skirmisher_2"
+  },
+  "melee_skirmisher_3": {
+    "x": 0,
+    "y": 288,
+    "definition": "melee_skirmisher_3"
+  },
+  "melee_skirmisher_4": {
+    "x": 0,
+    "y": 384,
+    "definition": "melee_skirmisher_4"
+  }
+}

@@ -7,9 +7,9 @@
       "item": "irons_artifice:musket"
     }
   },
-  "background": "textures/gui/advancements/backgrounds/stone.png",
-  "unlocked_by_default": true,
+  "background": "sighmonk:textures/gui/skills/ranger.png",
+  "unlocked_by_default": false,
   "exclusive_root": true,
-  "starting_points": 0,
-  "spent_points_limit": 13
+  "starting_points": 3,
+  "spent_points_limit": 3
 }

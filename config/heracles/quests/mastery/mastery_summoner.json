@@ -9,8 +9,8 @@
     "title": "\"The Whole Tree\"",
     "subtitle": "\"Mastery\"",
     "description": [
-      "The Summoner tree has nine nodes: the root, four fighter ranks and four artillery ranks.",
-      "Unlock every one of them. The quest reads Pufferfish directly, so it cannot be finished with a command."
+      "The Summoner class has a shared root, two core nodes, and two branches: Fighter and Artillery.",
+      "Unlock the shared nodes and every node of one branch. The quest reads Pufferfish directly, so it cannot be finished with a command."
     ],
     "groups": {
       "Mastery": {
@@ -33,7 +33,7 @@
   "tasks": {
     "summoner": {
       "type": "heracles:dummy",
-      "title": "Unlock every Summoner skill",
+      "title": "Unlock one Summoner branch",
       "icon": {
         "type": "heracles:item",
         "item": {
@@ -41,20 +41,20 @@
         }
       },
       "value": "sighmonk_summoner_complete",
-      "description": "Unlock the Summoner root and all eight upgrades."
+      "description": "Unlock root_summoner, both core nodes and all four nodes of Fighter or Artillery."
     }
   },
   "rewards": {
     "points": {
       "type": "heracles:command",
-      "title": "5 Summoner skill points",
+      "title": "5 skill points",
       "icon": {
         "type": "heracles:item",
         "item": {
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 5 heracles:mastery_summoner"
+      "command": "function sighmonk:classpoints {amount:5,source:\"heracles:mastery_summoner\"}"
     },
     "cape": {
       "type": "heracles:item",

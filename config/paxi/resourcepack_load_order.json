@@ -1,5 +1,6 @@
 {
   "loadOrder": [
-    "sighmonk-advancement-backgrounds"
+    "sighmonk-advancement-backgrounds",
+    "sighmonk-skill-backgrounds"
   ]
 }

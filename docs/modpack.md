@@ -45,7 +45,7 @@ in the instance and are not copied back unless the value matters for the pack.
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
-  Iron's Spells 'n Spellbooks with Iron's Lib, Dynamic Skill Trees, Iron's Arms
+  Iron's Spells 'n Spellbooks with Iron's Lib, Iron's Arms
   'n Artifice, Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, KubeJS
   Iron's Spells, Reliquified Iron's Spells and Dark Doppelganger; L_Ender's
   Cataclysm with
@@ -119,6 +119,10 @@ pack.
   which demand 19.32+ while the removed Thermal bundle pinned 19.27.
   **Quark is not shipped** - removed on request; Zeta, its library, stays so a
   future re-add is one entry, and nothing else in the pack depends on it.
+  **Iron's Spells Dynamic Skill Trees is not shipped** - its `irons_skills`
+  datapack adds the Magic I, School I/II and Magic II categories, which duplicate
+  the pack's own ten class trees. Re-add it only if its trees are retuned to the
+  pack's categories instead of running in parallel.
   **ModernFix is back, only because Sodium is 0.6.13.** The beta Sodium jars
   (0.8.x) exported `net.caffeinemc.mods.sodium.client.console.message` from both
   `sodium` and `sodium_service` to `module modernfix`, and JPMS refused to resolve

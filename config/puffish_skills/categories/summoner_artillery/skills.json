@@ -1,0 +1,28 @@
+{
+  "summoner_artillery_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "summoner_artillery_root",
+    "root": true
+  },
+  "summoner_artillery_1": {
+    "x": 0,
+    "y": 96,
+    "definition": "summoner_artillery_1"
+  },
+  "summoner_artillery_2": {
+    "x": 0,
+    "y": 192,
+    "definition": "summoner_artillery_2"
+  },
+  "summoner_artillery_3": {
+    "x": 0,
+    "y": 288,
+    "definition": "summoner_artillery_3"
+  },
+  "summoner_artillery_4": {
+    "x": 0,
+    "y": 384,
+    "definition": "summoner_artillery_4"
+  }
+}

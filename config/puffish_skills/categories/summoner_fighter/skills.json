@@ -1,0 +1,28 @@
+{
+  "summoner_fighter_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "summoner_fighter_root",
+    "root": true
+  },
+  "summoner_fighter_1": {
+    "x": 0,
+    "y": 96,
+    "definition": "summoner_fighter_1"
+  },
+  "summoner_fighter_2": {
+    "x": 0,
+    "y": 192,
+    "definition": "summoner_fighter_2"
+  },
+  "summoner_fighter_3": {
+    "x": 0,
+    "y": 288,
+    "definition": "summoner_fighter_3"
+  },
+  "summoner_fighter_4": {
+    "x": 0,
+    "y": 384,
+    "definition": "summoner_fighter_4"
+  }
+}

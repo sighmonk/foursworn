@@ -1,0 +1,98 @@
+{
+  "base_root": {
+    "title": "Adventurer",
+    "description": "Every path starts here. Pick a class and its tree opens.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:compass"
+      }
+    },
+    "cost": 0,
+    "required_spent_points": 0
+  },
+  "base_melee": {
+    "title": "Melee",
+    "description": "Close the distance and hold the line.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "mowziesmobs:earthrend_gauntlet"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "puffish_skills category unlock @s melee",
+          "lock_command": "puffish_skills category lock @s melee"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class"
+        }
+      }
+    ]
+  },
+  "base_ranger": {
+    "title": "Ranger",
+    "description": "Keep your distance with guns and ranged spells.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "puffish_skills category unlock @s ranger",
+          "lock_command": "puffish_skills category lock @s ranger"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class"
+        }
+      }
+    ]
+  },
+  "base_summoner": {
+    "title": "Summoner",
+    "description": "Bind a spirit to fight at your side.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evoker_spell_book"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "puffish_skills category unlock @s summoner",
+          "lock_command": "puffish_skills category lock @s summoner"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_summoner"
+        }
+      }
+    ]
+  }
+}
