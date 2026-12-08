@@ -1,28 +1,82 @@
 # Sighmonk
 
+[![validate](https://github.com/sighmonk/sighmonk-modpack/actions/workflows/validate.yml/badge.svg)](https://github.com/sighmonk/sighmonk-modpack/actions/workflows/validate.yml)
+[![release](https://img.shields.io/github/v/release/sighmonk/sighmonk-modpack?label=release)](https://github.com/sighmonk/sighmonk-modpack/releases)
+
 Sighmonk is a Minecraft 1.21.1 modpack on NeoForge 21.1.268: RPG classes driven
-by Pufferfish's Skills (one base tree, three classes and six subclasses), Iron's
-Spells 'n Spellbooks, L_Ender's Cataclysm, Create, and a full world generation set (Terralith, Tectonic,
-Incendium, Nullscape, Structory). Progression runs through a sixteen-boss eye
-hunt: twelve different End Remastered eyes open the End, the first dragon sits at
-roughly two-thirds of the route, and a custom Ender Dragon Reborn ends it. Every
-eye boss has its own arena; the Wither's is the underground Wither Mausoleum,
-and `/sighmonk locate` finds all sixteen structures.
+by Pufferfish's Skills, a sixteen-boss eye hunt that gates the End, custom
+Sighmonk mods, Iron's Spells 'n Spellbooks, L_Ender's Cataclysm, Create and a
+full world generation set.
 
-## Play
+## What is in the pack
 
-1. Download `sighmonk-pack-vX.Y.Z.mrpack` from
+- **Ten class trees.** One base tree, three classes (Summoner, Ranger, Melee) and
+  six subclasses, defined as data in Pufferfish's Skills v3. Points come from
+  advancement progress, so a build grows with the world instead of a grind.
+- **A sixteen-boss eye hunt.** Twelve different End Remastered eyes open the End,
+  the first dragon sits at roughly two-thirds of the route, and a custom Ender
+  Dragon Reborn ends it. Every eye boss has its own arena - the Wither's is the
+  underground Wither Mausoleum - and `/sighmonk locate` finds all sixteen.
+- **Custom content.** Sighmonk Core, Spells, Summons and End add summons, spells,
+  the dragon ritual and the boss progression on top of Iron's Spells and
+  L_Ender's Cataclysm.
+- **Quests.** Odyssey Quests walks a new player from the first night to the
+  post-dragon content, and doubles as the point source for the skill trees.
+- **World generation.** Terralith, Tectonic, Incendium, Nullscape, Structory,
+  Structory: Towers, Tax' Tree Giant and the YUNG's structure overhauls.
+- **Performance.** Sodium, Iris, Distant Horizons, Lithium, ModernFix,
+  FerriteCore, EntityCulling, ImmediatelyFast and AllTheLeaks, with the pins and
+  the exceptions documented in [docs/performance.md](docs/performance.md).
+
+## Screenshots
+
+Gameplay screenshots are still being collected - tracked in
+[#142](https://github.com/sighmonk/sighmonk-modpack/issues/142).
+
+## Requirements
+
+| | |
+| --- | --- |
+| Minecraft | 1.21.1, Java Edition with a Microsoft account |
+| Loader | NeoForge 21.1.268, installed by the pack |
+| Java | 21, 64-bit (Temurin is the safe pick) |
+| Memory | 6 GB assigned to the instance |
+| Disk | roughly 3 GB free after the first launch |
+| Mods | 237 on the client, 203 on a dedicated server |
+
+## Install
+
+1. Download `sighmonk-pack-vX.Y.Z-client.mrpack` from
    [Releases](https://github.com/sighmonk/sighmonk-modpack/releases).
-2. Prism Launcher -> **Add Instance** -> **Import from file**.
+2. Prism Launcher: **Add Instance** -> **Import from file** -> pick the
+   `.mrpack` -> **OK**.
+3. Set the instance memory to at least 6144 MiB and launch.
+4. Play a **new world**: Terralith, Tectonic, Incendium and Nullscape only shape
+   terrain that has not been generated yet.
 
-Requirements and the full walkthrough: [docs/install.md](docs/install.md).
+Modrinth App, MultiMC and ATLauncher import the same file. The whole walkthrough,
+including the dedicated server, is in [docs/install.md](docs/install.md).
 
-The repository is private for now, so a release is only reachable by accounts
-with access; the `.mrpack` can be shared as a file until the repository goes
-public.
+## Repository
 
-## Development
+This repository is the packwiz source of truth, not a copy of a launcher
+instance: `pack.toml`, `mods/*.pw.toml`, `config/`, `kubejs/` and `index.toml`
+are what a release is built from.
 
-The repository is the packwiz source of truth. Rules, commands and content
-constraints are in [AGENTS.md](AGENTS.md); pack composition, progression and
-tooling are documented in [docs/](docs/README.md).
+- [AGENTS.md](AGENTS.md) - layout, commands and content rules.
+- [docs/](docs/README.md) - install, pack composition, configs, quests,
+  progression, bosses, performance and tooling.
+
+A change goes through an issue, a branch and a pull request; CI runs the same
+validation locally available as `.\scripts\validate.ps1`. Merging to `main`
+publishes the next patch release.
+
+## Licence and credits
+
+The files authored for this pack - configs, quests, skill trees, KubeJS scripts,
+tooling and documentation - are licensed under
+[CC BY-NC-SA 4.0](LICENSE). The mods keep their own licences; every author and
+licence is listed in [CREDITS.md](CREDITS.md).
+
+Minecraft is a trademark of Mojang Studios. This pack is not affiliated with,
+endorsed by or sponsored by Mojang Studios or Microsoft.
