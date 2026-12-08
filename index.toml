@@ -65,6 +65,22 @@ file = "config/eyeconfig.json"
 hash = "9a8c853952434abb7d84f30abf89b3e91203379aa0ab26df17369c173f6a2c01"
 
 [[files]]
+file = "config/fiw_bosses/bosses/sighmonk_apocalypse_blue.json"
+hash = "a33c1ea9549759721fe1447a2d6913c0bf6c756c971618fed5d2371f4099ec74"
+
+[[files]]
+file = "config/fiw_bosses/bosses/sighmonk_apocalypse_green.json"
+hash = "f7f549807d12ea35d77dfd8ef86ce6254677b58416cd8f259091530e4f34f6ab"
+
+[[files]]
+file = "config/fiw_bosses/bosses/sighmonk_apocalypse_purple.json"
+hash = "0422b1f6dd9c9beeeabb9d9691464f651ebfb89bf87391f6aca503dc9fa8cc9b"
+
+[[files]]
+file = "config/fiw_bosses/bosses/sighmonk_apocalypse_red.json"
+hash = "8f3b4810b79f0994f281dde3d3dd17eedf7bc286f7ebd20822041fb6367f8aa3"
+
+[[files]]
 file = "config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json"
 hash = "bdce3d96b43f729fbe40be37f16d3bcc9f142b514ee771dde0d48327466ab138"
 
@@ -138,7 +154,7 @@ hash = "0887231b3f037b760bcc591dcbeeb2b656d158001c2bd18ea22289a6b266d4ea"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_final_dragon.json"
-hash = "5667886e4597b390183d677dc66db7dd8cbdd33b06f206a3638718ba19e807e7"
+hash = "1df2a4791fb5788cd78e2b2a658deb2fc5569f842da40bfa3c49fc1811ad49e8"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_first_dragon.json"
@@ -186,7 +202,7 @@ hash = "afca2863f17e16c51831dbe11535c3285fa639ffe293fb818c41691ea50569a6"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ritual.json"
-hash = "d14831f9da6241e0066731eb230ec749158ac5303c0005b58651a7beeb1f6f2f"
+hash = "294f3db9b6ad57b5fe2f250fd94a180117f2c3fc90ac62b3ed4bb5f20c393e46"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_sculptor.json"
@@ -717,6 +733,78 @@ file = "heracles_options.json"
 hash = "19c3815de7e94f8d255f1073b31dbb7380a3adf94a50ea82c142dd7ca0d08d25"
 
 [[files]]
+file = "kubejs/assets/kubejs/lang/en_us.json"
+hash = "1a46306590cb90ecd24fd0761af8cdd96701a7442f2c1a990540a00412ff4eb0"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/apocalypse_core_blue.json"
+hash = "ba867a756e70b92aeb0d834cd02692b97db40a91a76cf3a6a07caeba1a72427c"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/apocalypse_core_green.json"
+hash = "8bc3da9b96d61788740b1f0472471f0f82878267be8fcf01ed1437e0490bf905"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/apocalypse_core_purple.json"
+hash = "2fad23e2fa2f66e2cf3751e8e9697ec2d778756823fb144840f9cb572360a019"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/apocalypse_core_red.json"
+hash = "536965f1a95bb2f71e599591c668e1e84d7659a2290b165f366fb519b16ac2e0"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/apocalypse_sigil_blue.json"
+hash = "d46b41b538eefe114464243635ce7c24b68570dae7b23ec72a2c9b42bf71cd05"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/apocalypse_sigil_green.json"
+hash = "f5250d1cf92a152fb97e6777de3609c13f0b95734acc1eea223f12b0a7d7515a"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/apocalypse_sigil_purple.json"
+hash = "6d400d7d2e3866ae2224d5ce0872c70c4c29bafcadf80aa3eafa065d8987afbc"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/apocalypse_sigil_red.json"
+hash = "3bd57cb0e7f034bcbebc3e0c56fde1d19a1dcf995409fe4acac08240996a6d4f"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/apocalypse_core_blue.png"
+hash = "cfee55a9801fd5e62d926d075a1c42f0ebf6f293a8715a2d036fa7e90c076b56"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/apocalypse_core_green.png"
+hash = "7458751a193e98d53bcf0383b5904967e5b7548d86389dacab99820a797332d6"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/apocalypse_core_purple.png"
+hash = "e0c3479b223fd7877dae557c3c83be35a610a06e1e0d3ade7446ffc811cc972d"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/apocalypse_core_red.png"
+hash = "619837dd65fbe97ce6d0423b04df27ba3e9b276db69ade05585b6c45f9539215"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/apocalypse_sigil_blue.png"
+hash = "dbceb99828a5c0d504b0626b39be1bd852ef048825f636062daeedbefdf46744"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/apocalypse_sigil_green.png"
+hash = "6ad2390d69cc9078d5df659f5f606aefebd24ae731b42b37d952b8d09536bb43"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/apocalypse_sigil_purple.png"
+hash = "44018a02596df5a2f905755fb17254f5ccde020b124b198133e03b4285c68dc2"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/apocalypse_sigil_red.png"
+hash = "ebeb89eed35ff99b57de039a095c564d23ff3331fb53c24721c613f3a6867219"
+
+[[files]]
+file = "kubejs/server_scripts/sighmonk_apocalypse.js"
+hash = "54139e9bc9858678be9fad4928eccc22f6f2ead4dc31a2d2c2452ae3febf3180"
+
+[[files]]
 file = "kubejs/server_scripts/sighmonk_arenas.js"
 hash = "28039222d8553693b706b6a530ee8519995e3fb31a331da7576251da692f5063"
 
@@ -726,7 +814,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "75915916e0732545d262f1494e768c280281b1721c55c81e3ac920e7a8fb2726"
+hash = "41e143d690bb0d225e6097179bfb352ab9d8a5e63f796396b435296517ede085"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
@@ -735,6 +823,10 @@ hash = "ce0b8948acf49128001076d6a68c76567859f0edc729aa2e72a4c5ab978bb6d2"
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quests.js"
 hash = "097f01d9b7ee6b9020d1b5cbd77119cfd1ebd248caf0f0dc2c94e3f1af1f2075"
+
+[[files]]
+file = "kubejs/startup_scripts/sighmonk_apocalypse_items.js"
+hash = "f7ba677a71411bd668aa9cb30066cbbeda4f6b81787b03b25c23fc7437bc3621"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
@@ -1644,6 +1736,11 @@ metafile = true
 [[files]]
 file = "mods/sighmonk-core.pw.toml"
 hash = "fb6f5947512876e1bccbe397f64b78166af7fe1607653a5d45e93680f46c56e7"
+metafile = true
+
+[[files]]
+file = "mods/sighmonk-end.pw.toml"
+hash = "b21e946e46f3af5cf1d8900c96799b1dba84247c4588176c57f2d0a6e759227a"
 metafile = true
 
 [[files]]

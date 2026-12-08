@@ -124,10 +124,9 @@ The last third is the End and the optional endgame:
 The final boss is **Ender Dragon Reborn**, defined in
 `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`. It is a Fiw Bosses
 custom encounter that renders as an Ender Dragon, hovers, has 1500 HP, three
-phases and new attacks. It spawns when four end crystals are placed at the exit
-portal after the first kill; the KubeJS script removes any vanilla dragon Better
-End Island manages to summon and runs `/boss spawn sighmonk_ender_dragon_reborn`.
-On death, Fiw Bosses runs
+phases and new attacks. It spawns only from the four-crystal ritual below; every
+later vanilla dragon Better End Island manages to summon is discarded and
+reported in the log. On death, Fiw Bosses runs
 `execute at {x} {y} {z} as @a[distance=..64] run heracles dummy
 sighmonk_final_dragon`, so every nearby player gets quest credit, including a
 Summoner whose summons did the damage.
@@ -145,32 +144,68 @@ The spawn is defensive:
 
 ## The reborn ritual
 
-Four end crystals are not enough. The second dragon is a ritual:
+The second dragon needs four **Dragon Crystals**, one of each colour. Vanilla end
+crystals are retired: after the first dragon they are refunded and discarded, so
+Better End Island cannot respawn anything on its own.
 
-| Trophy | Boss | Drop |
+The chain is four steps deep:
+
+| Step | Recipe | Notes |
 | --- | --- | --- |
-| Nether Star | The Wither | guaranteed |
-| `cataclysm:monstrous_horn` | Netherite Monstrosity | guaranteed |
-| `bosses_of_mass_destruction:ancient_anima` | Night Lich | guaranteed, count 2 |
-| `mowziesmobs:wrought_helmet` | Ferrous Wroughtnaut | guaranteed on a player kill |
+| Any End eye -> sigil | one eye from `#sighmonk:end_eyes` + the colour block | redstone=red, emerald=green, lapis=blue, amethyst=purple |
+| Sigil -> boss | right-click with the sigil | Fiw Bosses `summon`, one alive at a time |
+| Boss -> core | guaranteed loot drop | `kubejs:apocalypse_core_<color>` |
+| Core -> crystal | 7 glass + core + eye of ender | `sighmonk_end:dragon_crystal_<color>` |
 
-The player who triggers the respawn must carry one of each. KubeJS checks the
-nearest player within 80 blocks, tells them what is missing when something is
-absent, and otherwise consumes one of each and spawns the boss. On success the
-four crystals are consumed with the trophies; on a failed check they stay in place,
-so the player can fetch the missing trophy and place another crystal to try again.
+The four apocalypse bosses are placeholders on top of existing mod bosses that the
+sixteen-eye route does not use:
 
-Better End Island only recognises four crystals at its own spots (7 blocks out
-from the exit portal at `portalY + 1`) or at the vanilla fallback (2 blocks out at
-`portalY - 2`). A normal-looking ring on the portal frame does not match either and
-the mod fails silently, so the script also watches crystal placement: every
-crystal placed in the End after the first dragon reports `x/4` in chat, and the
-fourth one runs the ritual itself. `/boss list` shows the live boss; the script
-skips the check while a `fiw_bosses:boss` is already in the End.
+| Colour | Boss | Entity | Mod |
+| --- | --- | --- | --- |
+| red | Echo of Tyros, the Crimson Flame | `irons_spellbooks:fire_boss` | Iron's Spells |
+| green | Lord Pumpkinhead, the Verdant Rot | `born_in_chaos_v1:lord_pumpkinhead` | Born in Chaos |
+| blue | Void Blossom, the Azure Bloom | `bosses_of_mass_destruction:void_blossom` | BOMD |
+| purple | Ender Guardian, the Violet Warden | `cataclysm:ender_guardian` | L_Ender's Cataclysm |
 
-The quest `bosses_ritual` tracks the four kills, and `bosses_final_dragon`
-depends on `bosses_first_dragon` and `bosses_ritual`, so the book mirrors the
-gameplay gate.
+Their definitions live in `config/fiw_bosses/bosses/sighmonk_apocalypse_<color>.json`.
+They render through Fiw Bosses disguises (`baseEntity: "custom"` plus
+`renderEntity`), have three phases, an arena leash and a guaranteed core.
+Replacing them with bespoke encounters is tracked separately.
+
+### Pedestals
+
+YUNG's Better End Island checks for summoning crystals at `portalPos.above(1)`
+offset seven blocks in each horizontal direction. The Dragon Crystals take the same
+four spots, so the ritual and the mod agree on the geometry:
+
+```
+( 7, portalY + 1,  0)
+(-7, portalY + 1,  0)
+( 0, portalY + 1,  7)
+( 0, portalY + 1, -7)
+```
+
+`portalY` is the y of the `minecraft:end_portal` block at `0, y, 0`, found by the
+script between y=40 and y=100. A crystal placed anywhere else in the End is
+refused: the block is removed and the item is returned to the player.
+
+### Placement and spawn
+
+`kubejs/server_scripts/sighmonk_bosses.js` watches block placement of the four
+crystal blocks. On every placement it reports how many of the four pedestals are
+filled and which colours are still missing. When all four colours stand on their
+pedestals the script removes them, announces the ritual and runs
+`/boss spawn sighmonk_ender_dragon_reborn 0 <max(portalY + 10, 80)> 0`. If the
+boss is already alive the crystals stay in place instead of being wasted.
+
+The old failure mode is gone by construction: the ritual no longer depends on
+items the player carries, and the vanilla dragon cannot be respawned at all, so
+the "missing items" message can never appear next to a spontaneously spawned
+dragon.
+
+The quest `bosses_ritual` tracks the four boss kills through the
+`sighmonk_apocalypse_<color>` dummies, and `bosses_final_dragon` depends on
+`bosses_first_dragon` and `bosses_ritual`, so the book mirrors the gameplay gate.
 
 ## The End island
 
@@ -195,6 +230,7 @@ keeps the island as its arena.
 | Iron's Spells | `config/irons_spellbooks-server.toml` | `["Boss Config".*]` `additionalHealth`, `additionalAttackDamage`, `additionalSpellPower` |
 | Ender Dragon | `config/endfight` scoreboards | `DragonHealth`, `DivisionConstant`, Mad threshold |
 | Final dragon | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | health, armor, damage, phases, abilities, minions, loot |
+| Apocalypse bosses | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses and their guaranteed cores |
 | Co-op | ScalingMobs, Multiplayer Bosses | nearby-player health scaling and per-player boss loot |
 
 No extra difficulty mod is required for the shipped bosses. Alex's Caves'
@@ -225,11 +261,18 @@ attribute mod rather than adding a second boss framework.
    eye.
 4. Open the End portal with twelve different eyes.
 5. Kill the first dragon: EDF health bar, Mad phase and miniboss.
-6. Place four end crystals in the End: the vanilla dragon is replaced by Ender
-   Dragon Reborn with its own boss bar. `logs/latest.log` shows
-   `[sighmonk] replacing dragon with sighmonk_ender_dragon_reborn at ...`.
-7. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter.
-8. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
-9. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
+6. Craft one sigil from an eye and use it: the matching apocalypse boss spawns,
+   and its core drops on death.
+7. Craft the four Dragon Crystals and place them on the four pedestals around the
+   exit portal: the crystals are consumed and Ender Dragon Reborn spawns with its
+   own boss bar. `logs/latest.log` shows
+   `[sighmonk] spawning sighmonk_ender_dragon_reborn at ...`.
+8. Try a vanilla end crystal in the End after the first dragon: it is refunded and
+   removed, and no vanilla dragon appears.
+9. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter.
+10. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
+11. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
    two skulls and the empty third neck; details in [boss-arenas.md](boss-arenas.md).
-10. Run `/sighmonk locate` and confirm all sixteen structures are found.
+12. Run `/sighmonk locate` and confirm all sixteen structures are found.
+
+

@@ -31,7 +31,7 @@ Only files listed in `index.toml` are installed into an instance. The pack ships
 `mods/` holds metadata only. The jar is fetched from the mod host at install
 time: Modrinth entries carry a direct `cdn.modrinth.com` URL with a `sha512` hash,
 CurseForge entries use `mode = "metadata:curseforge"` with a `sha1` hash and are
-resolved through the API. The two Sighmonk mods are pinned to the public
+resolved through the API. The Sighmonk mods are pinned to the public
 `sighmonk-mods` GitHub release URL with a `sha256` hash, because they are not
 published to either platform.
 
@@ -41,12 +41,12 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-238 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+239 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
-  Iron's Spells 'n Spellbooks with Iron's Lib, Iron's Arms
-  'n Artifice, Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, KubeJS
+  Iron's Spells 'n Spellbooks with Iron's Lib, Iron's Arms 'n Artifice,
+  Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, Sighmonk End, KubeJS
   Iron's Spells, Reliquified Iron's Spells and Dark Doppelganger; L_Ender's
   Cataclysm with
   Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib; the sixteen-boss
@@ -137,8 +137,9 @@ pack.
   dependent, so both are gone.
 - **Summon Guard is not shipped** - `sighmonk_summons` declares it `discouraged`
   because it rewrites every summon target each tick and conflicts with per-summon
-  orders. The Sighmonk pair is pinned to the public v0.2.1 release
-  (`sighmonk_summons` 0.2.1 plus `sighmonk_core` 0.1.0); bump both together.
+  orders. All Sighmonk mods are pinned to one `sighmonk-mods` release
+  (`sighmonk_summons` 0.12.0, `sighmonk_core` 0.1.0 and `sighmonk_end` 0.1.1 from
+  v0.13.8); bump them together.
 - **Traveloptics is not in the pack** - All Rights Reserved jar with no public
   download. Its only 1.21.1 build (4.4.0.1) registers `KeyLootModifier` twice,
   throws `Adding duplicate value` during `RegisterEvent`, rolls the game back to
@@ -172,3 +173,6 @@ After any of these run `.\scripts\validate.ps1` and then sync. Removing a mod is
 not free: a skill reward that references an attribute the mod provided stays in
 the config and silently stops applying, so grep `config/puffish_skills` for the
 mod id first.
+
+
+

@@ -1,0 +1,202 @@
+{
+  "id": "sighmonk_apocalypse_purple",
+  "displayName": "&5&lEnder Guardian, the Violet Warden",
+  "health": 1100.0,
+  "baseEntity": "custom",
+  "renderEntity": "cataclysm:ender_guardian",
+  "scale": 1.0,
+  "armor": 20.0,
+  "speed": 0.28,
+  "movement": "guard_point",
+  "knockbackResistance": 1.0,
+  "attackDamage": 22.0,
+  "bossBar": {
+    "color": "PURPLE",
+    "overlay": "NOTCHED_10",
+    "showHealth": true
+  },
+  "protection": {
+    "minecraft:mace": 0.45,
+    "projectile": 0.6,
+    "magic": 0.8
+  },
+  "idleTimeout": 6000,
+  "idleAction": "despawn",
+  "arena": {
+    "radius": 48.0,
+    "resetMessage": "&5&lThe warden returns to its gate."
+  },
+  "fluid": {
+    "drownImmune": true,
+    "fireImmune": true,
+    "floats": false
+  },
+  "summon": [
+    {
+      "item": "kubejs:apocalypse_sigil_purple",
+      "consume": true,
+      "message": "&5{player}&7 breaks the violet sigil. {boss}&7 steps through!"
+    }
+  ],
+  "spawnLimits": {
+    "maxAlive": 1
+  },
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        {
+          "type": "sonic_boom",
+          "cooldownTicks": 170,
+          "params": {
+            "damage": 22.0,
+            "radius": 20.0,
+            "coneAngle": 100.0,
+            "chargeTime": 32,
+            "knockback": 2.5,
+            "darkness": true
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 250,
+          "params": {
+            "taunt": "&5&lThe gate does not open twice."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "cataclysm:endermaptera",
+          "count": 3,
+          "maxAlive": 6,
+          "spawnRadius": 6.0
+        }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.6,
+      "speedMultiplier": 1.1,
+      "damageMultiplier": 1.2,
+      "abilities": [
+        {
+          "type": "lightning_radial",
+          "cooldownTicks": 200,
+          "params": {
+            "bladeCount": 24,
+            "bladeRange": 14.0,
+            "damage": 17.0,
+            "channelTime": 16
+          }
+        },
+        {
+          "type": "shield",
+          "cooldownTicks": 320,
+          "params": {
+            "durationTicks": 100,
+            "damageReduction": 0.5
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 230,
+          "params": {
+            "taunt": "&5&lWitness the old order."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "cataclysm:endermaptera",
+          "count": 4,
+          "maxAlive": 10,
+          "spawnRadius": 7.0
+        },
+        {
+          "entityType": "minecraft:shulker",
+          "count": 2,
+          "maxAlive": 4,
+          "spawnRadius": 8.0
+        }
+      ],
+      "transitionMessage": "&5&lThe warden sheds its restraint."
+    },
+    {
+      "hpThresholdPercent": 0.3,
+      "speedMultiplier": 1.2,
+      "damageMultiplier": 1.35,
+      "abilities": [
+        {
+          "type": "gravity_well",
+          "cooldownTicks": 175,
+          "params": {
+            "radius": 12.0,
+            "pullStrength": 0.8,
+            "levitationAmplifier": 2,
+            "duration": 55,
+            "impactDamage": 11.0
+          }
+        },
+        {
+          "type": "sonic_boom",
+          "cooldownTicks": 150,
+          "params": {
+            "damage": 28.0,
+            "radius": 24.0,
+            "coneAngle": 120.0,
+            "chargeTime": 28,
+            "knockback": 3.0,
+            "darkness": true
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 210,
+          "params": {
+            "taunt": "&5&lThe End remembers its keeper."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "cataclysm:endermaptera",
+          "count": 6,
+          "maxAlive": 12,
+          "spawnRadius": 8.0
+        },
+        {
+          "entityType": "minecraft:shulker",
+          "count": 3,
+          "maxAlive": 6,
+          "spawnRadius": 8.0
+        }
+      ],
+      "transitionMessage": "&5&lThe violet ward closes."
+    }
+  ],
+  "loot": [
+    {
+      "item": "kubejs:apocalypse_core_purple",
+      "count": 1,
+      "chance": 1.0
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "minCount": 4,
+      "maxCount": 8,
+      "chance": 1.0
+    },
+    {
+      "item": "minecraft:shulker_shell",
+      "count": 2,
+      "chance": 0.5
+    }
+  ],
+  "rewards": {
+    "lootMode": "shared",
+    "minDamagePercent": 0.0,
+    "commands": [
+      "execute at {x} {y} {z} as @a[distance=..64] run heracles dummy sighmonk_apocalypse_purple"
+    ]
+  }
+}
