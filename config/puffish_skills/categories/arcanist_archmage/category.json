@@ -1,0 +1,15 @@
+{
+  "title": "Archmage",
+  "description": "Long casts, huge payoffs: commit, and the room disappears.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "irons_spellbooks:evocation_upgrade_orb"
+    }
+  },
+  "background": "sighmonk:textures/gui/skills/arcanist_archmage.png",
+  "unlocked_by_default": true,
+  "exclusive_root": true,
+  "starting_points": 0,
+  "spent_points_limit": 14
+}

@@ -1,0 +1,70 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "ranger_marksman_root",
+        "ranger_marksman_1"
+      ],
+      [
+        "ranger_marksman_1",
+        "ranger_marksman_2"
+      ],
+      [
+        "ranger_marksman_2",
+        "ranger_marksman_3"
+      ],
+      [
+        "ranger_marksman_3",
+        "ranger_marksman_4"
+      ],
+      [
+        "ranger_marksman_3",
+        "ranger_marksman_5"
+      ],
+      [
+        "ranger_marksman_4",
+        "ranger_marksman_6"
+      ],
+      [
+        "ranger_marksman_6",
+        "ranger_marksman_8"
+      ],
+      [
+        "ranger_marksman_8",
+        "ranger_marksman_10"
+      ],
+      [
+        "ranger_marksman_5",
+        "ranger_marksman_7"
+      ],
+      [
+        "ranger_marksman_7",
+        "ranger_marksman_9"
+      ],
+      [
+        "ranger_marksman_9",
+        "ranger_marksman_11"
+      ],
+      [
+        "ranger_marksman_10",
+        "ranger_marksman_12"
+      ],
+      [
+        "ranger_marksman_11",
+        "ranger_marksman_12"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "ranger_marksman_4",
+        "ranger_marksman_5"
+      ],
+      [
+        "ranger_marksman_10",
+        "ranger_marksman_11"
+      ]
+    ]
+  }
+}
