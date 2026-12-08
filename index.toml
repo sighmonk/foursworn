@@ -154,7 +154,7 @@ hash = "0887231b3f037b760bcc591dcbeeb2b656d158001c2bd18ea22289a6b266d4ea"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_final_dragon.json"
-hash = "1df2a4791fb5788cd78e2b2a658deb2fc5569f842da40bfa3c49fc1811ad49e8"
+hash = "dbf5cf2b0b0128ad85f8949d9baaf0d258ab121cd789afb1e976c1b347db6899"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_first_dragon.json"
@@ -814,7 +814,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "41e143d690bb0d225e6097179bfb352ab9d8a5e63f796396b435296517ede085"
+hash = "533285fbc925859ee4fd4b9a6fa82790a8470d0449bb7310fc2843b446bcbd5f"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"

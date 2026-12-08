@@ -172,29 +172,26 @@ They render through Fiw Bosses disguises (`baseEntity: "custom"` plus
 `renderEntity`), have three phases, an arena leash and a guaranteed core.
 Replacing them with bespoke encounters is tracked separately.
 
-### Pedestals
+### Where the crystals hold
 
-YUNG's Better End Island checks for summoning crystals at `portalPos.above(1)`
-offset seven blocks in each horizontal direction. The Dragon Crystals take the same
-four spots, so the ritual and the mod agree on the geometry:
+In the End a Dragon Crystal only holds when the block underneath it is **bedrock
+or obsidian**. Everything else is refused: the block is removed and the item is
+returned with a chat hint. The island is bedrock, and every kill turns the spike
+tops into obsidian, so the island itself provides plenty of legal spots; the four
+crystals do not have to sit on fixed coordinates.
 
-```
-( 7, portalY + 1,  0)
-(-7, portalY + 1,  0)
-( 0, portalY + 1,  7)
-( 0, portalY + 1, -7)
-```
-
-`portalY` is the y of the `minecraft:end_portal` block at `0, y, 0`, found by the
-script between y=40 and y=100. A crystal placed anywhere else in the End is
-refused: the block is removed and the item is returned to the player.
+Outside the End the block is only decorative and is not restricted.
 
 ### Placement and spawn
 
-`kubejs/server_scripts/sighmonk_bosses.js` watches block placement of the four
-crystal blocks. On every placement it reports how many of the four pedestals are
-filled and which colours are still missing. When all four colours stand on their
-pedestals the script removes them, announces the ritual and runs
+`kubejs/server_scripts/sighmonk_bosses.js` watches placement and breaking of the
+four crystal blocks. Each accepted placement is recorded in world data, and every
+check re-reads the recorded position, so a broken, exploded or displaced crystal
+stops counting instead of leaving a phantom fourth.
+
+On a placement in the End the script reports `x/4` and the colours still missing.
+When the fourth distinct colour stands on a valid support the script removes all
+four, announces the ritual and runs
 `/boss spawn sighmonk_ender_dragon_reborn 0 <max(portalY + 10, 80)> 0`. If the
 boss is already alive the crystals stay in place instead of being wasted.
 
@@ -263,16 +260,18 @@ attribute mod rather than adding a second boss framework.
 5. Kill the first dragon: EDF health bar, Mad phase and miniboss.
 6. Craft one sigil from an eye and use it: the matching apocalypse boss spawns,
    and its core drops on death.
-7. Craft the four Dragon Crystals and place them on the four pedestals around the
-   exit portal: the crystals are consumed and Ender Dragon Reborn spawns with its
+7. Craft the four Dragon Crystals and place each colour on bedrock or obsidian
+   in the End: the crystals are consumed and Ender Dragon Reborn spawns with its
    own boss bar. `logs/latest.log` shows
    `[sighmonk] spawning sighmonk_ender_dragon_reborn at ...`.
-8. Try a vanilla end crystal in the End after the first dragon: it is refunded and
+8. Try placing a crystal on dirt in the End: it is refunded and removed.
+9. Try a vanilla end crystal in the End after the first dragon: it is refunded and
    removed, and no vanilla dragon appears.
-9. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter.
-10. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
-11. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
+10. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter.
+11. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
+12. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
    two skulls and the empty third neck; details in [boss-arenas.md](boss-arenas.md).
-12. Run `/sighmonk locate` and confirm all sixteen structures are found.
+13. Run `/sighmonk locate` and confirm all sixteen structures are found.
+
 
 
