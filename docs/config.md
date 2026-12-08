@@ -44,6 +44,12 @@ because the next sync overwrites them.
 | `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, enforces the bedrock/obsidian rule for Dragon Crystals and blocks every vanilla dragon respawn |
 | `kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag |
 | `kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores |
+| `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
+| `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe |
+| `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item |
+| `kubejs/server_scripts/sighmonk_advancements.js` | advancement counter for the advancement quest chain |
+| `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
+| `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip |
 
 ## Quests and the KubeJS bridge
 
@@ -72,6 +78,24 @@ shared nodes and one complete branch through `SkillsAPI`, and fires the
 `sighmonk_summoner_complete` and `sighmonk_first_pickup` dummies. The counters live
 in `player.persistentData`, so they survive a relog. The script has no client
 dependency and is safe on a dedicated server.
+
+`kubejs/server_scripts/sighmonk_advancements.js` is the third bridge. It counts
+displayed advancements in `persistentData`, ignores recipe advancements, seeds the
+counter from the player's existing advancements on first join, and fires the
+`sighmonk_adv_<threshold>` dummies for the `Advancements` chapter.
+
+`kubejs/server_scripts/sighmonk_migration.js` resets every tree once per player on
+first login, then clears the legacy `puffish_skills:starting` source from the class
+and subclass pools. Older saves were created while those trees had 3 starting points
+and used category unlocks; resetting first refunds any spent points and prevents a
+negative balance after the source is cleared.
+
+`kubejs/startup_scripts/sighmonk_items.js` registers `sighmonk:skill_reset` (Echo of
+Rebirth), `sighmonk/server_scripts/sighmonk_recipes.js` adds its expensive recipe,
+and `sighmonk/server_scripts/sighmonk_respec.js` resets the trees bottom-up.
+`sighmonk/client_scripts/sighmonk_tooltips.js` adds the usage tooltip. The item is
+consumed on use and does not touch quest point sources, so earned points stay
+earned.
 
 The `sighmonk-quest-data` datapack also carries the signals Heracles cannot read:
 `#sighmonk:incendium` for the Incendium structures, `sighmonk:finish_gateway` for
@@ -360,8 +384,10 @@ Hunt remain the difficulty ceiling; the raid configs deliberately stay below it.
 The ten Pufferfish categories (one base tree, three class trees and six subclass
 trees) are documented in [progression.md](progression.md). The quest reward bridge
 is the macro function
-`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/classpoints.mcfunction`,
-which writes quest points into every subclass pool. The part that is behavioural
+`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction`,
+which writes quest and advancement points into the Adventurer pool. Class and
+subclass trees are funded by their gate nodes, not by quest rewards. The respec
+item and the advancement tracker live in `kubejs/`. The part that is behavioural
 config here is the summon setup that makes the Summoner class readable:
 
 | File | Setting | Why |

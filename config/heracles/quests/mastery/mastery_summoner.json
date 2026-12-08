@@ -54,7 +54,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "function sighmonk:classpoints {amount:5,source:\"heracles:mastery_summoner\"}"
+      "command": "function sighmonk:skillpoints {amount:5,source:\"heracles:mastery_summoner\"}"
     },
     "cape": {
       "type": "heracles:item",

@@ -226,8 +226,6 @@ key_key.cataclysm.chestplate_ability:key.keyboard.c:ALT
 key_key.cataclysm.boots_ability:key.keyboard.c:SHIFT
 key_key.spyglass-improvements.use:key.keyboard.grave.accent
 key_key.curios.open.desc:key.keyboard.g
-key_key.simplyswords.mainhand_ability:key.keyboard.unknown
-key_key.simplyswords.offhand_ability:key.keyboard.unknown
 key_key.simplytooltips.cycle_tab:key.keyboard.unknown
 key_key.simplytooltips.capture_gif:key.keyboard.unknown
 key_key.kubejs.kubedex:key.keyboard.unknown

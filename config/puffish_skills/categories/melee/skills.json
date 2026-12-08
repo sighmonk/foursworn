@@ -15,14 +15,49 @@
     "y": 192,
     "definition": "melee_core_2"
   },
+  "melee_guard": {
+    "x": -96,
+    "y": 96,
+    "definition": "melee_guard"
+  },
+  "melee_power": {
+    "x": 96,
+    "y": 96,
+    "definition": "melee_power"
+  },
+  "melee_momentum": {
+    "x": -96,
+    "y": 192,
+    "definition": "melee_momentum"
+  },
+  "melee_precision": {
+    "x": 96,
+    "y": 192,
+    "definition": "melee_precision"
+  },
+  "melee_toughness": {
+    "x": -192,
+    "y": 288,
+    "definition": "melee_toughness"
+  },
+  "melee_endurance": {
+    "x": 0,
+    "y": 288,
+    "definition": "melee_endurance"
+  },
+  "melee_stability": {
+    "x": 192,
+    "y": 288,
+    "definition": "melee_stability"
+  },
   "melee_skirmisher": {
     "x": -96,
-    "y": 288,
+    "y": 384,
     "definition": "melee_skirmisher"
   },
   "melee_juggernaut": {
     "x": 96,
-    "y": 288,
+    "y": 384,
     "definition": "melee_juggernaut"
   }
 }

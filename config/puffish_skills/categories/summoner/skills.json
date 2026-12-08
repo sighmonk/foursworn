@@ -15,14 +15,49 @@
     "y": 192,
     "definition": "summoner_core_2"
   },
+  "summoner_bond": {
+    "x": -96,
+    "y": 96,
+    "definition": "summoner_bond"
+  },
+  "summoner_mana": {
+    "x": 96,
+    "y": 96,
+    "definition": "summoner_mana"
+  },
+  "summoner_vigor": {
+    "x": -96,
+    "y": 192,
+    "definition": "summoner_vigor"
+  },
+  "summoner_focus": {
+    "x": 96,
+    "y": 192,
+    "definition": "summoner_focus"
+  },
+  "summoner_agility": {
+    "x": -192,
+    "y": 288,
+    "definition": "summoner_agility"
+  },
+  "summoner_ward": {
+    "x": 0,
+    "y": 288,
+    "definition": "summoner_ward"
+  },
+  "summoner_regen": {
+    "x": 192,
+    "y": 288,
+    "definition": "summoner_regen"
+  },
   "summoner_fighter": {
     "x": -96,
-    "y": 288,
+    "y": 384,
     "definition": "summoner_fighter"
   },
   "summoner_artillery": {
     "x": 96,
-    "y": 288,
+    "y": 384,
     "definition": "summoner_artillery"
   }
 }

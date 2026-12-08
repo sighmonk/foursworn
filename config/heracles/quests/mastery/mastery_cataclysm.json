@@ -49,14 +49,14 @@
   "rewards": {
     "points": {
       "type": "heracles:command",
-      "title": "5 Summoner skill points",
+      "title": "5 Adventurer skill points",
       "icon": {
         "type": "heracles:item",
         "item": {
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "function sighmonk:classpoints {amount:5,source:\"heracles:mastery_cataclysm\"}"
+      "command": "function sighmonk:skillpoints {amount:5,source:\"heracles:mastery_cataclysm\"}"
     },
     "horn": {
       "type": "heracles:item",

@@ -2,14 +2,14 @@
 
 Classes are data, not code. The pack ships ten Pufferfish Skills categories under
 `config/puffish_skills/categories/<id>/`: one base tree, three class trees and six
-subclass trees. The whole progression is plain files that the player's client reads
-on launch.
+subclass trees. Every category is visible from the first launch; the previous tree
+is the gate for the next one.
 
 ## Tree layout
 
 ```text
 config/puffish_skills/config.json              # format version and category order
-config/puffish_skills/categories/base/          # Adventurer: pick a class
+config/puffish_skills/categories/base/          # Adventurer: stats and class gates
 config/puffish_skills/categories/melee/         # class: shared core, then a subclass
 config/puffish_skills/categories/ranger/
 config/puffish_skills/categories/summoner/
@@ -39,19 +39,28 @@ Adding a category means creating the folder, listing its id in `config.json`, an
 using a folder name that matches `[a-z0-9_]`. The folder name is also the id the
 player's progress is stored against, so it is permanent.
 
-## Visibility
+## Visibility and gating
 
-`base` is the only category with `unlocked_by_default: true`. The class and
-subclass categories set it to `false`; Pufferfish only sends unlocked categories to
-the client, so the other nine tabs are invisible until a skill unlocks them:
+Every category sets `unlocked_by_default: true`, so all ten tabs are visible from
+the first launch. Pufferfish only sends unlocked categories to the client, so a
+hidden tree cannot be previewed; the pack gates progress with points instead.
 
-- a class node in `base` runs `puffish_skills category unlock @s <class>`;
-- a subclass node in the class tree unlocks the matching subclass category;
-- `lock_command` reverses the same command when the node is removed.
+- `base` starts with 1 point. Quest and advancement rewards add more points to
+  `base`.
+- A class gate in `base` pays 7 points into its class category through a sourced
+  `puffish_skills:command` reward. The class tree has no starting points, so it
+  cannot be spent until the gate is bought.
+- A subclass gate in the class tree pays 7 points into the subclass category the
+  same way.
+- The `lock_command` removes the same source when the gate is locked or reset, so
+  a budget never stacks.
 
-The base tree also sets the Heracles dummy `sighmonk_pick_class`, which is what
-`awakening_class` and `tutorial_skills` watch. `base_summoner` and `root_summoner`
-still set `sighmonk_pick_summoner` for older saves.
+The first class gates are mutually exclusive. `base_second` connects from any first
+class and costs 15 points; `base_third` connects from any second class and costs 30.
+Same-class gates at different tiers are exclusive, so a class cannot be taken twice.
+The base tree sets the Heracles dummy `sighmonk_pick_class`, which is what
+`awakening_class` and `tutorial_skills` watch. `root_summoner` still sets
+`sighmonk_pick_summoner` for older saves.
 
 ## category.json
 
@@ -60,16 +69,16 @@ still set `sighmonk_pick_summoner` for older saves.
 | `title`, `description` | text on the category tab and the tree header |
 | `icon` | `{"type": "item", "data": {"item": "..."}}` |
 | `background` | `sighmonk:textures/gui/skills/<id>.png` from `sighmonk-skill-backgrounds` |
-| `unlocked_by_default` | `true` only for `base` |
-| `exclusive_root` | `true` for every tree with one root; it prevents a second root in the same category |
-| `starting_points` | `base` 1, class 3, subclass 0 |
-| `spent_points_limit` | `base` 1, class 3, subclass 13 |
+| `unlocked_by_default` | `true` for every category; gating is done with points |
+| `exclusive_root` | `true` for class and subclass trees; `base` has one root |
+| `starting_points` | `base` 1, class 0, subclass 0 |
+| `spent_points_limit` | `base` 68, class 9, subclass 9 |
 
-The class trees cost three points: two shared core nodes and one subclass choice.
-The subclass trees cost five points today and keep a limit of 13 so the expansion in
-[issue #126](https://github.com/sighmonk/sighmonk-modpack/issues/126) can add nodes
-without a second budget change. Changing a tree's total cost requires changing
-`spent_points_limit` in the same commit.
+The base limit is exactly the maximum exclusive spend: 20 stat nodes, one first
+class (1), the second discipline (15), one second class (1), the third discipline
+(30) and one third class (1). A class tree costs 9 (two core nodes, seven stat
+nodes, two free subclass gates); its 7-point budget forces a choice. A subclass
+tree costs 9 (root plus eight nodes) against the same 7-point budget.
 
 ## definitions.json
 
@@ -105,9 +114,14 @@ A map from skill id to a template. `cost` is paid once when the node is bought;
   nodes use `multiply_base` because the gun attributes have a base of `0`; a flat
   `+0.05` would not be meaningful there. Vanilla movement speed is a percentage of
   the `0.1` base, so `value: 0.005` is +5%.
-- A node that unlocks a category uses `puffish_skills:command` with both
-  `unlock_command` and `lock_command`, so a respec hides the tab again instead of
-  leaving it open.
+- A node that unlocks a tree pays the next pool with a sourced command:
+  `unlock_command` = `puffish_skills points set @s <category> 7 sighmonk:<node>` and
+  `lock_command` = `puffish_skills points set @s <category> 0 sighmonk:<node>`.
+  `set` rather than `add` is deliberate: the command reward is re-evaluated on every
+  login and config reload, so the gate source must stay at 7 instead of stacking.
+  The source is the node id, so a reset removes exactly that budget and a re-pick
+  grants it again. Class gates cost 1, `base_second` costs 15, a second class costs
+  1, `base_third` costs 30 and a third class costs 1. Subclass gates cost 0.
 
 ## skills.json and connections.json
 
@@ -120,8 +134,9 @@ fails to load. The root is marked with `"root": true`.
 ```
 
 Coordinates are pixels in the tree canvas: `y` steps by 96 per tier. The base tree
-places the three class nodes at `x = -96, 0, 96`; the class trees put the subclass
-choices at `x = -96` and `96`; the subclass trees are a single column at `x = 0`.
+is a six-tier stat grid above the class gates. The class trees are three-wide grids
+with the subclass gates at `y = 384`. The subclass trees are two columns with
+cross-links, so a node can be reached from more than one direction.
 
 `connections.json` uses the v3 object form. `normal` edges make a node available;
 `exclusive` edges make two nodes mutually exclusive, and every pair in the group
@@ -134,32 +149,42 @@ must be listed:
 }
 ```
 
-The base tree lists all three class pairs as exclusive. A node that is not
-connected to the root is unreachable and can never be bought, even if it is valid
-JSON.
+The first-tier class nodes are mutually exclusive. `base_second` and `base_third`
+are not exclusive with the tiers above them; they are exclusive only with the same
+class at another tier and with the other classes in their own tier. That is what
+makes a second and third class cost more without locking the player out. A node
+that is not connected to the root is unreachable and can never be bought, even if
+it is valid JSON.
 
 ## Point source
 
-Points come from two places:
+Points come from three places:
 
-1. **Category starting points.** `base` starts with 1 point to buy a class; each
-   class tree starts with 3 points to buy the two core nodes and one subclass.
-   Subclasses start at 0.
-2. **Heracles quest rewards.** Every quest point reward calls the macro function
-   `sighmonk:classpoints`:
+1. **Adventurer starting point.** `base` starts with 1 point.
+2. **Class and subclass gates.** A class gate in `base` sets a 7-point source in
+   its class pool; a subclass gate in the class tree sets a 7-point source in its
+   subclass pool. Neither pool has starting points, so the tree is inert until its
+   gate is bought.
+3. **Heracles quest and advancement rewards.** Every reward calls the macro
+   function `sighmonk:skillpoints`:
 
 ```json
 {
   "type": "heracles:command",
-  "command": "function sighmonk:classpoints {amount:2,source:\"heracles:awakening_class\"}"
+  "command": "function sighmonk:skillpoints {amount:2,source:\"heracles:awakening_class\"}"
 }
 ```
 
-`classpoints.mcfunction` writes the points into all six subclass pools with
-`puffish_skills points set @s <category> <amount> <source>`. The quest id is the
-source, so a reward cannot pay twice; points in a locked pool stay invisible until
-that subclass is unlocked. The cap is 13 per subclass, and the current trees spend
-5, so later chapters and the expansion issue have room.
+`skillpoints.mcfunction` writes to the Adventurer pool with
+`puffish_skills points set @s base <amount> <source>`. The source is the quest id,
+so a reward cannot pay twice. The advancement quests use the same macro with
+sources such as `heracles:adv_01`.
+
+The `base` limit is 68, which is exactly the maximum exclusive spend: 20 stat
+nodes, one first class (1), the second discipline (15), one second class (1), the
+third discipline (30) and one third class (1). Extra points stay in the pool; the
+high second and third prices are what make finishing one class before branching
+worthwhile.
 
 There is no XP-to-point conversion. `experience.json` is absent from every category,
 so killing mobs or mining blocks does not feed a tree.
@@ -167,26 +192,27 @@ so killing mobs or mining blocks does not feed a tree.
 ### Debug commands
 
 ```mcfunction
-# unlock a tab without playing the tree
-/puffish_skills category unlock @s melee
-/puffish_skills category unlock @s melee_skirmisher
+# points in the Adventurer pool
+/puffish_skills points add @s base 5
+/puffish_skills points set @s base 20
 
-# grant or set points in one pool
-/puffish_skills points add @s melee_skirmisher 5
-/puffish_skills points set @s melee_skirmisher 13
-
-# reset and erase
-/puffish_skills skills reset @s melee_skirmisher
-/puffish_skills category erase @s melee_skirmisher
+# reset one tree (refunds the points spent in that pool)
+/puffish_skills skills reset @s melee
 
 # exercise the quest routing macro
-/function sighmonk:classpoints {amount:5,source:"debug:test"}
+/function sighmonk:skillpoints {amount:5,source:"debug:test"}
 ```
 
-Players who bought the old flat Summoner branches lose those node ids when the
-branch moves into `summoner_fighter` and `summoner_artillery`. The old points stay
-in the `summoner` pool, which is now capped at 3; grant the new pools with the debug
-commands above if a save needs to be repaired.
+The respec item resets from the bottom up: subclasses first, then classes, then
+`base`. Resetting a parent first would remove a budget source before the child pool
+has refunded its spent points.
+
+Older saves were created while class trees had 3 starting points and category
+unlocks. `kubejs/server_scripts/sighmonk_migration.js` performs a one-time full
+reset on first login, then clears the legacy `puffish_skills:starting` source from
+the class and subclass pools. The player re-picks a class and gets the new 7-point
+budget. Points that an old save already has in a subclass pool from the previous
+quest routing are left alone.
 
 ## The ten trees
 
@@ -194,57 +220,98 @@ Every class carries an Iron's Spells spellbook in the curios slot. The trees do 
 grant spells, they scale the attributes each playstyle leans on.
 
 ```text
-Adventurer (base, 1 point)
+Adventurer (base, 1 starting point, limit 68)
 root: Adventurer
-|-- base_melee       unlock melee
-|-- base_ranger      unlock ranger
-`-- base_summoner    unlock summoner
-    (the three are mutually exclusive)
-
-Melee (3 points)
-root_melee
-`-- melee_core_1    +2 Armor
-    `-- melee_core_2    +5% Movement Speed
-        |-- melee_skirmisher    unlock Skirmisher
-        `-- melee_juggernaut    unlock Juggernaut
-
-Ranger (3 points)
-root_ranger
-`-- ranger_core_1    +5% Gun Damage
-    `-- ranger_core_2    +10% Spell Power
-        |-- ranger_gunner    unlock Gunner
-        `-- ranger_spellshot    unlock Spellshot
-
-Summoner (3 points)
-root_summoner
-`-- summoner_core_1    +2 Max Health
-    `-- summoner_core_2    +10% Summon Damage
-        |-- summoner_fighter    unlock Fighter
-        `-- summoner_artillery    unlock Artillery
+|-- 20 stat nodes: vitality, armor, agility, power, haste, mana, toughness,
+|   endurance, luck, sprint, focus, force, quickness, reserve, stability,
+|   recovery, warding, lethality, tenacity, fortune
+`-- class gates
+    |-- base_melee / base_ranger / base_summoner   cost 1, mutually exclusive
+    `-- base_second                                cost 15, +2 Max Health
+        |-- *_second                               cost 1, one of three
+        `-- base_third                             cost 30, +1 Armor
+            `-- *_third                            cost 1, one of the remaining two
 ```
 
-Each subclass tree is a root plus its four existing tier nodes:
+The class gates also give a small stat: Melee +1 Armor, Ranger +25 Max Mana,
+Summoner +5% Summon Damage. `base_second` and `base_third` give +2 Max Health and
++1 Armor. A second class therefore costs 16 points and a third costs 31. Subclass
+gates give a small themed stat too: Skirmisher +2% Movement Speed, Juggernaut
++1 Armor, Gunner +5% Gun Damage, Spellshot +5% Spell Power, Fighter +1 Attack
+Damage, Artillery +25 Max Mana.
+
+```text
+Melee (budget 7, limit 9)
+root_melee
+|-- melee_core_1 -> melee_core_2 -> melee_skirmisher / melee_juggernaut
+|-- melee_guard, melee_power, melee_momentum, melee_precision,
+|   melee_toughness, melee_endurance, melee_stability
+`-- 3-wide grid with cross-links; both subclass gates cost 0
+
+Ranger (budget 7, limit 9)
+root_ranger
+|-- ranger_core_1 -> ranger_core_2 -> ranger_gunner / ranger_spellshot
+|-- ranger_aim, ranger_mana, ranger_haste, ranger_focus,
+|   ranger_agility, ranger_reserve, ranger_reload
+`-- 3-wide grid with cross-links; both subclass gates cost 0
+
+Summoner (budget 7, limit 9)
+root_summoner
+|-- summoner_core_1 -> summoner_core_2 -> summoner_fighter / summoner_artillery
+|-- summoner_bond, summoner_mana, summoner_vigor, summoner_focus,
+|   summoner_agility, summoner_ward, summoner_regen
+`-- 3-wide grid with cross-links; both subclass gates cost 0
+```
+
+Each subclass tree is a two-column grid with cross-links:
 
 ```text
 <subclass>_root
-`-- <subclass>_1
-    `-- <subclass>_2
-        `-- <subclass>_3
-            `-- <subclass>_4
+|-- _1 -- _2 -- _3 -- _4
+`-- _5 -- _6 -- _7 -- _8
+    (cross-links connect _1/_6, _2/_7, _3/_8 and the diagonals)
 ```
 
-| Subclass | Nodes |
-| --- | --- |
-| Fighter | +1 Attack Damage, +2 Max Health, +10% Summon Damage, +10% Attack Speed |
-| Artillery | +10% Spell Power, +50 Max Mana, +50% Mana Regeneration, 5% Faster Casts |
-| Skirmisher | +5% Movement Speed, +5% Movement Speed, +10% Attack Speed, +10% Casting Movement Speed |
-| Juggernaut | +2 Armor, +2 Armor, +2 Max Health, +2 Attack Damage |
-| Gunner | +5% Gun Damage, +5% Fire Rate, +10% Reload Speed, +10% Gun Damage |
-| Spellshot | +10% Spell Power, 5% Faster Casts, 5% Faster Cooldowns, +10% Lightning Spell Power |
+| Subclass | Existing `_1`–`_4` | Added `_5`–`_8` |
+| --- | --- | --- |
+| Fighter | +1 Attack Damage, +2 Max Health, +10% Summon Damage, +10% Attack Speed | +1 Attack Damage, +2 Max Health, +5% Summon Damage, +5% Attack Speed |
+| Artillery | +10% Spell Power, +50 Max Mana, +50% Mana Regeneration, 5% Faster Casts | +5% Spell Power, +25 Max Mana, +10% Mana Regeneration, +5% Cooldown Reduction |
+| Skirmisher | +5% Movement Speed, +5% Movement Speed, +10% Attack Speed, +10% Casting Movement Speed | +3% Movement Speed, +5% Attack Speed, +5% Casting Movement Speed, +1 Attack Damage |
+| Juggernaut | +2 Armor, +2 Armor, +2 Max Health, +2 Attack Damage | +1 Armor Toughness, +2 Max Health, +5% Knockback Resistance, +1 Attack Damage |
+| Gunner | +5% Gun Damage, +5% Fire Rate, +10% Reload Speed, +10% Gun Damage | +5% Gun Damage, +5% Fire Rate, +5% Reload Speed, +3% Movement Speed |
+| Spellshot | +10% Spell Power, 5% Faster Casts, 5% Faster Cooldowns, +10% Lightning Spell Power | +5% Spell Power, +5% Mana Regeneration, +25 Max Mana, +5% Lightning Spell Power |
 
 The old Summoner ids (`minion_damage_*`, `minion_health_*`, `caster_speed_*` and the
 short-lived `roll_*` branch) stay retired. Pufferfish keeps the stored ids for
 players who had them, but the nodes no longer exist, so those points are gone.
+
+## Respec item
+
+`sighmonk:skill_reset` (Echo of Rebirth) is registered in
+`kubejs/startup_scripts/sighmonk_items.js`. The recipe in
+`kubejs/server_scripts/sighmonk_recipes.js` is four echo shards, four netherite
+ingots and a nether star.
+
+Sneak + right-click resets the six subclass trees, then the three class trees, then
+`base`, and consumes the item. The order is required: `skills reset` refunds the
+points spent in a pool before the parent gate's `lock_command` removes the budget
+source. Re-picking a class restores its 7-point budget. The handler is
+`kubejs/server_scripts/sighmonk_respec.js`; the tooltip is in
+`kubejs/client_scripts/sighmonk_tooltips.js`.
+
+## Advancement quests
+
+`kubejs/server_scripts/sighmonk_advancements.js` counts displayed advancements in
+`sighmonk_advancements`. Recipe advancements are ignored. On first join it seeds the
+counter from the advancements the player already has; on every later advancement it
+increments and fires `heracles dummy sighmonk_adv_<n>` for every threshold reached.
+The same check runs on a 100-tick timer so a quest still completes after its reward
+is claimed even if the player earns no new advancement in that moment.
+
+The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855. Each
+quest pays one Adventurer point through `sighmonk:skillpoints`. After removing
+Simply Swords the pack has 1006 advancement files without recipes, 879 of them
+displayed, so the last step leaves a small buffer.
 
 ## Boss progression
 
@@ -290,11 +357,17 @@ resource-pack selection is involved.
    node silently drops that player's purchase. Retire the old id (remove it from
    `skills.json` and the connections) and add a new one instead.
 2. Add the node to `definitions.json` first, then to `skills.json`, then connect it.
-3. Re-check the budget: the tree's total cost must fit `spent_points_limit`.
+   A gate node also needs a `puffish_skills:command` reward whose `unlock_command`
+   adds the next pool's budget and whose `lock_command` removes the same source.
+3. Re-check the budget: class and subclass trees must fit `spent_points_limit`.
+   The base limit is the maximum exclusive spend, so adding a stat node means
+   raising it in the same commit.
 4. Run `.\scripts\validate.ps1` - it proves the JSON parses, not that the tree is
-   reachable.
+   reachable. Check every connection endpoint and walk the graph from the root
+   before committing.
 5. Launch the instance and open the skills screen. "Invalid configuration" on that
    screen sends the reason to `logs/latest.log`; search for `puffish_skills`.
+   Check the respec item and one advancement quest in the same session.
 
 Ids follow the scheme already in use: `<class>_<branch>_<tier>`, for example
 `ranger_gunner_5` for a possible fifth tier.

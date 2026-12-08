@@ -41,7 +41,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-239 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+238 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -71,7 +71,7 @@ that directory is the authoritative list. The pieces that matter:
   Every Compat, Lootr, Comforts, Easy Anvils, Easy Magic, Visual Workbench,
   Universal Bone Meal, Better Beacons, Clickable Advancements and Cupboard.
 - **Combat and RPG**: Better Combat, Cataclysmic Combat (Better Combat for
-  Cataclysm's bosses), Simply Swords, Bows and Tooltips, Artifacts, Relics,
+  Cataclysm's bosses), Simply Bows and Tooltips, Artifacts, Relics,
   Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic Attributes,
   Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Fiw Bosses for the
   custom final dragon, Wither Reincarnated and Second Chance.
