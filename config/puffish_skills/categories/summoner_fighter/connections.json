@@ -6,7 +6,23 @@
         "summoner_fighter_1"
       ],
       [
+        "summoner_fighter_root",
+        "summoner_fighter_5"
+      ],
+      [
         "summoner_fighter_1",
+        "summoner_fighter_2"
+      ],
+      [
+        "summoner_fighter_1",
+        "summoner_fighter_6"
+      ],
+      [
+        "summoner_fighter_5",
+        "summoner_fighter_6"
+      ],
+      [
+        "summoner_fighter_5",
         "summoner_fighter_2"
       ],
       [
@@ -14,7 +30,39 @@
         "summoner_fighter_3"
       ],
       [
+        "summoner_fighter_2",
+        "summoner_fighter_7"
+      ],
+      [
+        "summoner_fighter_6",
+        "summoner_fighter_7"
+      ],
+      [
+        "summoner_fighter_6",
+        "summoner_fighter_3"
+      ],
+      [
         "summoner_fighter_3",
+        "summoner_fighter_4"
+      ],
+      [
+        "summoner_fighter_3",
+        "summoner_fighter_8"
+      ],
+      [
+        "summoner_fighter_7",
+        "summoner_fighter_8"
+      ],
+      [
+        "summoner_fighter_7",
+        "summoner_fighter_4"
+      ],
+      [
+        "summoner_fighter_2",
+        "summoner_fighter_8"
+      ],
+      [
+        "summoner_fighter_6",
         "summoner_fighter_4"
       ]
     ]

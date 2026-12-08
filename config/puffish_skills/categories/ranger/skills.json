@@ -15,14 +15,49 @@
     "y": 192,
     "definition": "ranger_core_2"
   },
+  "ranger_aim": {
+    "x": -96,
+    "y": 96,
+    "definition": "ranger_aim"
+  },
+  "ranger_mana": {
+    "x": 96,
+    "y": 96,
+    "definition": "ranger_mana"
+  },
+  "ranger_haste": {
+    "x": -96,
+    "y": 192,
+    "definition": "ranger_haste"
+  },
+  "ranger_focus": {
+    "x": 96,
+    "y": 192,
+    "definition": "ranger_focus"
+  },
+  "ranger_agility": {
+    "x": -192,
+    "y": 288,
+    "definition": "ranger_agility"
+  },
+  "ranger_reserve": {
+    "x": 0,
+    "y": 288,
+    "definition": "ranger_reserve"
+  },
+  "ranger_reload": {
+    "x": 192,
+    "y": 288,
+    "definition": "ranger_reload"
+  },
   "ranger_gunner": {
     "x": -96,
-    "y": 288,
+    "y": 384,
     "definition": "ranger_gunner"
   },
   "ranger_spellshot": {
     "x": 96,
-    "y": 288,
+    "y": 384,
     "definition": "ranger_spellshot"
   }
 }

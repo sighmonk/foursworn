@@ -67,7 +67,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "function sighmonk:classpoints {amount:5,source:\"heracles:bosses_first_dragon\"}"
+      "command": "function sighmonk:skillpoints {amount:5,source:\"heracles:bosses_first_dragon\"}"
     },
     "head": {
       "type": "heracles:item",

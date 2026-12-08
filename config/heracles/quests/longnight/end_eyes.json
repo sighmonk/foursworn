@@ -250,14 +250,14 @@
   "rewards": {
     "points": {
       "type": "heracles:command",
-      "title": "3 Summoner skill points",
+      "title": "3 Adventurer skill points",
       "icon": {
         "type": "heracles:item",
         "item": {
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "function sighmonk:classpoints {amount:3,source:\"heracles:end_eyes\"}"
+      "command": "function sighmonk:skillpoints {amount:3,source:\"heracles:end_eyes\"}"
     },
     "pearls": {
       "type": "heracles:item",

@@ -60,13 +60,21 @@
         "item": "irons_artifice:musket"
       }
     },
-    "cost": 1,
+    "cost": 0,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills category unlock @s ranger_gunner",
-          "lock_command": "puffish_skills category lock @s ranger_gunner"
+          "unlock_command": "puffish_skills points set @s ranger_gunner 7 sighmonk:ranger_gunner",
+          "lock_command": "puffish_skills points set @s ranger_gunner 0 sighmonk:ranger_gunner"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ]
@@ -80,13 +88,168 @@
         "item": "irons_spellbooks:lightning_rune"
       }
     },
-    "cost": 1,
+    "cost": 0,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills category unlock @s ranger_spellshot",
-          "lock_command": "puffish_skills category lock @s ranger_spellshot"
+          "unlock_command": "puffish_skills points set @s ranger_spellshot 7 sighmonk:ranger_spellshot",
+          "lock_command": "puffish_skills points set @s ranger_spellshot 0 sighmonk:ranger_spellshot"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_aim": {
+    "title": "Aim",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:bullet"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Gun Damage",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_mana": {
+    "title": "Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+25 Max Mana",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_haste": {
+    "title": "Haste",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:bullet_box"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Fire Rate",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_focus": {
+    "title": "Focus",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_rune"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Spell Power",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_agility": {
+    "title": "Agility",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "cost": 1,
+    "description": "+3% Movement Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.003,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_reserve": {
+    "title": "Reserve",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Spell Power",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_reload": {
+    "title": "Reload",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Reload Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.05,
+          "operation": "multiply_base"
         }
       }
     ]
