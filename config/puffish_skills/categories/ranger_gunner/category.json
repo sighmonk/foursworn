@@ -1,6 +1,6 @@
 {
   "title": "Gunner",
-  "description": "Guns, bullets and reload speed.",
+  "description": "Firearms: damage, fire rate and reload.",
   "icon": {
     "type": "item",
     "data": {

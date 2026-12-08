@@ -51,7 +51,7 @@
       ],
       [
         "ranger_core_2",
-        "ranger_spellshot"
+        "ranger_marksman"
       ],
       [
         "ranger_haste",
@@ -67,7 +67,7 @@
       ],
       [
         "ranger_focus",
-        "ranger_spellshot"
+        "ranger_marksman"
       ],
       [
         "ranger_agility",
@@ -75,7 +75,7 @@
       ],
       [
         "ranger_reload",
-        "ranger_spellshot"
+        "ranger_marksman"
       ]
     ]
   },
@@ -83,7 +83,7 @@
     "bidirectional": [
       [
         "ranger_gunner",
-        "ranger_spellshot"
+        "ranger_marksman"
       ]
     ]
   }

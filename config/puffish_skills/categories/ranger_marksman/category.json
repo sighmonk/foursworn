@@ -1,0 +1,15 @@
+{
+  "title": "Marksman",
+  "description": "Bows and crossbows: draw fast, hit hard, mark the target.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:bow"
+    }
+  },
+  "background": "sighmonk:textures/gui/skills/ranger_marksman.png",
+  "unlocked_by_default": true,
+  "exclusive_root": true,
+  "starting_points": 0,
+  "spent_points_limit": 14
+}

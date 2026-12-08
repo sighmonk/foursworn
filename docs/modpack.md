@@ -124,7 +124,7 @@ pack.
   future re-add is one entry, and nothing else in the pack depends on it.
   **Iron's Spells Dynamic Skill Trees is not shipped** - its `irons_skills`
   datapack adds the Magic I, School I/II and Magic II categories, which duplicate
-  the pack's own ten class trees. Re-add it only if its trees are retuned to the
+  the pack's own thirteen class trees. Re-add it only if its trees are retuned to the
   pack's categories instead of running in parallel.
   **ModernFix is back, only because Sodium is 0.6.13.** The beta Sodium jars
   (0.8.x) exported `net.caffeinemc.mods.sodium.client.console.message` from both

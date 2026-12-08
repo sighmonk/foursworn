@@ -55,6 +55,10 @@ does, the reward is what they get.
 | `awakening_first_summon` | summon your first familiar | 1 skill point, 5 levels |
 | `awakening_spell` | cast a spell from Iron's Spellbooks | 1 skill point, Summon Vex scroll |
 
+Chapter 1 keeps the class-pick step on the `sighmonk_pick_class` dummy. The base
+tree now offers four first-class gates (Melee, Ranger, Summoner, Arcanist), and any
+of them completes `awakening_class` and `tutorial_skills`.
+
 ### Side. Tutorials
 
 `config/heracles/quests/tutorials/`, group `Tutorials`. Every quest is
