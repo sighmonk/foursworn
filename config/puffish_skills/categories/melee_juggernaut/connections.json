@@ -1,0 +1,25 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "melee_juggernaut_root",
+        "melee_juggernaut_1"
+      ],
+      [
+        "melee_juggernaut_1",
+        "melee_juggernaut_2"
+      ],
+      [
+        "melee_juggernaut_2",
+        "melee_juggernaut_3"
+      ],
+      [
+        "melee_juggernaut_3",
+        "melee_juggernaut_4"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": []
+  }
+}

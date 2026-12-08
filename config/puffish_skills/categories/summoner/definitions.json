@@ -8,7 +8,7 @@
         "item": "irons_spellbooks:evoker_spell_book"
       }
     },
-    "cost": 1,
+    "cost": 0,
     "required_spent_points": 0,
     "rewards": [
       {
@@ -19,27 +19,7 @@
       }
     ]
   },
-  "summoner_fighter_1": {
-    "title": "+1 Attack Damage",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "cataclysm:gauntlet_of_maelstrom"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "summoner_fighter_2": {
+  "summoner_core_1": {
     "title": "+2 Max Health",
     "icon": {
       "type": "item",
@@ -59,7 +39,7 @@
       }
     ]
   },
-  "summoner_fighter_3": {
+  "summoner_core_2": {
     "title": "+10% Summon Damage",
     "icon": {
       "type": "item",
@@ -79,28 +59,29 @@
       }
     ]
   },
-  "summoner_fighter_4": {
-    "title": "+10% Attack Speed",
+  "summoner_fighter": {
+    "title": "Fighter",
+    "description": "Fight beside your summon with weapon and claw.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:cooldown_upgrade_orb"
+        "item": "cataclysm:gauntlet_of_maelstrom"
       }
     },
     "cost": 1,
     "rewards": [
       {
-        "type": "puffish_skills:attribute",
+        "type": "puffish_skills:command",
         "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
-          "operation": "addition"
+          "unlock_command": "puffish_skills category unlock @s summoner_fighter",
+          "lock_command": "puffish_skills category lock @s summoner_fighter"
         }
       }
     ]
   },
-  "summoner_artillery_1": {
-    "title": "+10% Spell Power",
+  "summoner_artillery": {
+    "title": "Artillery",
+    "description": "Stay back and let spell and summon do the work.",
     "icon": {
       "type": "item",
       "data": {
@@ -110,71 +91,10 @@
     "cost": 1,
     "rewards": [
       {
-        "type": "puffish_skills:attribute",
+        "type": "puffish_skills:command",
         "data": {
-          "attribute": "irons_spellbooks:spell_power",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "summoner_artillery_2": {
-    "title": "+50 Max Mana",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:mana_upgrade_orb"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:max_mana",
-          "value": 50,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "summoner_artillery_3": {
-    "title": "+50% Mana Regeneration",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:mana_ring"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:mana_regen",
-          "value": 0.5,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "summoner_artillery_4": {
-    "title": "5% Faster Casts",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:cast_time_ring"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:cast_time_reduction",
-          "value": 0.05,
-          "operation": "addition"
+          "unlock_command": "puffish_skills category unlock @s summoner_artillery",
+          "lock_command": "puffish_skills category lock @s summoner_artillery"
         }
       }
     ]

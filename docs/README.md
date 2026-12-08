@@ -2,7 +2,8 @@
 
 This repository is the packwiz source of truth for the **Sighmonk** Minecraft
 modpack: Minecraft 1.21.1 on NeoForge, an RPG progression pack where classes are
-defined as data in `config/puffish_skills` (Summoner first).
+defined as data in `config/puffish_skills` (base tree, three classes, six
+subclasses).
 
 The GitHub repository is the control plane. The Prism Launcher instance is only a
 build target: it is overwritten by the sync script and never edited as the source.

@@ -1,0 +1,25 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "summoner_fighter_root",
+        "summoner_fighter_1"
+      ],
+      [
+        "summoner_fighter_1",
+        "summoner_fighter_2"
+      ],
+      [
+        "summoner_fighter_2",
+        "summoner_fighter_3"
+      ],
+      [
+        "summoner_fighter_3",
+        "summoner_fighter_4"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": []
+  }
+}

@@ -1,10 +1,30 @@
-[
-  ["root_ranger", "ranger_gunner_1"],
-  ["ranger_gunner_1", "ranger_gunner_2"],
-  ["ranger_gunner_2", "ranger_gunner_3"],
-  ["ranger_gunner_3", "ranger_gunner_4"],
-  ["root_ranger", "ranger_spellshot_1"],
-  ["ranger_spellshot_1", "ranger_spellshot_2"],
-  ["ranger_spellshot_2", "ranger_spellshot_3"],
-  ["ranger_spellshot_3", "ranger_spellshot_4"]
-]
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "root_ranger",
+        "ranger_core_1"
+      ],
+      [
+        "ranger_core_1",
+        "ranger_core_2"
+      ],
+      [
+        "ranger_core_2",
+        "ranger_gunner"
+      ],
+      [
+        "ranger_core_2",
+        "ranger_spellshot"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "ranger_gunner",
+        "ranger_spellshot"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Fighter",
+  "description": "Fight beside your summon with weapon and claw.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "cataclysm:gauntlet_of_maelstrom"
+    }
+  },
+  "background": "sighmonk:textures/gui/skills/summoner_fighter.png",
+  "unlocked_by_default": false,
+  "exclusive_root": true,
+  "starting_points": 0,
+  "spent_points_limit": 13
+}

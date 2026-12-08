@@ -1,0 +1,15 @@
+{
+  "title": "Juggernaut",
+  "description": "Wear the hit and keep the line.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "cataclysm:gauntlet_of_bulwark"
+    }
+  },
+  "background": "sighmonk:textures/gui/skills/melee_juggernaut.png",
+  "unlocked_by_default": false,
+  "exclusive_root": true,
+  "starting_points": 0,
+  "spent_points_limit": 13
+}

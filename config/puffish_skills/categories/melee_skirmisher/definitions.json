@@ -1,0 +1,94 @@
+{
+  "melee_skirmisher_root": {
+    "title": "Skirmisher",
+    "description": "Move fast and strike before the enemy turns.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evasion_elixir"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 0
+  },
+  "melee_skirmisher_1": {
+    "title": "+5% Movement Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evasion_elixir"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.005,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_2": {
+    "title": "+5% Movement Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:greater_evasion_elixir"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.005,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_3": {
+    "title": "+10% Attack Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:ring_of_grudged"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_4": {
+    "title": "+10% Casting Movement Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:cast_time_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:casting_movespeed",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  }
+}
