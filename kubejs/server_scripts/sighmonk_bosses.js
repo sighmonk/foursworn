@@ -43,55 +43,78 @@ EntityEvents.death(event => {
 
 const FIRST_DRAGON_FLAG = 'sighmonk_first_dragon_defeated'
 const REBORN_BOSS_ID = 'sighmonk_ender_dragon_reborn'
-
-// Trophies the reborn ritual consumes. Each one is a guaranteed drop from a
-// different boss, so the second dragon needs real progression, not four crystals.
-const RITUAL_ITEMS = [
-  ['minecraft:nether_star', 'Nether Star from the Wither'],
-  ['cataclysm:monstrous_horn', 'Monstrous Horn from the Netherite Monstrosity'],
-  ['bosses_of_mass_destruction:ancient_anima', 'Ancient Anima from the Night Lich'],
-  ['mowziesmobs:wrought_helmet', 'Wrought Helmet from the Ferrous Wroughtnaut']
-]
-
-function consumeOne(player, id) {
-  const inventory = player.inventory
-  for (let slot = 0; slot < inventory.slots; slot++) {
-    const stack = inventory.getStackInSlot(slot)
-    if (stack && !stack.empty && stack.id === id) {
-      stack.shrink(1)
-      inventory.setChanged()
-      return true
-    }
-  }
-  return false
-}
-
-EntityEvents.death('minecraft:ender_dragon', event => {
-  const server = event.entity.server
-  if (!server) return
-  if (String(event.entity.level.dimension) !== 'minecraft:the_end') return
-  server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
-})
-
-// A world that killed the dragon before this script existed still has the
-// advancement, so the flag can be rebuilt from it.
-PlayerEvents.advancement('minecraft:end/kill_dragon', event => {
-  const server = event.player.server
-  if (server) server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
-})
-
 const END_DIMENSION = 'minecraft:the_end'
 
-// Better End Island only accepts four crystals at its own spots (7 blocks out
-// at portalY+1) or at the vanilla fallback (2 blocks out at portalY-2). A normal
-// ring on the portal frame matches neither, so the ritual watches every crystal
-// placed near the exit portal instead.
-function nearbyCrystals(level) {
-  const crystals = []
-  level.getEntitiesWithin(AABB.of(-16, 32, -16, 16, 96, 16)).forEach(entity => {
-    if (`${entity.type}` === 'minecraft:end_crystal') crystals.push(entity)
+// Better End Island checks for summoning crystals at portalY+1, seven blocks out
+// from the exit portal in each horizontal direction. The Dragon Crystals use the
+// same four spots, so the vanilla and the modded ritual never compete for space.
+const PEDESTAL_OFFSETS = [[7, 0], [-7, 0], [0, 7], [0, -7]]
+const CRYSTAL_PREFIX = 'sighmonk_end:dragon_crystal_'
+const CRYSTAL_COLORS = ['red', 'green', 'blue', 'purple']
+
+function tell(player, text) {
+  try {
+    player.tell(Text.of(text))
+  } catch (err) {
+    console.warn(`[sighmonk] could not message ${player.username}: ${err}`)
+  }
+}
+
+function firstDragonDefeated(server) {
+  return server.persistentData.getBoolean(FIRST_DRAGON_FLAG)
+}
+
+function blockId(block) {
+  const state = `${block.toBlockStateString()}`
+  const bracket = state.indexOf('[')
+  return bracket === -1 ? state : state.substring(0, bracket)
+}
+
+// The exit portal block sits on the island surface, usually y=65. Everything the
+// ritual does is relative to it, so a rebuilt or moved island still works.
+function portalY(level) {
+  for (let y = 40; y <= 100; y++) {
+    if (blockId(level.getBlock(0, y, 0)) === 'minecraft:end_portal') return y
+  }
+  return null
+}
+
+function pedestals(level) {
+  const y = portalY(level)
+  if (y === null) return null
+  return PEDESTAL_OFFSETS.map(([dx, dz]) => level.getBlock(dx, y + 1, dz))
+}
+
+function sameSpot(a, b) {
+  return a.getX() === b.getX() && a.getY() === b.getY() && a.getZ() === b.getZ()
+}
+
+function crystalColor(block) {
+  const id = blockId(block)
+  if (!id.startsWith(CRYSTAL_PREFIX)) return null
+  return id.substring(CRYSTAL_PREFIX.length)
+}
+
+// Colour -> pedestal block for every Dragon Crystal currently on a pedestal.
+function crystalsOnPedestals(level) {
+  const spots = pedestals(level)
+  const found = {}
+  if (!spots) return { spots: null, colors: found }
+  spots.forEach(spot => {
+    const color = crystalColor(spot)
+    if (color) found[color] = spot
   })
-  return crystals
+  return { spots: spots, colors: found }
+}
+
+function clearBlock(server, block) {
+  server.runCommandSilent(`setblock ${block.getX()} ${block.getY()} ${block.getZ()} air`)
+}
+
+function refund(server, x, y, z, item) {
+  server.runCommandSilent(
+    `summon item ${x} ${y} ${z} {Item:{id:"${item}",count:1},PickupDelay:0s,Invulnerable:1b,Age:-32768s}`
+  )
 }
 
 function rebornAlive(level) {
@@ -102,93 +125,122 @@ function rebornAlive(level) {
   return alive
 }
 
-function tell(player, text) {
-  try {
-    player.tell(Text.of(text))
-  } catch (err) {
-    console.warn(`[sighmonk] could not message ${player.username}: ${err}`)
+// Any leftover vanilla summoning crystal is refunded and removed. Without this
+// Better End Island finds four crystals and respawns the vanilla dragon forever,
+// which is what made the old ritual complain about missing items yet still
+// summon a dragon.
+function clearSummoningCrystals(server, level) {
+  const y = portalY(level)
+  const centerY = y === null ? 80 : y + 1
+  const crystals = []
+  level.getEntitiesWithin(AABB.of(-16, centerY - 6, -16, 16, centerY + 10, 16)).forEach(entity => {
+    if (`${entity.type}` === 'minecraft:end_crystal') crystals.push(entity)
+  })
+  crystals.forEach(crystal => {
+    refund(server, crystal.x, crystal.y, crystal.z, 'minecraft:end_crystal')
+    crystal.discard()
+  })
+  if (crystals.length > 0) {
+    console.info(`[sighmonk] removed ${crystals.length} vanilla summoning crystals`)
   }
 }
 
-// Returns true when the boss was spawned (or the inventory could not be read and
-// the fight was allowed anyway), false when a trophy is missing.
-function attemptRitual(server, player, x, y, z) {
-  let missing
-  try {
-    missing = RITUAL_ITEMS.filter(([id]) => player.inventory.count(id) < 1)
-  } catch (err) {
-    // Never let a broken inventory read block the fight.
-    console.warn(`[sighmonk] ritual check failed, spawning anyway: ${err}`)
-    server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID} ${x} ${y} ${z}`)
-    return true
-  }
-
-  if (missing.length > 0) {
-    missing.forEach(([id, label]) => tell(player, `The ritual still needs: ${label}`))
-    console.info(`[sighmonk] ritual refused for ${player.username}: missing ${missing.map(m => m[0]).join(', ')}`)
+function tryRitual(server, level, player) {
+  const state = crystalsOnPedestals(level)
+  if (!state.spots) {
+    tell(player, 'The ritual cannot find the exit portal.')
     return false
   }
 
-  RITUAL_ITEMS.forEach(([id]) => consumeOne(player, id))
-  console.info(`[sighmonk] spawning ${REBORN_BOSS_ID} at ${x} ${y} ${z} for ${player.username}`)
-  server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID} ${x} ${y} ${z}`)
+  const missing = CRYSTAL_COLORS.filter(color => !state.colors[color])
+  if (missing.length > 0) {
+    tell(player, `The ritual needs four different dragon crystals (${4 - missing.length}/4): missing ${missing.join(', ')}.`)
+    return false
+  }
+
+  if (rebornAlive(level)) {
+    tell(player, 'The Ender Dragon Reborn is already awake.')
+    return false
+  }
+
+  const y = Math.max((portalY(level) || 70) + 10, 80)
+  CRYSTAL_COLORS.forEach(color => clearBlock(server, state.colors[color]))
+  console.info(`[sighmonk] spawning ${REBORN_BOSS_ID} at 0 ${y} 0 for ${player.username}`)
+  server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID} 0 ${y} 0`)
+  tell(player, 'The four crystals shatter and the dragon answers wrong.')
   return true
 }
 
-// The first dragon stays on EDF. Every later respawn is replaced by the custom
-// final boss, but only when the player at the ritual has all four trophies.
+CRYSTAL_COLORS.forEach(color => {
+  BlockEvents.placed(`${CRYSTAL_PREFIX}${color}`, event => {
+    const level = event.level
+    const server = level.server
+    if (!server) return
+    if (String(level.dimension) !== END_DIMENSION) return
+    if (!firstDragonDefeated(server)) return
+
+    const player = event.entity
+    const placed = event.block
+
+    // The block is not in the level yet while the event fires.
+    server.scheduleInTicks(1, () => {
+      const state = crystalsOnPedestals(level)
+      if (!state.spots) return
+
+      const onPedestal = state.spots.some(spot => sameSpot(spot, placed))
+      if (!onPedestal) {
+        clearBlock(server, placed)
+        if (player) {
+          server.runCommandSilent(`give ${player.username} ${CRYSTAL_PREFIX}${color} 1`)
+          tell(player, 'A dragon crystal only holds on the four pedestals around the exit portal.')
+        }
+        return
+      }
+
+      if (!player) return
+      tryRitual(server, level, player)
+    })
+  })
+})
+
+EntityEvents.death('minecraft:ender_dragon', event => {
+  const server = event.entity.server
+  if (!server) return
+  if (String(event.entity.level.dimension) !== END_DIMENSION) return
+  server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
+  clearSummoningCrystals(server, event.entity.level)
+})
+
+// A world that killed the dragon before this script existed still has the
+// advancement, so the flag can be rebuilt from it.
+PlayerEvents.advancement('minecraft:end/kill_dragon', event => {
+  const server = event.player.server
+  if (server) server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
+})
+
+// Vanilla end crystals are retired after the first dragon: Better End Island
+// would use them to respawn the vanilla dragon behind the ritual's back.
+EntityEvents.spawned('minecraft:end_crystal', event => {
+  const server = event.entity.server
+  if (!server) return
+  if (!firstDragonDefeated(server)) return
+  if (String(event.entity.level.dimension) !== END_DIMENSION) return
+
+  refund(server, event.entity.x, event.entity.y, event.entity.z, 'minecraft:end_crystal')
+  event.entity.discard()
+})
+
+// The first dragon stays on EDF. Every later vanilla dragon is removed; the
+// only way to fight the final boss is the four-crystal ritual.
 EntityEvents.spawned('minecraft:ender_dragon', event => {
   const server = event.entity.server
   if (!server) return
-  if (!server.persistentData.getBoolean(FIRST_DRAGON_FLAG)) return
-  if (String(event.entity.level.dimension) !== END_DIMENSION) return
-  if (event.entity.persistentData.getBoolean('sighmonk_reborn_spawned')) return
-
-  event.entity.persistentData.putBoolean('sighmonk_reborn_spawned', true)
-
-  const x = Math.floor(event.entity.x)
-  // The central island surface is around y=65; spawning lower drops the boss
-  // into the void when the vanilla dragon dies above the portal.
-  const y = Math.max(Math.floor(event.entity.y), 80)
-  const z = Math.floor(event.entity.z)
+  if (!firstDragonDefeated(server)) return
 
   const level = event.entity.level
-  const player = level.getNearestPlayer(x, y, z, 80, false)
-  event.entity.discard()
-
-  if (rebornAlive(level)) return
-  if (!player) {
-    console.info('[sighmonk] dragon respawn with no player nearby; ritual skipped')
-    return
-  }
-
-  attemptRitual(server, player, x, y, z)
-})
-
-// Crystals placed around the exit portal are the player-facing ritual. Counting
-// them here also gives the chat feedback Better End Island never sends.
-EntityEvents.spawned('minecraft:end_crystal', event => {
-  const level = event.entity.level
-  const server = level.server
-  if (!server) return
   if (String(level.dimension) !== END_DIMENSION) return
-  if (!server.persistentData.getBoolean(FIRST_DRAGON_FLAG)) return
 
-  // The crystal is not in the level yet while the event fires.
-  server.scheduleInTicks(1, () => {
-    if (rebornAlive(level)) return
-
-    const crystals = nearbyCrystals(level)
-    const player = level.getNearestPlayer(0, 64, 0, 80, false)
-    if (!player) return
-
-    if (crystals.length < 4) {
-      tell(player, `The ritual needs four end crystals around the exit portal (${crystals.length}/4).`)
-      return
-    }
-
-    if (attemptRitual(server, player, 0, 80, 0)) {
-      crystals.forEach(crystal => crystal.discard())
-    }
-  })
+  console.info('[sighmonk] discarding a vanilla dragon spawn in the End; the ritual owns the respawn')
+  event.entity.discard()
+  clearSummoningCrystals(server, level)
 })

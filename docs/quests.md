@@ -159,6 +159,7 @@ is the twelve different eyes accepted by End Remastered, not a quest dependency.
 | `bosses_first_dragon` | first Ender Dragon (EDF Remastered) | - | 5 XP levels, 5 skill points, dragon head |
 | `bosses_ender_guardian` | Ender Guardian (optional) | - | 2 XP levels |
 | `bosses_obsidilith` | Obsidilith (optional) | - | 2 XP levels |
+| `bosses_ritual` | the four apocalypse bosses | - | 3 XP levels |
 | `bosses_final_dragon` | Ender Dragon Reborn (custom) | - | 5 XP levels |
 
 `bosses_twelve_eyes` uses `heracles:changed_dimension` from Overworld to the End;
@@ -474,10 +475,12 @@ route is ordered that way. Each boss node uses the eye it drops as its icon, and
 the sixteen eyes sit in one wide grid with the End sequence after them, so the
 chapter reads as one tree feeding the dragon.
 
-`bosses_ritual` tracks the four trophies the reborn ritual consumes (Wither,
-Netherite Monstrosity, Night Lich, Ferrous Wroughtnaut). `bosses_final_dragon`
-depends on `bosses_first_dragon` and `bosses_ritual`, because the ritual and the
-first kill are genuine prerequisites; every other node stays free.
+`bosses_ritual` tracks the four apocalypse bosses the ritual needs (Echo of
+Tyros, Lord Pumpkinhead, Void Blossom, Ender Guardian) through the
+`sighmonk_apocalypse_<color>` dummies their Fiw Bosses reward commands set.
+`bosses_final_dragon` depends on `bosses_first_dragon` and `bosses_ritual`,
+because the ritual and the first kill are genuine prerequisites; every other node
+stays free.
 
 The chapter does not require all sixteen kills: the End Remastered portal accepts
 twelve different eyes, and `bosses_twelve_eyes` completes on entering the End.
@@ -623,5 +626,8 @@ Smoke test in a fresh world:
 4. Open the End portal with twelve different eyes and enter; confirm
    `bosses_twelve_eyes` completes.
 5. Kill the first dragon; confirm `bosses_first_dragon` completes.
-6. Respawn the dragon with four end crystals; confirm the custom boss replaces the
-   vanilla dragon and `bosses_final_dragon` completes after the kill.
+6. Use a sigil to summon one apocalypse boss and kill it; confirm the core drops
+   and the matching `bosses_ritual` task completes.
+7. Place the four Dragon Crystals on the pedestals; confirm the custom boss spawns
+   and `bosses_final_dragon` completes after the kill.
+
