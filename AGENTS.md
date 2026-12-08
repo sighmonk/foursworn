@@ -24,6 +24,8 @@ the source.
 | `scripts/` | local tooling, see below |
 | `docs/` | contributor documentation, [docs/README.md](docs/README.md) |
 | `tools/` | downloaded binaries, gitignored |
+| `LICENSE` | CC BY-NC-SA 4.0 for the pack's own files |
+| `CREDITS.md` | generated mod authors and licences |
 
 ## Commands
 
@@ -36,6 +38,9 @@ the source.
 
 # regenerate the keybind map after editing config/defaultoptions/options.txt
 .\scripts\generate-keybind-map.ps1
+
+# rebuild CREDITS.md after adding, removing or replacing a mod (needs network)
+.\scripts\generate-credits.ps1
 
 # push the pack into the Prism instance (starts a local packwiz server, runs the installer)
 .\scripts\sync-instance.ps1 -DryRun
@@ -72,6 +77,11 @@ of the pack, even if it sits in the Prism instance folder.
 - **`side` drives the exports.** `client` for client-only mods, `server` for
   server-only ones, `both` otherwise. Never mark a library `server` when another
   mod depends on it with `side=BOTH`.
+- **Redistribution is licence-bound.** Modrinth and GitHub files stay links; the
+  only jars carried in the `.mrpack` are CurseForge ones, and only when the
+  licence allows it. Prefer a Modrinth source when the same file exists there.
+  After any mod change run `.\scripts\generate-credits.ps1` and commit
+  `CREDITS.md`; `LICENSE` covers the pack's own files, never the mods.
 
 ### Pufferfish Skills v3 tree
 
@@ -106,7 +116,8 @@ tier.
 
 ## Related
 
-- `C:\Github\sighmonk-mods` - NeoForge multi-module repo for custom Java mods.
+- [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) - NeoForge
+  multi-module repo for the custom Java mods the pack pins.
 
 ## Workflow
 

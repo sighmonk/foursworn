@@ -44,3 +44,5 @@ reaches a player.
 Repository-wide rules live in [AGENTS.md](../AGENTS.md). This folder only carries
 the detail that does not belong in the root file.
 
+The pack's own files are licensed under [CC BY-NC-SA 4.0](../LICENSE); the mods
+keep their licences, listed with their authors in [CREDITS.md](../CREDITS.md).

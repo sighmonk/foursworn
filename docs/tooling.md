@@ -1,7 +1,8 @@
 # Tooling
 
-The scripts do all the work: fetch packwiz, validate, generate the keybind map, sync,
-and export release artifacts. They are PowerShell, use `Set-StrictMode -Version Latest`
+The scripts do all the work: fetch packwiz, validate, generate the keybind map,
+rebuild the credits, sync, and export release artifacts. They are PowerShell,
+use `Set-StrictMode -Version Latest`
 and `$ErrorActionPreference = 'Stop'`, and expect PowerShell 5.1 or newer. Java 21
 must be on `PATH` or in `JAVA_HOME` for the sync.
 
@@ -88,6 +89,28 @@ NBT byte-identical. `validate.ps1` checks that every datapack `.nbt` file is
 gzip-compressed, and `/place structure sighmonk:wither_mausoleum` is the visual
 check.
 
+## [generate-credits.ps1](../scripts/generate-credits.ps1)
+
+Rebuilds [CREDITS.md](../CREDITS.md) from `mods/*.pw.toml`:
+
+- Modrinth mods: title, authors, licence and link from the Modrinth API
+  (`/projects` and `/team/<id>/members`, falling back to search when a team hides
+  its member list).
+- CurseForge mods: from the `$curseforge` table at the top of the script, because
+  CurseForge has no anonymous API for author or licence data. Adding or removing a
+  CurseForge mod means editing that table, and the script fails when an id is
+  missing.
+- Sighmonk mods: linked to the `sighmonk-mods` releases.
+
+Run it by hand after adding, removing or replacing a mod, then commit the
+regenerated file:
+
+```powershell
+pwsh scripts\generate-credits.ps1
+```
+
+It needs the network, so `validate.ps1` does not run it and CI does not check it.
+
 ## [sync-instance.ps1](../scripts/sync-instance.ps1)
 
 Installs the pack into the Prism instance, using the pack as the source.
@@ -113,7 +136,7 @@ Parameters:
 
 | Parameter | Default | Notes |
 | --- | --- | --- |
-| `-InstancePath` | `C:\Users\konie\AppData\Roaming\PrismLauncher\instances\Sighmonk Modpack 1.21.1` | must contain a `minecraft` subfolder |
+| `-InstancePath` | `$env:APPDATA\PrismLauncher\instances\Sighmonk Modpack 1.21.1` | must contain a `minecraft` subfolder |
 | `-Port` | `0` (pick a free port) | set it only to debug a serving problem |
 | `-DryRun` | off | validates and prints the command without installing |
 
@@ -188,14 +211,18 @@ The script runs `packwiz modrinth export` and then drops every file whose
 `env.client` or `env.server` is `unsupported` from that export's
 `modrinth.index.json` (and from `overrides/` if present). With today's metadata
 that means the client file omits `netherportalfix` and the server file omits the
-34 client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
+35 client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
 
-Modrinth-hosted mods stay as CDN downloads in `modrinth.index.json`. The four
-CurseForge-only mods (`alltheleaks`, `clickable-advancements`, `cupboard`,
-`irons-lib`) are bundled under `overrides/mods/`, because their metadata uses
-`metadata:curseforge` and the mrpack download allow-list does not cover those
-links. The Sighmonk mods use direct GitHub release URLs and stay in the index.
-`dist/` and `*.mrpack` are gitignored.
+Modrinth-hosted mods and the Sighmonk GitHub releases stay as downloads in
+`modrinth.index.json`. Six CurseForge-only mods (`alltheleaks`,
+`cataclysmic-combat`, `clickable-advancements`, `cupboard`,
+`endremastered-eye-config`, `tax-tree-giant`) are bundled under
+`overrides/mods/`, because their metadata uses `metadata:curseforge` and the
+mrpack download allow-list does not cover CurseForge links. `irons-lib` used to be
+in that group; it is published on Modrinth with the same file, so it downloads
+from `cdn.modrinth.com` now. Anything bundled must have a licence that permits
+redistribution - see [CREDITS.md](../CREDITS.md). `dist/` and `*.mrpack` are
+gitignored.
 
 ## Troubleshooting
 
