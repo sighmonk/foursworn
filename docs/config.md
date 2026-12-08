@@ -381,8 +381,9 @@ Hunt remain the difficulty ceiling; the raid configs deliberately stay below it.
 
 ## Classes and summons
 
-The ten Pufferfish categories (one base tree, three class trees and six subclass
-trees) are documented in [progression.md](progression.md). The quest reward bridge
+The thirteen Pufferfish categories (one base tree, four class trees and eight
+subclass trees) are documented in [progression.md](progression.md). The quest reward
+bridge
 is the macro function
 `config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction`,
 which writes quest and advancement points into the Adventurer pool. Class and
@@ -433,7 +434,7 @@ vanilla GUI textures, so the tabs match the dark theme instead of glaring. Both 
 use the same id, so one texture covers both tabs.
 
 `config/paxi/resourcepacks/sighmonk-skill-backgrounds/` is the same Paxi mechanism
-for the skill trees: ten 16x16 tiles under `assets/sighmonk/textures/gui/skills/`,
+for the skill trees: thirteen 16x16 tiles under `assets/sighmonk/textures/gui/skills/`,
 referenced by `category.json` as `sighmonk:textures/gui/skills/<id>.png`. Both packs
 are listed in `resourcepack_load_order.json`.
 

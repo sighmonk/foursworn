@@ -13,9 +13,10 @@ Create and a full world generation set.
 
 ## What is in the pack
 
-- **Ten class trees.** One base tree, three classes (Summoner, Ranger, Melee) and
-  six subclasses, defined as data in Pufferfish's Skills v3. Points come from
-  advancement progress, so a build grows with the world instead of a grind.
+- **Thirteen class trees.** One base tree, four classes (Summoner, Ranger,
+  Melee, Arcanist) and eight subclasses, defined as data in Pufferfish's Skills v3.
+  Points come from advancement progress, so a build grows with the world instead
+  of a grind.
 - **A sixteen-boss eye hunt.** Twelve different End Remastered eyes open the End,
   the first dragon sits at roughly two-thirds of the route, and four apocalypse
   bosses guard the Dragon Crystal ritual that brings back a custom **Ender Dragon

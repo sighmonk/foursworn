@@ -106,17 +106,17 @@
     "definition": "base_fortune"
   },
   "base_melee": {
-    "x": -96,
+    "x": -144,
     "y": 672,
     "definition": "base_melee"
   },
   "base_ranger": {
-    "x": 0,
+    "x": -48,
     "y": 672,
     "definition": "base_ranger"
   },
   "base_summoner": {
-    "x": 96,
+    "x": 48,
     "y": 672,
     "definition": "base_summoner"
   },
@@ -126,17 +126,17 @@
     "definition": "base_second"
   },
   "base_melee_second": {
-    "x": -192,
+    "x": -144,
     "y": 864,
     "definition": "base_melee_second"
   },
   "base_ranger_second": {
-    "x": 0,
+    "x": -48,
     "y": 864,
     "definition": "base_ranger_second"
   },
   "base_summoner_second": {
-    "x": 192,
+    "x": 48,
     "y": 864,
     "definition": "base_summoner_second"
   },
@@ -146,18 +146,33 @@
     "definition": "base_third"
   },
   "base_melee_third": {
-    "x": -192,
+    "x": -144,
     "y": 1056,
     "definition": "base_melee_third"
   },
   "base_ranger_third": {
-    "x": 0,
+    "x": -48,
     "y": 1056,
     "definition": "base_ranger_third"
   },
   "base_summoner_third": {
-    "x": 192,
+    "x": 48,
     "y": 1056,
     "definition": "base_summoner_third"
+  },
+  "base_arcanist": {
+    "x": 144,
+    "y": 672,
+    "definition": "base_arcanist"
+  },
+  "base_arcanist_second": {
+    "x": 144,
+    "y": 864,
+    "definition": "base_arcanist_second"
+  },
+  "base_arcanist_third": {
+    "x": 144,
+    "y": 1056,
+    "definition": "base_arcanist_third"
   }
 }

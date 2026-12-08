@@ -1,9 +1,9 @@
 # Progression and skills
 
-Classes are data, not code. The pack ships ten Pufferfish Skills categories under
-`config/puffish_skills/categories/<id>/`: one base tree, three class trees and six
-subclass trees. Every category is visible from the first launch; the previous tree
-is the gate for the next one.
+Classes are data, not code. The pack ships thirteen Pufferfish Skills categories
+under `config/puffish_skills/categories/<id>/`: one base tree, four class trees and
+eight subclass trees. Every category is visible from the first launch; the previous
+tree is the gate for the next one.
 
 ## Tree layout
 
@@ -13,12 +13,15 @@ config/puffish_skills/categories/base/          # Adventurer: stats and class ga
 config/puffish_skills/categories/melee/         # class: shared core, then a subclass
 config/puffish_skills/categories/ranger/
 config/puffish_skills/categories/summoner/
+config/puffish_skills/categories/arcanist/
 config/puffish_skills/categories/melee_skirmisher/     # subclass: the actual build
 config/puffish_skills/categories/melee_juggernaut/
 config/puffish_skills/categories/ranger_gunner/
-config/puffish_skills/categories/ranger_spellshot/
+config/puffish_skills/categories/ranger_marksman/
 config/puffish_skills/categories/summoner_fighter/
 config/puffish_skills/categories/summoner_artillery/
+config/puffish_skills/categories/arcanist_spellslinger/
+config/puffish_skills/categories/arcanist_archmage/
 ```
 
 `config.json` pins the order of the tabs:
@@ -27,10 +30,11 @@ config/puffish_skills/categories/summoner_artillery/
 {
   "version": 3,
   "categories": [
-    "base", "melee", "ranger", "summoner",
+    "base", "melee", "ranger", "summoner", "arcanist",
     "melee_skirmisher", "melee_juggernaut",
-    "ranger_gunner", "ranger_spellshot",
-    "summoner_fighter", "summoner_artillery"
+    "ranger_gunner", "ranger_marksman",
+    "summoner_fighter", "summoner_artillery",
+    "arcanist_spellslinger", "arcanist_archmage"
   ]
 }
 ```
@@ -41,8 +45,8 @@ player's progress is stored against, so it is permanent.
 
 ## Visibility and gating
 
-Every category sets `unlocked_by_default: true`, so all ten tabs are visible from
-the first launch. Pufferfish only sends unlocked categories to the client, so a
+Every category sets `unlocked_by_default: true`, so all thirteen tabs are visible
+from the first launch. Pufferfish only sends unlocked categories to the client, so a
 hidden tree cannot be previewed; the pack gates progress with points instead.
 
 - `base` starts with 1 point. Quest and advancement rewards add more points to
@@ -57,9 +61,10 @@ hidden tree cannot be previewed; the pack gates progress with points instead.
 
 The first class gates are mutually exclusive. `base_second` connects from any first
 class and costs 15 points; `base_third` connects from any second class and costs 30.
-Same-class gates at different tiers are exclusive, so a class cannot be taken twice.
-The base tree sets the Heracles dummy `sighmonk_pick_class`, which is what
-`awakening_class` and `tutorial_skills` watch. `root_summoner` still sets
+There are four class columns at every tier, so the second and third tiers each offer
+four choices. Same-class gates at different tiers are exclusive, so a class cannot be
+taken twice. The base tree sets the Heracles dummy `sighmonk_pick_class`, which is
+what `awakening_class` and `tutorial_skills` watch. `root_summoner` still sets
 `sighmonk_pick_summoner` for older saves.
 
 ## category.json
@@ -110,9 +115,13 @@ A map from skill id to a template. `cost` is paid once when the node is bought;
 - Rewards are `puffish_skills:attribute` with 1.21.1 attribute ids:
   `minecraft:generic.<attribute>` for vanilla, and the mod id for modded ones.
   Iron's Spells exposes `irons_spellbooks:max_mana`, `mana_regen`, `spell_power`,
-  `cast_time_reduction`, `cooldown_reduction`, `summon_damage`, `casting_movespeed`
-  and one `*_spell_power` per school; Iron's Arms 'n Artifice exposes
-  `irons_artifice:damage`, `fire_rate`, `reload_speed_multiplier` and friends.
+  `cast_time_reduction`, `cooldown_reduction`, `summon_damage`, `spell_resist`,
+  `casting_movespeed` and one `*_spell_power` per school; Apothic Attributes exposes
+  `apothic_attributes:crit_chance`, `crit_damage`, `dodge_chance`, `life_steal`,
+  `armor_pierce`, `arrow_damage`, `arrow_velocity`, `draw_speed` and
+  `projectile_damage`; Iron's Arms 'n Artifice exposes `irons_artifice:damage`,
+  `fire_rate`, `reload_speed_multiplier`, `spread`, `ammo_consume_chance`,
+  `piercing`, `ricochet`, `seeking`, `bullet_speed` and friends.
 - `operation` is `addition`, `multiply_base` or `multiply_total`. The Ranger gun
   nodes use `multiply_base` because the gun attributes have a base of `0`; a flat
   `+0.05` would not be meaningful there. Vanilla movement speed is a percentage of
@@ -137,10 +146,12 @@ fails to load. The root is marked with `"root": true`.
 ```
 
 Coordinates are pixels in the tree canvas: `y` steps by 96 per tier. The base tree
-is a six-tier stat grid above the class gates. The class trees are three-wide grids
-with the subclass gates at `y = 384`. A subclass tree keeps its trunk at `x = 0`,
-forks to `x = -96` and `96` at `y = 384`, and converges on a capstone at
-`x = 0, y = 768`.
+is a six-tier stat grid above the class gates. The class gates use four columns at
+`x = -144`, `-48`, `48` and `144` on the three class tiers (`y = 672`, `864` and
+`1056`), with `base_second` at `y = 768` and `base_third` at `y = 960` between them.
+A class tree is a three-wide grid with the subclass gates at `y = 384`. A subclass
+tree keeps its trunk at `x = 0`, forks to `x = -96` and `96` at `y = 384`, and
+converges on a capstone at `x = 0, y = 768`.
 
 `connections.json` uses the v3 object form. `normal` edges make a node available;
 `exclusive` edges make two nodes mutually exclusive, and every pair in the group
@@ -153,12 +164,12 @@ must be listed:
 }
 ```
 
-The first-tier class nodes are mutually exclusive. `base_second` and `base_third`
-are not exclusive with the tiers above them; they are exclusive only with the same
-class at another tier and with the other classes in their own tier. That is what
-makes a second and third class cost more without locking the player out. Each
-subclass tree lists its two fork entries (`_4` and `_5`) and its two branch commit
-nodes (`_10` and `_11`) as exclusive. The second pair matters because the shared
+The first-tier class nodes are mutually exclusive, and so is every other pair in a
+class tier. `base_second` and `base_third` are not exclusive with the tiers above
+them; they are exclusive only with the same class at another tier and with the
+other classes in their own tier. That is what makes a second and third class cost
+more without locking the player out. Each subclass tree lists its two fork entries
+(`_4` and `_5`) and its two branch commit nodes (`_10` and `_11`) as exclusive. The second pair matters because the shared
 `_12` capstone connects both branch ends: with only the entry pair, a player could
 buy one branch, buy `_12`, and walk back into the other branch through the
 bidirectional edge. A node that is not connected to the root is unreachable and can
@@ -222,10 +233,11 @@ the class and subclass pools. The player re-picks a class and gets the new 7-poi
 budget. Points that an old save already has in a subclass pool from the previous
 quest routing are left alone.
 
-## The ten trees
+## The thirteen trees
 
 Every class carries an Iron's Spells spellbook in the curios slot. The trees do not
-grant spells, they scale the attributes each playstyle leans on.
+grant spells, they scale the attributes each playstyle leans on. Every class tree
+has at least one spell-scaling node, so no class is "spells optional".
 
 ```text
 Adventurer (base, 1 starting point, limit 68)
@@ -233,32 +245,35 @@ root: Adventurer
 |-- 20 stat nodes: vitality, armor, agility, power, haste, mana, toughness,
 |   endurance, luck, sprint, focus, force, quickness, reserve, stability,
 |   recovery, warding, lethality, tenacity, fortune
-`-- class gates
-    |-- base_melee / base_ranger / base_summoner   cost 1, mutually exclusive
+`-- class gates, four columns per tier
+    |-- base_melee / base_ranger / base_summoner / base_arcanist   cost 1
     `-- base_second                                cost 15, +2 Max Health
-        |-- *_second                               cost 1, one of three
+        |-- *_second                               cost 1, one of four
         `-- base_third                             cost 30, +1 Armor
-            `-- *_third                            cost 1, one of the remaining two
+            `-- *_third                            cost 1, one of the remaining three
 ```
 
 The class gates also give a small stat: Melee +1 Armor, Ranger +25 Max Mana,
-Summoner +5% Summon Damage. `base_second` and `base_third` give +2 Max Health and
-+1 Armor. A second class therefore costs 16 points and a third costs 31. Subclass
-gates give a small themed stat too: Skirmisher +2% Movement Speed, Juggernaut
-+1 Armor, Gunner +5% Gun Damage, Spellshot +5% Spell Power, Fighter +1 Attack
-Damage, Artillery +25 Max Mana.
+Summoner +5% Summon Damage, Arcanist +25 Max Mana. `base_second` and `base_third`
+give +2 Max Health and +1 Armor. A second class therefore costs 16 points and a
+third costs 31. Subclass gates give a small themed stat too: Skirmisher +2%
+Movement Speed, Juggernaut +1 Armor, Gunner +5% Gun Damage, Marksman +5% Arrow
+Damage, Fighter +1 Attack Damage, Artillery +25 Max Mana, Spellslinger +5%
+Cooldown Reduction, Archmage +10% Spell Power.
 
 ```text
 Melee (budget 7, limit 9)
 root_melee
-|-- melee_core_1 -> melee_core_2 -> melee_skirmisher / melee_juggernaut
+|-- melee_core_1 (+2 Armor) -> melee_core_2 (+10% Spell Power)
+|   -> melee_skirmisher / melee_juggernaut
 |-- melee_guard, melee_power, melee_momentum, melee_precision,
 |   melee_toughness, melee_endurance, melee_stability
 `-- 3-wide grid with cross-links; both subclass gates cost 0
 
 Ranger (budget 7, limit 9)
 root_ranger
-|-- ranger_core_1 -> ranger_core_2 -> ranger_gunner / ranger_spellshot
+|-- ranger_core_1 (+5% Gun Damage) -> ranger_core_2 (+10% Spell Power)
+|   -> ranger_gunner / ranger_marksman
 |-- ranger_aim, ranger_mana, ranger_haste, ranger_focus,
 |   ranger_agility, ranger_reserve, ranger_reload
 `-- 3-wide grid with cross-links; both subclass gates cost 0
@@ -268,6 +283,14 @@ root_summoner
 |-- summoner_core_1 -> summoner_core_2 -> summoner_fighter / summoner_artillery
 |-- summoner_bond, summoner_mana, summoner_vigor, summoner_focus,
 |   summoner_agility, summoner_ward, summoner_regen
+`-- 3-wide grid with cross-links; both subclass gates cost 0
+
+Arcanist (budget 7, limit 9)
+root_arcanist
+|-- arcanist_core_1 (+25 Max Mana) -> arcanist_core_2 (+10% Spell Power)
+|   -> arcanist_spellslinger / arcanist_archmage
+|-- arcanist_cooldown, arcanist_cast_speed, arcanist_regen, arcanist_mobility,
+|   arcanist_reserve, arcanist_resist, arcanist_focus
 `-- 3-wide grid with cross-links; both subclass gates cost 0
 ```
 
@@ -300,12 +323,14 @@ longest legal build is `1 + 1 + 1 + 1 + 1 + 1 + 2 + 3 + 3 = 14`.
 
 | Subclass | Branch A | Branch B | Shared capstone |
 | --- | --- | --- | --- |
-| Skirmisher | Flow: `+10%` casting movement, `+10%` movement, `+15%` casting movement, Slipstream | Blade: `+10%` attack speed, `+1` attack damage, `+15%` attack speed, Blade Dance | Skirmisher's Cadence |
+| Skirmisher | Precision: `+10%` crit chance, `+15%` crit damage, `+10%` dodge chance, Perfect Timing | Flurry: `+10%` attack speed, `+1` attack damage, `+15%` attack speed, Blade Dance | Skirmisher's Cadence |
 | Juggernaut | Arms: `+2` attack damage, `+10%` attack speed, `+2` attack damage, Executioner | Bulwark: `+2` armor, `+1` armor toughness, `+10%` knockback resistance, Unbreakable | Juggernaut's Resolve |
-| Gunner | Ballistics: `+10%` gun damage, `+5%` gun damage, `+15%` gun damage, Deadeye | Quickdraw: `+10%` fire rate, `+10%` reload speed, `+15%` fire rate, Gunslinger | Gunner's Discipline |
-| Spellshot | Storm: `+10%` lightning power, `+10%` lightning power, `+15%` lightning power, Thunderlord | Spellcasting: `+10%` spell power, `5%` faster casts, `+50` max mana, Arcane Mastery | Spellshot's Focus |
+| Gunner | Ballistics: `+10%` gun damage, `+1` piercing, `+15%` gun damage, Deadeye | Handling: `+5%` fire rate, `-10%` spread, `-15%` ammo use, Gunslinger | Gunner's Discipline |
+| Marksman | Marksmanship: `+15%` arrow damage, `+10%` projectile damage, `+10%` draw speed, Deadeye | Precision: `+10%` crit chance, `+15%` crit damage, `+15%` projectile damage, True Shot | Marksman's Focus |
 | Fighter | Arms: `+10%` attack speed, `+1` attack damage, `+15%` attack speed, Warmonger | Vanguard: `+2` armor, `+1` armor toughness, `+10%` knockback resistance, Unbreakable Bond | Fighter's Oath |
 | Artillery | Spellcasting: `5%` faster casts, `+10%` spell power, `+50` max mana, Arcane Mastery | Summoner: `+10%` summon damage, `+50` max mana, `+15%` summon damage, Legion | Artillery's Barrage |
+| Spellslinger | Tempo: `-10%` cooldown, `-10%` cast time, `-15%` cooldown, Overclock | Wellspring: `+25` max mana, `+10%` casting movement, `+50` max mana, Endless Well | Arcane Barrage |
+| Archmage | Pyromancy: `+15%` fire power, `+10%` spell power, `+20%` fire power, Pyre | Storm: `+15%` lightning power, `+10%` spell power, `+20%` lightning power, Tempest | Archmage's Wrath |
 
 Rewards are cumulative: a branch with several damage nodes gives its final value on
 top of the trunk and the previous tiers. The branch commit nodes and the shared
@@ -313,16 +338,17 @@ capstone cost 3 because they carry the strongest rewards in the tree.
 
 ### Cross-class shared paths
 
-Two pairs of branches deliberately share their reward set, because the class fantasy
+Two themes deliberately repeat across categories, because the class fantasy
 overlaps even though the categories are independent:
 
-- **Spellcasting.** `ranger_spellshot_5`, `_7`, `_9`, `_11` and
-  `summoner_artillery_4`, `_6`, `_8`, `_10` both walk through `+10%` spell power,
-  faster casts, `+50` max mana and Arcane Mastery.
 - **Frontline.** `melee_juggernaut_5`, `_7`, `_9`, `_11` and
   `summoner_fighter_5`, `_7`, `_9`, `_11` both walk through `+2` armor, `+1` armor
   toughness, `+10%` knockback resistance and an Unbreakable commit with `+4` max
   health and `+2` armor.
+- **Spell economy.** `arcanist_spellslinger_1`, `_2`, `_3`, `_8`, `_10` and
+  `summoner_artillery_4`, `_6`, `_8`, `_10` both invest in cast time, mana and
+  spell power; the Spellslinger adds cooldown reduction, mana regeneration and
+  casting movement.
 
 The ids stay in their own categories; "shared" means the same design and rewards, not
 a node that two categories read at once. Pufferfish stores progress per category, so
@@ -334,6 +360,10 @@ players who had them, but the nodes no longer exist, so those points are gone.
 Players who bought `_5`–`_8` before the branch layout keep those nodes unlocked;
 only the rewards behind those ids changed, no id was renamed or removed.
 
+The `ranger_spellshot_*` ids are retired in favour of `ranger_marksman_*`. That is
+the one deliberate rename in the pack: progress stored against `ranger_spellshot`
+does not carry over, and the old nodes are gone.
+
 ## Respec item
 
 `sighmonk:skill_reset` (Echo of Rebirth) is registered in
@@ -341,13 +371,14 @@ only the rewards behind those ids changed, no id was renamed or removed.
 `kubejs/server_scripts/sighmonk_recipes.js` is four echo shards, four netherite
 ingots and a nether star.
 
-Sneak + right-click resets the six subclass trees, then the three class trees, then
+Sneak + right-click resets the eight subclass trees, then the four class trees, then
 `base`, and consumes the item. The order is required: `skills reset` refunds the
 points spent in a pool before the parent gate's `lock_command` removes the budget
 source. Re-picking a class restores its 7-point budget, and re-picking a subclass
 gate restores its 14-point budget. The handler is
 `kubejs/server_scripts/sighmonk_respec.js`; the tooltip is in
-`kubejs/client_scripts/sighmonk_tooltips.js`.
+`kubejs/client_scripts/sighmonk_tooltips.js`. The one-time migration in
+`sighmonk_migration.js` uses the same order.
 
 ## Advancement quests
 
@@ -406,7 +437,9 @@ resource-pack selection is involved.
 
 1. **Never rename or reuse an id.** Progress is stored per skill id; renaming a
    node silently drops that player's purchase. Retire the old id (remove it from
-   `skills.json` and the connections) and add a new one instead.
+   `skills.json` and the connections) and add a new one instead. The only rename in
+   the pack is `ranger_spellshot` → `ranger_marksman`, introduced with the
+   four-class rework; treat it as closed.
 2. Add the node to `definitions.json` first, then to `skills.json`, then connect it.
    A gate node also needs a `puffish_skills:command` reward whose `unlock_command`
    adds the next pool's budget and whose `lock_command` removes the same source.

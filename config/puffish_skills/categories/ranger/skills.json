@@ -55,9 +55,9 @@
     "y": 384,
     "definition": "ranger_gunner"
   },
-  "ranger_spellshot": {
+  "ranger_marksman": {
     "x": 96,
     "y": 384,
-    "definition": "ranger_spellshot"
+    "definition": "ranger_marksman"
   }
 }
