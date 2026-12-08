@@ -48,14 +48,14 @@
   "rewards": {
     "points": {
       "type": "heracles:command",
-      "title": "2 Summoner skill points",
+      "title": "2 Adventurer skill points",
       "icon": {
         "type": "heracles:item",
         "item": {
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "function sighmonk:classpoints {amount:2,source:\"heracles:mastery_gateway\"}"
+      "command": "function sighmonk:skillpoints {amount:2,source:\"heracles:mastery_gateway\"}"
     }
   }
 }

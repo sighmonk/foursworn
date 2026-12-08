@@ -90,5 +90,89 @@
         }
       }
     ]
+  },
+  "ranger_spellshot_5": {
+    "title": "+5% Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_rune"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Spell Power",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_spellshot_6": {
+    "title": "+5% Mana Regeneration",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Mana Regeneration",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_spellshot_7": {
+    "title": "+25 Max Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+25 Max Mana",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_spellshot_8": {
+    "title": "+5% Lightning Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Lightning Spell Power",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
   }
 }

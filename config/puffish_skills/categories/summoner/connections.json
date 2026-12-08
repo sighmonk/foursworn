@@ -6,8 +6,44 @@
         "summoner_core_1"
       ],
       [
+        "root_summoner",
+        "summoner_bond"
+      ],
+      [
+        "root_summoner",
+        "summoner_mana"
+      ],
+      [
         "summoner_core_1",
         "summoner_core_2"
+      ],
+      [
+        "summoner_core_1",
+        "summoner_vigor"
+      ],
+      [
+        "summoner_core_1",
+        "summoner_focus"
+      ],
+      [
+        "summoner_bond",
+        "summoner_vigor"
+      ],
+      [
+        "summoner_bond",
+        "summoner_agility"
+      ],
+      [
+        "summoner_mana",
+        "summoner_focus"
+      ],
+      [
+        "summoner_mana",
+        "summoner_regen"
+      ],
+      [
+        "summoner_core_2",
+        "summoner_ward"
       ],
       [
         "summoner_core_2",
@@ -15,6 +51,30 @@
       ],
       [
         "summoner_core_2",
+        "summoner_artillery"
+      ],
+      [
+        "summoner_vigor",
+        "summoner_ward"
+      ],
+      [
+        "summoner_vigor",
+        "summoner_fighter"
+      ],
+      [
+        "summoner_focus",
+        "summoner_ward"
+      ],
+      [
+        "summoner_focus",
+        "summoner_artillery"
+      ],
+      [
+        "summoner_agility",
+        "summoner_fighter"
+      ],
+      [
+        "summoner_regen",
         "summoner_artillery"
       ]
     ]

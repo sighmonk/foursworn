@@ -76,14 +76,14 @@
   "rewards": {
     "points": {
       "type": "heracles:command",
-      "title": "1 Summoner skill point",
+      "title": "1 Adventurer skill point",
       "icon": {
         "type": "heracles:item",
         "item": {
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "function sighmonk:classpoints {amount:1,source:\"heracles:awakening_gather\"}"
+      "command": "function sighmonk:skillpoints {amount:1,source:\"heracles:awakening_gather\"}"
     },
     "bread": {
       "type": "heracles:item",

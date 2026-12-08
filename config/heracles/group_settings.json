@@ -5,6 +5,12 @@
     "background": "",
     "backgroundOpacity": 100
   },
+  "Advancements": {
+    "icon": "minecraft:book",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
   "Awakening": {
     "icon": "minecraft:soul_lantern",
     "iconEnabled": true,

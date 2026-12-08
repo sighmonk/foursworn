@@ -6,23 +6,43 @@
     "root": true
   },
   "ranger_gunner_1": {
-    "x": 0,
+    "x": -96,
     "y": 96,
     "definition": "ranger_gunner_1"
   },
+  "ranger_gunner_5": {
+    "x": 96,
+    "y": 96,
+    "definition": "ranger_gunner_5"
+  },
   "ranger_gunner_2": {
-    "x": 0,
+    "x": -96,
     "y": 192,
     "definition": "ranger_gunner_2"
   },
+  "ranger_gunner_6": {
+    "x": 96,
+    "y": 192,
+    "definition": "ranger_gunner_6"
+  },
   "ranger_gunner_3": {
-    "x": 0,
+    "x": -96,
     "y": 288,
     "definition": "ranger_gunner_3"
   },
+  "ranger_gunner_7": {
+    "x": 96,
+    "y": 288,
+    "definition": "ranger_gunner_7"
+  },
   "ranger_gunner_4": {
-    "x": 0,
+    "x": -96,
     "y": 384,
     "definition": "ranger_gunner_4"
+  },
+  "ranger_gunner_8": {
+    "x": 96,
+    "y": 384,
+    "definition": "ranger_gunner_8"
   }
 }

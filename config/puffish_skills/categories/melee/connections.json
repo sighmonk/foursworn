@@ -6,8 +6,44 @@
         "melee_core_1"
       ],
       [
+        "root_melee",
+        "melee_guard"
+      ],
+      [
+        "root_melee",
+        "melee_power"
+      ],
+      [
         "melee_core_1",
         "melee_core_2"
+      ],
+      [
+        "melee_core_1",
+        "melee_momentum"
+      ],
+      [
+        "melee_core_1",
+        "melee_precision"
+      ],
+      [
+        "melee_guard",
+        "melee_momentum"
+      ],
+      [
+        "melee_guard",
+        "melee_toughness"
+      ],
+      [
+        "melee_power",
+        "melee_precision"
+      ],
+      [
+        "melee_power",
+        "melee_stability"
+      ],
+      [
+        "melee_core_2",
+        "melee_endurance"
       ],
       [
         "melee_core_2",
@@ -15,6 +51,30 @@
       ],
       [
         "melee_core_2",
+        "melee_juggernaut"
+      ],
+      [
+        "melee_momentum",
+        "melee_endurance"
+      ],
+      [
+        "melee_momentum",
+        "melee_skirmisher"
+      ],
+      [
+        "melee_precision",
+        "melee_endurance"
+      ],
+      [
+        "melee_precision",
+        "melee_juggernaut"
+      ],
+      [
+        "melee_toughness",
+        "melee_skirmisher"
+      ],
+      [
+        "melee_stability",
         "melee_juggernaut"
       ]
     ]

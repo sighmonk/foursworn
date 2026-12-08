@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:knowledge_book"
+      }
+    },
+    "title": "\"Advancement Hunter 15\"",
+    "subtitle": "\"Advancements\"",
+    "description": [
+      "Every displayed advancement counts; recipe unlocks do not.",
+      "Reach 570 displayed advancements to earn one Adventurer skill point.",
+      "Each step asks for more than the last one."
+    ],
+    "groups": {
+      "Advancements": {
+        "position": [
+          0,
+          1344
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "adv_14"
+  ],
+  "tasks": {
+    "threshold": {
+      "type": "heracles:dummy",
+      "title": "Reach 570 advancements",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:knowledge_book"
+        }
+      },
+      "value": "sighmonk_adv_570",
+      "description": "Earn 570 displayed advancements. Recipes do not count."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:command",
+      "title": "1 Adventurer skill point",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "function sighmonk:skillpoints {amount:1,source:\"heracles:adv_15\"}"
+    }
+  }
+}
