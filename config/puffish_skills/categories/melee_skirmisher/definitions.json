@@ -90,5 +90,89 @@
         }
       }
     ]
+  },
+  "melee_skirmisher_5": {
+    "title": "+3% Movement Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "cost": 1,
+    "description": "+3% Movement Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.003,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_6": {
+    "title": "+5% Attack Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Attack Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_7": {
+    "title": "+5% Casting Movement Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:cast_time_ring"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Casting Movement Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:casting_movespeed",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_8": {
+    "title": "+1 Attack Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Attack Damage",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
   }
 }

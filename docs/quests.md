@@ -51,7 +51,7 @@ does, the reward is what they get.
 | `awakening_survive` | survive the first night (sleep in a bed) | 1 skill point |
 | `awakening_gather` | 64 cobblestone, 32 logs, 16 coal | 1 skill point, 8 bread |
 | `awakening_claim` | place and use a bed, a chest and a crafting table | Evocation upgrade orb, 16 torches |
-| `awakening_class` | open the skills screen and buy a class root | 2 skill points |
+| `awakening_class` | open the skills screen and buy a class gate | 2 skill points |
 | `awakening_first_summon` | summon your first familiar | 1 skill point, 5 levels |
 | `awakening_spell` | cast a spell from Iron's Spellbooks | 1 skill point, Summon Vex scroll |
 
@@ -61,8 +61,8 @@ does, the reward is what they get.
 `hidden: LOCKED`, so the whole side chapter is on the map from the first join, and
 every task is a plain "obtain this item", so progress is recorded before the player
 even finds the quest book. Rewards
-are experience levels only, never skill points; the class trees have their own
-budgets and the chapters already pay more points than a subclass can spend.
+are experience levels only, never skill points; quest points go to the Adventurer
+pool, and the class and subclass trees get their budgets from gate nodes.
 
 | id | Objective | Reward |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ budgets and the chapters already pay more points than a subclass can spend.
 | `tutorial_spyglass` | obtain a spyglass, zoom with `` ` `` | 2 levels |
 | `tutorial_spellbook` | obtain any Iron's Spells spell book (`#curios:spellbook`), equip it on G | 2 levels |
 | `tutorial_curios` | obtain a curio (`#curios:curio`), equip it on G | 2 levels |
-| `tutorial_skills` | open the skills screen with K and buy a class root | 2 levels |
+| `tutorial_skills` | open the skills screen with K and buy a class gate | 2 levels |
 | `tutorial_waystones` | activate a Waystone and read the Xaero map with M/U/B | 2 levels |
 | `tutorial_jade_emi` | pick up an item, then inspect a block with Jade and open EMI with E | 2 levels |
 
@@ -299,37 +299,56 @@ There is no keybind for it by default; `J` only opens the book.
 
 ### Skill point rewards
 
-Chapter rewards pay into Pufferfish, not into a second currency, using the existing
-`heracles:command` reward type. A subclass has its own point pool, so the reward
-calls a macro function that writes the points into every subclass pool:
+Quest rewards pay into the Adventurer pool, not into a second currency, using the
+existing `heracles:command` reward type and the `sighmonk:skillpoints` macro:
 
 ```json
 {
   "type": "heracles:command",
-  "command": "function sighmonk:classpoints {amount:1,source:\"heracles:awakening_survive\"}"
+  "command": "function sighmonk:skillpoints {amount:1,source:\"heracles:awakening_survive\"}"
 }
 ```
 
-`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/classpoints.mcfunction`
-is the macro: it runs `puffish_skills points set @s <category> <amount> <source>`
-for the six subclass categories. The source is unique per quest, so `points set`
-is idempotent and reclaiming a reward cannot pay twice. Points in a locked tree are
-invisible until that tree is unlocked, so a player can switch class without losing
-the rewards already earned. Heracles runs command rewards as the player with
-permission 2, and `/puffish_skills points` requires the same.
+`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction`
+runs `puffish_skills points set @s base <amount> <source>`. The source is unique per
+quest, so `points set` is idempotent and reclaiming a reward cannot pay twice.
+Class and subclass trees are funded by their gate nodes, not by quest rewards, so a
+player cannot pre-spend a tree before choosing it. Heracles runs command rewards as
+the player with permission 2, and `/puffish_skills points` requires the same.
 `autoClaimRewards: false` on every quest: a completed quest lists its rewards in
 the Rewards tab as Available, and the player clicks each one to claim it. Odyssey
 Quests 2.0.3 has no claim-all button, so this is one click per reward.
 
+### Advancement chain
+
+The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855. Each
+task is a `heracles:dummy` with value `sighmonk_adv_<threshold>`; the KubeJS bridge
+sets it when the player reaches that many displayed advancements. The chain is
+linear: each quest depends on the previous one, and each pays one Adventurer point
+through `sighmonk:skillpoints`.
+
+`kubejs/server_scripts/sighmonk_advancements.js` counts displayed advancements in
+`persistentData`, ignores recipe advancements, seeds the counter from the player's
+existing advancements on first join, and fires every reached dummy on each
+advancement, on login and on a 100-tick timer. The timer is what completes the next
+quest after the previous reward is claimed even if no new advancement is earned in
+that moment.
+
 Debug commands for a test world:
 
 ```mcfunction
-/puffish_skills category unlock @s melee_skirmisher
-/puffish_skills points add @s melee_skirmisher 5
-/puffish_skills points set @s melee_skirmisher 13
-/puffish_skills skills reset @s melee_skirmisher
-/puffish_skills category erase @s melee_skirmisher
-/function sighmonk:classpoints {amount:5,source:"debug:test"}
+# points in the Adventurer pool
+/puffish_skills points add @s base 5
+/puffish_skills points set @s base 20
+
+# reset one tree
+/puffish_skills skills reset @s melee
+
+# exercise the quest routing macro
+/function sighmonk:skillpoints {amount:5,source:"debug:test"}
+
+# advance the chain without playing
+/heracles dummy sighmonk_adv_5
 ```
 
 ### State bridges
@@ -339,12 +358,14 @@ The pack bridges that state with `heracles:dummy` tasks; `/heracles dummy <value
 only progresses quests that are currently unlocked (`CompletableQuests`), so
 dependencies stay honest. `sighmonk_quests.js` keeps a per-player counter for blaze
 rods and andesite alloy in `persistentData`, so the two counting quests are not
-limited to a full stack in the inventory at one moment.
+limited to a full stack in the inventory at one moment. `sighmonk_advancements.js`
+does the same for the advancement counter.
 
 | Value | Source | Quest |
 | --- | --- | --- |
-| `sighmonk_pick_class` | `puffish_skills:command` reward on `base_melee`, `base_ranger` and `base_summoner` | `awakening_class`, `tutorial_skills` |
-| `sighmonk_pick_summoner` | the same reward on `base_summoner` and `root_summoner`; kept for older saves | none |
+| `sighmonk_pick_class` | `puffish_skills:command` reward on every class gate in `base` | `awakening_class`, `tutorial_skills` |
+| `sighmonk_pick_summoner` | the same reward on `root_summoner`; kept for older saves | none |
+| `sighmonk_adv_<threshold>` | `kubejs/server_scripts/sighmonk_advancements.js` when the displayed advancement count reaches the threshold | `adv_01`–`adv_20` |
 | `sighmonk_summon_cast` | `kubejs/server_scripts/sighmonk_awakening.js` on a summon spell | `awakening_first_summon` |
 | `sighmonk_spell_cast` | the same script on any Iron's Spells cast | `awakening_spell` |
 | `sighmonk_blaze_rods` | `kubejs/server_scripts/sighmonk_quests.js` on blaze rod pickups | `nether_blaze` |
@@ -363,7 +384,7 @@ server console.
 Chapter 1 ships in `config/heracles/quests/awakening/` as six quests:
 `awakening_survive` (bed advancement), `awakening_gather` (cobblestone, `#minecraft:logs`,
 coal), `awakening_claim` (bed, chest and crafting table interactions),
-`awakening_class` (a class root), `awakening_first_summon` (summon spell) and
+`awakening_class` (a class gate), `awakening_first_summon` (summon spell) and
 `awakening_spell` (any spell). `awakening_class` is a root because a fresh player
 already has the starting point; `awakening_first_summon` also depends on
 `awakening_claim`, so `awakening_spell` is the chapter gate. Chapter 2 (#43) hangs
@@ -377,10 +398,11 @@ Smoke test in a fresh world:
 
 1. Sleep in a bed, then gather 64 cobblestone, 32 logs and 16 coal.
 2. Place and use a bed, a chest and a crafting table.
-3. Open the skills screen with `K`, buy a class root.
+3. Open the skills screen with `K`, buy a class gate.
 4. Cast `summon_vex` (or another summon spell), then any spell.
-5. Confirm 6 points from the chapter plus the starting point, pick a branch, and
-   confirm the subclass pool shows them; relog and confirm they are still there.
+5. Confirm the chapter points land in the Adventurer pool, buy a class gate and
+   confirm the class pool gets 7 points, then pick a subclass gate and confirm
+   the subclass pool gets 7 points. Relog and confirm they are still there.
    No step uses a player command.
 
 ### Chapter 2 status

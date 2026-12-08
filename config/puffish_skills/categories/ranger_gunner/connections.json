@@ -6,7 +6,23 @@
         "ranger_gunner_1"
       ],
       [
+        "ranger_gunner_root",
+        "ranger_gunner_5"
+      ],
+      [
         "ranger_gunner_1",
+        "ranger_gunner_2"
+      ],
+      [
+        "ranger_gunner_1",
+        "ranger_gunner_6"
+      ],
+      [
+        "ranger_gunner_5",
+        "ranger_gunner_6"
+      ],
+      [
+        "ranger_gunner_5",
         "ranger_gunner_2"
       ],
       [
@@ -14,7 +30,39 @@
         "ranger_gunner_3"
       ],
       [
+        "ranger_gunner_2",
+        "ranger_gunner_7"
+      ],
+      [
+        "ranger_gunner_6",
+        "ranger_gunner_7"
+      ],
+      [
+        "ranger_gunner_6",
+        "ranger_gunner_3"
+      ],
+      [
         "ranger_gunner_3",
+        "ranger_gunner_4"
+      ],
+      [
+        "ranger_gunner_3",
+        "ranger_gunner_8"
+      ],
+      [
+        "ranger_gunner_7",
+        "ranger_gunner_8"
+      ],
+      [
+        "ranger_gunner_7",
+        "ranger_gunner_4"
+      ],
+      [
+        "ranger_gunner_2",
+        "ranger_gunner_8"
+      ],
+      [
+        "ranger_gunner_6",
         "ranger_gunner_4"
       ]
     ]

@@ -1,7 +1,6 @@
 {
   "base_root": {
     "title": "Adventurer",
-    "description": "Every path starts here. Pick a class and its tree opens.",
     "icon": {
       "type": "item",
       "data": {
@@ -9,11 +8,11 @@
       }
     },
     "cost": 0,
+    "description": "Every path starts here. Grow your stats, then pick a class.",
     "required_spent_points": 0
   },
   "base_melee": {
     "title": "Melee",
-    "description": "Close the distance and hold the line.",
     "icon": {
       "type": "item",
       "data": {
@@ -21,25 +20,28 @@
       }
     },
     "cost": 1,
+    "description": "Close the distance and hold the line. +1 Armor.",
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills category unlock @s melee",
-          "lock_command": "puffish_skills category lock @s melee"
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s melee 7 sighmonk:base_melee",
+          "lock_command": "puffish_skills points set @s melee 0 sighmonk:base_melee"
         }
       },
       {
-        "type": "puffish_skills:command",
+        "type": "puffish_skills:attribute",
         "data": {
-          "command": "heracles dummy sighmonk_pick_class"
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
         }
       }
     ]
   },
   "base_ranger": {
     "title": "Ranger",
-    "description": "Keep your distance with guns and ranged spells.",
     "icon": {
       "type": "item",
       "data": {
@@ -47,25 +49,28 @@
       }
     },
     "cost": 1,
+    "description": "Keep your distance with guns and ranged spells. +25 Max Mana.",
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills category unlock @s ranger",
-          "lock_command": "puffish_skills category lock @s ranger"
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s ranger 7 sighmonk:base_ranger",
+          "lock_command": "puffish_skills points set @s ranger 0 sighmonk:base_ranger"
         }
       },
       {
-        "type": "puffish_skills:command",
+        "type": "puffish_skills:attribute",
         "data": {
-          "command": "heracles dummy sighmonk_pick_class"
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
         }
       }
     ]
   },
   "base_summoner": {
     "title": "Summoner",
-    "description": "Bind a spirit to fight at your side.",
     "icon": {
       "type": "item",
       "data": {
@@ -73,24 +78,658 @@
       }
     },
     "cost": 1,
+    "description": "Bind a spirit to fight at your side. +5% Summon Damage.",
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills category unlock @s summoner",
-          "lock_command": "puffish_skills category lock @s summoner"
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s summoner 7 sighmonk:base_summoner",
+          "lock_command": "puffish_skills points set @s summoner 0 sighmonk:base_summoner"
         }
       },
       {
-        "type": "puffish_skills:command",
+        "type": "puffish_skills:attribute",
         "data": {
-          "command": "heracles dummy sighmonk_pick_class"
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.05,
+          "operation": "addition"
         }
-      },
+      }
+    ]
+  },
+  "base_vitality": {
+    "title": "Vitality",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "cost": 1,
+    "description": "+2 Max Health",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_armor": {
+    "title": "Armor",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Armor",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_agility": {
+    "title": "Agility",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "cost": 1,
+    "description": "+3% Movement Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.003,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_power": {
+    "title": "Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Attack Damage",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_haste": {
+    "title": "Haste",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Attack Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_mana": {
+    "title": "Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+25 Max Mana",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_toughness": {
+    "title": "Toughness",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Armor Toughness",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_endurance": {
+    "title": "Endurance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glistering_melon_slice"
+      }
+    },
+    "cost": 1,
+    "description": "+2 Max Health",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_luck": {
+    "title": "Luck",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Luck",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_sprint": {
+    "title": "Sprint",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "cost": 1,
+    "description": "+3% Movement Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.003,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_focus": {
+    "title": "Focus",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Spell Power",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_force": {
+    "title": "Force",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_sword"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Attack Damage",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_quickness": {
+    "title": "Quickness",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Attack Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_reserve": {
+    "title": "Reserve",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "description": "+25 Max Mana",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_stability": {
+    "title": "Stability",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_boots"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Knockback Resistance",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_recovery": {
+    "title": "Recovery",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "description": "+25% Mana Regeneration",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_warding": {
+    "title": "Warding",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_chestplate"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Armor",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_lethality": {
+    "title": "Lethality",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_sword"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Attack Damage",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_tenacity": {
+    "title": "Tenacity",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "cost": 1,
+    "description": "+2 Max Health",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_fortune": {
+    "title": "Fortune",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Luck",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_second": {
+    "title": "Second Discipline",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "cost": 15,
+    "description": "Learn a second class. It costs more than the first, but its tree opens a new budget. +2 Max Health.",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_third": {
+    "title": "Third Discipline",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "cost": 30,
+    "description": "Learn a third class. The last one is the most expensive. +1 Armor.",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_melee_second": {
+    "title": "Melee (Second Class)",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "mowziesmobs:earthrend_gauntlet"
+      }
+    },
+    "cost": 1,
+    "description": "Take Melee as your second class. +1 Armor.",
+    "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "command": "heracles dummy sighmonk_pick_summoner"
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s melee 7 sighmonk:base_melee_second",
+          "lock_command": "puffish_skills points set @s melee 0 sighmonk:base_melee_second"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_ranger_second": {
+    "title": "Ranger (Second Class)",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 1,
+    "description": "Take Ranger as your second class. +25 Max Mana.",
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s ranger 7 sighmonk:base_ranger_second",
+          "lock_command": "puffish_skills points set @s ranger 0 sighmonk:base_ranger_second"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_summoner_second": {
+    "title": "Summoner (Second Class)",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evoker_spell_book"
+      }
+    },
+    "cost": 1,
+    "description": "Take Summoner as your second class. +5% Summon Damage.",
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s summoner 7 sighmonk:base_summoner_second",
+          "lock_command": "puffish_skills points set @s summoner 0 sighmonk:base_summoner_second"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_melee_third": {
+    "title": "Melee (Third Class)",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "mowziesmobs:earthrend_gauntlet"
+      }
+    },
+    "cost": 1,
+    "description": "Take Melee as your third class. +1 Armor.",
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s melee 7 sighmonk:base_melee_third",
+          "lock_command": "puffish_skills points set @s melee 0 sighmonk:base_melee_third"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_ranger_third": {
+    "title": "Ranger (Third Class)",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 1,
+    "description": "Take Ranger as your third class. +25 Max Mana.",
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s ranger 7 sighmonk:base_ranger_third",
+          "lock_command": "puffish_skills points set @s ranger 0 sighmonk:base_ranger_third"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_summoner_third": {
+    "title": "Summoner (Third Class)",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evoker_spell_book"
+      }
+    },
+    "cost": 1,
+    "description": "Take Summoner as your third class. +5% Summon Damage.",
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s summoner 7 sighmonk:base_summoner_third",
+          "lock_command": "puffish_skills points set @s summoner 0 sighmonk:base_summoner_third"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.05,
+          "operation": "addition"
         }
       }
     ]

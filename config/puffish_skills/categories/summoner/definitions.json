@@ -68,13 +68,21 @@
         "item": "cataclysm:gauntlet_of_maelstrom"
       }
     },
-    "cost": 1,
+    "cost": 0,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills category unlock @s summoner_fighter",
-          "lock_command": "puffish_skills category lock @s summoner_fighter"
+          "unlock_command": "puffish_skills points set @s summoner_fighter 7 sighmonk:summoner_fighter",
+          "lock_command": "puffish_skills points set @s summoner_fighter 0 sighmonk:summoner_fighter"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
         }
       }
     ]
@@ -88,13 +96,168 @@
         "item": "irons_spellbooks:fire_upgrade_orb"
       }
     },
-    "cost": 1,
+    "cost": 0,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills category unlock @s summoner_artillery",
-          "lock_command": "puffish_skills category lock @s summoner_artillery"
+          "unlock_command": "puffish_skills points set @s summoner_artillery 7 sighmonk:summoner_artillery",
+          "lock_command": "puffish_skills points set @s summoner_artillery 0 sighmonk:summoner_artillery"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_bond": {
+    "title": "Bond",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Summon Damage",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_mana": {
+    "title": "Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+25 Max Mana",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_vigor": {
+    "title": "Vigor",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:blood_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+2 Max Health",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_focus": {
+    "title": "Focus",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:fire_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Spell Power",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_agility": {
+    "title": "Agility",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "cost": 1,
+    "description": "+3% Movement Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.003,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_ward": {
+    "title": "Ward",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Armor",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_regen": {
+    "title": "Regeneration",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "description": "+25% Mana Regeneration",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.25,
+          "operation": "addition"
         }
       }
     ]

@@ -60,13 +60,21 @@
         "item": "irons_spellbooks:evasion_elixir"
       }
     },
-    "cost": 1,
+    "cost": 0,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills category unlock @s melee_skirmisher",
-          "lock_command": "puffish_skills category lock @s melee_skirmisher"
+          "unlock_command": "puffish_skills points set @s melee_skirmisher 7 sighmonk:melee_skirmisher",
+          "lock_command": "puffish_skills points set @s melee_skirmisher 0 sighmonk:melee_skirmisher"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.002,
+          "operation": "addition"
         }
       }
     ]
@@ -80,13 +88,168 @@
         "item": "cataclysm:gauntlet_of_bulwark"
       }
     },
-    "cost": 1,
+    "cost": 0,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills category unlock @s melee_juggernaut",
-          "lock_command": "puffish_skills category lock @s melee_juggernaut"
+          "unlock_command": "puffish_skills points set @s melee_juggernaut 7 sighmonk:melee_juggernaut",
+          "lock_command": "puffish_skills points set @s melee_juggernaut 0 sighmonk:melee_juggernaut"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_guard": {
+    "title": "Guard",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Armor",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_power": {
+    "title": "Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Attack Damage",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_momentum": {
+    "title": "Momentum",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "cost": 1,
+    "description": "+3% Movement Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.003,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_precision": {
+    "title": "Precision",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Attack Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_toughness": {
+    "title": "Toughness",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Armor Toughness",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_endurance": {
+    "title": "Endurance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "cost": 1,
+    "description": "+2 Max Health",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_stability": {
+    "title": "Stability",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_boots"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Knockback Resistance",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.05,
+          "operation": "addition"
         }
       }
     ]
