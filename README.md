@@ -1,8 +1,8 @@
 # Sighmonk
 
 Sighmonk is a Minecraft 1.21.1 modpack on NeoForge 21.1.268: RPG classes driven
-by Pufferfish's Skills (Summoner first), Iron's Spells 'n Spellbooks, L_Ender's
-Cataclysm, Create, and a full world generation set (Terralith, Tectonic,
+by Pufferfish's Skills (one base tree, three classes and six subclasses), Iron's
+Spells 'n Spellbooks, L_Ender's Cataclysm, Create, and a full world generation set (Terralith, Tectonic,
 Incendium, Nullscape, Structory). Progression runs through a sixteen-boss eye
 hunt: twelve different End Remastered eyes open the End, the first dragon sits at
 roughly two-thirds of the route, and a custom Ender Dragon Reborn ends it. Every

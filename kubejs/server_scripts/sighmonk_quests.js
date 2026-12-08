@@ -10,16 +10,17 @@ const FACTORY_ITEM = 'create:andesite_alloy'
 const FACTORY_TARGET = 1000
 const FACTORY_DUMMY = 'sighmonk_factory_output'
 
-const SUMMONER_SKILLS = [
-  'root_summoner',
-  'summoner_fighter_1',
-  'summoner_fighter_2',
-  'summoner_fighter_3',
-  'summoner_fighter_4',
-  'summoner_artillery_1',
-  'summoner_artillery_2',
-  'summoner_artillery_3',
-  'summoner_artillery_4'
+const SUMMONER_SHARED = ['root_summoner', 'summoner_core_1', 'summoner_core_2']
+
+const SUMMONER_BRANCHES = [
+  {
+    category: 'summoner_fighter',
+    skills: ['summoner_fighter_root', 'summoner_fighter_1', 'summoner_fighter_2', 'summoner_fighter_3', 'summoner_fighter_4']
+  },
+  {
+    category: 'summoner_artillery',
+    skills: ['summoner_artillery_root', 'summoner_artillery_1', 'summoner_artillery_2', 'summoner_artillery_3', 'summoner_artillery_4']
+  }
 ]
 
 function progress(player, value) {
@@ -43,21 +44,26 @@ let skillsApi
 let resourceLocation
 let summonerBridgeWarned = false
 
+function allUnlocked(player, categoryId, skillIds) {
+  const category = skillsApi.getCategory(resourceLocation.parse(categoryId))
+  if (category.isEmpty()) return false
+
+  const tree = category.get()
+  for (const id of skillIds) {
+    const skill = tree.getSkill(id)
+    if (skill.isEmpty()) return false
+    if (String(skill.get().getState(player)) !== 'UNLOCKED') return false
+  }
+  return true
+}
+
 function summonerComplete(player) {
   try {
     if (!skillsApi) skillsApi = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI')
     if (!resourceLocation) resourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
 
-    const category = skillsApi.getCategory(resourceLocation.parse('summoner'))
-    if (category.isEmpty()) return false
-
-    const summoner = category.get()
-    for (const id of SUMMONER_SKILLS) {
-      const skill = summoner.getSkill(id)
-      if (skill.isEmpty()) return false
-      if (String(skill.get().getState(player)) !== 'UNLOCKED') return false
-    }
-    return true
+    if (!allUnlocked(player, 'summoner', SUMMONER_SHARED)) return false
+    return SUMMONER_BRANCHES.some(branch => allUnlocked(player, branch.category, branch.skills))
   } catch (error) {
     if (!summonerBridgeWarned) {
       console.warn(`[sighmonk] Summoner quest bridge unavailable: ${error}`)

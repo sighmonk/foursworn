@@ -8,110 +8,10 @@
         "item": "mowziesmobs:earthrend_gauntlet"
       }
     },
-    "cost": 1,
+    "cost": 0,
     "required_spent_points": 0
   },
-  "melee_skirmisher_1": {
-    "title": "+5% Movement Speed",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:evasion_elixir"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_skirmisher_2": {
-    "title": "+5% Movement Speed",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:greater_evasion_elixir"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_skirmisher_3": {
-    "title": "+10% Attack Speed",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "cataclysm:ring_of_grudged"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_skirmisher_4": {
-    "title": "+10% Casting Movement Speed",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:cast_time_ring"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:casting_movespeed",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_juggernaut_1": {
-    "title": "+2 Armor",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "cataclysm:gauntlet_of_bulwark"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 2,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_juggernaut_2": {
+  "melee_core_1": {
     "title": "+2 Armor",
     "icon": {
       "type": "item",
@@ -131,12 +31,12 @@
       }
     ]
   },
-  "melee_juggernaut_3": {
-    "title": "+2 Max Health",
+  "melee_core_2": {
+    "title": "+5% Movement Speed",
     "icon": {
       "type": "item",
       "data": {
-        "item": "apotheosis:sigil_of_rebirth"
+        "item": "irons_spellbooks:greater_evasion_elixir"
       }
     },
     "cost": 1,
@@ -144,29 +44,49 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.005,
           "operation": "addition"
         }
       }
     ]
   },
-  "melee_juggernaut_4": {
-    "title": "+2 Attack Damage",
+  "melee_skirmisher": {
+    "title": "Skirmisher",
+    "description": "Trade armour for mobility and strike first.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "cataclysm:soul_render"
+        "item": "irons_spellbooks:evasion_elixir"
       }
     },
     "cost": 1,
     "rewards": [
       {
-        "type": "puffish_skills:attribute",
+        "type": "puffish_skills:command",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 2,
-          "operation": "addition"
+          "unlock_command": "puffish_skills category unlock @s melee_skirmisher",
+          "lock_command": "puffish_skills category lock @s melee_skirmisher"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut": {
+    "title": "Juggernaut",
+    "description": "Wear the hit and keep the line.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "puffish_skills category unlock @s melee_juggernaut",
+          "lock_command": "puffish_skills category lock @s melee_juggernaut"
         }
       }
     ]

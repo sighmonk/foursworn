@@ -1,0 +1,6 @@
+$puffish_skills points set @s summoner_fighter $(amount) $(source)
+$puffish_skills points set @s summoner_artillery $(amount) $(source)
+$puffish_skills points set @s melee_skirmisher $(amount) $(source)
+$puffish_skills points set @s melee_juggernaut $(amount) $(source)
+$puffish_skills points set @s ranger_gunner $(amount) $(source)
+$puffish_skills points set @s ranger_spellshot $(amount) $(source)

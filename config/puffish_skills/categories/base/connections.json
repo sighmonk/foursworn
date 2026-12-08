@@ -1,0 +1,34 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "base_root",
+        "base_melee"
+      ],
+      [
+        "base_root",
+        "base_ranger"
+      ],
+      [
+        "base_root",
+        "base_summoner"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "base_melee",
+        "base_ranger"
+      ],
+      [
+        "base_melee",
+        "base_summoner"
+      ],
+      [
+        "base_ranger",
+        "base_summoner"
+      ]
+    ]
+  }
+}

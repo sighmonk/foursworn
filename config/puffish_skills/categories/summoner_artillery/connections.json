@@ -1,0 +1,25 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "summoner_artillery_root",
+        "summoner_artillery_1"
+      ],
+      [
+        "summoner_artillery_1",
+        "summoner_artillery_2"
+      ],
+      [
+        "summoner_artillery_2",
+        "summoner_artillery_3"
+      ],
+      [
+        "summoner_artillery_3",
+        "summoner_artillery_4"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": []
+  }
+}

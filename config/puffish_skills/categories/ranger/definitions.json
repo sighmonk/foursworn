@@ -8,10 +8,10 @@
         "item": "irons_artifice:musket"
       }
     },
-    "cost": 1,
+    "cost": 0,
     "required_spent_points": 0
   },
-  "ranger_gunner_1": {
+  "ranger_core_1": {
     "title": "+5% Gun Damage",
     "icon": {
       "type": "item",
@@ -31,67 +31,7 @@
       }
     ]
   },
-  "ranger_gunner_2": {
-    "title": "+5% Fire Rate",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_artifice:bullet_box"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_artifice:fire_rate",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ]
-  },
-  "ranger_gunner_3": {
-    "title": "+10% Reload Speed",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_artifice:gun_oil_modifier"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_artifice:reload_speed_multiplier",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ]
-  },
-  "ranger_gunner_4": {
-    "title": "+10% Gun Damage",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_artifice:scattershot_modifier"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_artifice:damage",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ]
-  },
-  "ranger_spellshot_1": {
+  "ranger_core_2": {
     "title": "+10% Spell Power",
     "icon": {
       "type": "item",
@@ -111,62 +51,42 @@
       }
     ]
   },
-  "ranger_spellshot_2": {
-    "title": "5% Faster Casts",
+  "ranger_gunner": {
+    "title": "Gunner",
+    "description": "Guns, bullets and reload speed.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:cast_time_ring"
+        "item": "irons_artifice:musket"
       }
     },
     "cost": 1,
     "rewards": [
       {
-        "type": "puffish_skills:attribute",
+        "type": "puffish_skills:command",
         "data": {
-          "attribute": "irons_spellbooks:cast_time_reduction",
-          "value": 0.05,
-          "operation": "addition"
+          "unlock_command": "puffish_skills category unlock @s ranger_gunner",
+          "lock_command": "puffish_skills category lock @s ranger_gunner"
         }
       }
     ]
   },
-  "ranger_spellshot_3": {
-    "title": "5% Faster Cooldowns",
+  "ranger_spellshot": {
+    "title": "Spellshot",
+    "description": "Ranged spells and cooldowns.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:cooldown_ring"
+        "item": "irons_spellbooks:lightning_rune"
       }
     },
     "cost": 1,
     "rewards": [
       {
-        "type": "puffish_skills:attribute",
+        "type": "puffish_skills:command",
         "data": {
-          "attribute": "irons_spellbooks:cooldown_reduction",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "ranger_spellshot_4": {
-    "title": "+10% Lightning Spell Power",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:lightning_upgrade_orb"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:lightning_spell_power",
-          "value": 0.1,
-          "operation": "addition"
+          "unlock_command": "puffish_skills category unlock @s ranger_spellshot",
+          "lock_command": "puffish_skills category lock @s ranger_spellshot"
         }
       }
     ]

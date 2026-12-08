@@ -1,10 +1,30 @@
-[
-  ["root_summoner", "summoner_fighter_1"],
-  ["summoner_fighter_1", "summoner_fighter_2"],
-  ["summoner_fighter_2", "summoner_fighter_3"],
-  ["summoner_fighter_3", "summoner_fighter_4"],
-  ["root_summoner", "summoner_artillery_1"],
-  ["summoner_artillery_1", "summoner_artillery_2"],
-  ["summoner_artillery_2", "summoner_artillery_3"],
-  ["summoner_artillery_3", "summoner_artillery_4"]
-]
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "root_summoner",
+        "summoner_core_1"
+      ],
+      [
+        "summoner_core_1",
+        "summoner_core_2"
+      ],
+      [
+        "summoner_core_2",
+        "summoner_fighter"
+      ],
+      [
+        "summoner_core_2",
+        "summoner_artillery"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "summoner_fighter",
+        "summoner_artillery"
+      ]
+    ]
+  }
+}

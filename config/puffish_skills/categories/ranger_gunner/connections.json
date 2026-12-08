@@ -1,0 +1,25 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "ranger_gunner_root",
+        "ranger_gunner_1"
+      ],
+      [
+        "ranger_gunner_1",
+        "ranger_gunner_2"
+      ],
+      [
+        "ranger_gunner_2",
+        "ranger_gunner_3"
+      ],
+      [
+        "ranger_gunner_3",
+        "ranger_gunner_4"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": []
+  }
+}

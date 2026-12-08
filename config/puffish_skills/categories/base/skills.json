@@ -1,0 +1,23 @@
+{
+  "base_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "base_root",
+    "root": true
+  },
+  "base_melee": {
+    "x": -96,
+    "y": 96,
+    "definition": "base_melee"
+  },
+  "base_ranger": {
+    "x": 0,
+    "y": 96,
+    "definition": "base_ranger"
+  },
+  "base_summoner": {
+    "x": 96,
+    "y": 96,
+    "definition": "base_summoner"
+  }
+}

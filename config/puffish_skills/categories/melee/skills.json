@@ -5,44 +5,24 @@
     "definition": "root_melee",
     "root": true
   },
-  "melee_skirmisher_1": {
-    "x": -128,
+  "melee_core_1": {
+    "x": 0,
     "y": 96,
-    "definition": "melee_skirmisher_1"
+    "definition": "melee_core_1"
   },
-  "melee_skirmisher_2": {
-    "x": -128,
+  "melee_core_2": {
+    "x": 0,
     "y": 192,
-    "definition": "melee_skirmisher_2"
+    "definition": "melee_core_2"
   },
-  "melee_skirmisher_3": {
-    "x": -128,
+  "melee_skirmisher": {
+    "x": -96,
     "y": 288,
-    "definition": "melee_skirmisher_3"
+    "definition": "melee_skirmisher"
   },
-  "melee_skirmisher_4": {
-    "x": -128,
-    "y": 384,
-    "definition": "melee_skirmisher_4"
-  },
-  "melee_juggernaut_1": {
-    "x": 128,
-    "y": 96,
-    "definition": "melee_juggernaut_1"
-  },
-  "melee_juggernaut_2": {
-    "x": 128,
-    "y": 192,
-    "definition": "melee_juggernaut_2"
-  },
-  "melee_juggernaut_3": {
-    "x": 128,
+  "melee_juggernaut": {
+    "x": 96,
     "y": 288,
-    "definition": "melee_juggernaut_3"
-  },
-  "melee_juggernaut_4": {
-    "x": 128,
-    "y": 384,
-    "definition": "melee_juggernaut_4"
+    "definition": "melee_juggernaut"
   }
 }
