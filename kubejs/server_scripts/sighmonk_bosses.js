@@ -45,10 +45,9 @@ const FIRST_DRAGON_FLAG = 'sighmonk_first_dragon_defeated'
 const REBORN_BOSS_ID = 'sighmonk_ender_dragon_reborn'
 const END_DIMENSION = 'minecraft:the_end'
 
-// Better End Island checks for summoning crystals at portalY+1, seven blocks out
-// from the exit portal in each horizontal direction. The Dragon Crystals use the
-// same four spots, so the vanilla and the modded ritual never compete for space.
-const PEDESTAL_OFFSETS = [[7, 0], [-7, 0], [0, 7], [0, -7]]
+// The crystals are anchors: in the End they only hold on bedrock or obsidian,
+// which the island and the post-kill pillars already provide in abundance.
+const SUPPORT_BLOCKS = ['minecraft:bedrock', 'minecraft:obsidian']
 const CRYSTAL_PREFIX = 'sighmonk_end:dragon_crystal_'
 const CRYSTAL_COLORS = ['red', 'green', 'blue', 'purple']
 
@@ -79,32 +78,41 @@ function portalY(level) {
   return null
 }
 
-function pedestals(level) {
-  const y = portalY(level)
-  if (y === null) return null
-  return PEDESTAL_OFFSETS.map(([dx, dz]) => level.getBlock(dx, y + 1, dz))
+function validSupport(level, x, y, z) {
+  return SUPPORT_BLOCKS.includes(blockId(level.getBlock(x, y - 1, z)))
 }
 
-function sameSpot(a, b) {
-  return a.getX() === b.getX() && a.getY() === b.getY() && a.getZ() === b.getZ()
+function positionKey(color) {
+  return `sighmonk_crystal_${color}`
 }
 
-function crystalColor(block) {
-  const id = blockId(block)
-  if (!id.startsWith(CRYSTAL_PREFIX)) return null
-  return id.substring(CRYSTAL_PREFIX.length)
+function savePosition(server, color, block) {
+  server.persistentData.putString(positionKey(color), `${block.getX()},${block.getY()},${block.getZ()}`)
 }
 
-// Colour -> pedestal block for every Dragon Crystal currently on a pedestal.
-function crystalsOnPedestals(level) {
-  const spots = pedestals(level)
-  const found = {}
-  if (!spots) return { spots: null, colors: found }
-  spots.forEach(spot => {
-    const color = crystalColor(spot)
-    if (color) found[color] = spot
-  })
-  return { spots: spots, colors: found }
+function forgetPosition(server, color) {
+  server.persistentData.putString(positionKey(color), '')
+}
+
+function readPosition(server, color) {
+  const raw = `${server.persistentData.getString(positionKey(color))}`
+  if (!raw) return null
+  const parts = raw.split(',')
+  if (parts.length !== 3) return null
+  return { x: parseInt(parts[0]), y: parseInt(parts[1]), z: parseInt(parts[2]) }
+}
+
+// Recorded position -> live block, or null when the crystal is gone. A stale
+// entry is forgotten so the count stays honest after a break or an explosion.
+function liveCrystal(server, level, color) {
+  const pos = readPosition(server, color)
+  if (!pos) return null
+  const block = level.getBlock(pos.x, pos.y, pos.z)
+  if (blockId(block) !== `${CRYSTAL_PREFIX}${color}` || !validSupport(level, pos.x, pos.y, pos.z)) {
+    forgetPosition(server, color)
+    return null
+  }
+  return block
 }
 
 function clearBlock(server, block) {
@@ -146,15 +154,15 @@ function clearSummoningCrystals(server, level) {
 }
 
 function tryRitual(server, level, player) {
-  const state = crystalsOnPedestals(level)
-  if (!state.spots) {
-    tell(player, 'The ritual cannot find the exit portal.')
-    return false
-  }
+  const crystals = {}
+  CRYSTAL_COLORS.forEach(color => {
+    const block = liveCrystal(server, level, color)
+    if (block) crystals[color] = block
+  })
 
-  const missing = CRYSTAL_COLORS.filter(color => !state.colors[color])
+  const missing = CRYSTAL_COLORS.filter(color => !crystals[color])
   if (missing.length > 0) {
-    tell(player, `The ritual needs four different dragon crystals (${4 - missing.length}/4): missing ${missing.join(', ')}.`)
+    tell(player, `The ritual has ${4 - missing.length}/4 dragon crystals: missing ${missing.join(', ')}.`)
     return false
   }
 
@@ -164,7 +172,10 @@ function tryRitual(server, level, player) {
   }
 
   const y = Math.max((portalY(level) || 70) + 10, 80)
-  CRYSTAL_COLORS.forEach(color => clearBlock(server, state.colors[color]))
+  CRYSTAL_COLORS.forEach(color => {
+    clearBlock(server, crystals[color])
+    forgetPosition(server, color)
+  })
   console.info(`[sighmonk] spawning ${REBORN_BOSS_ID} at 0 ${y} 0 for ${player.username}`)
   server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID} 0 ${y} 0`)
   tell(player, 'The four crystals shatter and the dragon answers wrong.')
@@ -177,29 +188,40 @@ CRYSTAL_COLORS.forEach(color => {
     const server = level.server
     if (!server) return
     if (String(level.dimension) !== END_DIMENSION) return
-    if (!firstDragonDefeated(server)) return
 
     const player = event.entity
     const placed = event.block
+    const x = placed.getX()
+    const y = placed.getY()
+    const z = placed.getZ()
 
     // The block is not in the level yet while the event fires.
     server.scheduleInTicks(1, () => {
-      const state = crystalsOnPedestals(level)
-      if (!state.spots) return
-
-      const onPedestal = state.spots.some(spot => sameSpot(spot, placed))
-      if (!onPedestal) {
+      if (!validSupport(level, x, y, z)) {
         clearBlock(server, placed)
-        if (player) {
-          server.runCommandSilent(`give ${player.username} ${CRYSTAL_PREFIX}${color} 1`)
-          tell(player, 'A dragon crystal only holds on the four pedestals around the exit portal.')
-        }
+        refund(server, x + 0.5, y + 0.5, z + 0.5, `${CRYSTAL_PREFIX}${color}`)
+        if (player) tell(player, 'A dragon crystal only holds on bedrock or obsidian.')
         return
       }
 
+      savePosition(server, color, placed)
+      if (!firstDragonDefeated(server)) return
       if (!player) return
       tryRitual(server, level, player)
     })
+  })
+
+  BlockEvents.broken(`${CRYSTAL_PREFIX}${color}`, event => {
+    const level = event.level
+    const server = level.server
+    if (!server) return
+
+    const pos = readPosition(server, color)
+    if (!pos) return
+    const broken = event.block
+    if (pos.x === broken.getX() && pos.y === broken.getY() && pos.z === broken.getZ()) {
+      forgetPosition(server, color)
+    }
   })
 })
 

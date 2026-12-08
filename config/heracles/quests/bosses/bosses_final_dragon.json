@@ -9,7 +9,7 @@
     "title": "\"The Dragon Reborn\"",
     "subtitle": "\"Bosses\"",
     "description": [
-      "Craft the four dragon crystals, place each colour on one of the four pedestals around the exit portal and kill the Ender Dragon Reborn.",
+      "Craft the four dragon crystals, place each colour on bedrock or obsidian in the End and kill the Ender Dragon Reborn.",
       "The crystals are consumed. Vanilla end crystals no longer summon anything after the first dragon."
     ],
     "groups": {
@@ -62,3 +62,4 @@
     "bosses_ritual"
   ]
 }
+
