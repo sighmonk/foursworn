@@ -24,7 +24,7 @@ the world instead of the UI.
 
 | Chapter | Level band | Theme | Gate to next chapter |
 | --- | --- | --- | --- |
-| 1. Awakening | 0-10 | survive, settle, pick a class | Summoner category unlocked |
+| 1. Awakening | 0-10 | survive, settle, pick a class | a class category unlocked |
 | 2. Hearth and Trade | 10-20 | villages, Waystones, first villagers, first trades | a Waystone network of three stones |
 | 3. Beneath the Stone | 20-35 | Alex's Caves, Apotheosis enchanting, first dungeon boss | one Cataclysm or BOMD boss defeated |
 | 3b. Bosses (Eye Hunt) | 20-65 | sixteen eye bosses, twelve different eyes | End portal opened |
@@ -177,7 +177,7 @@ summon dealt the damage.
 | `mastery_factory` | produce 1000 of one Create item per hour | 3 points, factory blueprint |
 | `mastery_gateway` | clear a Gateways to Eternity wave | 2 points |
 | `mastery_cataclysm` | defeat the Cataclysm finale | 5 points, Cataclysm relic |
-| `mastery_summoner` | unlock every Summoner skill | 5 points, Summoner cape |
+| `mastery_summoner` | unlock the Summoner shared nodes and one branch | 5 points, Summoner cape |
 
 ### Side. Collector
 
@@ -564,7 +564,7 @@ Chapter 6 ships in `config/heracles/quests/mastery/` as five quests:
 | `mastery_factory` | `heracles:dummy` `sighmonk_factory_output`, counted by `sighmonk_quests.js` from `create:andesite_alloy` pickups |
 | `mastery_gateway` | `heracles:advancement` `sighmonk:finish_gateway`, backed by the `gateways:finish_gateway` trigger |
 | `mastery_cataclysm` | `heracles:kill_entity` `cataclysm:maledictus`, the Frosted Prison finale |
-| `mastery_summoner` | `heracles:dummy` `sighmonk_summoner_complete`, set only when `SkillsAPI` reports every Summoner skill unlocked |
+| `mastery_summoner` | `heracles:dummy` `sighmonk_summoner_complete`, set only when `SkillsAPI` reports the shared Summoner nodes and one branch unlocked |
 
 The factory outline asks for "1000 of one Create item per hour". Heracles and the
 bridge have no rate window, so the shipped card is 1000 `create:andesite_alloy`
@@ -577,7 +577,7 @@ Smoke test in a fresh world:
 
 1. Build a Mechanical Press and a line that produces andesite alloy.
 2. Collect 1000 andesite alloy from the line.
-3. Clear a Gateways wave, defeat Maledictus and unlock all nine Summoner skills.
+3. Clear a Gateways wave, defeat Maledictus and unlock the shared Summoner nodes and one branch.
 4. Confirm 17 points from the chapter, and that relogging does not reset the
    factory counter.
 
