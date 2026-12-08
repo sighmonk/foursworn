@@ -63,6 +63,22 @@ if (Test-Path -LiteralPath $keybindMap) {
     $failed++
 }
 
+# The skill tree page is generated from config/puffish_skills. Failing here means a
+# tree changed without running scripts/generate-skill-trees.ps1.
+$skillTrees = Join-Path $root 'scripts\generate-skill-trees.ps1'
+if (Test-Path -LiteralPath $skillTrees) {
+    try {
+        & $skillTrees -Check
+        Write-Output 'ok   docs/skills.html'
+    } catch {
+        Write-Output "FAIL skill trees: $($_.Exception.Message)"
+        $failed++
+    }
+} else {
+    Write-Output 'FAIL scripts/generate-skill-trees.ps1 is missing'
+    $failed++
+}
+
 $packwiz = Join-Path $root 'tools\packwiz.exe'
 if (Test-Path -LiteralPath $packwiz) {
     & $packwiz refresh

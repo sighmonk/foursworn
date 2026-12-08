@@ -26,7 +26,8 @@ function isCounted(holder) {
   // display() is an Optional. If a mapping is missing, count the advancement
   // instead of dropping it: a too-high count is harmless, a missing one stalls.
   try {
-    const display = holder.value().display()
+    // let, not const: KubeJS' Rhino rejects a const declared directly in a try block.
+    let display = holder.value().display()
     if (display == null) return true
     return display.isPresent()
   } catch (error) {
@@ -112,13 +113,13 @@ PlayerEvents.loggedIn(event => {
   progressQuests(player)
 })
 
-let ticks = 0
+let advancementTicks = 0
 
 ServerEvents.tick(event => {
-  ticks++
-  if (ticks % QUEST_INTERVAL !== 0) return
+  advancementTicks++
+  if (advancementTicks % QUEST_INTERVAL !== 0) return
 
-  const recount = ticks % RECOUNT_INTERVAL === 0
+  const recount = advancementTicks % RECOUNT_INTERVAL === 0
   event.server.players.forEach(player => {
     if (!player || !player.isServerPlayer()) return
     if (recount) {
