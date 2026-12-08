@@ -41,5 +41,4 @@ PlayerEvents.loggedIn(event => {
   })
 
   data.putBoolean(MIGRATED, true)
-  player.tell(Text.gold('Skill trees were reset once for the progression update. Re-pick a class to restore its tree points.'))
 })
