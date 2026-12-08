@@ -41,7 +41,7 @@ because the next sync overwrites them.
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
 | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phases, attacks, loot and quest hook |
 | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses: summon item, phases, guaranteed core loot and quest dummies |
-| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, watches the four Dragon Crystal pedestals and blocks every vanilla dragon respawn |
+| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, enforces the bedrock/obsidian rule for Dragon Crystals and blocks every vanilla dragon respawn |
 | `kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag |
 | `kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores |
 
@@ -318,7 +318,7 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   disabled, and `EYE_BREAK_PROBABILITY` is `100` so eyes always survive a throw.
 - `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
   spawns the boss eye item on the boss death, sets the first-dragon flag, watches
-  the four Dragon Crystal pedestals at the exit portal, refunds and discards every
+  the Dragon Crystal positions in the End, refunds and discards every
   vanilla end crystal and dragon after the first kill, and spawns
   `sighmonk_ender_dragon_reborn` when the four colours are in place.
 - `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
@@ -416,4 +416,5 @@ and no manual pack selection is involved; `config/paxi/resourcepack_load_order.j
 holds the ordering file Paxi reads on startup. The unusual asset path is deliberate.
 If a mod update fixes its reference to a proper `minecraft:textures/...` path, the tab
 stops using this file and the override can be deleted.
+
 
