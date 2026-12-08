@@ -44,6 +44,12 @@ because the next sync overwrites them.
 | `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, enforces the bedrock/obsidian rule for Dragon Crystals and blocks every vanilla dragon respawn |
 | `kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag |
 | `kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores |
+| `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
+| `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe |
+| `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item |
+| `kubejs/server_scripts/sighmonk_advancements.js` | advancement counter for the advancement quest chain |
+| `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
+| `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip |
 
 ## Quests and the KubeJS bridge
 
