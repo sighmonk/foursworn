@@ -1,0 +1,70 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "arcanist_archmage_root",
+        "arcanist_archmage_1"
+      ],
+      [
+        "arcanist_archmage_1",
+        "arcanist_archmage_2"
+      ],
+      [
+        "arcanist_archmage_2",
+        "arcanist_archmage_3"
+      ],
+      [
+        "arcanist_archmage_3",
+        "arcanist_archmage_4"
+      ],
+      [
+        "arcanist_archmage_3",
+        "arcanist_archmage_5"
+      ],
+      [
+        "arcanist_archmage_4",
+        "arcanist_archmage_6"
+      ],
+      [
+        "arcanist_archmage_6",
+        "arcanist_archmage_8"
+      ],
+      [
+        "arcanist_archmage_8",
+        "arcanist_archmage_10"
+      ],
+      [
+        "arcanist_archmage_5",
+        "arcanist_archmage_7"
+      ],
+      [
+        "arcanist_archmage_7",
+        "arcanist_archmage_9"
+      ],
+      [
+        "arcanist_archmage_9",
+        "arcanist_archmage_11"
+      ],
+      [
+        "arcanist_archmage_10",
+        "arcanist_archmage_12"
+      ],
+      [
+        "arcanist_archmage_11",
+        "arcanist_archmage_12"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "arcanist_archmage_4",
+        "arcanist_archmage_5"
+      ],
+      [
+        "arcanist_archmage_10",
+        "arcanist_archmage_11"
+      ]
+    ]
+  }
+}

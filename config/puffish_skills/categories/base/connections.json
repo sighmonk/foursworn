@@ -14,18 +14,6 @@
         "base_agility"
       ],
       [
-        "base_root",
-        "base_melee"
-      ],
-      [
-        "base_root",
-        "base_ranger"
-      ],
-      [
-        "base_root",
-        "base_summoner"
-      ],
-      [
         "base_vitality",
         "base_power"
       ],
@@ -146,16 +134,20 @@
         "base_fortune"
       ],
       [
-        "base_melee",
-        "base_second"
+        "base_root",
+        "base_melee"
       ],
       [
-        "base_ranger",
-        "base_second"
+        "base_root",
+        "base_ranger"
       ],
       [
-        "base_summoner",
-        "base_second"
+        "base_root",
+        "base_summoner"
+      ],
+      [
+        "base_root",
+        "base_arcanist"
       ],
       [
         "base_second",
@@ -170,16 +162,8 @@
         "base_summoner_second"
       ],
       [
-        "base_melee_second",
-        "base_third"
-      ],
-      [
-        "base_ranger_second",
-        "base_third"
-      ],
-      [
-        "base_summoner_second",
-        "base_third"
+        "base_second",
+        "base_arcanist_second"
       ],
       [
         "base_third",
@@ -192,6 +176,42 @@
       [
         "base_third",
         "base_summoner_third"
+      ],
+      [
+        "base_third",
+        "base_arcanist_third"
+      ],
+      [
+        "base_melee",
+        "base_second"
+      ],
+      [
+        "base_ranger",
+        "base_second"
+      ],
+      [
+        "base_summoner",
+        "base_second"
+      ],
+      [
+        "base_arcanist",
+        "base_second"
+      ],
+      [
+        "base_melee_second",
+        "base_third"
+      ],
+      [
+        "base_ranger_second",
+        "base_third"
+      ],
+      [
+        "base_summoner_second",
+        "base_third"
+      ],
+      [
+        "base_arcanist_second",
+        "base_third"
       ]
     ]
   },
@@ -206,8 +226,20 @@
         "base_summoner"
       ],
       [
+        "base_melee",
+        "base_arcanist"
+      ],
+      [
         "base_ranger",
         "base_summoner"
+      ],
+      [
+        "base_ranger",
+        "base_arcanist"
+      ],
+      [
+        "base_summoner",
+        "base_arcanist"
       ],
       [
         "base_melee",
@@ -246,6 +278,18 @@
         "base_summoner_third"
       ],
       [
+        "base_arcanist",
+        "base_arcanist_second"
+      ],
+      [
+        "base_arcanist",
+        "base_arcanist_third"
+      ],
+      [
+        "base_arcanist_second",
+        "base_arcanist_third"
+      ],
+      [
         "base_melee_second",
         "base_ranger_second"
       ],
@@ -254,8 +298,20 @@
         "base_summoner_second"
       ],
       [
+        "base_melee_second",
+        "base_arcanist_second"
+      ],
+      [
         "base_ranger_second",
         "base_summoner_second"
+      ],
+      [
+        "base_ranger_second",
+        "base_arcanist_second"
+      ],
+      [
+        "base_summoner_second",
+        "base_arcanist_second"
       ],
       [
         "base_melee_third",
@@ -266,8 +322,20 @@
         "base_summoner_third"
       ],
       [
+        "base_melee_third",
+        "base_arcanist_third"
+      ],
+      [
         "base_ranger_third",
         "base_summoner_third"
+      ],
+      [
+        "base_ranger_third",
+        "base_arcanist_third"
+      ],
+      [
+        "base_summoner_third",
+        "base_arcanist_third"
       ]
     ]
   }

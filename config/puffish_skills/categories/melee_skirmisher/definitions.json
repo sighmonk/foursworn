@@ -1,7 +1,7 @@
 {
   "melee_skirmisher_root": {
     "title": "Skirmisher",
-    "description": "Move fast and strike before the enemy turns.",
+    "description": "One blade or two: strike fast, crit often, never stand still.",
     "icon": {
       "type": "item",
       "data": {
@@ -32,27 +32,7 @@
     ]
   },
   "melee_skirmisher_2": {
-    "title": "+5% Movement Speed",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:greater_evasion_elixir"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.005,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_skirmisher_3": {
-    "title": "+10% Attack Speed",
+    "title": "+5% Attack Speed",
     "icon": {
       "type": "item",
       "data": {
@@ -65,18 +45,18 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": 0.4,
+          "value": 0.2,
           "operation": "addition"
         }
       }
     ]
   },
-  "melee_skirmisher_4": {
-    "title": "+10% Casting Movement Speed",
+  "melee_skirmisher_3": {
+    "title": "+5% Crit Chance",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:cast_time_ring"
+        "item": "minecraft:clock"
       }
     },
     "cost": 1,
@@ -84,7 +64,27 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:casting_movespeed",
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_4": {
+    "title": "+10% Crit Chance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
           "value": 0.1,
           "operation": "addition"
         }
@@ -112,11 +112,11 @@
     ]
   },
   "melee_skirmisher_6": {
-    "title": "+10% Movement Speed",
+    "title": "+15% Crit Damage",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:greater_evasion_elixir"
+        "item": "minecraft:netherite_sword"
       }
     },
     "cost": 1,
@@ -124,8 +124,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.01,
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.15,
           "operation": "addition"
         }
       }
@@ -152,11 +152,11 @@
     ]
   },
   "melee_skirmisher_8": {
-    "title": "+15% Casting Movement Speed",
+    "title": "+10% Dodge Chance",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:cast_time_ring"
+        "item": "minecraft:phantom_membrane"
       }
     },
     "cost": 2,
@@ -164,8 +164,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:casting_movespeed",
-          "value": 0.15,
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.1,
           "operation": "addition"
         }
       }
@@ -192,11 +192,11 @@
     ]
   },
   "melee_skirmisher_10": {
-    "title": "Slipstream",
+    "title": "Perfect Timing",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:feather"
+        "item": "minecraft:clock"
       }
     },
     "cost": 3,
@@ -204,16 +204,24 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.02,
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.1,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:casting_movespeed",
-          "value": 0.1,
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.05,
           "operation": "addition"
         }
       }
@@ -244,6 +252,14 @@
           "value": 0.005,
           "operation": "addition"
         }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.01,
+          "operation": "addition"
+        }
       }
     ]
   },
@@ -270,6 +286,14 @@
         "data": {
           "attribute": "minecraft:generic.attack_speed",
           "value": 0.4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.05,
           "operation": "addition"
         }
       }

@@ -1,7 +1,7 @@
 {
   "root_ranger": {
     "title": "Ranger",
-    "description": "Keep your distance: guns from Iron's Arms 'n Artifice, or ranged spells.",
+    "description": "Keep your distance: firearms, bows, and the spells that support them.",
     "icon": {
       "type": "item",
       "data": {
@@ -53,7 +53,7 @@
   },
   "ranger_gunner": {
     "title": "Gunner",
-    "description": "Guns, bullets and reload speed.",
+    "description": "Firearms: damage, fire rate and reload.",
     "icon": {
       "type": "item",
       "data": {
@@ -79,36 +79,8 @@
       }
     ]
   },
-  "ranger_spellshot": {
-    "title": "Spellshot",
-    "description": "Ranged spells and cooldowns.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:lightning_rune"
-      }
-    },
-    "cost": 0,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s ranger_spellshot 14 sighmonk:ranger_spellshot",
-          "lock_command": "puffish_skills points set @s ranger_spellshot 0 sighmonk:ranger_spellshot"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:spell_power",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
   "ranger_aim": {
-    "title": "Aim",
+    "title": "+5% Gun Damage",
     "icon": {
       "type": "item",
       "data": {
@@ -116,7 +88,6 @@
       }
     },
     "cost": 1,
-    "description": "+5% Gun Damage",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -150,7 +121,7 @@
     ]
   },
   "ranger_haste": {
-    "title": "Haste",
+    "title": "+5% Fire Rate",
     "icon": {
       "type": "item",
       "data": {
@@ -158,7 +129,6 @@
       }
     },
     "cost": 1,
-    "description": "+5% Fire Rate",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -213,28 +183,27 @@
     ]
   },
   "ranger_reserve": {
-    "title": "Reserve",
+    "title": "+10% Arrow Damage",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:mana_ring"
+        "item": "minecraft:arrow"
       }
     },
     "cost": 1,
-    "description": "+5% Spell Power",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:spell_power",
-          "value": 0.05,
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.1,
           "operation": "addition"
         }
       }
     ]
   },
   "ranger_reload": {
-    "title": "Reload",
+    "title": "+5% Reload Speed",
     "icon": {
       "type": "item",
       "data": {
@@ -242,7 +211,6 @@
       }
     },
     "cost": 1,
-    "description": "+5% Reload Speed",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -250,6 +218,34 @@
           "attribute": "irons_artifice:reload_speed_multiplier",
           "value": 0.05,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_marksman": {
+    "title": "Marksman",
+    "description": "Bows and crossbows: draw speed, velocity and crits.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bow"
+      }
+    },
+    "cost": 0,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "puffish_skills points set @s ranger_marksman 14 sighmonk:ranger_marksman",
+          "lock_command": "puffish_skills points set @s ranger_marksman 0 sighmonk:ranger_marksman"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.05,
+          "operation": "addition"
         }
       }
     ]

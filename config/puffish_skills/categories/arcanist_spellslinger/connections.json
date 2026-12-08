@@ -1,0 +1,70 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "arcanist_spellslinger_root",
+        "arcanist_spellslinger_1"
+      ],
+      [
+        "arcanist_spellslinger_1",
+        "arcanist_spellslinger_2"
+      ],
+      [
+        "arcanist_spellslinger_2",
+        "arcanist_spellslinger_3"
+      ],
+      [
+        "arcanist_spellslinger_3",
+        "arcanist_spellslinger_4"
+      ],
+      [
+        "arcanist_spellslinger_3",
+        "arcanist_spellslinger_5"
+      ],
+      [
+        "arcanist_spellslinger_4",
+        "arcanist_spellslinger_6"
+      ],
+      [
+        "arcanist_spellslinger_6",
+        "arcanist_spellslinger_8"
+      ],
+      [
+        "arcanist_spellslinger_8",
+        "arcanist_spellslinger_10"
+      ],
+      [
+        "arcanist_spellslinger_5",
+        "arcanist_spellslinger_7"
+      ],
+      [
+        "arcanist_spellslinger_7",
+        "arcanist_spellslinger_9"
+      ],
+      [
+        "arcanist_spellslinger_9",
+        "arcanist_spellslinger_11"
+      ],
+      [
+        "arcanist_spellslinger_10",
+        "arcanist_spellslinger_12"
+      ],
+      [
+        "arcanist_spellslinger_11",
+        "arcanist_spellslinger_12"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "arcanist_spellslinger_4",
+        "arcanist_spellslinger_5"
+      ],
+      [
+        "arcanist_spellslinger_10",
+        "arcanist_spellslinger_11"
+      ]
+    ]
+  }
+}

@@ -5,12 +5,15 @@ const RESET_ORDER = [
   'melee_skirmisher',
   'melee_juggernaut',
   'ranger_gunner',
-  'ranger_spellshot',
+  'ranger_marksman',
   'summoner_fighter',
   'summoner_artillery',
+  'arcanist_spellslinger',
+  'arcanist_archmage',
   'melee',
   'ranger',
   'summoner',
+  'arcanist',
   'base'
 ]
 

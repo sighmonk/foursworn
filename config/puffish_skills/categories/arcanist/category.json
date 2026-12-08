@@ -1,0 +1,15 @@
+{
+  "title": "Arcanist",
+  "description": "Spells are the weapon: chain cheap casts, or commit to one huge cast.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "irons_spellbooks:arcane_essence"
+    }
+  },
+  "background": "sighmonk:textures/gui/skills/arcanist.png",
+  "unlocked_by_default": true,
+  "exclusive_root": true,
+  "starting_points": 0,
+  "spent_points_limit": 9
+}

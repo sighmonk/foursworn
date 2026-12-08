@@ -1,7 +1,7 @@
 {
   "ranger_gunner_root": {
     "title": "Gunner",
-    "description": "Guns, bullets and reload speed.",
+    "description": "Firearms: damage, fire rate and reload.",
     "icon": {
       "type": "item",
       "data": {
@@ -92,7 +92,7 @@
     ]
   },
   "ranger_gunner_5": {
-    "title": "+10% Fire Rate",
+    "title": "+5% Fire Rate",
     "icon": {
       "type": "item",
       "data": {
@@ -105,18 +105,18 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_artifice:fire_rate",
-          "value": 0.1,
+          "value": 0.05,
           "operation": "multiply_base"
         }
       }
     ]
   },
   "ranger_gunner_6": {
-    "title": "+5% Gun Damage",
+    "title": "+1 Piercing",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_artifice:bullet"
+        "item": "irons_artifice:musket"
       }
     },
     "cost": 1,
@@ -124,15 +124,15 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_artifice:damage",
-          "value": 0.05,
-          "operation": "multiply_base"
+          "attribute": "irons_artifice:piercing",
+          "value": 1,
+          "operation": "addition"
         }
       }
     ]
   },
   "ranger_gunner_7": {
-    "title": "+10% Reload Speed",
+    "title": "-10% Spread",
     "icon": {
       "type": "item",
       "data": {
@@ -144,9 +144,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_artifice:reload_speed_multiplier",
-          "value": 0.1,
-          "operation": "multiply_base"
+          "attribute": "irons_artifice:spread",
+          "value": -0.1,
+          "operation": "addition"
         }
       }
     ]
@@ -172,7 +172,7 @@
     ]
   },
   "ranger_gunner_9": {
-    "title": "+15% Fire Rate",
+    "title": "-15% Ammo Use",
     "icon": {
       "type": "item",
       "data": {
@@ -184,9 +184,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_artifice:fire_rate",
-          "value": 0.15,
-          "operation": "multiply_base"
+          "attribute": "irons_artifice:ammo_consume_chance",
+          "value": -0.15,
+          "operation": "addition"
         }
       }
     ]
@@ -212,9 +212,17 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_artifice:fire_rate",
-          "value": 0.05,
-          "operation": "multiply_base"
+          "attribute": "irons_artifice:piercing",
+          "value": 1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:bullet_speed",
+          "value": 0.1,
+          "operation": "addition"
         }
       }
     ]
@@ -232,6 +240,14 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.2,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
           "attribute": "irons_artifice:reload_speed_multiplier",
           "value": 0.2,
           "operation": "multiply_base"
@@ -240,9 +256,9 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_artifice:damage",
-          "value": 0.05,
-          "operation": "multiply_base"
+          "attribute": "irons_artifice:ricochet",
+          "value": 1,
+          "operation": "addition"
         }
       }
     ]
@@ -271,6 +287,22 @@
           "attribute": "irons_artifice:fire_rate",
           "value": 0.1,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:spread",
+          "value": -0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:ammo_consume_chance",
+          "value": -0.1,
+          "operation": "addition"
         }
       }
     ]

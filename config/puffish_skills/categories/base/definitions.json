@@ -733,5 +733,92 @@
         }
       }
     ]
+  },
+  "base_arcanist": {
+    "title": "Arcanist",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:arcane_essence"
+      }
+    },
+    "cost": 1,
+    "description": "Spells are the weapon. +25 Max Mana.",
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s arcanist 7 sighmonk:base_arcanist",
+          "lock_command": "puffish_skills points set @s arcanist 0 sighmonk:base_arcanist"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_arcanist_second": {
+    "title": "Arcanist (Second Class)",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:arcane_essence"
+      }
+    },
+    "cost": 1,
+    "description": "Take Arcanist as your second class. +25 Max Mana.",
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s arcanist 7 sighmonk:base_arcanist_second",
+          "lock_command": "puffish_skills points set @s arcanist 0 sighmonk:base_arcanist_second"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_arcanist_third": {
+    "title": "Arcanist (Third Class)",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:arcane_essence"
+      }
+    },
+    "cost": 1,
+    "description": "Take Arcanist as your third class. +25 Max Mana.",
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_class",
+          "unlock_command": "puffish_skills points set @s arcanist 7 sighmonk:base_arcanist_third",
+          "lock_command": "puffish_skills points set @s arcanist 0 sighmonk:base_arcanist_third"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
   }
 }
