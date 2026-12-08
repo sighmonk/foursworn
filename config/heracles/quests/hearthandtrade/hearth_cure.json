@@ -57,7 +57,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 1 heracles:hearth_cure"
+      "command": "function sighmonk:classpoints {amount:1,source:\"heracles:hearth_cure\"}"
     },
     "golden_apple": {
       "type": "heracles:item",

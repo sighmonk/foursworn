@@ -54,7 +54,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 3 heracles:mastery_factory"
+      "command": "function sighmonk:classpoints {amount:3,source:\"heracles:mastery_factory\"}"
     },
     "blueprint": {
       "type": "heracles:item",

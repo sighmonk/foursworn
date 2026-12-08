@@ -9,8 +9,8 @@
     "title": "\"Answer the Call\"",
     "subtitle": "\"Awakening\"",
     "description": [
-      "Every summoner starts with a single point and a choice.",
-      "Open the skills screen with K and spend your first point on the Summoner root."
+      "Every adventurer starts with a single point and a choice.",
+      "Open the skills screen with K and spend your first point on a class."
     ],
     "groups": {
       "Awakening": {
@@ -33,15 +33,15 @@
   "tasks": {
     "pick_class": {
       "type": "heracles:dummy",
-      "title": "Buy the Summoner root",
+      "title": "Choose a class",
       "icon": {
         "type": "heracles:item",
         "item": {
           "id": "minecraft:soul_lantern"
         }
       },
-      "value": "sighmonk_pick_summoner",
-      "description": "Open the skills screen with K and buy the Summoner root."
+      "value": "sighmonk_pick_class",
+      "description": "Open the skills screen with K and buy a class root."
     }
   },
   "rewards": {
@@ -54,7 +54,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 2 heracles:awakening_class"
+      "command": "function sighmonk:classpoints {amount:2,source:\"heracles:awakening_class\"}"
     }
   }
 }

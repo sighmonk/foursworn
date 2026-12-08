@@ -10,7 +10,7 @@
     "subtitle": "\"Bosses\"",
     "description": [
       "Twelve eyes open the gate; the dragon waits on the other side.",
-      "Defeat the remastered Ender Dragon. It does not require every eye boss."
+      "Defeat the remastered Ender Dragon and take its head. It does not require every eye boss."
     ],
     "groups": {
       "Bosses": {
@@ -57,6 +57,31 @@
       },
       "xptype": "LEVEL",
       "amount": 5
+    },
+    "points": {
+      "type": "heracles:command",
+      "title": "5 skill points",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "command": "function sighmonk:classpoints {amount:5,source:\"heracles:bosses_first_dragon\"}"
+    },
+    "head": {
+      "type": "heracles:item",
+      "title": "Dragon head",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:dragon_head"
+        }
+      },
+      "item": {
+        "id": "minecraft:dragon_head",
+        "count": 1
+      }
     }
   }
 }

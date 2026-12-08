@@ -56,7 +56,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 1 heracles:hearth_trade"
+      "command": "function sighmonk:classpoints {amount:1,source:\"heracles:hearth_trade\"}"
     },
     "emeralds": {
       "type": "heracles:item",
