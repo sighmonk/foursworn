@@ -886,7 +886,7 @@ hash = "58bda5472b588dc99e3fdbd96f6653a34dc7b5b2b553b439f0ef8cfa46e5a800"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_advancements.js"
-hash = "8e5b50d2a692da168d750da91cad58a4c0e083179fa49222b67bbf55c19f28d5"
+hash = "204e6a158e22a9fb9769d8743d2d85a34a3300842aa8cd15cbd89279ecda9b0c"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_apocalypse.js"
