@@ -58,7 +58,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 1 heracles:hearth_guard"
+      "command": "function sighmonk:classpoints {amount:1,source:\"heracles:hearth_guard\"}"
     },
     "banner": {
       "type": "heracles:item",

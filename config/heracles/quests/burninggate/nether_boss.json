@@ -56,7 +56,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 3 heracles:nether_boss"
+      "command": "function sighmonk:classpoints {amount:3,source:\"heracles:nether_boss\"}"
     },
     "weapon": {
       "type": "heracles:item",

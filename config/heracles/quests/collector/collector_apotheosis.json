@@ -55,7 +55,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 2 heracles:collector_apotheosis"
+      "command": "function sighmonk:classpoints {amount:2,source:\"heracles:collector_apotheosis\"}"
     }
   }
 }

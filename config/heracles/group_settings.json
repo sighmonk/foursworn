@@ -1,4 +1,10 @@
 {
+  "Tutorials": {
+    "icon": "minecraft:knowledge_book",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
   "Awakening": {
     "icon": "minecraft:soul_lantern",
     "iconEnabled": true,

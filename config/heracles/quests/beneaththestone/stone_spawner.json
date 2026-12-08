@@ -57,7 +57,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 1 heracles:stone_spawner"
+      "command": "function sighmonk:classpoints {amount:1,source:\"heracles:stone_spawner\"}"
     },
     "modifiers": {
       "type": "heracles:item",

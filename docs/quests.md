@@ -34,6 +34,11 @@ the world instead of the UI.
 | Side. Tutorials | any | backpack, spyglass, spell book, keybinds | none |
 | Side. Collector | any | Relics, Artifacts, Apotheosis affixes | none |
 
+In the quest book the `Tutorials` tab is first. Heracles reads the tab order from
+`config/heracles/groups.txt`; the auto-pin order in
+`kubejs/server_scripts/sighmonk_quest_hud.js` deliberately keeps the side chapters
+last so the HUD follows the main route.
+
 ## Chapter contents
 
 Each entry is one quest: `id` is stable forever, the objective is what the player
@@ -46,7 +51,7 @@ does, the reward is what they get.
 | `awakening_survive` | survive the first night (sleep in a bed) | 1 skill point |
 | `awakening_gather` | 64 cobblestone, 32 logs, 16 coal | 1 skill point, 8 bread |
 | `awakening_claim` | place and use a bed, a chest and a crafting table | Evocation upgrade orb, 16 torches |
-| `awakening_class` | open the skills screen and buy the Summoner root | 2 skill points |
+| `awakening_class` | open the skills screen and buy a class root | 2 skill points |
 | `awakening_first_summon` | summon your first familiar | 1 skill point, 5 levels |
 | `awakening_spell` | cast a spell from Iron's Spellbooks | 1 skill point, Summon Vex scroll |
 
@@ -56,8 +61,8 @@ does, the reward is what they get.
 `hidden: LOCKED`, so the whole side chapter is on the map from the first join, and
 every task is a plain "obtain this item", so progress is recorded before the player
 even finds the quest book. Rewards
-are experience levels only, never skill points, because the Summoner tree is capped
-by `spent_points_limit` and the chapters already pay more points than the cap.
+are experience levels only, never skill points; the class trees have their own
+budgets and the chapters already pay more points than a subclass can spend.
 
 | id | Objective | Reward |
 | --- | --- | --- |
@@ -65,12 +70,12 @@ by `spent_points_limit` and the chapters already pay more points than the cap.
 | `tutorial_spyglass` | obtain a spyglass, zoom with `` ` `` | 2 levels |
 | `tutorial_spellbook` | obtain any Iron's Spells spell book (`#curios:spellbook`), equip it on G | 2 levels |
 | `tutorial_curios` | obtain a curio (`#curios:curio`), equip it on G | 2 levels |
-| `tutorial_skills` | open the skills screen with K and buy the Summoner root | 2 levels |
+| `tutorial_skills` | open the skills screen with K and buy a class root | 2 levels |
 | `tutorial_waystones` | activate a Waystone and read the Xaero map with M/U/B | 2 levels |
 | `tutorial_jade_emi` | pick up an item, then inspect a block with Jade and open EMI with E | 2 levels |
 
 The last two tutorials have no server-side keybind signal. `tutorial_skills` reuses
-the `sighmonk_pick_summoner` dummy that the Pufferfish root reward already sets, and
+the `sighmonk_pick_class` dummy that the base tree sets on any class choice, and
 `tutorial_jade_emi` completes on the first item pickup through the quest bridge.
 Both are informational cards; neither gates anything.
 
@@ -114,9 +119,11 @@ binding there and the text has to change with it.
 | --- | --- | --- |
 | `end_eyes` | collect 12 different End Remastered eyes | 3 points, End Remastered journal |
 | `end_stronghold` | locate a stronghold | 1 point, 16 ender pearls |
-| `end_dragon` | defeat the remastered Ender Dragon | 5 points, dragon head |
 | `end_elytra` | obtain an elytra | 1 point, firework stack |
 | `end_shulker` | bring back a shulker box | 1 point, shulker shell |
+
+The first Ender Dragon kill lives in `bosses_first_dragon`, not here: the Bosses
+chapter owns every boss kill, and The Long Night only covers the End route.
 
 ### Bosses (Eye Hunt)
 
@@ -149,7 +156,7 @@ is the twelve different eyes accepted by End Remastered, not a quest dependency.
 | `bosses_scylla` | Scylla | Guardian Eye | 1 XP level |
 | `bosses_leviathan` | The Leviathan | Black Eye | 1 XP level |
 | `bosses_twelve_eyes` | enter the End with twelve different eyes | - | 3 XP levels |
-| `bosses_first_dragon` | first Ender Dragon (EDF Remastered) | - | 5 XP levels |
+| `bosses_first_dragon` | first Ender Dragon (EDF Remastered) | - | 5 XP levels, 5 skill points, dragon head |
 | `bosses_ender_guardian` | Ender Guardian (optional) | - | 2 XP levels |
 | `bosses_obsidilith` | Obsidilith (optional) | - | 2 XP levels |
 | `bosses_final_dragon` | Ender Dragon Reborn (custom) | - | 5 XP levels |
@@ -204,7 +211,7 @@ summon dealt the damage.
   field. The group folder is only organisation: `quests/awakening/awakening_survive.json`
   loads as `awakening_survive`. A slash cannot appear in a file name, so the
   outline's `chapter/beat` form is impossible. Use `<chapter>_<beat>` instead:
-  `awakening_survive`, `hearth_village`, `stone_cave`, `nether_boss`, `end_dragon`,
+  `awakening_survive`, `hearth_village`, `stone_cave`, `nether_boss`, `end_elytra`,
   `mastery_create`, `collector_relic`. The outline above already uses this form.
 - The issue *Choose the quest engine* (#41) is therefore closed by decision: content
   work goes into chapters, not into an engine comparison.
@@ -246,17 +253,24 @@ in data, not code:
 
 - every chapter is drawn on a landscape grid: `192 x 192` for story chapters
   (3 columns x 2 rows, snake order), `96 x 192` for Bosses (8 columns x 3 rows),
-  and one row for Collector;
+  one row for Collector, a `72 x 72` grid for Tutorials and a `96 x 96` grid for
+  The Long Night;
 - every group is translated so the maximum x and y of its quest positions are
   exactly `-100`, which is where the buggy offset puts the chapter centre;
 - every quest is `hidden: LOCKED`, so the visible bounding box is always the whole
   chapter and the camera lands on the same centre whenever Heracles re-centres:
   on a fresh client and after switching chapters.
 
-The result is 408 x 216 px for story chapters, 600 x 216 for Tutorials and
-696 x 408 for Bosses, all inside the 720 x 527 quest pane at GUI scale 2. When
-Odyssey Quests fixes the offset, remove the translations and re-centre the grids;
-until then, a new quest must keep the group's maximum corner at `(-100, -100)`.
+The result is 408 x 216 px for story chapters, 168 x 168 for Tutorials,
+120 x 120 for The Long Night and 696 x 408 for Bosses, all inside the 720 x 527
+quest pane at GUI scale 2. When Odyssey Quests fixes the offset, remove the
+translations and re-centre the grids; until then, a new quest must keep the
+group's maximum corner at `(-100, -100)`.
+
+Odyssey Quests 2.0.3 hit-tests quest nodes against unzoomed coordinates. If a node
+shows no tooltip, the map is zoomed: hold `Ctrl` and scroll until the zoom is back
+at 1.0, or restart the client. The Tutorials grid is compact so it fits at zoom
+1.0 even on GUI scale 3 and 4, which removes the need to zoom out for that chapter.
 
 Dependency arrows are drawn only between quests of the same group. The two
 cross-chapter gates (`hearth_village` -> `awakening_spell`,
@@ -285,23 +299,37 @@ There is no keybind for it by default; `J` only opens the book.
 ### Skill point rewards
 
 Chapter rewards pay into Pufferfish, not into a second currency, using the existing
-`heracles:command` reward type:
+`heracles:command` reward type. A subclass has its own point pool, so the reward
+calls a macro function that writes the points into every subclass pool:
 
 ```json
 {
   "type": "heracles:command",
-  "command": "puffish_skills points set @s summoner 1 heracles:awakening_survive"
+  "command": "function sighmonk:classpoints {amount:1,source:\"heracles:awakening_survive\"}"
 }
 ```
 
-`points set` with a unique `heracles:<quest-id>` source is idempotent: reclaiming a
-reward cannot pay twice, and the points survive a relog because Pufferfish stores
-them per source. Heracles runs command rewards as the player with permission 2, and
-`/puffish_skills points` requires the same. Chapter 1 pays into `summoner`; later
-chapters should pay into the class the chapter assumes, and must document it here.
+`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/classpoints.mcfunction`
+is the macro: it runs `puffish_skills points set @s <category> <amount> <source>`
+for the six subclass categories. The source is unique per quest, so `points set`
+is idempotent and reclaiming a reward cannot pay twice. Points in a locked tree are
+invisible until that tree is unlocked, so a player can switch class without losing
+the rewards already earned. Heracles runs command rewards as the player with
+permission 2, and `/puffish_skills points` requires the same.
 `autoClaimRewards: false` on every quest: a completed quest lists its rewards in
 the Rewards tab as Available, and the player clicks each one to claim it. Odyssey
 Quests 2.0.3 has no claim-all button, so this is one click per reward.
+
+Debug commands for a test world:
+
+```mcfunction
+/puffish_skills category unlock @s melee_skirmisher
+/puffish_skills points add @s melee_skirmisher 5
+/puffish_skills points set @s melee_skirmisher 13
+/puffish_skills skills reset @s melee_skirmisher
+/puffish_skills category erase @s melee_skirmisher
+/function sighmonk:classpoints {amount:5,source:"debug:test"}
+```
 
 ### State bridges
 
@@ -314,7 +342,8 @@ limited to a full stack in the inventory at one moment.
 
 | Value | Source | Quest |
 | --- | --- | --- |
-| `sighmonk_pick_summoner` | `puffish_skills:command` reward on `root_summoner` | `awakening_class`, `tutorial_skills` |
+| `sighmonk_pick_class` | `puffish_skills:command` reward on `base_melee`, `base_ranger` and `base_summoner` | `awakening_class`, `tutorial_skills` |
+| `sighmonk_pick_summoner` | the same reward on `base_summoner` and `root_summoner`; kept for older saves | none |
 | `sighmonk_summon_cast` | `kubejs/server_scripts/sighmonk_awakening.js` on a summon spell | `awakening_first_summon` |
 | `sighmonk_spell_cast` | the same script on any Iron's Spells cast | `awakening_spell` |
 | `sighmonk_blaze_rods` | `kubejs/server_scripts/sighmonk_quests.js` on blaze rod pickups | `nether_blaze` |
@@ -333,7 +362,7 @@ server console.
 Chapter 1 ships in `config/heracles/quests/awakening/` as six quests:
 `awakening_survive` (bed advancement), `awakening_gather` (cobblestone, `#minecraft:logs`,
 coal), `awakening_claim` (bed, chest and crafting table interactions),
-`awakening_class` (Summoner root), `awakening_first_summon` (summon spell) and
+`awakening_class` (a class root), `awakening_first_summon` (summon spell) and
 `awakening_spell` (any spell). `awakening_class` is a root because a fresh player
 already has the starting point; `awakening_first_summon` also depends on
 `awakening_claim`, so `awakening_spell` is the chapter gate. Chapter 2 (#43) hangs
@@ -347,7 +376,7 @@ Smoke test in a fresh world:
 
 1. Sleep in a bed, then gather 64 cobblestone, 32 logs and 16 coal.
 2. Place and use a bed, a chest and a crafting table.
-3. Open the skills screen with `K`, buy the Summoner root.
+3. Open the skills screen with `K`, buy a class root.
 4. Cast `summon_vex` (or another summon spell), then any spell.
 5. Confirm 6 points from the chapter plus the starting point on the skills screen,
    then relog and confirm they are still there. No step uses a player command.
@@ -460,9 +489,10 @@ uses `changed_dimension`
 dummy value, set by the final boss reward command in
 `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`.
 
-The reward currency is XP, not a class skill point, because the chapter is
-class-agnostic. Skill points stay in the class chapters; the boss chapter gives
-1 XP level per boss, 3 for entering the End, and 5 for each dragon.
+The reward currency is mostly XP, because the chapter is class-agnostic: 1 XP
+level per boss, 3 for entering the End, and 5 for each dragon. `bosses_first_dragon`
+is the one exception: it also pays 5 skill points and the dragon head, because the
+first dragon is the chapter's milestone.
 
 ### Chapter 4 status
 
@@ -497,15 +527,15 @@ Smoke test in a fresh world:
 
 ### Chapter 5 status
 
-Chapter 5 ships in `config/heracles/quests/longnight/` as five quests:
-`end_eyes`, `end_stronghold`, `end_dragon`, `end_elytra` and `end_shulker`. All are
-`hidden: LOCKED` with no dependencies.
+Chapter 5 ships in `config/heracles/quests/longnight/` as four quests:
+`end_eyes`, `end_stronghold`, `end_elytra` and `end_shulker`. All are
+`hidden: LOCKED` with no dependencies. The first dragon kill is
+`bosses_first_dragon` in the Bosses chapter.
 
 | Quest | Signal |
 | --- | --- |
 | `end_eyes` | `heracles:composite` with `amount: 12` over sixteen `heracles:item` tasks, one per End Remastered eye |
 | `end_stronghold` | `heracles:structure` `minecraft:stronghold`; Luki's Strongholds replaces the layout but keeps the vanilla structure id |
-| `end_dragon` | `heracles:kill_entity` `minecraft:ender_dragon`; Ender Dragon Fight Remastered rebuilds the fight but keeps the vanilla entity |
 | `end_elytra` | `heracles:item` `minecraft:elytra` |
 | `end_shulker` | `heracles:item` `#minecraft:shulker_boxes`, so any colour counts |
 
