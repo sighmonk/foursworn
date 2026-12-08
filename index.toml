@@ -734,7 +734,7 @@ hash = "ce0b8948acf49128001076d6a68c76567859f0edc729aa2e72a4c5ab978bb6d2"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quests.js"
-hash = "d4841f9eb5e360a766dc1bea7cf3d2c4725178f70845acc4ad3253743314f68c"
+hash = "097f01d9b7ee6b9020d1b5cbd77119cfd1ebd248caf0f0dc2c94e3f1af1f2075"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
