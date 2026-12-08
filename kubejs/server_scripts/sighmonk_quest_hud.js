@@ -89,22 +89,29 @@ function activeQuest(player, api) {
   return null
 }
 
+// KubeJS' Rhino throws "redeclaration of var" for a const declared directly in a
+// try block, so the pinned-quest work lives in its own function and only the call
+// is guarded.
+function pinActiveQuest(player) {
+  const api = heracles()
+  const pinned = api.pinned.getPinned(player)
+  const previous = player.persistentData.getString('sighmonk_auto_pin')
+  const ownsPin = pinned.size() === 0 || (pinned.size() === 1 && pinned.contains(previous))
+  if (!ownsPin) return
+
+  const next = activeQuest(player, api)
+  if (!next) return
+  if (pinned.size() === 1 && pinned.contains(next)) return
+
+  pinned.clear()
+  pinned.add(next)
+  api.pinned.sync(player)
+  player.persistentData.putString('sighmonk_auto_pin', next)
+}
+
 function updatePin(player) {
   try {
-    const api = heracles()
-    const pinned = api.pinned.getPinned(player)
-    const previous = player.persistentData.getString('sighmonk_auto_pin')
-    const ownsPin = pinned.size() === 0 || (pinned.size() === 1 && pinned.contains(previous))
-    if (!ownsPin) return
-
-    const next = activeQuest(player, api)
-    if (!next) return
-    if (pinned.size() === 1 && pinned.contains(next)) return
-
-    pinned.clear()
-    pinned.add(next)
-    api.pinned.sync(player)
-    player.persistentData.putString('sighmonk_auto_pin', next)
+    pinActiveQuest(player)
   } catch (error) {
     if (!hudWarned) {
       console.warn(`[sighmonk] quest HUD unavailable: ${error}`)
@@ -119,10 +126,10 @@ PlayerEvents.loggedIn(event => {
   updatePin(player)
 })
 
-let ticks = 0
+let hudTicks = 0
 
 ServerEvents.tick(event => {
-  ticks++
-  if (ticks % 100 !== 0) return
+  hudTicks++
+  if (hudTicks % 100 !== 0) return
   event.server.players.forEach(player => updatePin(player))
 })

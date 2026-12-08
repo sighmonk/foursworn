@@ -946,7 +946,7 @@ hash = "58bda5472b588dc99e3fdbd96f6653a34dc7b5b2b553b439f0ef8cfa46e5a800"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_advancements.js"
-hash = "204e6a158e22a9fb9769d8743d2d85a34a3300842aa8cd15cbd89279ecda9b0c"
+hash = "38263052a98df9427d2cff53bc639f809a065d2fe9ccfbd2c60faee70bb57f34"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_apocalypse.js"
@@ -966,15 +966,15 @@ hash = "484022788b6835b8576891bd6e374dc16c16564715924cedb877001bc468d26a"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_migration.js"
-hash = "9aaa16936d604e50fffc42ce5e75840aa71c279ecabf420300fc0896043e8e50"
+hash = "1388ea5ff9a4941e0bc94d1ccb38e9d0d4213729a0704d1650ab5e5438966e86"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
-hash = "ce0b8948acf49128001076d6a68c76567859f0edc729aa2e72a4c5ab978bb6d2"
+hash = "20957d71df4fea62e10ad674352d63df8204354f0d8b16cdc85caac07bf4fe40"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quests.js"
-hash = "097f01d9b7ee6b9020d1b5cbd77119cfd1ebd248caf0f0dc2c94e3f1af1f2075"
+hash = "8acf9dd25fa96e417a56faca96e6fc681311b3ae9b1471ccd00ec92b49c58a3d"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_recipes.js"
@@ -982,7 +982,7 @@ hash = "a598caba4d23558cd5e75490479466e6260952bad8923c01977664dc6351bb49"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_respec.js"
-hash = "aa39eaba826509fe1da16ea4a5c95f8351853a84e6c74ff38db53ddafc766997"
+hash = "5c4d6d5f58a3f8b8614786d88d3d81591bc8c4c57f7913d8bd8428bd92a1435c"
 
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_apocalypse_items.js"

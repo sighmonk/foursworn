@@ -2,7 +2,7 @@
 // trees used 3 starting points and category unlocks; the new economy funds them
 // from 7-point gate sources. Reset bottom-up once, then clear the legacy starting
 // source so the new budget cannot be overspent.
-const RESET_ORDER = [
+const MIGRATION_RESET_ORDER = [
   'melee_skirmisher',
   'melee_juggernaut',
   'ranger_gunner',
@@ -33,7 +33,7 @@ PlayerEvents.loggedIn(event => {
   const data = player.persistentData
   if (data.getBoolean(MIGRATED)) return
 
-  RESET_ORDER.forEach(category => {
+  MIGRATION_RESET_ORDER.forEach(category => {
     player.server.runCommandSilent(
       `execute as ${player.username} run puffish_skills skills reset @s ${category}`
     )
