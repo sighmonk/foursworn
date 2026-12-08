@@ -906,7 +906,7 @@ hash = "484022788b6835b8576891bd6e374dc16c16564715924cedb877001bc468d26a"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_migration.js"
-hash = "e3a1eda63d7a0dced86074af7e16e55541ea1d86bc97006eaca29b49eb83e918"
+hash = "2eda08b06514785cbc473b14baa3f899ff5a2cb0e7c139c513f8879d04c92f25"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
