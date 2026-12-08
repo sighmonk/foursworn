@@ -9,8 +9,8 @@
     "title": "\"The Dragon Reborn\"",
     "subtitle": "\"Bosses\"",
     "description": [
-      "The trophies are spent and the dragon answers wrong.",
-      "Place four end crystals and kill the Ender Dragon Reborn."
+      "Craft the four dragon crystals, place each colour on one of the four pedestals around the exit portal and kill the Ender Dragon Reborn.",
+      "The crystals are consumed. Vanilla end crystals no longer summon anything after the first dragon."
     ],
     "groups": {
       "Bosses": {
@@ -40,7 +40,7 @@
         }
       },
       "value": "sighmonk_final_dragon",
-      "description": "Kill the custom boss spawned by the dragon respawn ritual."
+      "description": "Kill the custom boss spawned by the four-crystal ritual."
     }
   },
   "rewards": {

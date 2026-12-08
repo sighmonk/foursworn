@@ -3,14 +3,15 @@
     "icon": {
       "type": "heracles:item",
       "item": {
-        "id": "minecraft:nether_star"
+        "id": "kubejs:apocalypse_core_red"
       }
     },
-    "title": "\"The Reborn Ritual\"",
+    "title": "\"The Four Apocalypses\"",
     "subtitle": "\"Bosses\"",
     "description": [
-      "Four crystals alone bring back a corpse. The dragon needs anchors.",
-      "Collect one trophy from each boss: Nether Star, Monstrous Horn, Ancient Anima and Wrought Helmet. The ritual consumes them."
+      "Crystals alone bring back a corpse. The dragon needs four apocalypse cores.",
+      "Trade any End eye for a coloured sigil, use it to summon that apocalypse boss and take its core.",
+      "Red: Echo of Tyros. Green: Lord Pumpkinhead. Blue: Void Blossom. Purple: Ender Guardian."
     ],
     "groups": {
       "Bosses": {
@@ -30,61 +31,53 @@
     "autoClaimRewards": false
   },
   "tasks": {
-    "wither": {
-      "type": "heracles:kill_entity",
-      "title": "The Wither",
+    "red": {
+      "type": "heracles:dummy",
+      "title": "Echo of Tyros, the Crimson Flame",
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "minecraft:nether_star"
+          "id": "kubejs:apocalypse_core_red"
         }
       },
-      "entity": {
-        "type": "minecraft:wither"
-      },
-      "amount": 1
+      "value": "sighmonk_apocalypse_red",
+      "description": "Summon and kill the crimson apocalypse boss."
     },
-    "monstrosity": {
-      "type": "heracles:kill_entity",
-      "title": "Netherite Monstrosity",
+    "green": {
+      "type": "heracles:dummy",
+      "title": "Lord Pumpkinhead, the Verdant Rot",
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "cataclysm:monstrous_horn"
+          "id": "kubejs:apocalypse_core_green"
         }
       },
-      "entity": {
-        "type": "cataclysm:netherite_monstrosity"
-      },
-      "amount": 1
+      "value": "sighmonk_apocalypse_green",
+      "description": "Summon and kill the verdant apocalypse boss."
     },
-    "lich": {
-      "type": "heracles:kill_entity",
-      "title": "Night Lich",
+    "blue": {
+      "type": "heracles:dummy",
+      "title": "Void Blossom, the Azure Bloom",
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "bosses_of_mass_destruction:ancient_anima"
+          "id": "kubejs:apocalypse_core_blue"
         }
       },
-      "entity": {
-        "type": "bosses_of_mass_destruction:lich"
-      },
-      "amount": 1
+      "value": "sighmonk_apocalypse_blue",
+      "description": "Summon and kill the azure apocalypse boss."
     },
-    "wroughtnaut": {
-      "type": "heracles:kill_entity",
-      "title": "Ferrous Wroughtnaut",
+    "purple": {
+      "type": "heracles:dummy",
+      "title": "Ender Guardian, the Violet Warden",
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "mowziesmobs:wrought_helmet"
+          "id": "kubejs:apocalypse_core_purple"
         }
       },
-      "entity": {
-        "type": "mowziesmobs:ferrous_wroughtnaut"
-      },
-      "amount": 1
+      "value": "sighmonk_apocalypse_purple",
+      "description": "Summon and kill the violet apocalypse boss."
     }
   },
   "rewards": {

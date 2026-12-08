@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "kubejs:item/apocalypse_sigil_blue"
+  },
+  "parent": "minecraft:item/generated"
+}

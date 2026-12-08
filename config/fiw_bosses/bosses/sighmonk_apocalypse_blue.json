@@ -1,0 +1,196 @@
+{
+  "id": "sighmonk_apocalypse_blue",
+  "displayName": "&b&lVoid Blossom, the Azure Bloom",
+  "health": 950.0,
+  "baseEntity": "custom",
+  "renderEntity": "bosses_of_mass_destruction:void_blossom",
+  "scale": 1.0,
+  "armor": 10.0,
+  "speed": 0.32,
+  "movement": "hit_and_run",
+  "knockbackResistance": 0.9,
+  "attackDamage": 15.0,
+  "bossBar": {
+    "color": "BLUE",
+    "overlay": "NOTCHED_10",
+    "showHealth": true
+  },
+  "protection": {
+    "minecraft:mace": 0.5,
+    "projectile": 0.7,
+    "magic": 0.75
+  },
+  "idleTimeout": 6000,
+  "idleAction": "despawn",
+  "arena": {
+    "radius": 48.0,
+    "resetMessage": "&b&lThe bloom closes."
+  },
+  "fluid": {
+    "drownImmune": true,
+    "fireImmune": false,
+    "floats": false
+  },
+  "summon": [
+    {
+      "item": "kubejs:apocalypse_sigil_blue",
+      "consume": true,
+      "message": "&b{player}&7 breaks the azure sigil. {boss}&7 opens wide!"
+    }
+  ],
+  "spawnLimits": {
+    "maxAlive": 1
+  },
+  "phases": [
+    {
+      "hpThresholdPercent": 1.0,
+      "abilities": [
+        {
+          "type": "tracking_orb",
+          "cooldownTicks": 170,
+          "params": {
+            "damage": 9.0,
+            "duration": 220,
+            "fireRate": 28
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 240,
+          "params": {
+            "taunt": "&b&lThe deep is patient."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "minecraft:cave_spider",
+          "count": 3,
+          "maxAlive": 6,
+          "spawnRadius": 6.0
+        }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.6,
+      "speedMultiplier": 1.15,
+      "damageMultiplier": 1.2,
+      "abilities": [
+        {
+          "type": "meteor",
+          "cooldownTicks": 180,
+          "params": {
+            "count": 6,
+            "height": 24.0,
+            "type": "largefireball"
+          }
+        },
+        {
+          "type": "pull",
+          "cooldownTicks": 190,
+          "params": {
+            "radius": 15.0,
+            "strength": 1.0,
+            "duration": 30
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 220,
+          "params": {
+            "taunt": "&b&lFeed the roots."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "minecraft:cave_spider",
+          "count": 4,
+          "maxAlive": 8,
+          "spawnRadius": 7.0
+        },
+        {
+          "entityType": "minecraft:vex",
+          "count": 2,
+          "maxAlive": 4,
+          "spawnRadius": 7.0
+        }
+      ],
+      "transitionMessage": "&b&lSpores fill the air."
+    },
+    {
+      "hpThresholdPercent": 0.3,
+      "speedMultiplier": 1.25,
+      "damageMultiplier": 1.35,
+      "abilities": [
+        {
+          "type": "gravity_well",
+          "cooldownTicks": 180,
+          "params": {
+            "radius": 14.0,
+            "pullStrength": 0.85,
+            "levitationAmplifier": 2,
+            "duration": 50,
+            "impactDamage": 10.0
+          }
+        },
+        {
+          "type": "tracking_orb",
+          "cooldownTicks": 150,
+          "params": {
+            "damage": 12.0,
+            "duration": 240,
+            "fireRate": 22
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 200,
+          "params": {
+            "taunt": "&b&lEverything returns to the void."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "minecraft:cave_spider",
+          "count": 5,
+          "maxAlive": 10,
+          "spawnRadius": 8.0
+        },
+        {
+          "entityType": "minecraft:vex",
+          "count": 3,
+          "maxAlive": 6,
+          "spawnRadius": 8.0
+        }
+      ],
+      "transitionMessage": "&b&lThe azure bloom is starving."
+    }
+  ],
+  "loot": [
+    {
+      "item": "kubejs:apocalypse_core_blue",
+      "count": 1,
+      "chance": 1.0
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "minCount": 8,
+      "maxCount": 16,
+      "chance": 1.0
+    },
+    {
+      "item": "bosses_of_mass_destruction:void_thorn",
+      "count": 2,
+      "chance": 0.5
+    }
+  ],
+  "rewards": {
+    "lootMode": "shared",
+    "minDamagePercent": 0.0,
+    "commands": [
+      "execute at {x} {y} {z} as @a[distance=..64] run heracles dummy sighmonk_apocalypse_blue"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "kubejs:item/apocalypse_core_purple"
+  },
+  "parent": "minecraft:item/generated"
+}
