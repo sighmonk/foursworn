@@ -1,0 +1,15 @@
+{
+  "title": "Artillery",
+  "description": "Stay back and let spell and summon do the work.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "irons_spellbooks:fire_upgrade_orb"
+    }
+  },
+  "background": "sighmonk:textures/gui/skills/summoner_artillery.png",
+  "unlocked_by_default": false,
+  "exclusive_root": true,
+  "starting_points": 0,
+  "spent_points_limit": 13
+}

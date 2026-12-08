@@ -10,14 +10,14 @@
     "subtitle": "\"Tutorials\"",
     "description": [
       "Progress is spent on a class tree, not on a level-up menu.",
-      "Press §eK§r to open the skills screen. Earn a point by surviving the night, then buy the Summoner root.",
-      "Pick one class: the root is the only node that asks you to choose."
+      "Press §eK§r to open the skills screen. Earn a point by surviving the night, then buy a class root.",
+      "Pick one class: the base tree is the only place that asks you to choose."
     ],
     "groups": {
       "Tutorials": {
         "position": [
-          -484,
-          -100
+          -172,
+          -172
         ]
       }
     }
@@ -34,15 +34,15 @@
   "tasks": {
     "buy_root": {
       "type": "heracles:dummy",
-      "title": "Buy the Summoner root",
+      "title": "Choose a class",
       "icon": {
         "type": "heracles:item",
         "item": {
           "id": "minecraft:soul_lantern"
         }
       },
-      "value": "sighmonk_pick_summoner",
-      "description": "Open the skills screen with K and spend a point on the Summoner root."
+      "value": "sighmonk_pick_class",
+      "description": "Open the skills screen with K and spend a point on a class root."
     }
   },
   "rewards": {

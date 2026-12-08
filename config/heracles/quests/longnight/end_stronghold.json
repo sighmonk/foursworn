@@ -15,8 +15,8 @@
     "groups": {
       "The Long Night": {
         "position": [
-          -292,
-          -292
+          -100,
+          -196
         ]
       }
     }
@@ -53,7 +53,7 @@
           "id": "minecraft:experience_bottle"
         }
       },
-      "command": "puffish_skills points set @s summoner 1 heracles:end_stronghold"
+      "command": "function sighmonk:classpoints {amount:1,source:\"heracles:end_stronghold\"}"
     },
     "pearls": {
       "type": "heracles:item",

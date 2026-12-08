@@ -1,0 +1,15 @@
+{
+  "title": "Adventurer",
+  "description": "Every path starts here. Pick a class and its tree opens.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:compass"
+    }
+  },
+  "background": "sighmonk:textures/gui/skills/base.png",
+  "unlocked_by_default": true,
+  "exclusive_root": false,
+  "starting_points": 1,
+  "spent_points_limit": 1
+}

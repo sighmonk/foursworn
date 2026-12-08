@@ -1,0 +1,15 @@
+{
+  "title": "Spellshot",
+  "description": "Ranged spells and cooldowns.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "irons_spellbooks:lightning_rune"
+    }
+  },
+  "background": "sighmonk:textures/gui/skills/ranger_spellshot.png",
+  "unlocked_by_default": false,
+  "exclusive_root": true,
+  "starting_points": 0,
+  "spent_points_limit": 13
+}

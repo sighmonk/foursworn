@@ -1,0 +1,25 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "melee_skirmisher_root",
+        "melee_skirmisher_1"
+      ],
+      [
+        "melee_skirmisher_1",
+        "melee_skirmisher_2"
+      ],
+      [
+        "melee_skirmisher_2",
+        "melee_skirmisher_3"
+      ],
+      [
+        "melee_skirmisher_3",
+        "melee_skirmisher_4"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": []
+  }
+}

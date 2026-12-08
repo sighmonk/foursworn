@@ -1,0 +1,28 @@
+{
+  "ranger_spellshot_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "ranger_spellshot_root",
+    "root": true
+  },
+  "ranger_spellshot_1": {
+    "x": 0,
+    "y": 96,
+    "definition": "ranger_spellshot_1"
+  },
+  "ranger_spellshot_2": {
+    "x": 0,
+    "y": 192,
+    "definition": "ranger_spellshot_2"
+  },
+  "ranger_spellshot_3": {
+    "x": 0,
+    "y": 288,
+    "definition": "ranger_spellshot_3"
+  },
+  "ranger_spellshot_4": {
+    "x": 0,
+    "y": 384,
+    "definition": "ranger_spellshot_4"
+  }
+}

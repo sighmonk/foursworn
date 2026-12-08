@@ -1,0 +1,25 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "ranger_spellshot_root",
+        "ranger_spellshot_1"
+      ],
+      [
+        "ranger_spellshot_1",
+        "ranger_spellshot_2"
+      ],
+      [
+        "ranger_spellshot_2",
+        "ranger_spellshot_3"
+      ],
+      [
+        "ranger_spellshot_3",
+        "ranger_spellshot_4"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": []
+  }
+}

@@ -1,8 +1,15 @@
 {
   "version": 3,
   "categories": [
-    "summoner",
+    "base",
     "melee",
-    "ranger"
+    "ranger",
+    "summoner",
+    "melee_skirmisher",
+    "melee_juggernaut",
+    "ranger_gunner",
+    "ranger_spellshot",
+    "summoner_fighter",
+    "summoner_artillery"
   ]
 }

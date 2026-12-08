@@ -5,44 +5,24 @@
     "definition": "root_summoner",
     "root": true
   },
-  "summoner_fighter_1": {
-    "x": -128,
+  "summoner_core_1": {
+    "x": 0,
     "y": 96,
-    "definition": "summoner_fighter_1"
+    "definition": "summoner_core_1"
   },
-  "summoner_fighter_2": {
-    "x": -128,
+  "summoner_core_2": {
+    "x": 0,
     "y": 192,
-    "definition": "summoner_fighter_2"
+    "definition": "summoner_core_2"
   },
-  "summoner_fighter_3": {
-    "x": -128,
+  "summoner_fighter": {
+    "x": -96,
     "y": 288,
-    "definition": "summoner_fighter_3"
+    "definition": "summoner_fighter"
   },
-  "summoner_fighter_4": {
-    "x": -128,
-    "y": 384,
-    "definition": "summoner_fighter_4"
-  },
-  "summoner_artillery_1": {
-    "x": 128,
-    "y": 96,
-    "definition": "summoner_artillery_1"
-  },
-  "summoner_artillery_2": {
-    "x": 128,
-    "y": 192,
-    "definition": "summoner_artillery_2"
-  },
-  "summoner_artillery_3": {
-    "x": 128,
+  "summoner_artillery": {
+    "x": 96,
     "y": 288,
-    "definition": "summoner_artillery_3"
-  },
-  "summoner_artillery_4": {
-    "x": 128,
-    "y": 384,
-    "definition": "summoner_artillery_4"
+    "definition": "summoner_artillery"
   }
 }
