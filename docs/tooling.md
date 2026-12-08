@@ -136,7 +136,7 @@ Parameters:
 
 | Parameter | Default | Notes |
 | --- | --- | --- |
-| `-InstancePath` | `$env:APPDATA\PrismLauncher\instances\Sighmonk Modpack 1.21.1` | must contain a `minecraft` subfolder |
+| `-InstancePath` | `$env:APPDATA\PrismLauncher\instances\Foursworn 1.21.1` | must contain a `minecraft` subfolder |
 | `-Port` | `0` (pick a free port) | set it only to debug a serving problem |
 | `-DryRun` | off | validates and prints the command without installing |
 
@@ -187,8 +187,8 @@ push to `main` (and on manual dispatch):
    keeps that version instead of adding a patch.
 2. `scripts/validate.ps1` checks the pack.
 3. `scripts/export-mrpack.ps1` exports the pack twice, filtered by the `side`
-   field: `sighmonk-pack-v<version>-client.mrpack` for players and
-   `sighmonk-pack-v<version>-server.mrpack` for a dedicated server.
+   field: `foursworn-v<version>-client.mrpack` for players and
+   `foursworn-v<version>-server.mrpack` for a dedicated server.
 4. The bump is committed to `main`, tagged `v<version>`, and both files are
    attached to a new release with generated notes.
 
@@ -209,8 +209,8 @@ and the script releases exactly that version instead of bumping a patch.
 Local export, the same artifacts the workflow builds:
 
 ```powershell
-.\scripts\export-mrpack.ps1 -Side client -Output dist\Sighmonk-0.1.0-client.mrpack
-.\scripts\export-mrpack.ps1 -Side server -Output dist\Sighmonk-0.1.0-server.mrpack
+.\scripts\export-mrpack.ps1 -Side client -Output dist\foursworn-v0.1.0-client.mrpack
+.\scripts\export-mrpack.ps1 -Side server -Output dist\foursworn-v0.1.0-server.mrpack
 ```
 
 The script runs `packwiz modrinth export` and then drops every file whose

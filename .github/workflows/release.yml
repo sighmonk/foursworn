@@ -45,8 +45,8 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          ./scripts/export-mrpack.ps1 -Side client -Output "dist/sighmonk-pack-v$env:VERSION-client.mrpack"
-          ./scripts/export-mrpack.ps1 -Side server -Output "dist/sighmonk-pack-v$env:VERSION-server.mrpack"
+          ./scripts/export-mrpack.ps1 -Side client -Output "dist/foursworn-v$env:VERSION-client.mrpack"
+          ./scripts/export-mrpack.ps1 -Side server -Output "dist/foursworn-v$env:VERSION-server.mrpack"
 
       - name: Commit version and tag
         shell: pwsh
@@ -74,7 +74,7 @@ jobs:
           git push origin HEAD:main
           if ($LASTEXITCODE -ne 0) { throw "Push to main failed with exit code $LASTEXITCODE" }
 
-          git @identity tag -a "v$env:VERSION" -m "Sighmonk v$env:VERSION"
+          git @identity tag -a "v$env:VERSION" -m "Foursworn v$env:VERSION"
           git push origin "refs/tags/v$env:VERSION"
           if ($LASTEXITCODE -ne 0) { throw "Tag push failed with exit code $LASTEXITCODE" }
 
@@ -86,5 +86,5 @@ jobs:
         run: |
           gh release create "v$env:VERSION" dist/*.mrpack `
             --repo "${{ github.repository }}" `
-            --title "sighmonk-pack v$env:VERSION" `
+            --title "Foursworn v$env:VERSION" `
             --generate-notes

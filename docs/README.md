@@ -1,6 +1,6 @@
-# Sighmonk documentation
+# Foursworn documentation
 
-This repository is the packwiz source of truth for the **Sighmonk** Minecraft
+This repository is the packwiz source of truth for the **Foursworn** Minecraft
 modpack: Minecraft 1.21.1 on NeoForge, an RPG progression pack where classes are
 defined as data in `config/puffish_skills` (base tree, three classes, six
 subclasses).

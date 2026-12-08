@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$InstancePath = "$env:APPDATA\PrismLauncher\instances\Sighmonk Modpack 1.21.1",
+    [string]$InstancePath = "$env:APPDATA\PrismLauncher\instances\Foursworn 1.21.1",
     [int]$Port = 0,
     [switch]$DryRun
 )

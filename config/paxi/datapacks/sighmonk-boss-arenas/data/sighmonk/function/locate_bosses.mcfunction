@@ -1,4 +1,4 @@
-tellraw @s {"text":"Sighmonk boss structures","color":"gold","bold":true}
+tellraw @s {"text":"Foursworn boss structures","color":"gold","bold":true}
 execute in minecraft:overworld run locate structure mowziesmobs:wrought_chamber
 execute in minecraft:overworld run locate structure bosses_of_mass_destruction:lich_tower
 execute in minecraft:overworld run locate structure irons_spellbooks:catacombs

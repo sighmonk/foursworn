@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Name | Sighmonk |
+| Name | Foursworn |
 | Pack version | bumped by the release workflow, see [pack.toml](../pack.toml) |
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.268 |
