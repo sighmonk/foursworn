@@ -628,6 +628,7 @@ Smoke test in a fresh world:
 5. Kill the first dragon; confirm `bosses_first_dragon` completes.
 6. Use a sigil to summon one apocalypse boss and kill it; confirm the core drops
    and the matching `bosses_ritual` task completes.
-7. Place the four Dragon Crystals on the pedestals; confirm the custom boss spawns
-   and `bosses_final_dragon` completes after the kill.
+7. Place the four Dragon Crystals on bedrock or obsidian in the End; confirm the
+   custom boss spawns and `bosses_final_dragon` completes after the kill.
+
 
