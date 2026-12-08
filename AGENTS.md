@@ -39,6 +39,9 @@ the source.
 # regenerate the keybind map after editing config/defaultoptions/options.txt
 .\scripts\generate-keybind-map.ps1
 
+# regenerate the rendered skill trees after editing config/puffish_skills
+.\scripts\generate-skill-trees.ps1
+
 # rebuild CREDITS.md after adding, removing or replacing a mod (needs network)
 .\scripts\generate-credits.ps1
 
@@ -102,8 +105,9 @@ tier.
 ## Verification
 
 - `.\scripts\validate.ps1` must exit 0 before any commit. It also fails when
-  `docs/keybinds.md` or `docs/keybinds.svg` are stale, so run
-  `.\scripts\generate-keybind-map.ps1` after changing a binding.
+  `docs/keybinds.md`, `docs/keybinds.svg` or `docs/skills.html` are stale, so run
+  `.\scripts\generate-keybind-map.ps1` after changing a binding and
+  `.\scripts\generate-skill-trees.ps1` after changing a skill tree.
 - CI runs the same script plus a jar guard on every push to `main` and every
   pull request (`.github/workflows/validate.yml`).
 - Merging to `main` bumps the patch version, tags `v<version>` and publishes
