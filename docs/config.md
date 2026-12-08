@@ -63,8 +63,9 @@ is left alone; if the mod ever moves those classes, the script logs a warning an
 the HUD simply stops auto-updating.
 
 `kubejs/server_scripts/sighmonk_quests.js` is the second quest bridge. It counts
-blaze rods and `create:andesite_alloy` pickups per player, reads the Summoner tree
-through `SkillsAPI`, and fires the `sighmonk_blaze_rods`, `sighmonk_factory_output`,
+blaze rods and `create:andesite_alloy` pickups per player, reads the Summoner
+shared nodes and one complete branch through `SkillsAPI`, and fires the
+`sighmonk_blaze_rods`, `sighmonk_factory_output`,
 `sighmonk_summoner_complete` and `sighmonk_first_pickup` dummies. The counters live
 in `player.persistentData`, so they survive a relog. The script has no client
 dependency and is safe on a dedicated server.
