@@ -31,7 +31,8 @@ reaches a player.
   in `config/defaultoptions/options.txt`, plus an interactive HTML view.
 - [quests.md](quests.md) - the quest outline: chapters, ids, objectives, rewards.
 - [progression.md](progression.md) - the three Pufferfish Skills v3 class trees, their file
-  format, and the rules for adding or changing skills.
+  format, and the rules for adding or changing skills, plus the generated
+  [skill tree page](skills.html).
 - [bosses.md](bosses.md) - the sixteen-boss eye route, the 12-eye End gate, the
   four apocalypse bosses and the Dragon Crystal ritual that brings back the dragon.
 - [boss-arenas.md](boss-arenas.md) - the structure or arena for every eye boss,
