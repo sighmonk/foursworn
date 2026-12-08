@@ -60,7 +60,8 @@ jobs:
             throw 'The RELEASE_DEPLOY_KEY secret is missing: the release cannot push the version commit to main.'
           }
           $keyPath = Join-Path $env:RUNNER_TEMP 'release_key'
-          Set-Content -LiteralPath $keyPath -Value $env:RELEASE_DEPLOY_KEY -NoNewline
+          # OpenSSH rejects a key with CRLF line endings, so write it as LF.
+          [IO.File]::WriteAllText($keyPath, ($env:RELEASE_DEPLOY_KEY -replace "`r`n", "`n").TrimEnd() + "`n")
           icacls $keyPath /inheritance:r /grant:r "$($env:USERNAME):(R)" | Out-Null
           $env:GIT_SSH_COMMAND = "ssh -i `"$keyPath`" -o StrictHostKeyChecking=accept-new"
           git remote set-url origin "git@github.com:${{ github.repository }}.git"
