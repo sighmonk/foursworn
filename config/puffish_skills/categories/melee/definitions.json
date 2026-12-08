@@ -65,7 +65,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s melee_skirmisher 7 sighmonk:melee_skirmisher",
+          "unlock_command": "puffish_skills points set @s melee_skirmisher 14 sighmonk:melee_skirmisher",
           "lock_command": "puffish_skills points set @s melee_skirmisher 0 sighmonk:melee_skirmisher"
         }
       },
@@ -93,7 +93,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s melee_juggernaut 7 sighmonk:melee_juggernaut",
+          "unlock_command": "puffish_skills points set @s melee_juggernaut 14 sighmonk:melee_juggernaut",
           "lock_command": "puffish_skills points set @s melee_juggernaut 0 sighmonk:melee_juggernaut"
         }
       },

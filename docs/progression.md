@@ -50,8 +50,8 @@ hidden tree cannot be previewed; the pack gates progress with points instead.
 - A class gate in `base` pays 7 points into its class category through a sourced
   `puffish_skills:command` reward. The class tree has no starting points, so it
   cannot be spent until the gate is bought.
-- A subclass gate in the class tree pays 7 points into the subclass category the
-  same way.
+- A subclass gate in the class tree pays 14 points into the subclass category the
+  same way. Fourteen is the longest legal build in a subclass tree.
 - The `lock_command` removes the same source when the gate is locked or reset, so
   a budget never stacks.
 
@@ -72,13 +72,16 @@ The base tree sets the Heracles dummy `sighmonk_pick_class`, which is what
 | `unlocked_by_default` | `true` for every category; gating is done with points |
 | `exclusive_root` | `true` for class and subclass trees; `base` has one root |
 | `starting_points` | `base` 1, class 0, subclass 0 |
-| `spent_points_limit` | `base` 68, class 9, subclass 9 |
+| `spent_points_limit` | `base` 68, class 9, subclass 14 |
 
 The base limit is exactly the maximum exclusive spend: 20 stat nodes, one first
 class (1), the second discipline (15), one second class (1), the third discipline
 (30) and one third class (1). A class tree costs 9 (two core nodes, seven stat
 nodes, two free subclass gates); its 7-point budget forces a choice. A subclass
-tree costs 9 (root plus eight nodes) against the same 7-point budget.
+tree is a 1-point root, a three-node shared trunk, an exclusive fork into two
+four-node branches and a 3-point shared capstone. The longest legal build costs 14,
+so each subclass sets `spent_points_limit: 14`; the 21 points of node cost in the
+file are never all spendable.
 
 ## definitions.json
 
@@ -135,8 +138,9 @@ fails to load. The root is marked with `"root": true`.
 
 Coordinates are pixels in the tree canvas: `y` steps by 96 per tier. The base tree
 is a six-tier stat grid above the class gates. The class trees are three-wide grids
-with the subclass gates at `y = 384`. The subclass trees are two columns with
-cross-links, so a node can be reached from more than one direction.
+with the subclass gates at `y = 384`. A subclass tree keeps its trunk at `x = 0`,
+forks to `x = -96` and `96` at `y = 384`, and converges on a capstone at
+`x = 0, y = 768`.
 
 `connections.json` uses the v3 object form. `normal` edges make a node available;
 `exclusive` edges make two nodes mutually exclusive, and every pair in the group
@@ -152,9 +156,13 @@ must be listed:
 The first-tier class nodes are mutually exclusive. `base_second` and `base_third`
 are not exclusive with the tiers above them; they are exclusive only with the same
 class at another tier and with the other classes in their own tier. That is what
-makes a second and third class cost more without locking the player out. A node
-that is not connected to the root is unreachable and can never be bought, even if
-it is valid JSON.
+makes a second and third class cost more without locking the player out. Each
+subclass tree lists its two fork entries (`_4` and `_5`) and its two branch commit
+nodes (`_10` and `_11`) as exclusive. The second pair matters because the shared
+`_12` capstone connects both branch ends: with only the entry pair, a player could
+buy one branch, buy `_12`, and walk back into the other branch through the
+bidirectional edge. A node that is not connected to the root is unreachable and can
+never be bought, even if it is valid JSON.
 
 ## Point source
 
@@ -162,7 +170,7 @@ Points come from three places:
 
 1. **Adventurer starting point.** `base` starts with 1 point.
 2. **Class and subclass gates.** A class gate in `base` sets a 7-point source in
-   its class pool; a subclass gate in the class tree sets a 7-point source in its
+   its class pool; a subclass gate in the class tree sets a 14-point source in its
    subclass pool. Neither pool has starting points, so the tree is inert until its
    gate is bought.
 3. **Heracles quest and advancement rewards.** Every reward calls the macro
@@ -263,27 +271,68 @@ root_summoner
 `-- 3-wide grid with cross-links; both subclass gates cost 0
 ```
 
-Each subclass tree is a two-column grid with cross-links:
+### Subclass tree shape
+
+Every subclass tree has the same shape: a root, three shared trunk nodes, a
+mutually exclusive fork, and a convergence node after the two branch commits.
 
 ```text
-<subclass>_root
-|-- _1 -- _2 -- _3 -- _4
-`-- _5 -- _6 -- _7 -- _8
-    (cross-links connect _1/_6, _2/_7, _3/_8 and the diagonals)
+<subclass>_root (1)
+`-- <subclass>_1 (1)
+    `-- <subclass>_2 (1)
+        `-- <subclass>_3 (1)
+            |-- <subclass>_4 (1)              branch A entry
+            |   `-- <subclass>_6 (1)
+            |       `-- <subclass>_8 (2)
+            |           `-- <subclass>_10 (3)  branch A commit
+            `-- <subclass>_5 (1)              branch B entry
+                `-- <subclass>_7 (1)
+                    `-- <subclass>_9 (2)
+                        `-- <subclass>_11 (3)  branch B commit
+
+<subclass>_10 and <subclass>_11 both connect to <subclass>_12 (3), the shared capstone.
 ```
 
-| Subclass | Existing `_1`–`_4` | Added `_5`–`_8` |
-| --- | --- | --- |
-| Fighter | +1 Attack Damage, +2 Max Health, +10% Summon Damage, +10% Attack Speed | +1 Attack Damage, +2 Max Health, +5% Summon Damage, +5% Attack Speed |
-| Artillery | +10% Spell Power, +50 Max Mana, +50% Mana Regeneration, 5% Faster Casts | +5% Spell Power, +25 Max Mana, +10% Mana Regeneration, +5% Cooldown Reduction |
-| Skirmisher | +5% Movement Speed, +5% Movement Speed, +10% Attack Speed, +10% Casting Movement Speed | +3% Movement Speed, +5% Attack Speed, +5% Casting Movement Speed, +1 Attack Damage |
-| Juggernaut | +2 Armor, +2 Armor, +2 Max Health, +2 Attack Damage | +1 Armor Toughness, +2 Max Health, +5% Knockback Resistance, +1 Attack Damage |
-| Gunner | +5% Gun Damage, +5% Fire Rate, +10% Reload Speed, +10% Gun Damage | +5% Gun Damage, +5% Fire Rate, +5% Reload Speed, +3% Movement Speed |
-| Spellshot | +10% Spell Power, 5% Faster Casts, 5% Faster Cooldowns, +10% Lightning Spell Power | +5% Spell Power, +5% Mana Regeneration, +25 Max Mana, +5% Lightning Spell Power |
+`_4`/`_5` and `_10`/`_11` are exclusive. A player picks one entry and cannot buy
+into the other branch, even through the shared capstone. `_12` is reachable from
+either commit node, so it pays off the branch without forcing a specific one. The
+longest legal build is `1 + 1 + 1 + 1 + 1 + 1 + 2 + 3 + 3 = 14`.
+
+| Subclass | Branch A | Branch B | Shared capstone |
+| --- | --- | --- | --- |
+| Skirmisher | Flow: `+10%` casting movement, `+10%` movement, `+15%` casting movement, Slipstream | Blade: `+10%` attack speed, `+1` attack damage, `+15%` attack speed, Blade Dance | Skirmisher's Cadence |
+| Juggernaut | Arms: `+2` attack damage, `+10%` attack speed, `+2` attack damage, Executioner | Bulwark: `+2` armor, `+1` armor toughness, `+10%` knockback resistance, Unbreakable | Juggernaut's Resolve |
+| Gunner | Ballistics: `+10%` gun damage, `+5%` gun damage, `+15%` gun damage, Deadeye | Quickdraw: `+10%` fire rate, `+10%` reload speed, `+15%` fire rate, Gunslinger | Gunner's Discipline |
+| Spellshot | Storm: `+10%` lightning power, `+10%` lightning power, `+15%` lightning power, Thunderlord | Spellcasting: `+10%` spell power, `5%` faster casts, `+50` max mana, Arcane Mastery | Spellshot's Focus |
+| Fighter | Arms: `+10%` attack speed, `+1` attack damage, `+15%` attack speed, Warmonger | Vanguard: `+2` armor, `+1` armor toughness, `+10%` knockback resistance, Unbreakable Bond | Fighter's Oath |
+| Artillery | Spellcasting: `5%` faster casts, `+10%` spell power, `+50` max mana, Arcane Mastery | Summoner: `+10%` summon damage, `+50` max mana, `+15%` summon damage, Legion | Artillery's Barrage |
+
+Rewards are cumulative: a branch with several damage nodes gives its final value on
+top of the trunk and the previous tiers. The branch commit nodes and the shared
+capstone cost 3 because they carry the strongest rewards in the tree.
+
+### Cross-class shared paths
+
+Two pairs of branches deliberately share their reward set, because the class fantasy
+overlaps even though the categories are independent:
+
+- **Spellcasting.** `ranger_spellshot_5`, `_7`, `_9`, `_11` and
+  `summoner_artillery_4`, `_6`, `_8`, `_10` both walk through `+10%` spell power,
+  faster casts, `+50` max mana and Arcane Mastery.
+- **Frontline.** `melee_juggernaut_5`, `_7`, `_9`, `_11` and
+  `summoner_fighter_5`, `_7`, `_9`, `_11` both walk through `+2` armor, `+1` armor
+  toughness, `+10%` knockback resistance and an Unbreakable commit with `+4` max
+  health and `+2` armor.
+
+The ids stay in their own categories; "shared" means the same design and rewards, not
+a node that two categories read at once. Pufferfish stores progress per category, so
+each purchase is independent.
 
 The old Summoner ids (`minion_damage_*`, `minion_health_*`, `caster_speed_*` and the
 short-lived `roll_*` branch) stay retired. Pufferfish keeps the stored ids for
 players who had them, but the nodes no longer exist, so those points are gone.
+Players who bought `_5`–`_8` before the branch layout keep those nodes unlocked;
+only the rewards behind those ids changed, no id was renamed or removed.
 
 ## Respec item
 
@@ -295,7 +344,8 @@ ingots and a nether star.
 Sneak + right-click resets the six subclass trees, then the three class trees, then
 `base`, and consumes the item. The order is required: `skills reset` refunds the
 points spent in a pool before the parent gate's `lock_command` removes the budget
-source. Re-picking a class restores its 7-point budget. The handler is
+source. Re-picking a class restores its 7-point budget, and re-picking a subclass
+gate restores its 14-point budget. The handler is
 `kubejs/server_scripts/sighmonk_respec.js`; the tooltip is in
 `kubejs/client_scripts/sighmonk_tooltips.js`.
 
@@ -359,7 +409,8 @@ resource-pack selection is involved.
 2. Add the node to `definitions.json` first, then to `skills.json`, then connect it.
    A gate node also needs a `puffish_skills:command` reward whose `unlock_command`
    adds the next pool's budget and whose `lock_command` removes the same source.
-3. Re-check the budget: class and subclass trees must fit `spent_points_limit`.
+3. Re-check the budget: the longest legal build must fit `spent_points_limit`.
+   Exclusive branches mean the sum of every node cost is not the spendable total.
    The base limit is the maximum exclusive spend, so adding a stat node means
    raising it in the same commit.
 4. Run `.\scripts\validate.ps1` - it proves the JSON parses, not that the tree is

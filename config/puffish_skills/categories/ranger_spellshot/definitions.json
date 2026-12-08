@@ -92,28 +92,7 @@
     ]
   },
   "ranger_spellshot_5": {
-    "title": "+5% Spell Power",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:lightning_rune"
-      }
-    },
-    "cost": 1,
-    "description": "+5% Spell Power",
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:spell_power",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "ranger_spellshot_6": {
-    "title": "+5% Mana Regeneration",
+    "title": "+10% Spell Power",
     "icon": {
       "type": "item",
       "data": {
@@ -121,54 +100,183 @@
       }
     },
     "cost": 1,
-    "description": "+5% Mana Regeneration",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:mana_regen",
-          "value": 0.05,
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_spellshot_6": {
+    "title": "+10% Lightning Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_rune"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.1,
           "operation": "addition"
         }
       }
     ]
   },
   "ranger_spellshot_7": {
-    "title": "+25 Max Mana",
+    "title": "5% Faster Casts",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:mana_upgrade_orb"
+        "item": "irons_spellbooks:cast_time_ring"
       }
     },
     "cost": 1,
-    "description": "+25 Max Mana",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:max_mana",
-          "value": 25,
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.05,
           "operation": "addition"
         }
       }
     ]
   },
   "ranger_spellshot_8": {
-    "title": "+5% Lightning Spell Power",
+    "title": "+15% Lightning Spell Power",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:lightning_upgrade_orb"
       }
     },
-    "cost": 1,
-    "description": "+5% Lightning Spell Power",
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_spellshot_9": {
+    "title": "+50 Max Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 50,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_spellshot_10": {
+    "title": "Thunderlord",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_upgrade_orb"
+      }
+    },
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_spellshot_11": {
+    "title": "Arcane Mastery",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_spellshot_12": {
+    "title": "Spellshot's Focus",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_rune"
+      }
+    },
+    "cost": 3,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
           "value": 0.05,
           "operation": "addition"
         }
