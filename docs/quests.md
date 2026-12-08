@@ -29,7 +29,7 @@ the world instead of the UI.
 | 3. Beneath the Stone | 20-35 | Alex's Caves, Apotheosis enchanting, first dungeon boss | one Cataclysm or BOMD boss defeated |
 | 3b. Bosses (Eye Hunt) | 20-65 | sixteen eye bosses, twelve different eyes | End portal opened |
 | 4. The Burning Gate | 35-50 | Nether, Incendium, Apothic spawners, blade of the Nether | Nether boss defeated |
-| 5. The Long Night | 50-65 | End Remastered eyes, dragon, elytra, shulkers | dragon defeated |
+| 5. The Long Night | 50-65 | End Remastered eyes, elytra, shulkers | first dragon defeated in Bosses |
 | 6. Mastery | 65+ | Create industry, Cataclysm finale, Gateways, relic hunt | none, endless |
 | Side. Tutorials | any | backpack, spyglass, spell book, keybinds | none |
 | Side. Collector | any | Relics, Artifacts, Apotheosis affixes | none |
@@ -378,8 +378,9 @@ Smoke test in a fresh world:
 2. Place and use a bed, a chest and a crafting table.
 3. Open the skills screen with `K`, buy a class root.
 4. Cast `summon_vex` (or another summon spell), then any spell.
-5. Confirm 6 points from the chapter plus the starting point on the skills screen,
-   then relog and confirm they are still there. No step uses a player command.
+5. Confirm 6 points from the chapter plus the starting point, pick a branch, and
+   confirm the subclass pool shows them; relog and confirm they are still there.
+   No step uses a player command.
 
 ### Chapter 2 status
 
