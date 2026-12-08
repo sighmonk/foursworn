@@ -105,11 +105,11 @@ PlayerEvents.loggedIn(event => {
   if (summonerComplete(player)) progress(player, 'sighmonk_summoner_complete')
 })
 
-let ticks = 0
+let questTicks = 0
 
 ServerEvents.tick(event => {
-  ticks++
-  if (ticks % 100 !== 0) return
+  questTicks++
+  if (questTicks % 100 !== 0) return
 
   event.server.players.forEach(player => {
     checkCounters(player)

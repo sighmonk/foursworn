@@ -43,9 +43,11 @@ Run this after every change to `config/`, `mods/` or `pack.toml`.
 5. Runs `scripts/generate-keybind-map.ps1 -Check` and fails when
    `docs/keybinds.md` or `docs/keybinds.svg` no longer matches
    `config/defaultoptions/options.txt`.
-6. Exits `1` if any check failed, `0` otherwise. Without `tools/` it prints
-   `skip packwiz refresh` and still checks JSON, mod metadata, the keybind map and
-   the index.
+6. Runs `scripts/generate-skill-trees.ps1 -Check` and fails when
+   `docs/skills.html` no longer matches `config/puffish_skills`.
+7. Exits `1` if any check failed, `0` otherwise. Without `tools/` it prints
+   `skip packwiz refresh` and still checks JSON, mod metadata, the generated docs
+   and the index.
 
 ## [generate-keybind-map.ps1](../scripts/generate-keybind-map.ps1)
 
@@ -73,6 +75,38 @@ mod shows up renamed; an action with no entry in the mapping file is grouped as 
 and the script prints its id so the mapping can be extended. The script writes nothing
 when the generated text is identical, and `validate.ps1` runs it with `-Check` so a
 binding changed without regenerating fails CI.
+
+## [generate-skill-trees.ps1](../scripts/generate-skill-trees.ps1)
+
+Turns the Pufferfish Skills data into one self-contained page,
+[skills.html](skills.html):
+
+| Input | Output |
+| --- | --- |
+| `config/puffish_skills/config.json` | tab order and the category list |
+| `categories/<id>/category.json` | tab title, descriptions, starting points, spend limit, colour |
+| `categories/<id>/skills.json` | node positions and roots |
+| `categories/<id>/definitions.json` | title, description, cost, `required_spent_points`, rewards |
+| `categories/<id>/connections.json` | normal and exclusive edges |
+
+```powershell
+.\scripts\generate-skill-trees.ps1          # writes the page when it changed
+.\scripts\generate-skill-trees.ps1 -Check   # fails when the page is stale
+```
+
+The page has a tab per category plus an **All trees** tab. All trees uses the base
+category as the root, lays the four class trees in a row below it and each
+subclass tree under its class. The layout is computed from the JSON bounds, not
+hardcoded: cross-tree links come from the `puffish_skills:command` reward whose
+`unlock_command` sets points in another category. A node's tooltip shows its cost,
+`required_spent_points`, humanised attribute rewards, the class flag it sets, and
+its exclusive neighbours; hovering also dims everything that is not directly
+connected. Tabs are deep-linkable (`#summoner`), and every view zooms and pans.
+
+The script is read-only: it writes `docs/skills.html` and nothing else. Missing
+definitions or connections do not break the page; they print as `hint <text>` so
+the tree can still be inspected while the JSON is fixed. `validate.ps1` runs it
+with `-Check`, so a tree edit without regenerating fails CI.
 
 ## [generate-wither-mausoleum.py](../scripts/generate-wither-mausoleum.py)
 
@@ -235,6 +269,7 @@ gitignored.
 | Symptom | Cause and fix |
 | --- | --- |
 | `skip packwiz refresh` from validate | `tools\packwiz.exe` is missing - run `.\scripts\get-tools.ps1` |
+| `skill trees are out of date` from validate | a file under `config/puffish_skills` changed - run `.\scripts\generate-skill-trees.ps1` |
 | `Not a Prism instance folder (no minecraft subfolder)` | `-InstancePath` points at the wrong level; it must be the folder that contains `minecraft/` |
 | `packwiz serve did not answer on port <n>` | the port is taken or packwiz exited; reproduce with `tools\packwiz.exe serve --port <n>` in the repository root |
 | `java` not found | install JDK 21 or set `JAVA_HOME` for the current shell |

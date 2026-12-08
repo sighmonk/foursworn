@@ -1,7 +1,7 @@
 // Resets every tree bottom-up. Subclass pools are refunded before the class gate
 // removes their budget source, and the class pools before the base gate removes
 // theirs. Re-picking a class restores its tree budget.
-const RESET_ORDER = [
+const SKILL_RESET_ORDER = [
   'melee_skirmisher',
   'melee_juggernaut',
   'ranger_gunner',
@@ -27,7 +27,7 @@ ItemEvents.rightClicked('sighmonk:skill_reset', event => {
   }
 
   event.cancel()
-  RESET_ORDER.forEach(category => {
+  SKILL_RESET_ORDER.forEach(category => {
     player.server.runCommandSilent(
       `execute as ${player.username} run puffish_skills skills reset @s ${category}`
     )
