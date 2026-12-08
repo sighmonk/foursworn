@@ -79,40 +79,65 @@ function portalY(level) {
 }
 
 function validSupport(level, x, y, z) {
-  return SUPPORT_BLOCKS.includes(blockId(level.getBlock(x, y - 1, z)))
+  return SUPPORT_BLOCKS.indexOf(blockId(level.getBlock(x, y - 1, z))) !== -1
 }
 
 function positionKey(color) {
   return `sighmonk_crystal_${color}`
 }
 
+// A colour can be placed more than once; every copy is tracked so a stray
+// crystal still counts instead of leaving the player with a silent dead block.
+function parsePositions(raw) {
+  const out = []
+  if (!raw) return out
+  raw.split(';').forEach(part => {
+    if (!part) return
+    const p = part.split(',')
+    if (p.length !== 3) return
+    out.push({ x: parseInt(p[0]), y: parseInt(p[1]), z: parseInt(p[2]) })
+  })
+  return out
+}
+
+function formatPositions(list) {
+  return list.map(p => `${p.x},${p.y},${p.z}`).join(';')
+}
+
+function writePositions(server, color, list) {
+  server.persistentData.putString(positionKey(color), formatPositions(list.slice(-8)))
+}
+
 function savePosition(server, color, block) {
-  server.persistentData.putString(positionKey(color), `${block.getX()},${block.getY()},${block.getZ()}`)
+  const x = block.getX()
+  const y = block.getY()
+  const z = block.getZ()
+  const list = parsePositions(`${server.persistentData.getString(positionKey(color))}`)
+    .filter(p => p.x !== x || p.y !== y || p.z !== z)
+  list.push({ x: x, y: y, z: z })
+  writePositions(server, color, list)
 }
 
-function forgetPosition(server, color) {
-  server.persistentData.putString(positionKey(color), '')
+function forgetPosition(server, color, x, y, z) {
+  const list = parsePositions(`${server.persistentData.getString(positionKey(color))}`)
+    .filter(p => p.x !== x || p.y !== y || p.z !== z)
+  writePositions(server, color, list)
 }
 
-function readPosition(server, color) {
-  const raw = `${server.persistentData.getString(positionKey(color))}`
-  if (!raw) return null
-  const parts = raw.split(',')
-  if (parts.length !== 3) return null
-  return { x: parseInt(parts[0]), y: parseInt(parts[1]), z: parseInt(parts[2]) }
-}
-
-// Recorded position -> live block, or null when the crystal is gone. A stale
-// entry is forgotten so the count stays honest after a break or an explosion.
-function liveCrystal(server, level, color) {
-  const pos = readPosition(server, color)
-  if (!pos) return null
-  const block = level.getBlock(pos.x, pos.y, pos.z)
-  if (blockId(block) !== `${CRYSTAL_PREFIX}${color}` || !validSupport(level, pos.x, pos.y, pos.z)) {
-    forgetPosition(server, color)
-    return null
-  }
-  return block
+// Recorded positions -> live blocks. Dead entries are pruned so the count stays
+// honest after a break, an explosion or a displaced support.
+function liveCrystals(server, level, color) {
+  const list = parsePositions(`${server.persistentData.getString(positionKey(color))}`)
+  const live = []
+  const kept = []
+  list.forEach(p => {
+    const block = level.getBlock(p.x, p.y, p.z)
+    if (blockId(block) !== `${CRYSTAL_PREFIX}${color}`) return
+    live.push(block)
+    kept.push(p)
+  })
+  if (kept.length !== list.length) writePositions(server, color, kept)
+  return live
 }
 
 function clearBlock(server, block) {
@@ -156,8 +181,8 @@ function clearSummoningCrystals(server, level) {
 function tryRitual(server, level, player) {
   const crystals = {}
   CRYSTAL_COLORS.forEach(color => {
-    const block = liveCrystal(server, level, color)
-    if (block) crystals[color] = block
+    const live = liveCrystals(server, level, color)
+    if (live.length > 0) crystals[color] = live
   })
 
   const missing = CRYSTAL_COLORS.filter(color => !crystals[color])
@@ -173,8 +198,8 @@ function tryRitual(server, level, player) {
 
   const y = Math.max((portalY(level) || 70) + 10, 80)
   CRYSTAL_COLORS.forEach(color => {
-    clearBlock(server, crystals[color])
-    forgetPosition(server, color)
+    crystals[color].forEach(block => clearBlock(server, block))
+    writePositions(server, color, [])
   })
   console.info(`[sighmonk] spawning ${REBORN_BOSS_ID} at 0 ${y} 0 for ${player.username}`)
   server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID} 0 ${y} 0`)
@@ -212,16 +237,10 @@ CRYSTAL_COLORS.forEach(color => {
   })
 
   BlockEvents.broken(`${CRYSTAL_PREFIX}${color}`, event => {
-    const level = event.level
-    const server = level.server
-    if (!server) return
-
-    const pos = readPosition(server, color)
-    if (!pos) return
     const broken = event.block
-    if (pos.x === broken.getX() && pos.y === broken.getY() && pos.z === broken.getZ()) {
-      forgetPosition(server, color)
-    }
+    const server = broken.getLevel().server
+    if (!server) return
+    forgetPosition(server, color, broken.getX(), broken.getY(), broken.getZ())
   })
 })
 
