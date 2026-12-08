@@ -1,6 +1,6 @@
 # Credits
 
-Sighmonk ships 238 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 238 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.

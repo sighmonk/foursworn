@@ -892,7 +892,7 @@ function Write-KeyCap($cap) {
 
 Write-SvgLine '<?xml version="1.0" encoding="UTF-8"?>'
 Write-SvgLine ('<svg xmlns="http://www.w3.org/2000/svg" width="{0}" height="{1}" viewBox="0 0 {0} {1}" role="img" aria-labelledby="keybind-title keybind-desc">' -f $width, $height)
-Write-SvgLine '  <title id="keybind-title">Sighmonk keybind map</title>'
+Write-SvgLine '  <title id="keybind-title">Foursworn keybind map</title>'
 Write-SvgLine ('  <desc id="keybind-desc">{0} bindings. Coloured keys are labelled with their action; a red outline means two bindings share one combination.</desc>' -f $orderedBindings.Count)
 Write-SvgLine '  <rect width="100%" height="100%" fill="#0f172a"/>'
 
@@ -942,7 +942,7 @@ $markdown.Add('Default Options applies it on a fresh install or after `/defaulto
 $markdown.Add('generated from that file, so it cannot drift: change a binding there, run')
 $markdown.Add('`.\scripts\generate-keybind-map.ps1`, and the picture and the tables follow.')
 $markdown.Add('')
-$markdown.Add('![Sighmonk keybind map](keybinds.svg)')
+$markdown.Add('![Foursworn keybind map](keybinds.svg)')
 $markdown.Add('')
 $markdown.Add('[Open the interactive keyboard](keybinds.html): click Ctrl, Alt or Shift to see')
 $markdown.Add('every binding that combines with it. It is generated as well and needs JavaScript;')
@@ -1092,7 +1092,7 @@ $html.Add('<html lang="en">')
 $html.Add('<head>')
 $html.Add('<meta charset="utf-8">')
 $html.Add('<meta name="viewport" content="width=device-width, initial-scale=1">')
-$html.Add('<title>Sighmonk keybind map</title>')
+$html.Add('<title>Foursworn keybind map</title>')
 $html.Add('<style>')
 foreach ($cssLine in @(
         ':root { color-scheme: dark; }',
@@ -1149,7 +1149,7 @@ $html.Add('</style>')
 $html.Add('</head>')
 $html.Add('<body>')
 $html.Add('<header>')
-$html.Add('<h1>Sighmonk keybinds</h1>')
+$html.Add('<h1>Foursworn keybinds</h1>')
 $html.Add('<p>Generated from <code>config/defaultoptions/options.txt</code> by <code>scripts/generate-keybind-map.ps1</code>. The page starts with the single-key bindings; pick a modifier to see every binding that uses it, including the combinations a key cap cannot show. LMB, RMB and MMB keep their vanilla actions so the mouse panel is complete; a red outline marks two bindings on one combination.</p>')
 $html.Add('<div class="filters" role="group" aria-label="Filter by modifier">')
 $html.Add('  <button type="button" data-mod="" aria-pressed="true">All</button>')

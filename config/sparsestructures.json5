@@ -1,4 +1,4 @@
-// Sighmonk: keep the global structure spread, but do not apply the x2 penalty
+// Foursworn: keep the global structure spread, but do not apply the x2 penalty
 // to boss structures. The Nether arenas are deliberately denser so their first
 // occurrence is usually within 500-2500 blocks of the portal.
 {
