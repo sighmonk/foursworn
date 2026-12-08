@@ -1,6 +1,6 @@
 # Memory and performance notes
 
-Sighmonk runs a large world-generation stack, so memory is the resource that
+Foursworn runs a large world-generation stack, so memory is the resource that
 runs out first. This page records what the pack ships, what the logs actually
 mean, and which warnings are third-party noise.
 

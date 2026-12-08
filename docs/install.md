@@ -1,4 +1,4 @@
-# Installing Sighmonk
+# Installing Foursworn
 
 The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 237 mods.
 
@@ -12,7 +12,7 @@ The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 237 mods.
 
 ## Fastest: Prism Launcher
 
-1. Download `sighmonk-pack-vX.Y.Z.mrpack` from the repository Releases page.
+1. Download `foursworn-vX.Y.Z-client.mrpack` from the repository Releases page.
 2. Prism Launcher -> **Add Instance** -> **Import from file** -> pick the
    `.mrpack` -> **OK**.
 3. Prism creates a 1.21.1 NeoForge instance. If it asks for a Java runtime, pick
@@ -33,8 +33,8 @@ Every release ships two files:
 
 | File | For |
 | --- | --- |
-| `sighmonk-pack-vX.Y.Z-client.mrpack` | players, singleplayer |
-| `sighmonk-pack-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
+| `foursworn-vX.Y.Z-client.mrpack` | players, singleplayer |
+| `foursworn-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
 
 The server file drops the 35 client-only mods (Sodium, EntityCulling,
 ImmediatelyFast, Xaero's maps, AppleSkin, ...); the client file drops
@@ -52,8 +52,8 @@ relative path.
 Windows with PowerShell and Git:
 
 ```powershell
-git clone https://github.com/sighmonk/sighmonk-modpack.git
-cd sighmonk-modpack
+git clone https://github.com/sighmonk/foursworn.git
+cd foursworn
 .\scripts\get-tools.ps1
 .\scripts\sync-instance.ps1 -DryRun
 .\scripts\sync-instance.ps1 -InstancePath "C:\path\to\PrismLauncher\instances\<instance>"

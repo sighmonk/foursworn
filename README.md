@@ -1,12 +1,15 @@
-# Sighmonk
+# Foursworn
 
-[![validate](https://github.com/sighmonk/sighmonk-modpack/actions/workflows/validate.yml/badge.svg)](https://github.com/sighmonk/sighmonk-modpack/actions/workflows/validate.yml)
-[![release](https://img.shields.io/github/v/release/sighmonk/sighmonk-modpack?label=release)](https://github.com/sighmonk/sighmonk-modpack/releases)
+*Four sworn. One reborn.*
 
-Sighmonk is a Minecraft 1.21.1 modpack on NeoForge 21.1.268: RPG classes driven
-by Pufferfish's Skills, a sixteen-boss eye hunt that gates the End, custom
-Sighmonk mods, Iron's Spells 'n Spellbooks, L_Ender's Cataclysm, Create and a
-full world generation set.
+[![validate](https://github.com/sighmonk/foursworn/actions/workflows/validate.yml/badge.svg)](https://github.com/sighmonk/foursworn/actions/workflows/validate.yml)
+[![release](https://img.shields.io/github/v/release/sighmonk/foursworn?label=release)](https://github.com/sighmonk/foursworn/releases)
+
+Foursworn is a Minecraft 1.21.1 modpack on NeoForge 21.1.268: RPG classes driven
+by Pufferfish's Skills, a sixteen-boss eye hunt that gates the End, four
+apocalypse bosses that stand between the first dragon and the Ender Dragon
+Reborn, custom Sighmonk mods, Iron's Spells 'n Spellbooks, L_Ender's Cataclysm,
+Create and a full world generation set.
 
 ## What is in the pack
 
@@ -14,9 +17,10 @@ full world generation set.
   six subclasses, defined as data in Pufferfish's Skills v3. Points come from
   advancement progress, so a build grows with the world instead of a grind.
 - **A sixteen-boss eye hunt.** Twelve different End Remastered eyes open the End,
-  the first dragon sits at roughly two-thirds of the route, and a custom Ender
-  Dragon Reborn ends it. Every eye boss has its own arena - the Wither's is the
-  underground Wither Mausoleum - and `/sighmonk locate` finds all sixteen.
+  the first dragon sits at roughly two-thirds of the route, and four apocalypse
+  bosses guard the Dragon Crystal ritual that brings back a custom **Ender Dragon
+  Reborn** as the final fight. Every eye boss has its own arena - the Wither's is
+  the underground Wither Mausoleum - and `/sighmonk locate` finds all sixteen.
 - **Custom content.** Sighmonk Core, Spells, Summons and End add summons, spells,
   the dragon ritual and the boss progression on top of Iron's Spells and
   L_Ender's Cataclysm.
@@ -31,7 +35,7 @@ full world generation set.
 ## Screenshots
 
 Gameplay screenshots are still being collected - tracked in
-[#142](https://github.com/sighmonk/sighmonk-modpack/issues/142).
+[#142](https://github.com/sighmonk/foursworn/issues/142).
 
 ## Requirements
 
@@ -46,8 +50,8 @@ Gameplay screenshots are still being collected - tracked in
 
 ## Install
 
-1. Download `sighmonk-pack-vX.Y.Z-client.mrpack` from
-   [Releases](https://github.com/sighmonk/sighmonk-modpack/releases).
+1. Download `foursworn-vX.Y.Z-client.mrpack` from
+   [Releases](https://github.com/sighmonk/foursworn/releases).
 2. Prism Launcher: **Add Instance** -> **Import from file** -> pick the
    `.mrpack` -> **OK**.
 3. Set the instance memory to at least 6144 MiB and launch.
