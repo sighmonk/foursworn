@@ -470,7 +470,7 @@ hash = "4819cf53d675c190489d700a389e6aab7ff56bb274d131666ba33b9cd7c53cc8"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/function/locate_bosses.mcfunction"
-hash = "5a79ade587faa3ed4ec92909a3ecac255540490556d1234e74004e55aa241c0e"
+hash = "958ef2c6595ef1b7158ecf3d01b5c3e22f4082ec2dad1c87201dfb4b0cff560a"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/loot_table/chests/wither_mausoleum.json"
@@ -498,7 +498,7 @@ hash = "be73e2f18fdc6ae7c9dfc2b7e3392e36a51283d5a1cc3d61f2ff446ab1ca863a"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/pack.mcmeta"
-hash = "35354a3d44a9efeab0040a8c71aaaf66737bb1545a286c4eb8c8bc8f24e54928"
+hash = "35e9c58597846aecaaede96e55a4512efdb24442cc69498ed1631392d54c60d3"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/finish_gateway.json"
@@ -522,7 +522,7 @@ hash = "7c3871f2bcb9aeb42550f731b94743f5c7cc85b956576d1bd4e0f93e512ac888"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/pack.mcmeta"
-hash = "6ee6f6c7a14b40a66bcb40c47736ac58dc62623077d9326a34c3e02f872e348a"
+hash = "372cb798159e82846149b2c09dfdcece6ffe323a646f15aef3a9ec26d85329fe"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quiet-load/data/endfight/function/load.mcfunction"
@@ -538,7 +538,7 @@ hash = "6317b3a28f870f84963b02be355be2c6b31569e7cbdadb38700f9b33c3ccf21d"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quiet-load/pack.mcmeta"
-hash = "9021882e54503b3f764861308709162783f127f53d320c4722088541f0533702"
+hash = "d5b5ae680ea7c3c38785aa0ad5e1aba9dedfa4eb1dc9013e8f9cdd0cf8cc28b2"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
@@ -550,7 +550,7 @@ hash = "8991f15896d9baf5fc31a8c9aac5b1975920bf1dd8f4a2f043678231e5d91464"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/pack.mcmeta"
-hash = "4bce772404f7543707604d1b33ad7a75c8fe88e34c9aee3bcc4a539194e4ed56"
+hash = "e5c97999df8ff90b5d170eda703b5259531694287f22591fe6960e94cd59dea4"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/base.png"
@@ -594,7 +594,7 @@ hash = "2abef14339acefb33872c4a30adee1457957813cc779d4b8d418544c4c25323f"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/pack.mcmeta"
-hash = "efd1f0b4be64b25353202d1e42f15fc39f49a035f1ff18a277c99edbeff59915"
+hash = "6376dab2e2b60754bec6ced5edc905affffd3dcf98c0ab6f3156009ac317cbec"
 
 [[files]]
 file = "config/puffish_skills/categories/base/category.json"
@@ -778,7 +778,7 @@ hash = "1856fd455365c1a0f5a70638e10eb1e1c7270048907c01d34d60aa91500c5b13"
 
 [[files]]
 file = "config/sparsestructures.json5"
-hash = "acdd73d9fefd66974a3c91938aec3201152a2532338b25316abbf2bc34d5e341"
+hash = "c2d671636a1791937b3e1e8ce54b5ca0aab636ca9b9c5cccaf21881243dd8a24"
 
 [[files]]
 file = "config/streamsreflowing.properties"

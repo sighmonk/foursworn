@@ -7,7 +7,7 @@ Default Options applies it on a fresh install or after `/defaultoptions load`. T
 generated from that file, so it cannot drift: change a binding there, run
 `.\scripts\generate-keybind-map.ps1`, and the picture and the tables follow.
 
-![Sighmonk keybind map](keybinds.svg)
+![Foursworn keybind map](keybinds.svg)
 
 [Open the interactive keyboard](keybinds.html): click Ctrl, Alt or Shift to see
 every binding that combines with it. It is generated as well and needs JavaScript;

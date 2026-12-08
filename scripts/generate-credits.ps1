@@ -21,7 +21,7 @@ $curseforge = @{
 }
 
 $root = Split-Path -Parent $PSScriptRoot
-$headers = @{ 'User-Agent' = 'sighmonk-modpack-credits/1.0 (https://github.com/sighmonk/sighmonk-modpack)' }
+$headers = @{ 'User-Agent' = 'foursworn-credits/1.0 (https://github.com/sighmonk/foursworn)' }
 
 function Invoke-Modrinth {
     param([Parameter(Mandatory)][string]$Path)
@@ -129,7 +129,7 @@ $bundled = @($mods | Where-Object Source -eq 'curseforge' | Where-Object { $curs
 $lines = [System.Collections.Generic.List[string]]::new()
 $lines.Add('# Credits')
 $lines.Add('')
-$lines.Add("Sighmonk ships $($rows.Count) mods. Every one of them is the work of its authors and keeps")
+$lines.Add("Foursworn ships $($rows.Count) mods. Every one of them is the work of its authors and keeps")
 $lines.Add('its own licence; the pack pins versions and links to the official download. The only')
 $lines.Add('files it carries itself are the CurseForge-only jars listed under')
 $lines.Add('[Bundled files](#bundled-files), because a `.mrpack` cannot link to them.')

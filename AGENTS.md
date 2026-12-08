@@ -1,8 +1,8 @@
-# Sighmonk modpack
+# Foursworn modpack
 
-packwiz source of truth for the **Sighmonk** Minecraft modpack: RPG progression with
+packwiz source of truth for the **Foursworn** Minecraft modpack: RPG progression with
 classes (Summoner first). The Prism Launcher instance at
-`%APPDATA%\PrismLauncher\instances\Sighmonk Modpack 1.21.1` is a build target, not
+`%APPDATA%\PrismLauncher\instances\Foursworn 1.21.1` is a build target, not
 the source.
 
 ## Pins
