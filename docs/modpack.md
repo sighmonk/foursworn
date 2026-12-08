@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Name | Sighmonk |
-| Pack version | 0.1.0 |
+| Pack version | bumped by the release workflow, see [pack.toml](../pack.toml) |
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.268 |
 | Java | 21 |
@@ -25,15 +25,18 @@ Only files listed in `index.toml` are installed into an instance. The pack ships
 | `.git/`, `.gitignore`, `.gitattributes` | version control |
 | `.github/` | agent and review configuration, not pack content |
 | `AGENTS.md`, `docs/` | contributor documentation |
+| `LICENSE`, `CREDITS.md` | licence and attribution, never installed |
 | `scripts/`, `tools/` | tooling, binaries are downloaded per clone |
 | `dist/`, `*.mrpack`, `*.jar` | build artifacts that would bloat the repo |
 
 `mods/` holds metadata only. The jar is fetched from the mod host at install
 time: Modrinth entries carry a direct `cdn.modrinth.com` URL with a `sha512` hash,
-CurseForge entries use `mode = "metadata:curseforge"` with a `sha1` hash and are
-resolved through the API. The Sighmonk mods are pinned to the public
-`sighmonk-mods` GitHub release URL with a `sha256` hash, because they are not
-published to either platform.
+the Sighmonk mods point at the public `sighmonk-mods` GitHub release with a
+`sha256` hash, because they are not published to either platform, and CurseForge
+entries use `mode = "metadata:curseforge"` with a `sha1` hash. A `.mrpack` cannot
+link to CurseForge, so those jars are carried in `overrides/mods/`; every one of
+them is listed in [CREDITS.md](../CREDITS.md) and must have a licence that allows
+redistribution.
 
 `config/` holds only files the pack deliberately controls, and their values are
 documented in [config.md](config.md). Defaults a mod generates on first launch stay

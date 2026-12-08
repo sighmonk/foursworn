@@ -1,12 +1,12 @@
 # Installing Sighmonk
 
-The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 198 mods.
+The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 237 mods.
 
 ## What you need
 
 - Minecraft: Java Edition with a Microsoft account
 - Java 21, 64-bit (Temurin is the safe pick)
-- 6 GB of RAM assigned to the instance - Distant Horizons and 198 mods do not fit
+- 6 GB of RAM assigned to the instance - Distant Horizons and 237 mods do not fit
   comfortably in the default 2 GB
 - Roughly 3 GB of free disk after the first launch
 
@@ -23,8 +23,9 @@ The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 198 mods.
 **Modrinth App** works the same way: Add instance -> From file -> select the
 `.mrpack`. MultiMC and ATLauncher can import the format too.
 
-The import needs internet: 75 mods are downloaded from `cdn.modrinth.com`, and
-the four CurseForge-only mods are bundled inside the `.mrpack`.
+The import needs internet: 227 mods are downloaded from `cdn.modrinth.com`, four
+from the `sighmonk-mods` GitHub release, and the six CurseForge-only mods are
+bundled inside the `.mrpack`.
 
 ## Dedicated server
 
@@ -35,7 +36,7 @@ Every release ships two files:
 | `sighmonk-pack-vX.Y.Z-client.mrpack` | players, singleplayer |
 | `sighmonk-pack-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
 
-The server file drops the 34 client-only mods (Sodium, EntityCulling,
+The server file drops the 35 client-only mods (Sodium, EntityCulling,
 ImmediatelyFast, Xaero's maps, AppleSkin, ...); the client file drops
 `NetherPortalFix`, which only does something on the logical server. Everything
 else is in both.
@@ -46,16 +47,9 @@ directly. If yours cannot, the file is a zip: unpack `overrides/` into the serve
 directory and download every file listed in `modrinth.index.json` to the same
 relative path.
 
-## Access to the release
-
-The repository is private for now. A release of a private repository is only
-visible to accounts with access, so until it goes public the owner has to hand
-the `.mrpack` file over directly (Discord, Drive, anything) or add the player as
-a collaborator. The file itself is self-contained.
-
 ## From source (contributors)
 
-Windows with PowerShell, and access to the repository:
+Windows with PowerShell and Git:
 
 ```powershell
 git clone https://github.com/sighmonk/sighmonk-modpack.git
