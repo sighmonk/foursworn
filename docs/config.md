@@ -49,6 +49,7 @@ because the next sync overwrites them.
 | `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree |
 | `kubejs/server_scripts/sighmonk_advancements.js` | advancement counter for the advancement quest chain |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
+| `kubejs/data/create/recipe/crushing/mithril_ore.json` | lets crushing wheels process mithril ore at the usual Create rate, so a factory is an alternative to hand mining instead of a gate |
 | `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip |
 
 ## Quests and the KubeJS bridge
@@ -294,9 +295,13 @@ interesting ones:
 | Iris shaders toggle, reload, pack screen | `F7`, `F8`, `F9` |
 | Voice chat push-to-talk, mute | `O`, `N` |
 | Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
+| Create toolbelt / schematic focus | `V` / `;` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
-transfer keys on `[` and `]`) are left at their mod defaults. The generated keyboard
+transfer keys on `[` and `]`) are left at their mod defaults. Create's toolbelt and
+schematic-overlay keys are the exception: both defaulted to `Left Alt`, which the pack
+already uses for Relics abilities, the Iron's spell bar modifier and the horse cart
+menu, so they move to `V` and `;`. The generated keyboard
 map is in [keybinds.md](keybinds.md); regenerate it with
 `.\scripts\generate-keybind-map.ps1` after changing a binding.
 

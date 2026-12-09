@@ -277,7 +277,7 @@
     <text x="738" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">L</text>
   </g>
   <g>
-    <title>Alt: Spell bar modifier (Left Alt); Active abilities (Left Alt); Cart menu (Left Alt); Tool menu (Left Alt); Toolbelt menu (Left Alt)</title>
+    <title>Alt: Spell bar modifier (Left Alt); Active abilities (Left Alt); Cart menu (Left Alt)</title>
     <rect x="199" y="386" width="82" height="60" rx="7" fill="#c2410c" stroke="#f87171" stroke-width="3"/>
     <text x="206" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">Alt</text>
     <text x="240" y="416" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Active</text>
@@ -498,9 +498,10 @@
     <text x="248" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">S</text>
   </g>
   <g>
-    <title>;</title>
-    <rect x="776" y="254" width="64" height="60" rx="7" fill="#1e293b" stroke="#0b1220" stroke-width="1.5"/>
-    <text x="808" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">;</text>
+    <title>;: Tool menu (;)</title>
+    <rect x="776" y="254" width="64" height="60" rx="7" fill="#4d7c0f" stroke="#0b1220" stroke-width="1.5"/>
+    <text x="783" y="269" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">;</text>
+    <text x="808" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Tool menu</text>
   </g>
   <g>
     <title>/</title>
@@ -532,9 +533,11 @@
     <text x="581" y="229" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">list</text>
   </g>
   <g>
-    <title>V</title>
-    <rect x="392" y="320" width="64" height="60" rx="7" fill="#1e293b" stroke="#0b1220" stroke-width="1.5"/>
-    <text x="424" y="354" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">V</text>
+    <title>V: Toolbelt menu (V)</title>
+    <rect x="392" y="320" width="64" height="60" rx="7" fill="#4d7c0f" stroke="#0b1220" stroke-width="1.5"/>
+    <text x="399" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">V</text>
+    <text x="424" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Toolbelt</text>
+    <text x="424" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">menu</text>
   </g>
   <g>
     <title>W: Ponder scene (W)</title>
@@ -601,5 +604,5 @@
       <rect x="10" y="382" width="8" height="8" rx="2" fill="#475569"/>
       <text x="23" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">MB5 Ping location</text>
   </g>
-  <text x="24" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8">62 bindings on 42 keys, 6 colliding combinations. Generated from config/defaultoptions/options.txt - do not edit by hand.</text>
+  <text x="24" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8">62 bindings on 44 keys, 6 colliding combinations. Generated from config/defaultoptions/options.txt - do not edit by hand.</text>
 </svg>
