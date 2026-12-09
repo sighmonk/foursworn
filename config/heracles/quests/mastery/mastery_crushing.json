@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:crushing_wheel"
+      }
+    },
+    "title": "\"Stone Eats Ore\"",
+    "subtitle": "\"Mastery\"",
+    "description": [
+      "Crushing wheels grind ore blocks into more raw metal than a furnace route: about twice the yield.",
+      "The wheels are made by mechanical crafting, then fed with belts or funnels.",
+      "Ores with a crushing recipe include the vanilla ones and mithril, so the spell gear tier gets cheaper to build."
+    ],
+    "groups": {
+      "Mastery": {
+        "position": [
+          -292,
+          -484
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [],
+  "tasks": {
+    "crusher": {
+      "type": "heracles:advancement",
+      "title": "Build crushing wheels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:crushing_wheel"
+        }
+      },
+      "advancements": [
+        "create:crushing_wheel"
+      ]
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "3 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 3
+    },
+    "tea": {
+      "type": "heracles:item",
+      "title": "2 builders' teas",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:builders_tea"
+        }
+      },
+      "item": {
+        "id": "create:builders_tea",
+        "count": 2
+      }
+    }
+  }
+}
