@@ -64,5 +64,10 @@
     "x": 0,
     "y": 768,
     "definition": "melee_juggernaut_12"
+  },
+  "melee_juggernaut_13": {
+    "x": 0,
+    "y": 864,
+    "definition": "melee_juggernaut_13"
   }
 }

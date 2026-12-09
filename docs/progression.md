@@ -84,16 +84,17 @@ The dragon tree sets the Heracles dummy `sighmonk_pick_class`, which is what
 | `unlocked_by_default` | `true` for every category; gating is done with points |
 | `exclusive_root` | `true` for class and subclass trees; `base` and `dragon` have one root |
 | `starting_points` | `base` 1, `dragon` 1, class 0, subclass 0 |
-| `spent_points_limit` | `base` 20, `dragon` 20, class 9, subclass 14 |
+| `spent_points_limit` | `base` 20, `dragon` 20, class 9, subclass 16 (Skirmisher 14) |
 
 The base limit is the twenty stat nodes, because the class and subclass gates no
 longer live there. The dragon limit is the full gate set: four classes at 1 point
 and eight subclasses at 2 points. A class tree costs 9 (two core nodes and seven
 stat nodes); its 7-point budget forces a choice. A subclass tree is a 1-point root,
-a three-node shared trunk, an exclusive fork into two four-node branches and a
-3-point shared capstone. The longest legal build costs 14, so each subclass sets
-`spent_points_limit: 14`; the 21 points of node cost in the file are never all
-spendable.
+a three-node shared trunk, an exclusive fork into two four-node branches, a
+3-point shared capstone and a 2-point sustain node. The longest legal build costs
+16, so the subclasses with a sustain node set `spent_points_limit: 16`; Skirmisher
+already sustains through its branches and keeps 14. The total node cost in the file
+is never all spendable.
 
 ## definitions.json
 
@@ -125,14 +126,19 @@ A map from skill id to a template. `cost` is paid once when the node is bought;
   `cast_time_reduction`, `cooldown_reduction`, `summon_damage`, `spell_resist`,
   `casting_movespeed` and one `*_spell_power` per school; Apothic Attributes exposes
   `apothic_attributes:crit_chance`, `crit_damage`, `dodge_chance`, `life_steal`,
-  `armor_pierce`, `arrow_damage`, `arrow_velocity`, `draw_speed` and
-  `projectile_damage`; Iron's Arms 'n Artifice exposes `irons_artifice:damage`,
-  `fire_rate`, `reload_speed_multiplier`, `spread`, `ammo_consume_chance`,
-  `piercing`, `ricochet`, `seeking`, `bullet_speed` and friends.
+  `overheal`, `healing_received`, `armor_pierce`, `arrow_damage`, `arrow_velocity`,
+  `draw_speed` and `projectile_damage`; Iron's Arms 'n Artifice exposes
+  `irons_artifice:damage`, `fire_rate`, `reload_speed_multiplier`, `spread`,
+  `ammo_consume_chance`, `piercing`, `ricochet`, `seeking`, `bullet_speed` and
+  friends.
 - `operation` is `addition`, `multiply_base` or `multiply_total`. The Ranger gun
   nodes use `multiply_base` because the gun attributes have a base of `0`; a flat
   `+0.05` would not be meaningful there. Vanilla movement speed is a percentage of
   the `0.1` base, so `value: 0.005` is +5%.
+- Apothic percentages take fractions: `0.05` is 5%. `armor_pierce` is the exception
+  because it is flat armor points, and a common `piercing` affix rolls `2`–`4`, so a
+  node stays at or below that. Keep every value inside the common range in
+  `data/apotheosis/affixes/` so gear still matters.
 - A node that unlocks a tree pays the next pool with a sourced command:
   `unlock_command` = `puffish_skills points set @s <category> 7 sighmonk:dragon_class_<class>`
   (14 and `sighmonk:dragon_sub_<subclass>` for subclasses) and `lock_command` sets the
@@ -157,7 +163,7 @@ is a six-tier stat grid. The dragon tree keeps its root at `x = 0, y = 0`, the f
 class gates at `y = 96` and the eight subclass gates at `y = 192`, two under each
 class. A class tree is a three-wide grid with no gate nodes. A subclass tree keeps
 its trunk at `x = 0`, forks to `x = -96` and `96` at `y = 384`, and converges on a
-capstone at `x = 0, y = 768`.
+capstone at `x = 0, y = 768` and a sustain node at `x = 0, y = 864`.
 
 `connections.json` uses the v3 object form. `normal` edges make a node available;
 `exclusive` edges make two nodes mutually exclusive, and every pair in the group
@@ -190,8 +196,9 @@ Points come from four places:
    participant through the boss definition's `participantCommands`. The source is
    `sighmonk:dragon_kill`.
 3. **Class and subclass gates.** A class gate in `dragon` sets a 7-point source in
-   its class pool; a subclass gate sets a 14-point source in its subclass pool.
-   Neither pool has starting points, so the tree is inert until its gate is bought.
+   its class pool; a subclass gate sets a 16-point source in its subclass pool
+   (14 for Skirmisher). Neither pool has starting points, so the tree is inert
+   until its gate is bought.
 4. **Heracles quest and advancement rewards.** Every reward calls the macro
    function `sighmonk:skillpoints`:
 
@@ -308,7 +315,8 @@ root_arcanist
 ### Subclass tree shape
 
 Every subclass tree has the same shape: a root, three shared trunk nodes, a
-mutually exclusive fork, and a convergence node after the two branch commits.
+mutually exclusive fork, a convergence node after the two branch commits, and a
+sustain node on top of that.
 
 ```text
 <subclass>_root (1)
@@ -325,12 +333,13 @@ mutually exclusive fork, and a convergence node after the two branch commits.
                         `-- <subclass>_11 (3)  branch B commit
 
 <subclass>_10 and <subclass>_11 both connect to <subclass>_12 (3), the shared capstone.
+<subclass>_12 connects to <subclass>_13 (2), the tree's sustain node.
 ```
 
 `_4`/`_5` and `_10`/`_11` are exclusive. A player picks one entry and cannot buy
 into the other branch, even through the shared capstone. `_12` is reachable from
 either commit node, so it pays off the branch without forcing a specific one. The
-longest legal build is `1 + 1 + 1 + 1 + 1 + 1 + 2 + 3 + 3 = 14`.
+longest legal build is `1 + 1 + 1 + 1 + 1 + 1 + 2 + 3 + 3 + 2 = 16`.
 
 | Subclass | Branch A | Branch B | Shared capstone |
 | --- | --- | --- | --- |
@@ -346,6 +355,21 @@ longest legal build is `1 + 1 + 1 + 1 + 1 + 1 + 2 + 3 + 3 = 14`.
 Rewards are cumulative: a branch with several damage nodes gives its final value on
 top of the trunk and the previous tiers. The branch commit nodes and the shared
 capstone cost 3 because they carry the strongest rewards in the tree.
+
+Every subclass except Skirmisher pays one more node after its capstone,
+`<subclass>_13` (cost 2), for its sustain attribute. Skirmisher already sustains
+through `melee_skirmisher_10` (`+5%` dodge chance) and `melee_skirmisher_11`
+(`+1%` life steal), so it has no `_13`.
+
+| Subclass | Sustain node | Reward |
+| --- | --- | --- |
+| Juggernaut | `melee_juggernaut_13` | `+5%` overheal |
+| Gunner | `ranger_gunner_13` | `+3%` dodge chance |
+| Marksman | `ranger_marksman_13` | `+10%` healing received |
+| Fighter | `summoner_fighter_13` | `+3%` dodge chance |
+| Artillery | `summoner_artillery_13` | `+10%` healing received |
+| Spellslinger | `arcanist_spellslinger_13` | `+5%` overheal |
+| Archmage | `arcanist_archmage_13` | `+2%` life steal |
 
 ### Cross-class shared paths
 
@@ -386,7 +410,7 @@ Sneak + right-click resets the eight subclass trees, then the four class trees, 
 `dragon`, then `base`, and consumes the item. The order is required: `skills reset`
 refunds the points spent in a pool before the parent gate's `lock_command` removes
 the budget source. Re-picking a class in the dragon tree restores its 7-point budget,
-and re-picking a subclass gate restores its 14-point budget; the dragon points
+and re-picking a subclass gate restores its 14- or 16-point budget; the dragon points
 earned from kills stay in the pool. The handler is
 `kubejs/server_scripts/sighmonk_respec.js`; the tooltip is in
 `kubejs/client_scripts/sighmonk_tooltips.js`. The one-time migration in
