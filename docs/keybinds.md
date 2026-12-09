@@ -140,8 +140,8 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 | Action | Binding | Mod |
 | --- | --- | --- |
 | Ponder scene | `W` | Create |
-| Tool menu | `Left Alt` | Create |
-| Toolbelt menu | `Left Alt` | Create |
+| Tool menu | `;` | Create |
+| Toolbelt menu | `V` | Create |
 
 ### Cosmetics
 
@@ -189,8 +189,6 @@ uses; check the controls screen before moving one.
 | `Left Alt` | Active abilities | Relics |
 | `Left Alt` | Cart menu | Icy's Better Horses |
 | `Left Alt` | Spell bar modifier | Iron's Spells 'n Spellbooks |
-| `Left Alt` | Tool menu | Create |
-| `Left Alt` | Toolbelt menu | Create |
 | `Left Shift` | Compare equipment | Apotheosis |
 | `Left Shift` | Jade details | Jade 🔍 |
 | `Left Shift` | Research relic | Relics |
