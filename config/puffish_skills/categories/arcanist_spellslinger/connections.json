@@ -58,17 +58,5 @@
         "arcanist_spellslinger_13"
       ]
     ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "arcanist_spellslinger_4",
-        "arcanist_spellslinger_5"
-      ],
-      [
-        "arcanist_spellslinger_10",
-        "arcanist_spellslinger_11"
-      ]
-    ]
   }
 }

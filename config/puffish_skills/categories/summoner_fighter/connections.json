@@ -58,17 +58,5 @@
         "summoner_fighter_13"
       ]
     ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "summoner_fighter_4",
-        "summoner_fighter_5"
-      ],
-      [
-        "summoner_fighter_10",
-        "summoner_fighter_11"
-      ]
-    ]
   }
 }

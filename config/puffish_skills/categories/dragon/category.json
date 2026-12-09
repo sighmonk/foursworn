@@ -1,6 +1,6 @@
 {
   "title": "Draconic Legacy",
-  "description": "Every dragon you fell buys another path. Classes cost 1 point, subclasses 2.",
+  "description": "Every dragon you defeat adds one point. Points open a class, or a training gate that unlocks the second discipline of a class you already play.",
   "icon": {
     "type": "item",
     "data": {
@@ -10,6 +10,6 @@
   "background": "sighmonk:textures/gui/skills/base.png",
   "unlocked_by_default": true,
   "exclusive_root": false,
-  "starting_points": 1,
-  "spent_points_limit": 20
+  "starting_points": 0,
+  "spent_points_limit": 8
 }

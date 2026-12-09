@@ -1,0 +1,7 @@
+[renderers.inventory_renderer]
+effects_everywhere = false
+
+[renderers.gui_renderer]
+renderer_type = "GUI_SMALL"
+screen_side = "LEFT"
+widget_alpha = 1.0

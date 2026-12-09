@@ -1,6 +1,5 @@
-// Resets every tree bottom-up. Subclass pools are refunded before the class gate
-// removes their budget source, and the class pools before the base gate removes
-// theirs. Re-picking a class restores its tree budget.
+// Resets every tree bottom-up and clears the unlock tags, so a re-pick starts from
+// the same quest-funded state.
 const SKILL_RESET_ORDER = [
   'melee_skirmisher',
   'melee_juggernaut',
@@ -16,6 +15,24 @@ const SKILL_RESET_ORDER = [
   'arcanist',
   'dragon',
   'base'
+]
+const RESET_UNLOCK_TAGS = [
+  'sighmonk_class_melee',
+  'sighmonk_class_ranger',
+  'sighmonk_class_summoner',
+  'sighmonk_class_arcanist',
+  'sighmonk_pending_training_melee',
+  'sighmonk_pending_training_ranger',
+  'sighmonk_pending_training_summoner',
+  'sighmonk_pending_training_arcanist',
+  'sighmonk_tree_melee_skirmisher',
+  'sighmonk_tree_melee_juggernaut',
+  'sighmonk_tree_ranger_gunner',
+  'sighmonk_tree_ranger_marksman',
+  'sighmonk_tree_summoner_fighter',
+  'sighmonk_tree_summoner_artillery',
+  'sighmonk_tree_arcanist_spellslinger',
+  'sighmonk_tree_arcanist_archmage'
 ]
 
 ItemEvents.rightClicked('sighmonk:skill_reset', event => {
@@ -33,9 +50,14 @@ ItemEvents.rightClicked('sighmonk:skill_reset', event => {
       `execute as ${player.username} run puffish_skills skills reset @s ${category}`
     )
   })
+  RESET_UNLOCK_TAGS.forEach(tag => {
+    player.server.runCommandSilent(
+      `execute as ${player.username} run tag @s remove ${tag}`
+    )
+  })
 
   event.item.shrink(1)
-  player.tell(Text.gold('Your skill trees have been reset. Re-pick a class to restore its tree points.'))
+  player.tell(Text.gold('Your skill trees have been reset. Re-pick a class; its points come from quests.'))
   player.server.runCommandSilent(
     `execute as ${player.username} run playsound minecraft:block.beacon.deactivate master @s ~ ~ ~ 0.7 1.4`
   )
