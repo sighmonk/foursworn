@@ -224,7 +224,9 @@ push to `main` (and on manual dispatch):
    field: `foursworn-v<version>-client.mrpack` for players and
    `foursworn-v<version>-server.mrpack` for a dedicated server.
 4. The bump is committed to `main`, tagged `v<version>`, and both files are
-   attached to a new release with generated notes.
+   attached to a new release with generated notes. When `pack.toml` already
+   carries the release version there is nothing to commit, so the tag goes on the
+   merge commit instead.
 
 `main` is protected by a ruleset that requires a pull request and the `validate`
 check, so the version commit is pushed with a write-enabled deploy key (title
