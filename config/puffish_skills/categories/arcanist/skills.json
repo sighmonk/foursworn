@@ -49,15 +49,5 @@
     "x": 192,
     "y": 288,
     "definition": "arcanist_focus"
-  },
-  "arcanist_spellslinger": {
-    "x": -96,
-    "y": 384,
-    "definition": "arcanist_spellslinger"
-  },
-  "arcanist_archmage": {
-    "x": 96,
-    "y": 384,
-    "definition": "arcanist_archmage"
   }
 }

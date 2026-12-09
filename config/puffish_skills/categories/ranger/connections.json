@@ -46,44 +46,12 @@
         "ranger_reserve"
       ],
       [
-        "ranger_core_2",
-        "ranger_gunner"
-      ],
-      [
-        "ranger_core_2",
-        "ranger_marksman"
-      ],
-      [
         "ranger_haste",
         "ranger_reserve"
       ],
       [
-        "ranger_haste",
-        "ranger_gunner"
-      ],
-      [
         "ranger_focus",
         "ranger_reserve"
-      ],
-      [
-        "ranger_focus",
-        "ranger_marksman"
-      ],
-      [
-        "ranger_agility",
-        "ranger_gunner"
-      ],
-      [
-        "ranger_reload",
-        "ranger_marksman"
-      ]
-    ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "ranger_gunner",
-        "ranger_marksman"
       ]
     ]
   }

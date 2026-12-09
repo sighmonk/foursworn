@@ -1,6 +1,6 @@
 {
   "title": "Adventurer",
-  "description": "Every path starts here. Pick a class and its tree opens.",
+  "description": "Every path starts here. Grow your stats, then choose a path in Draconic Legacy.",
   "icon": {
     "type": "item",
     "data": {
@@ -11,5 +11,5 @@
   "unlocked_by_default": true,
   "exclusive_root": false,
   "starting_points": 1,
-  "spent_points_limit": 68
+  "spent_points_limit": 20
 }

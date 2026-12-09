@@ -46,44 +46,12 @@
         "summoner_ward"
       ],
       [
-        "summoner_core_2",
-        "summoner_fighter"
-      ],
-      [
-        "summoner_core_2",
-        "summoner_artillery"
-      ],
-      [
         "summoner_vigor",
         "summoner_ward"
       ],
       [
-        "summoner_vigor",
-        "summoner_fighter"
-      ],
-      [
         "summoner_focus",
         "summoner_ward"
-      ],
-      [
-        "summoner_focus",
-        "summoner_artillery"
-      ],
-      [
-        "summoner_agility",
-        "summoner_fighter"
-      ],
-      [
-        "summoner_regen",
-        "summoner_artillery"
-      ]
-    ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "summoner_fighter",
-        "summoner_artillery"
       ]
     ]
   }

@@ -123,13 +123,31 @@ The last third is the End and the optional endgame:
 
 The final boss is **Ender Dragon Reborn**, defined in
 `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`. It is a Fiw Bosses
-custom encounter that renders as an Ender Dragon, hovers, has 1500 HP, three
-phases and new attacks. It spawns only from the four-crystal ritual below; every
-later vanilla dragon Better End Island manages to summon is discarded and
-reported in the log. On death, Fiw Bosses runs
+custom encounter that renders as an Ender Dragon, hovers, has 1500 HP in its base
+tier, three phases and new attacks. It spawns only from the four-crystal ritual
+below; every later vanilla dragon Better End Island manages to summon is discarded
+and reported in the log. On death, Fiw Bosses runs
 `execute at {x} {y} {z} as @a[distance=..64] run heracles dummy
 sighmonk_final_dragon`, so every nearby player gets quest credit, including a
-Summoner whose summons did the damage.
+Summoner whose summons did the damage, and
+`puffish_skills points add {player} dragon 3 sighmonk:dragon_kill` for every
+participant through `rewards.participantCommands`. That is 3 Draconic Legacy points
+per kill, see [progression.md](progression.md).
+
+## Dragon points and tiers
+
+The first Ender Dragon pays 3 points to every player within 128 blocks of the death.
+Every Ender Dragon Reborn pays 3 points to every player who damaged it. One kill is
+worth a class gate (1 point) and a subclass gate (2 points).
+
+`kubejs/server_scripts/sighmonk_bosses.js` counts reborn kills in world data and
+picks the spawn tier: `tier = min(kills + 1, 12)`. Tier 1 is the base definition;
+`tier_2` to `tier_12` are Fiw Bosses difficulty variants with
+`healthMultiplier = 1 + 0.35*(tier-1)` and
+`damageMultiplier = 1 + 0.15*(tier-1)`. The ritual runs
+`/boss spawn sighmonk_ender_dragon_reborn variant tier_<n> 0 <y> 0` and logs the
+tier. After tier 12 the last variant repeats; the fight, phases, abilities and loot
+never change, only the numbers. Loot is not scaled, so the rewards stay predictable.
 
 The spawn is defensive:
 
@@ -192,8 +210,9 @@ stops counting instead of leaving a phantom fourth.
 On a placement in the End the script reports `x/4` and the colours still missing.
 When the fourth distinct colour stands on a valid support the script removes all
 four, announces the ritual and runs
-`/boss spawn sighmonk_ender_dragon_reborn 0 <max(portalY + 10, 80)> 0`. If the
-boss is already alive the crystals stay in place instead of being wasted.
+`/boss spawn sighmonk_ender_dragon_reborn variant tier_<n> 0 <max(portalY + 10, 80)> 0`,
+where `<n>` comes from the kill counter and is capped at 12. If the boss is already
+alive the crystals stay in place instead of being wasted.
 
 The old failure mode is gone by construction: the ritual no longer depends on
 items the player carries, and the vanilla dragon cannot be respawned at all, so
@@ -226,7 +245,7 @@ keeps the island as its arena.
 | BOMD | BOMD common config | per-boss `health`, `armor`, `attack` |
 | Iron's Spells | `config/irons_spellbooks-server.toml` | `["Boss Config".*]` `additionalHealth`, `additionalAttackDamage`, `additionalSpellPower` |
 | Ender Dragon | `config/endfight` scoreboards | `DragonHealth`, `DivisionConstant`, Mad threshold |
-| Final dragon | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | health, armor, damage, phases, abilities, minions, loot |
+| Final dragon | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | health, armor, damage, phases, abilities, minions, loot, `tier_2`-`tier_12` multipliers |
 | Apocalypse bosses | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses and their guaranteed cores |
 | Co-op | ScalingMobs, Multiplayer Bosses | nearby-player health scaling and per-player boss loot |
 
@@ -263,11 +282,13 @@ attribute mod rather than adding a second boss framework.
 7. Craft the four Dragon Crystals and place each colour on bedrock or obsidian
    in the End: the crystals are consumed and Ender Dragon Reborn spawns with its
    own boss bar. `logs/latest.log` shows
-   `[sighmonk] spawning sighmonk_ender_dragon_reborn at ...`.
+   `[sighmonk] spawning sighmonk_ender_dragon_reborn at ... (tier n)`.
 8. Try placing a crystal on dirt in the End: it is refunded and removed.
 9. Try a vanilla end crystal in the End after the first dragon: it is refunded and
    removed, and no vanilla dragon appears.
-10. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter.
+10. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter and
+    every participant gains 3 Draconic Legacy points. Respawn it and confirm the
+    next spawn logs `tier 2`.
 11. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
 12. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
    two skulls and the empty third neck; details in [boss-arenas.md](boss-arenas.md).

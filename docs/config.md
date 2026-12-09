@@ -35,18 +35,18 @@ because the next sync overwrites them.
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
-| `config/puffish_skills/**` | classes and skill trees, see [progression.md](progression.md) |
+| `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree, see [progression.md](progression.md) |
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
 | `config/eyeconfig.json` | strips every default End Remastered eye source so only bosses drop eyes |
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
 | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phases, attacks, loot and quest hook |
 | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses: summon item, phases, guaranteed core loot and quest dummies |
-| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, enforces the bedrock/obsidian rule for Dragon Crystals and blocks every vanilla dragon respawn |
+| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, enforces the bedrock/obsidian rule for Dragon Crystals, pays dragon points, scales the reborn dragon tiers and blocks every vanilla dragon respawn |
 | `kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag |
 | `kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores |
 | `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
 | `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe |
-| `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item |
+| `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree |
 | `kubejs/server_scripts/sighmonk_advancements.js` | advancement counter for the advancement quest chain |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
 | `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip |
@@ -341,12 +341,15 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   `IS_EVIL_EYE_OBTAINABLE` are off, vanilla Eye of Ender insertion/throwing is
   disabled, and `EYE_BREAK_PROBABILITY` is `100` so eyes always survive a throw.
 - `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
-  spawns the boss eye item on the boss death, sets the first-dragon flag, watches
-  the Dragon Crystal positions in the End, refunds and discards every
-  vanilla end crystal and dragon after the first kill, and spawns
+  spawns the boss eye item on the boss death, sets the first-dragon flag, pays the
+  first dragon's 3 Draconic Legacy points, counts reborn kills to pick the next
+  difficulty tier, watches the Dragon Crystal positions in the End, refunds and
+  discards every vanilla end crystal and dragon after the first kill, and spawns
   `sighmonk_ender_dragon_reborn` when the four colours are in place.
 - `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
   dragon. Fiw Bosses validates it at load time; `/boss validate` reports problems.
+  It also carries the `tier_2`-`tier_12` difficulty variants and the
+  `participantCommands` that pay 3 dragon points per participant.
 - `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` - the four apocalypse
   bosses. Each one is summoned with its colour sigil and always drops its matching
   core; the cores craft the Dragon Crystals.
@@ -381,13 +384,13 @@ Hunt remain the difficulty ceiling; the raid configs deliberately stay below it.
 
 ## Classes and summons
 
-The thirteen Pufferfish categories (one base tree, four class trees and eight
-subclass trees) are documented in [progression.md](progression.md). The quest reward
-bridge
+The fourteen Pufferfish categories (one base tree, one dragon tree, four class trees
+and eight subclass trees) are documented in [progression.md](progression.md). The
+quest reward bridge
 is the macro function
 `config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction`,
 which writes quest and advancement points into the Adventurer pool. Class and
-subclass trees are funded by their gate nodes, not by quest rewards. The respec
+subclass trees are funded by the dragon gate nodes, not by quest rewards. The respec
 item and the advancement tracker live in `kubejs/`. The part that is behavioural
 config here is the summon setup that makes the Summoner class readable:
 
@@ -434,7 +437,8 @@ vanilla GUI textures, so the tabs match the dark theme instead of glaring. Both 
 use the same id, so one texture covers both tabs.
 
 `config/paxi/resourcepacks/sighmonk-skill-backgrounds/` is the same Paxi mechanism
-for the skill trees: thirteen 16x16 tiles under `assets/sighmonk/textures/gui/skills/`,
+for the skill trees: thirteen 16x16 tiles under `assets/sighmonk/textures/gui/skills/`
+(the `dragon` tab reuses `base.png`),
 referenced by `category.json` as `sighmonk:textures/gui/skills/<id>.png`. Both packs
 are listed in `resourcepack_load_order.json`.
 

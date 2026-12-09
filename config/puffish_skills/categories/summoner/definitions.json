@@ -59,62 +59,6 @@
       }
     ]
   },
-  "summoner_fighter": {
-    "title": "Fighter",
-    "description": "Fight beside your summon with weapon and claw.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "cataclysm:gauntlet_of_maelstrom"
-      }
-    },
-    "cost": 0,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s summoner_fighter 14 sighmonk:summoner_fighter",
-          "lock_command": "puffish_skills points set @s summoner_fighter 0 sighmonk:summoner_fighter"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "summoner_artillery": {
-    "title": "Artillery",
-    "description": "Stay back and let spell and summon do the work.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:fire_upgrade_orb"
-      }
-    },
-    "cost": 0,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s summoner_artillery 14 sighmonk:summoner_artillery",
-          "lock_command": "puffish_skills points set @s summoner_artillery 0 sighmonk:summoner_artillery"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:max_mana",
-          "value": 25,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
   "summoner_bond": {
     "title": "Bond",
     "icon": {

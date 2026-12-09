@@ -1,0 +1,54 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "dragon_root",
+        "dragon_melee"
+      ],
+      [
+        "dragon_root",
+        "dragon_ranger"
+      ],
+      [
+        "dragon_root",
+        "dragon_summoner"
+      ],
+      [
+        "dragon_root",
+        "dragon_arcanist"
+      ],
+      [
+        "dragon_melee",
+        "dragon_melee_skirmisher"
+      ],
+      [
+        "dragon_melee",
+        "dragon_melee_juggernaut"
+      ],
+      [
+        "dragon_ranger",
+        "dragon_ranger_gunner"
+      ],
+      [
+        "dragon_ranger",
+        "dragon_ranger_marksman"
+      ],
+      [
+        "dragon_summoner",
+        "dragon_summoner_fighter"
+      ],
+      [
+        "dragon_summoner",
+        "dragon_summoner_artillery"
+      ],
+      [
+        "dragon_arcanist",
+        "dragon_arcanist_spellslinger"
+      ],
+      [
+        "dragon_arcanist",
+        "dragon_arcanist_archmage"
+      ]
+    ]
+  }
+}
