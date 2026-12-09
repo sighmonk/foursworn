@@ -46,44 +46,12 @@
         "melee_endurance"
       ],
       [
-        "melee_core_2",
-        "melee_skirmisher"
-      ],
-      [
-        "melee_core_2",
-        "melee_juggernaut"
-      ],
-      [
         "melee_momentum",
         "melee_endurance"
       ],
       [
-        "melee_momentum",
-        "melee_skirmisher"
-      ],
-      [
         "melee_precision",
         "melee_endurance"
-      ],
-      [
-        "melee_precision",
-        "melee_juggernaut"
-      ],
-      [
-        "melee_toughness",
-        "melee_skirmisher"
-      ],
-      [
-        "melee_stability",
-        "melee_juggernaut"
-      ]
-    ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "melee_skirmisher",
-        "melee_juggernaut"
       ]
     ]
   }

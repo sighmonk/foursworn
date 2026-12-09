@@ -51,34 +51,6 @@
       }
     ]
   },
-  "ranger_gunner": {
-    "title": "Gunner",
-    "description": "Firearms: damage, fire rate and reload.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_artifice:musket"
-      }
-    },
-    "cost": 0,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s ranger_gunner 14 sighmonk:ranger_gunner",
-          "lock_command": "puffish_skills points set @s ranger_gunner 0 sighmonk:ranger_gunner"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_artifice:damage",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ]
-  },
   "ranger_aim": {
     "title": "+5% Gun Damage",
     "icon": {
@@ -218,34 +190,6 @@
           "attribute": "irons_artifice:reload_speed_multiplier",
           "value": 0.05,
           "operation": "multiply_base"
-        }
-      }
-    ]
-  },
-  "ranger_marksman": {
-    "title": "Marksman",
-    "description": "Bows and crossbows: draw speed, velocity and crits.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:bow"
-      }
-    },
-    "cost": 0,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s ranger_marksman 14 sighmonk:ranger_marksman",
-          "lock_command": "puffish_skills points set @s ranger_marksman 0 sighmonk:ranger_marksman"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:arrow_damage",
-          "value": 0.05,
-          "operation": "addition"
         }
       }
     ]

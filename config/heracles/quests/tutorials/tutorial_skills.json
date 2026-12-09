@@ -10,8 +10,8 @@
     "subtitle": "\"Tutorials\"",
     "description": [
       "Progress is spent on a class tree, not on a level-up menu.",
-      "Press §eK§r to open the skills screen. Earn a point by surviving the night, then buy a class root.",
-      "Pick one class: the base tree is the only place that asks you to choose."
+      "Press §eK§r to open the skills screen. Draconic Legacy starts with one free point: spend it on a class gate.",
+      "Every dragon you kill pays 3 more dragon points, and Adventurer holds your stat nodes."
     ],
     "groups": {
       "Tutorials": {
@@ -42,7 +42,7 @@
         }
       },
       "value": "sighmonk_pick_class",
-      "description": "Open the skills screen with K and spend a point on a class root."
+      "description": "Open the skills screen with K, open Draconic Legacy and spend the free point on a class gate."
     }
   },
   "rewards": {

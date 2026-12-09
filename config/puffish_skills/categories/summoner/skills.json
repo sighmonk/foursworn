@@ -49,15 +49,5 @@
     "x": 192,
     "y": 288,
     "definition": "summoner_regen"
-  },
-  "summoner_fighter": {
-    "x": -96,
-    "y": 384,
-    "definition": "summoner_fighter"
-  },
-  "summoner_artillery": {
-    "x": 96,
-    "y": 384,
-    "definition": "summoner_artillery"
   }
 }

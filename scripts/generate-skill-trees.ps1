@@ -49,6 +49,7 @@ if ($categoryIds.Count -eq 0) {
 
 $palette = @{
     'base'                = '#f59e0b'
+    'dragon'              = '#0ea5e9'
     'melee'               = '#ef4444'
     'melee_skirmisher'    = '#fb7185'
     'melee_juggernaut'    = '#b91c1c'
@@ -324,6 +325,34 @@ $placed[$baseCategory] = @{
     centerY  = ($rootBounds.minY + $rootBounds.maxY) / 2
 }
 
+# Top-level trees that no gate opens. The dragon currency tree sits next to the
+# base tree; everything it opens is placed below it by Place-Children.
+$extraRoots = @()
+foreach ($candidate in @('dragon')) {
+    if ($categories.ContainsKey($candidate) -and $candidate -ne $baseCategory) {
+        $extraRoots += $candidate
+    }
+}
+
+$rootCursor = $placed[$baseCategory].maxX + 200.0
+foreach ($extra in $extraRoots) {
+    $bounds = Get-CategoryBounds $extra
+    $offsetX = $rootCursor - $bounds.minX
+    $offsetY = -$bounds.minY
+    $placed[$extra] = @{
+        offsetX = $offsetX
+        offsetY = $offsetY
+        width   = $bounds.width
+        minX    = $bounds.minX + $offsetX
+        maxX    = $bounds.maxX + $offsetX
+        minY    = $bounds.minY + $offsetY
+        maxY    = $bounds.maxY + $offsetY
+        centerX = (($bounds.minX + $offsetX) + ($bounds.maxX + $offsetX)) / 2
+        centerY = (($bounds.minY + $offsetY) + ($bounds.maxY + $offsetY)) / 2
+    }
+    $rootCursor += $bounds.width + 200.0
+}
+
 function Place-Children([string]$parentCategory) {
     $children = @()
     foreach ($target in $gateTargets[$parentCategory]) {
@@ -376,6 +405,9 @@ function Place-Children([string]$parentCategory) {
 }
 
 Place-Children $baseCategory
+foreach ($extra in $extraRoots) {
+    Place-Children $extra
+}
 
 $orphans = @()
 foreach ($categoryId in $categoryIds) {
@@ -459,7 +491,7 @@ $views = @()
 $views += [ordered]@{
     id          = 'all'
     title       = 'All trees'
-    description = 'Adventurer at the root, the four classes below it, and each subclass under its class. Dashed amber lines are gate skills that open another tree.'
+    description = 'Adventurer and Draconic Legacy at the top; the dragon tree opens every class and subclass. Dashed amber lines are gate skills that open another tree.'
     width       = [int][math]::Round(($allMaxX - $allMinX) + 2 * $allPadding, 0)
     height      = [int][math]::Round(($allMaxY - $allMinY) + 2 * $allPadding, 0)
     nodes       = $allNodes
