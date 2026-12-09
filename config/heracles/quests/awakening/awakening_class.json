@@ -9,8 +9,8 @@
     "title": "\"Answer the Call\"",
     "subtitle": "\"Awakening\"",
     "description": [
-      "Every adventurer starts with a single point and a choice.",
-      "Open the skills screen with K and spend your first point on a class."
+      "Every adventurer starts with a single Draconic Legacy point and a choice.",
+      "Open the skills screen with K, switch to Draconic Legacy and spend the point on a class gate."
     ],
     "groups": {
       "Awakening": {
@@ -41,7 +41,7 @@
         }
       },
       "value": "sighmonk_pick_class",
-      "description": "Open the skills screen with K and buy a class root."
+      "description": "Open the skills screen with K, open Draconic Legacy and buy a class gate."
     }
   },
   "rewards": {

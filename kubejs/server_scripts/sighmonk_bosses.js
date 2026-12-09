@@ -42,7 +42,10 @@ EntityEvents.death(event => {
 })
 
 const FIRST_DRAGON_FLAG = 'sighmonk_first_dragon_defeated'
+const FIRST_DRAGON_POINTS = 'sighmonk_first_dragon_points'
 const REBORN_BOSS_ID = 'sighmonk_ender_dragon_reborn'
+const REBORN_KILLS = 'sighmonk_reborn_kills'
+const REBORN_TIERS = 12
 const END_DIMENSION = 'minecraft:the_end'
 
 // The crystals are anchors: in the End they only hold on bedrock or obsidian,
@@ -158,6 +161,46 @@ function rebornAlive(level) {
   return alive
 }
 
+// The boss id lives in the boss entity's own NBT (`BossId`). Depending on how
+// the tag is wrapped, the read is either the map property or the CompoundTag
+// getter; try both so a wrapper change cannot disable the tier counter.
+function bossIdOf(entity) {
+  let nbt
+  try {
+    nbt = entity.nbt
+  } catch (err) {
+    nbt = null
+  }
+  if (!nbt) return ''
+
+  try {
+    if (typeof nbt.getString === 'function') {
+      const fromGetter = nbt.getString('BossId')
+      if (fromGetter) return `${fromGetter}`
+    }
+  } catch (err) {
+    // fall through to the property read
+  }
+
+  try {
+    const direct = nbt.BossId
+    return direct ? `${direct}` : ''
+  } catch (err) {
+    return ''
+  }
+}
+
+function isReborn(entity) {
+  const id = bossIdOf(entity)
+  if (id) return id === REBORN_BOSS_ID
+  return `${entity.customName}`.toLowerCase().includes('ender dragon reborn')
+}
+
+function nextRebornTier(server) {
+  const kills = server.persistentData.getInt(REBORN_KILLS) || 0
+  return Math.min(kills + 1, REBORN_TIERS)
+}
+
 // Any leftover vanilla summoning crystal is refunded and removed. Without this
 // Better End Island finds four crystals and respawns the vanilla dragon forever,
 // which is what made the old ritual complain about missing items yet still
@@ -201,8 +244,10 @@ function tryRitual(server, level, player) {
     crystals[color].forEach(block => clearBlock(server, block))
     writePositions(server, color, [])
   })
-  console.info(`[sighmonk] spawning ${REBORN_BOSS_ID} at 0 ${y} 0 for ${player.username}`)
-  server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID} 0 ${y} 0`)
+  const tier = nextRebornTier(server)
+  const variant = tier > 1 ? ` variant tier_${tier}` : ''
+  console.info(`[sighmonk] spawning ${REBORN_BOSS_ID} at 0 ${y} 0 (tier ${tier}) for ${player.username}`)
+  server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID}${variant} 0 ${y} 0`)
   tell(player, 'The four crystals shatter and the dragon answers wrong.')
   return true
 }
@@ -248,8 +293,35 @@ EntityEvents.death('minecraft:ender_dragon', event => {
   const server = event.entity.server
   if (!server) return
   if (String(event.entity.level.dimension) !== END_DIMENSION) return
-  server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
+  const data = server.persistentData
+  data.putBoolean(FIRST_DRAGON_FLAG, true)
   clearSummoningCrystals(server, event.entity.level)
+
+  // Separate from the flag above: the advancement bridge may set that flag
+  // first, but these three points are paid exactly once per world.
+  if (data.getBoolean(FIRST_DRAGON_POINTS)) return
+  data.putBoolean(FIRST_DRAGON_POINTS, true)
+
+  // The first dragon pays for the second class. Every nearby player earns the
+  // same three points so a co-op group keeps the same unlock pace.
+  const { x, y, z } = event.entity
+  server.runCommandSilent(
+    `execute in ${END_DIMENSION} positioned ${x} ${y} ${z} run puffish_skills points add @a[distance=..128] dragon 3 sighmonk:dragon_kill`
+  )
+})
+
+// The reborn dragon is repeatable; each kill raises the world tier for the next
+// spawn. The points themselves are paid by the boss definition's rewards.
+EntityEvents.death('fiw_bosses:boss', event => {
+  const server = event.entity.server
+  if (!server) return
+  if (!isReborn(event.entity)) return
+
+  const kills = (server.persistentData.getInt(REBORN_KILLS) || 0) + 1
+  server.persistentData.putInt(REBORN_KILLS, kills)
+  console.info(
+    `[sighmonk] ${REBORN_BOSS_ID} defeated ${kills} time(s); next spawn tier ${Math.min(kills + 1, REBORN_TIERS)}`
+  )
 })
 
 // A world that killed the dragon before this script existed still has the

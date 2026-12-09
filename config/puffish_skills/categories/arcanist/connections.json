@@ -46,44 +46,12 @@
         "arcanist_resist"
       ],
       [
-        "arcanist_core_2",
-        "arcanist_spellslinger"
-      ],
-      [
-        "arcanist_core_2",
-        "arcanist_archmage"
-      ],
-      [
         "arcanist_regen",
         "arcanist_resist"
       ],
       [
-        "arcanist_regen",
-        "arcanist_spellslinger"
-      ],
-      [
         "arcanist_mobility",
         "arcanist_resist"
-      ],
-      [
-        "arcanist_mobility",
-        "arcanist_archmage"
-      ],
-      [
-        "arcanist_reserve",
-        "arcanist_spellslinger"
-      ],
-      [
-        "arcanist_focus",
-        "arcanist_archmage"
-      ]
-    ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "arcanist_spellslinger",
-        "arcanist_archmage"
       ]
     ]
   }

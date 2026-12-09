@@ -2,8 +2,8 @@
 
 This repository is the packwiz source of truth for the **Foursworn** Minecraft
 modpack: Minecraft 1.21.1 on NeoForge, an RPG progression pack where classes are
-defined as data in `config/puffish_skills` (base tree, four classes, eight
-subclasses).
+defined as data in `config/puffish_skills` (base tree, dragon tree, four classes,
+eight subclasses).
 
 The GitHub repository is the control plane. The Prism Launcher instance is only a
 build target: it is overwritten by the sync script and never edited as the source.
@@ -30,9 +30,9 @@ reaches a player.
 - [keybinds.md](keybinds.md) - generated keyboard map of every non-vanilla binding
   in `config/defaultoptions/options.txt`, plus an interactive HTML view.
 - [quests.md](quests.md) - the quest outline: chapters, ids, objectives, rewards.
-- [progression.md](progression.md) - the three Pufferfish Skills v3 class trees, their file
-  format, and the rules for adding or changing skills, plus the generated
-  [skill tree page](skills.html).
+- [progression.md](progression.md) - the Pufferfish Skills v3 trees, the Draconic
+  Legacy point economy, their file format, and the rules for adding or changing
+  skills, plus the generated [skill tree page](skills.html).
 - [bosses.md](bosses.md) - the sixteen-boss eye route, the 12-eye End gate, the
   four apocalypse bosses and the Dragon Crystal ritual that brings back the dragon.
 - [boss-arenas.md](boss-arenas.md) - the structure or arena for every eye boss,

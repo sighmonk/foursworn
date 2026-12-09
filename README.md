@@ -13,10 +13,11 @@ Create and a full world generation set.
 
 ## What is in the pack
 
-- **Thirteen class trees.** One base tree, four classes (Summoner, Ranger,
-  Melee, Arcanist) and eight subclasses, defined as data in Pufferfish's Skills v3.
-  Points come from advancement progress, so a build grows with the world instead
-  of a grind.
+- **Fourteen skill trees.** One base tree, one dragon tree, four classes (Summoner,
+  Ranger, Melee, Arcanist) and eight subclasses, defined as data in Pufferfish's
+  Skills v3. Stats come from advancement progress, while class and subclass trees
+  are bought with Draconic Legacy points earned by killing dragons, so every tree
+  is eventually reachable.
 - **A sixteen-boss eye hunt.** Twelve different End Remastered eyes open the End,
   the first dragon sits at roughly two-thirds of the route, and four apocalypse
   bosses guard the Dragon Crystal ritual that brings back a custom **Ender Dragon
@@ -26,7 +27,7 @@ Create and a full world generation set.
   the dragon ritual and the boss progression on top of Iron's Spells and
   L_Ender's Cataclysm.
 - **Quests.** Odyssey Quests walks a new player from the first night to the
-  post-dragon content, and doubles as the point source for the skill trees.
+  post-dragon content, and doubles as the source of Adventurer skill points.
 - **World generation.** Terralith, Tectonic, Incendium, Nullscape, Structory,
   Structory: Towers, Tax' Tree Giant and the YUNG's structure overhauls.
 - **Performance.** Sodium, Iris, Distant Horizons, Lithium, ModernFix,
