@@ -64,5 +64,10 @@
     "x": 0,
     "y": 768,
     "definition": "ranger_gunner_12"
+  },
+  "ranger_gunner_13": {
+    "x": 0,
+    "y": 864,
+    "definition": "ranger_gunner_13"
   }
 }
