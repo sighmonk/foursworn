@@ -1,53 +1,63 @@
 {
   "root_ranger": {
-    "x": 0,
+    "x": -528,
     "y": 0,
     "definition": "root_ranger",
     "root": true
   },
   "ranger_core_1": {
-    "x": 0,
-    "y": 96,
+    "x": -432,
+    "y": 0,
     "definition": "ranger_core_1"
   },
   "ranger_core_2": {
-    "x": 0,
-    "y": 192,
+    "x": -336,
+    "y": 0,
     "definition": "ranger_core_2"
   },
   "ranger_aim": {
-    "x": -96,
-    "y": 96,
+    "x": -240,
+    "y": 0,
     "definition": "ranger_aim"
   },
   "ranger_mana": {
-    "x": 96,
-    "y": 96,
+    "x": 144,
+    "y": 0,
     "definition": "ranger_mana"
   },
   "ranger_haste": {
-    "x": -96,
-    "y": 192,
+    "x": -144,
+    "y": 0,
     "definition": "ranger_haste"
   },
   "ranger_focus": {
-    "x": 96,
-    "y": 192,
+    "x": 240,
+    "y": 0,
     "definition": "ranger_focus"
   },
   "ranger_agility": {
-    "x": -192,
-    "y": 288,
+    "x": -48,
+    "y": 0,
     "definition": "ranger_agility"
   },
   "ranger_reserve": {
-    "x": 0,
-    "y": 288,
+    "x": 48,
+    "y": 0,
     "definition": "ranger_reserve"
   },
   "ranger_reload": {
-    "x": 192,
-    "y": 288,
+    "x": 336,
+    "y": 0,
     "definition": "ranger_reload"
+  },
+  "ranger_path_gunner": {
+    "x": 432,
+    "y": -96,
+    "definition": "ranger_path_gunner"
+  },
+  "ranger_path_marksman": {
+    "x": 528,
+    "y": 96,
+    "definition": "ranger_path_marksman"
   }
 }

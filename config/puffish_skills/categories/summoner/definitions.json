@@ -205,5 +205,75 @@
         }
       }
     ]
+  },
+  "summoner_path_fighter": {
+    "title": "Fighter",
+    "description": "Open the Fighter tree. Requires 6 points spent in the Summoner tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_maelstrom"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 9,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_subclass"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add sighmonk_tree_summoner_fighter",
+          "lock_command": "tag @s remove sighmonk_tree_summoner_fighter"
+        }
+      }
+    ]
+  },
+  "summoner_path_artillery": {
+    "title": "Artillery",
+    "description": "Open the Artillery tree. Requires 6 points spent in the Summoner tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:fire_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 9,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_subclass"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add sighmonk_tree_summoner_artillery",
+          "lock_command": "tag @s remove sighmonk_tree_summoner_artillery"
+        }
+      }
+    ]
   }
 }

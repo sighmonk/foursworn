@@ -5,7 +5,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_artifice:musket"
+        "item": "irons_artifice:six_shooter"
       }
     },
     "cost": 1,

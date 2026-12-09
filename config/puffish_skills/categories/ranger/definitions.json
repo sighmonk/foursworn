@@ -193,5 +193,75 @@
         }
       }
     ]
+  },
+  "ranger_path_gunner": {
+    "title": "Gunner",
+    "description": "Open the Gunner tree. Requires 6 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:six_shooter"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 9,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_subclass"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add sighmonk_tree_ranger_gunner",
+          "lock_command": "tag @s remove sighmonk_tree_ranger_gunner"
+        }
+      }
+    ]
+  },
+  "ranger_path_marksman": {
+    "title": "Marksman",
+    "description": "Open the Marksman tree. Requires 6 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bow"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 9,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_subclass"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add sighmonk_tree_ranger_marksman",
+          "lock_command": "tag @s remove sighmonk_tree_ranger_marksman"
+        }
+      }
+    ]
   }
 }

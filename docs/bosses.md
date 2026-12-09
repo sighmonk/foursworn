@@ -125,20 +125,23 @@ The final boss is **Ender Dragon Reborn**, defined in
 `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`. It is a Fiw Bosses
 custom encounter that renders as an Ender Dragon, hovers, has 1500 HP in its base
 tier, three phases and new attacks. It spawns only from the four-crystal ritual
-below; every later vanilla dragon Better End Island manages to summon is discarded
-and reported in the log. On death, Fiw Bosses runs
+below; a vanilla dragon that a leftover respawn still produces is killed and
+reported in the log, which also makes Better End Island stop recreating it. On
+death, Fiw Bosses runs
 `execute at {x} {y} {z} as @a[distance=..64] run heracles dummy
 sighmonk_final_dragon`, so every nearby player gets quest credit, including a
 Summoner whose summons did the damage, and
-`puffish_skills points add {player} dragon 3 sighmonk:dragon_kill` for every
-participant through `rewards.participantCommands`. That is 3 Draconic Legacy points
+`puffish_skills points add {player} dragon 1 sighmonk:dragon_kill` for every
+participant through `rewards.participantCommands`. That is 1 Draconic Legacy point
 per kill, see [progression.md](progression.md).
 
 ## Dragon points and tiers
 
-The first Ender Dragon pays 3 points to every player within 128 blocks of the death.
-Every Ender Dragon Reborn pays 3 points to every player who damaged it. One kill is
-worth a class gate (1 point) and a subclass gate (2 points).
+The first Ender Dragon pays 1 point to every player within 128 blocks of the death.
+Every Ender Dragon Reborn pays 1 point to every player who damaged it. A class gate or
+a class training gate costs 1 point; the trees themselves are funded by quests. Each
+kill also runs `sighmonk:tree_points`, which adds 1 point to every class and subclass
+tree the nearby players have unlocked.
 
 `kubejs/server_scripts/sighmonk_bosses.js` counts reborn kills in world data and
 picks the spawn tier: `tier = min(kills + 1, 12)`. Tier 1 is the base definition;
@@ -163,8 +166,10 @@ The spawn is defensive:
 ## The reborn ritual
 
 The second dragon needs four **Dragon Crystals**, one of each colour. Vanilla end
-crystals are retired: after the first dragon they are refunded and discarded, so
-Better End Island cannot respawn anything on its own.
+crystals are retired: after the first dragon a vanilla end crystal cannot be
+placed in the End, and the summoning crystals the island spawned for the first
+fight are swept after the kill, so Better End Island cannot respawn the vanilla
+dragon on its own.
 
 The chain is four steps deep:
 
@@ -284,10 +289,11 @@ attribute mod rather than adding a second boss framework.
    own boss bar. `logs/latest.log` shows
    `[sighmonk] spawning sighmonk_ender_dragon_reborn at ... (tier n)`.
 8. Try placing a crystal on dirt in the End: it is refunded and removed.
-9. Try a vanilla end crystal in the End after the first dragon: it is refunded and
-   removed, and no vanilla dragon appears.
+9. Try a vanilla end crystal in the End after the first dragon: the placement is
+   refused with a chat hint, the item stays in the hand, and no vanilla dragon
+   appears.
 10. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter and
-    every participant gains 3 Draconic Legacy points. Respawn it and confirm the
+    every participant gains 1 Draconic Legacy point. Respawn it and confirm the
     next spawn logs `tier 2`.
 11. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
 12. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
