@@ -19,35 +19,19 @@
       ],
       [
         "dragon_melee",
-        "dragon_melee_skirmisher"
-      ],
-      [
-        "dragon_melee",
-        "dragon_melee_juggernaut"
+        "dragon_melee_training"
       ],
       [
         "dragon_ranger",
-        "dragon_ranger_gunner"
-      ],
-      [
-        "dragon_ranger",
-        "dragon_ranger_marksman"
+        "dragon_ranger_training"
       ],
       [
         "dragon_summoner",
-        "dragon_summoner_fighter"
-      ],
-      [
-        "dragon_summoner",
-        "dragon_summoner_artillery"
+        "dragon_summoner_training"
       ],
       [
         "dragon_arcanist",
-        "dragon_arcanist_spellslinger"
-      ],
-      [
-        "dragon_arcanist",
-        "dragon_arcanist_archmage"
+        "dragon_arcanist_training"
       ]
     ]
   }

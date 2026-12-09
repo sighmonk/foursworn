@@ -100,7 +100,7 @@ config/puffish_skills/categories/<id>/      # [a-z0-9_-] only
 
 `definitions.json` rewards use `puffish_skills:attribute` with
 `minecraft:generic.<attribute>` ids on 1.21.1. Coordinates are pixels, 96 apart per
-tier.
+tier; trees run left to right, so tiers step along `x`.
 
 ## Verification
 

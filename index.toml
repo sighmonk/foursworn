@@ -82,7 +82,7 @@ hash = "8f3b4810b79f0994f281dde3d3dd17eedf7bc286f7ebd20822041fb6367f8aa3"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json"
-hash = "84c1f9d090a4dc1ee1aaf6b818c1abfa622c9457af4920f33dc3877261b2a326"
+hash = "5ba51b61bc3ed3a378dfa5ec82f0a35a993ec2b2ed94261d62d61fe8ea5aa4d0"
 
 [[files]]
 file = "config/fml.toml"
@@ -517,6 +517,10 @@ file = "config/paxi/datapacks/sighmonk-boss-arenas/pack.mcmeta"
 hash = "35e9c58597846aecaaede96e55a4512efdb24442cc69498ed1631392d54c60d3"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/minecraft/tags/function/tick.json"
+hash = "a0f473e0a59a8826de6e2df6d747bafbe6a14e49f7c920bbdc61bf93a23dd4ca"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/finish_gateway.json"
 hash = "f92861550ddc6ca0bc84cf19e851340565c1251a7665182858f700734fe5f9a3"
 
@@ -525,8 +529,32 @@ file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/advancement/myth
 hash = "5ffaef1c6d0faa3102a91bf9b3dcf1b95d170923d2fe098efb68700a776209fc"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/arcanist_training_unlock.mcfunction"
+hash = "1c5df7ebc0f352208a247325abbc9b3a450f8cd0249ec7c499eb63483e2f3472"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/melee_training_unlock.mcfunction"
+hash = "08930aae177ca18c66f4c0e049a75b52df91330aba79f9d9b91d64ad209fb8d0"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/ranger_training_unlock.mcfunction"
+hash = "726b9d5f9dbe79c5a0c229078a4c1f90c622bbf1e9d300a07307575f7f0eba33"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction"
-hash = "e9879a4c96ee8ca6f5920d346c0eb1d8ccd686259361fbe19baff885fcd94916"
+hash = "e66a442b1f1b5e7257149c67be4217af79c78f03e660cd66094fe0d741149dd5"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/summoner_training_unlock.mcfunction"
+hash = "a510d9001a91bc844c34f30e7f8d0d73d28463537429c28fead49ed6defbd05d"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/training_tick.mcfunction"
+hash = "d1761e42efd0e0dcc4e8379a850d8febf68d30e5342ff788c61f3295c5b778d1"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/tree_points.mcfunction"
+hash = "30d94b0e4269fbae4fb7d556c7486500f8924e258bdf1f916b79006b2a3084ae"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/structure/incendium.json"
@@ -570,15 +598,15 @@ hash = "e5c97999df8ff90b5d170eda703b5259531694287f22591fe6960e94cd59dea4"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/arcanist.png"
-hash = "02492eeb1b13c52675d34214ba5771b404d9b36f945e61de177716df9a95616a"
+hash = "21c4f7b091978c09e33ba930bf43145cb72e8e297ce0fb69bb2123f46ca27f88"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/arcanist_archmage.png"
-hash = "26c972e7ae94f7e05bf37af8abb99daee6b0a88e04fbed556ca9715d1c3a7e74"
+hash = "4319c485ff928e2ca3bc9ca7efed36794f145a62fe45dcffebc3a0cb777608a8"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/arcanist_spellslinger.png"
-hash = "a0183bdcd018b45ed9238e11e62244ed9b0a9b9f8f0e69c650f2d292131e409d"
+hash = "27ebc82ef7f9214c3ba5394aed06c536471d89cab93ba955a300227e3b1c1850"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/base.png"
@@ -626,27 +654,27 @@ hash = "6376dab2e2b60754bec6ced5edc905affffd3dcf98c0ab6f3156009ac317cbec"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/category.json"
-hash = "b3a4c5acf91cfb80fe638dad067a114ea51927b539c4048ad02f2351c5834e25"
+hash = "1c1a5a5bf22c0c379117b777bf8b24885e7721c39212449af9a790fe83f50ed3"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/connections.json"
-hash = "12e76c16f082e1006c9aff27da51b2d3678dc4ff4fe02c18a3799eea0d53db2c"
+hash = "a05c980b49cbe5f10846bbe3a8c7bf12b06c821e54b5e41415b032132dd82ac8"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/definitions.json"
-hash = "13ae9c068ab03723bbdceaa95d929b63f7ba2119761c7d02483b2824b04ff66f"
+hash = "449aa196a8c400ae2b420e8b60e033b568f7328b1aa0fa149b1e9bdb5f1facf7"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/skills.json"
-hash = "1c9eb87af6693fd0029b496998a754beb2f2b9e0252a436497e22980b516e18a"
+hash = "ccf96e72014e8f3f88ef7f5183e667d3e99d109dced8c9bf075dc721a2015247"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/category.json"
-hash = "e112d38ee34ca95a9cfad614c16ae693c9c0163b94078518830799d2a728869d"
+hash = "61ab0b8160926737bd3de0baba986ce31cce98504fd41f09f03a660c3d9c2fb1"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/connections.json"
-hash = "a0a954050527f86ceb4090dc872891fef6da1bb2295dea1eac652826f55fac09"
+hash = "040e3969be4ed7d8f4499773c19531aaa0193c1cd89b62f919e203ad7c0d2ce3"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/definitions.json"
@@ -654,15 +682,15 @@ hash = "c614855bea2f19ab848daccc993e814e67d9ca6fb95a40a474b4f6cde3a5dc8a"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/skills.json"
-hash = "f0f6f0f931f2071a13f0bf5cde743cdd6600d69c9c281ede902f184d7279dc1e"
+hash = "a37e679d90a55df0bffdcf58650ef7a1661732e7b0314bdbd1369ef48d25be8c"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/category.json"
-hash = "0a9c4e4fd3de0ee82032abf7a497dba194df91dbb90bd04fbe5668e974e10f6f"
+hash = "6a4a8b6c9c2f1724badb8c3e8c24335b421c0cf1ef149a4be2b3cd1e44c86f1e"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/connections.json"
-hash = "f073a35541a8b5513cbdc44fabe869dd420b69c88278dc743d0ee7430eafeb17"
+hash = "bfdede046f2ec570694796689a67bcd0f72a2c19d83bcf6af6249bbb98803240"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/definitions.json"
@@ -670,63 +698,63 @@ hash = "5406c165677beb249d87d850ad0bfc9892630befd6c4666b2ae4b182bd4e4e24"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/skills.json"
-hash = "783872c316bcba7d7bf7e5da74dfdbdfb2753eaf6d1313c67e8f35eeaed8a461"
+hash = "29f9737e30c0c332f96cfc0bb968f24fd134d4eb71e765ed4aebc55d80516112"
 
 [[files]]
 file = "config/puffish_skills/categories/base/category.json"
-hash = "53f1ddc4d44b4002b42c0edde7840a32d477ca366ed4aa2d3e77d46e37651f0e"
+hash = "4b523544e3ae46f65311ab2963a2545f9481b707f9f231a8d593cac833430abb"
 
 [[files]]
 file = "config/puffish_skills/categories/base/connections.json"
-hash = "9683f110fdbb4135a8153870b7bd3f4deaa7917a9d9007a76631bed49923c7ba"
+hash = "00f2fd2b26112409c98aff96bab21d78e5c3dd927e2bec90d94e64843da92a57"
 
 [[files]]
 file = "config/puffish_skills/categories/base/definitions.json"
-hash = "e12ad55cf88b8dae32b6a7a99eb6830971364fb24321aaece7ac0fa7b4b54eac"
+hash = "ddcccd18d8964fe75cdcfabbe9c70b15b2f40e02837a700ab8f869706e4bf03b"
 
 [[files]]
 file = "config/puffish_skills/categories/base/skills.json"
-hash = "ca0d816c8f44c23f6b146345234029c57a335a29436e586767f3d5b4b15ff51e"
+hash = "701b4be00223785e847232b4987721c2b821694cdcc6fd70bdf4320701ec8fad"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/category.json"
-hash = "774e2a7f1fbc1f38eb41a90394c44da5ece345caa9c1a4e7e9f2b45b426833ed"
+hash = "449919461c416c4acc34a698ce688ad24333f73b20ac02ea47106875afc5bac2"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/connections.json"
-hash = "62b502307692667b6dd2f13ef01c59184af362dcdd8c96a6ba2395e0a21ef432"
+hash = "ed23abd4acba9743ae38c19d8472b68ea370346bc3728c70ce3340612cd78b3a"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/definitions.json"
-hash = "1e980c15bef3322552c7499d2584758548f644ac1a7cac10625e35d320c93f41"
+hash = "b6a4111f6e619f3a7e4a9363cf8eeff85db40830b4d492a09bb8af77f14ed9c0"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/skills.json"
-hash = "cacefc5fe4b570b4b16cf3875e21cfa94960b01512722d096dd64d2ffebb0000"
+hash = "149e5b6a4af4611e0f6ebc7ee1fbcd9568cde8af9fcb0fba2c0866e07fa9a341"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/category.json"
-hash = "89bfb56f31e90deecc8d7ae0753019fba5f605209cc2c2ef6e8a2467e37c0658"
+hash = "b3c18c3b38ef09d6faabe9e5dec8a98d20240e6c780430bc9360eef25ba56c3b"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/connections.json"
-hash = "1676825210a55228e834eb467a6a5d18aa65e90fdded0db9a9b78321b7f1a719"
+hash = "578316cbd9f72e1e75e5a5e4ad9a6877a6a054ab980e18a09cae2478de1e477c"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/definitions.json"
-hash = "a4379b0ee28d33a0cbab08dd458b90f725d6d7a391f98e380df7181728599637"
+hash = "a98460ce47c81a892595c9c43dbbba82c0cbae194e817432bf4d63499038529b"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/skills.json"
-hash = "c92b9ded161102dca572b2da0d251f25d294c63fdb503bca15c1ad005d1dcd3e"
+hash = "4476969609553aa7e1d4cc0805f4c1fde193aee2bb259ee82802c1638bf65c2c"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/category.json"
-hash = "b2f881afcde5e104712e80133283ff9463725915954aecd9a40de88de1cea2f7"
+hash = "7b2009ca5d9d4c4b37ff618595a255150ca9e37dcb8aaf8edcca58fa67dcecf3"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/connections.json"
-hash = "5a1179c0e19c9744b26bea354254e5b763d5b5e6c6a20350c814665ac7adbaad"
+hash = "0ddc43ec5c355259b5ec6d25696e92dd510e1aa1603b1c006cba4964968c9698"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/definitions.json"
@@ -734,15 +762,15 @@ hash = "6993a014087e80f601289ae695158e770af77e4b941d01785da9a105412f1a89"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/skills.json"
-hash = "e1e41cff67841e7f1f8056d038c061a6f8a52903968ed14ace421b246ab58855"
+hash = "f7e43c6568ebcd40bf0a7a3ab866a51e6b38d7441fff43a77d5b3e804f935ec8"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/category.json"
-hash = "1701158a8afe60927d4026d1be349e98b30011ac7774c85a45bea2c12ea60987"
+hash = "30e2b14a09214b42ce93e8ad8d7ce69c9e0907c495c2712fdc2c35faced3fc6c"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/connections.json"
-hash = "50d75ab89e903ce31c0cb9f3d7c58337adc72bfeca5246d7e236ce15058dd5e4"
+hash = "bb298696c66eb8eecd280bfa691d63e5e6fbb260a3dacabe38ad6cc063bf5ef6"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/definitions.json"
@@ -750,47 +778,47 @@ hash = "39fb3641b79e78a0a7c34cf32459409426e24f4e381edb71b88da7c244170d14"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/skills.json"
-hash = "73e70bd3aaa290633f02060cd7fa2ff5f0fc930232ebf962da2fa6c92b0a74ac"
+hash = "be4f87aadd05fa01f4beaec5e08378f0d2b85728728782c96ecda6460c2a5681"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/category.json"
-hash = "d4801c0919a49efbffd0105992f98e1b323ffe8f4d3c561880271f4220aa3b20"
+hash = "47c03e454a5fd3eb1ca46cbe7e223e645937e2a851138e669749642a1050217a"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/connections.json"
-hash = "cb68bbd548f219156e946e74dcbd80851f941ef21b44f62052b9392bffd5244c"
+hash = "c3b17c3cbbf9f029ca6a82877069626e275aa430fea06a5888ae1c127bce7f67"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/definitions.json"
-hash = "1247b1f0836ca0060a77fc7df041b65bc35dd2144b6dbf3df8bda4c660ae2798"
+hash = "e17fc067507aa47922b3a2c9ef1e0b10beeb402356440847fbd7ee23cb6df233"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/skills.json"
-hash = "460049aba7ffffa42bbd0e2614b70ebcde2f7584b7b5142cfed58fbee4e57b1f"
+hash = "8026d4dc16d73264f19f1dac171c556908c99e8cb229ff379b828e91689fd09f"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/category.json"
-hash = "95d7ef01793ebc8e570eb39a8014dd37be2df50bb96b4224f15827bcfb9e35ba"
+hash = "19027267ae3a03f4d8c97f982e40f96cf3c92a39a3ed1000c8cd87d8ed570495"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/connections.json"
-hash = "92bcb869d2dcdf856763d0732cc489ba835547dd79805a20f1e7d26661e86604"
+hash = "20f947b370ebb1eaaabe29f335584f9f89d1ef910e3c9524817b3928f968b6c8"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/definitions.json"
-hash = "a0b9be580e005a5ceb3c2defe53b747fb54964fdfda35ed40e1256f5fb41319e"
+hash = "722a3f2b88681c1f7ae10c4fb8735dd2831688cc2a8c094cf513d127440f1068"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/skills.json"
-hash = "8aca120f8799eaaff85fdbfc6554ee3d557785502812d9f84b131228ff96d557"
+hash = "f584d6dc6f49e2672cf51fcc560b9882c65fa441778ab011d66c8b34fe3a8503"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/category.json"
-hash = "0b7381345ea43de175bbbd33cf4ecab6825d0617250396f4534648fc7a35472b"
+hash = "d72dd8e80e18a37c526da8cb2506b8ce9416119f6d5f98041b3a263639aa1f58"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/connections.json"
-hash = "e2c468797d1ca0160f381c03733678d0192c9bc93fb85b2ae236d7d63c618432"
+hash = "261d79a32cd7d0c50e58aeb5a44473e44b2ec65f68a668f5086c711f40522fde"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/definitions.json"
@@ -798,31 +826,31 @@ hash = "3c0fc4b6646086ab76ce8755f9ac6731ddcf8bd4c28e2dae5cf891d6f2397c64"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/skills.json"
-hash = "35238031f8ce97a3711fed39bdfa18414a13b79b1c559811739a8a8ad9c91cdb"
+hash = "af0fbf66a15a4e9a5dbae077f88c7e8be119b1f05156e19ea066900f21a4a663"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/category.json"
-hash = "2fb22000579a91f9d01b19a8406e85b82f373852d5dc72779665d68babc7bb1b"
+hash = "387832231ac0ebf940418e62f6bd40dfd5e9458fc5bca63f179469d88b393887"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/connections.json"
-hash = "c1789f003bc590d26cae0ca63fe76df0b225b3da25c734b1c4f4174c1ef282f3"
+hash = "4fd06ff8a06b90a4e6b830c0f1d21795a36b66d5fa118a86a21c38a7f325892e"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/definitions.json"
-hash = "ffeb9c1a92b9afaa695d911e0c990ab18413a09b4a18bb951a6bc9e0ce392fb1"
+hash = "f951bbb51497f254d209552e71029eeaf88a2ed7a6aa6bff92acce46891d1e3d"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/skills.json"
-hash = "2915611a437c38e818f570419e9c83bf672e6b39c0a2b52a662d4d90806de2b5"
+hash = "77c6e01cc2af551bcced2fbc8b12e8fcd5c5941b5aedf71ed4e6d59aed7d91d6"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/category.json"
-hash = "3e652232756a0fc4674013fbdd032290dad91787f103bad89a6ab303b88e6f54"
+hash = "d5441208fa708094ab6b7ff6d4377aa97dab624b4b50c0d55b1ad3965a253f24"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/connections.json"
-hash = "9f2b11ab941dcbc88afd46fd174327d183582bffbac9c2a8e9a11eedec6ad7c1"
+hash = "f430e7457a85e9e84f534ccf9486e5709c78a6e1d955f4d85aa38e4b678f98da"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/definitions.json"
@@ -830,15 +858,15 @@ hash = "41f712918d47972485c1eb3e8afb9d0c691bc37cd4f3c530419190e3a3d9ef92"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/skills.json"
-hash = "5970cf98e8914d6b513a403035b6c3827414c6792f7cc7292ab14a9d747e749d"
+hash = "61e0d31b056666b04611c772f778ff96715c3e3d0a689582810df51ac3ece46e"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/category.json"
-hash = "a63db8ff321df0be5f6c30b5a379822063a5c79f356326e97ae6a53b7143b4e7"
+hash = "7947342beaad5822e39166330ddf7e5131929cdbc009061739ebc54ec5479731"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/connections.json"
-hash = "b60cdb85a1a826c5165dcfde89ffb414f4e2b3ac1b936a2ab7df5b5477cb5084"
+hash = "758c6a8e02ed8d48d25ce448e69daf92ec51330942e63e3e27a57491073d9ee4"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/definitions.json"
@@ -846,7 +874,7 @@ hash = "981456f4f07a4b31bd897ea7cad6ac1c4ea976ca72c79a1b292b0f081aa15761"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/skills.json"
-hash = "b1275b0786df12bf2ab17ab77659583925b02f678cee5d197e5bcf1e015e9170"
+hash = "0974484ed9d60453f9db524b4d026dfd8c012cda162c264f5a381c2d21c616d4"
 
 [[files]]
 file = "config/puffish_skills/config.json"
@@ -877,6 +905,10 @@ file = "config/streamsreflowing.properties"
 hash = "4021b1e31cdc5dc6dcdee68a0e8c4eb2ab637a7063fed341166cd97de5da4f93"
 
 [[files]]
+file = "config/stylisheffects-client.toml"
+hash = "5b886b16f08d81f23240336e542de71feffa6bc8e6f610cac099c6595bb2d715"
+
+[[files]]
 file = "config/tectonic.json"
 hash = "aefa9933db3bdbc504d374a58c783454072b6503532c25d45b84c86fdb83bb4f"
 
@@ -903,6 +935,10 @@ hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 [[files]]
 file = "heracles_options.json"
 hash = "19c3815de7e94f8d255f1073b31dbb7380a3adf94a50ea82c142dd7ca0d08d25"
+
+[[files]]
+file = "kubejs/assets/create_ironworks/lang/en_us.json"
+hash = "c41266586a86ee9b09c9378803aa28eef8bbf58b0d2e892041d1881eec953610"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
@@ -998,11 +1034,11 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "a8d0851e089ec4de045560a4faa7e76011f6ebc3081b2c3b080232162a4233e7"
+hash = "f5ddbd4f937a0d1f2e300edf708a1c9d3827337a044deac8a430a0c063467527"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_migration.js"
-hash = "1388ea5ff9a4941e0bc94d1ccb38e9d0d4213729a0704d1650ab5e5438966e86"
+hash = "ad4bee3093ff636f8635b81cac94ba526939a8ac2c4003ba1e0b433d6e074122"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
@@ -1018,7 +1054,11 @@ hash = "a598caba4d23558cd5e75490479466e6260952bad8923c01977664dc6351bb49"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_respec.js"
-hash = "e93d555b0402402129ac0d9336d52b3d54fb425f31095dbd879d93d319911028"
+hash = "be834e1cb18fbf53ed09ac4c94f2e7da3782978fe719c8133056537e308e910f"
+
+[[files]]
+file = "kubejs/server_scripts/sighmonk_unification.js"
+hash = "0fcd06124fea4b6d02b016dcba34740d1be12768c228deb2b8eef90465f53978"
 
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_apocalypse_items.js"
@@ -1654,11 +1694,6 @@ hash = "ebf0dae777cc19c354a662dc8144009dff7269b2d05624b4591fcb7de56fc14e"
 metafile = true
 
 [[files]]
-file = "mods/late-game-golems.pw.toml"
-hash = "41968b549c33f561ed29bbbadd83e2c1a77af85ba8b73cccefbc091cb506fd52"
-metafile = true
-
-[[files]]
 file = "mods/lionfish-api.pw.toml"
 hash = "64acab1580ca6edd8b1dd185e914aeee7aa551a88a7cd7f0f9370a82aaadfef6"
 metafile = true
@@ -1925,22 +1960,22 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-core.pw.toml"
-hash = "fb6f5947512876e1bccbe397f64b78166af7fe1607653a5d45e93680f46c56e7"
+hash = "e70c09275e425ed3e8beb30a95b05e9802f22448f72da466c562dbcccba14f36"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-end.pw.toml"
-hash = "b21e946e46f3af5cf1d8900c96799b1dba84247c4588176c57f2d0a6e759227a"
+hash = "552bd14a4e336e535b7bff352150030f0e3bbad3144ebda6a779586ac6a8396f"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-spells.pw.toml"
-hash = "2b783fbc66491e80406204f2a7ad587828a52fd45c45133b38598e50bfe03e4c"
+hash = "4cba4657bc2f544e0e9a44f134cb2c0b49fa4c5c772e3198341d56dccfa495c0"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-summons.pw.toml"
-hash = "80cf1d23d7c4b74cf64e24c07fcc215b59eb691190fd6b98d66c50da2a9bbff3"
+hash = "e3879b9388a5b17719d2aec62e69e61df70a79f4f0fe5830d1eaf4be084509f1"
 metafile = true
 
 [[files]]
@@ -2051,6 +2086,11 @@ metafile = true
 [[files]]
 file = "mods/structory.pw.toml"
 hash = "3c4da8a221086153d491104bba4fd8796dac92d5c3e0b2dc111a6c5d53b65484"
+metafile = true
+
+[[files]]
+file = "mods/stylish-effects.pw.toml"
+hash = "bb1a2b476e6ebd3b6deef2047f7a4ae3a0b8dfcd967bff710dede2803bd9b5bd"
 metafile = true
 
 [[files]]

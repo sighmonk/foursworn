@@ -34,6 +34,16 @@ function Get-JsonProperty($object, [string]$name) {
     return $property.Value
 }
 
+function Get-JsonText($value) {
+    if ($null -eq $value) { return '' }
+    if ($value -is [string]) { return $value }
+    $text = [string](Get-JsonProperty $value 'text')
+    foreach ($part in @(Get-JsonProperty $value 'extra')) {
+        if ($null -ne $part) { $text += Get-JsonText $part }
+    }
+    return $text
+}
+
 function Read-JsonFile([string]$path) {
     if (-not (Test-Path -LiteralPath $path)) {
         throw "missing $path"
@@ -102,7 +112,7 @@ foreach ($categoryId in $categoryIds) {
     $categories[$categoryId] = [ordered]@{
         id             = $categoryId
         title          = [string](Get-JsonProperty $categoryJson 'title')
-        description    = [string](Get-JsonProperty $categoryJson 'description')
+        description    = Get-JsonText (Get-JsonProperty $categoryJson 'description')
         icon           = $iconItem
         color          = $color
         startingPoints = [int](Get-JsonProperty $categoryJson 'starting_points')
@@ -153,6 +163,12 @@ foreach ($categoryId in $categoryIds) {
                 if ($unlockCommand -match 'points set @s (?<category>[A-Za-z0-9_]+) (?<points>\d+)') {
                     $unlockCategory = $Matches['category']
                     $unlockPoints = [int]$Matches['points']
+                } elseif ($unlockCommand -match 'tag @s add sighmonk_class_(?<category>[A-Za-z0-9_]+)') {
+                    $unlockCategory = $Matches['category']
+                    $unlockPoints = 0
+                } elseif ($unlockCommand -match 'tag @s add sighmonk_tree_(?<category>[A-Za-z0-9_]+)') {
+                    $unlockCategory = $Matches['category']
+                    $unlockPoints = 0
                 }
                 $flag = $null
                 if ($rawCommand -match '^heracles dummy (?<flag>\S+)\s*$') {
@@ -190,7 +206,7 @@ foreach ($categoryId in $categoryIds) {
         $skillKey = "$categoryId/$skillId"
         $skills[$skillKey] = [ordered]@{
             title       = [string](Get-JsonProperty $definition 'title')
-            description = [string](Get-JsonProperty $definition 'description')
+            description = Get-JsonText (Get-JsonProperty $definition 'description')
             cost        = [int](Get-JsonProperty $definition 'cost')
             required    = [int](Get-JsonProperty $definition 'required_spent_points')
             icon        = $definitionIconItem
@@ -491,7 +507,7 @@ $views = @()
 $views += [ordered]@{
     id          = 'all'
     title       = 'All trees'
-    description = 'Adventurer and Draconic Legacy at the top; the dragon tree opens every class and subclass. Dashed amber lines are gate skills that open another tree.'
+    description = 'Adventurer and Draconic Legacy at the top; the dragon gates open classes, and each class tree opens its two subclasses. Dashed amber lines are gate skills that open another tree.'
     width       = [int][math]::Round(($allMaxX - $allMinX) + 2 * $allPadding, 0)
     height      = [int][math]::Round(($allMaxY - $allMinY) + 2 * $allPadding, 0)
     nodes       = $allNodes
@@ -622,7 +638,7 @@ $template = @'
 <body>
 <header>
 <h1>Foursworn skill trees</h1>
-<p>Generated from <code>config/puffish_skills</code> by <code>scripts/generate-skill-trees.ps1</code>. Hover or focus a node for its cost, rewards and exclusions. The <b>All trees</b> tab puts the Adventurer tree at the root, the classes below it and each subclass under its class; dashed amber lines are gate skills that open another tree, and a &#8599; badge marks a gate node. Solid lines are normal connections, dashed red lines are exclusive pairs.</p>
+<p>Generated from <code>config/puffish_skills</code> by <code>scripts/generate-skill-trees.ps1</code>. Hover or focus a node for its cost, rewards and exclusions. The <b>All trees</b> tab puts the Adventurer tree at the root, the classes below the dragon gates and each subclass under its class; dashed amber lines are gate skills that open another tree, and a &#8599; badge marks a gate node. Solid lines are normal connections, dashed red lines are exclusive pairs.</p>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Skill tree views"></nav>
 <ul class="legend">
   <li><i></i>normal connection</li>

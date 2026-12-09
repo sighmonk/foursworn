@@ -26,13 +26,14 @@ because the next sync overwrites them.
 | `config/xaerohud.txt` | Xaero HUD layout: the minimap is pinned to the top-right corner |
 | `config/obscuria/loot_journal-client.toml` | pickup notifier anchored bottom-right so it sits beside the hotbar and clears the subtitle box |
 | `config/mindfuldarkness-client.toml` | dark theme and the screens excluded from text recoloring |
+| `config/stylisheffects-client.toml` | moves the status-effect icons from the top-right minimap corner to the top-left, keeping the vanilla 24 px size |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
-| `heracles_options.json` | quest book client settings; ships `showTutorial: false` |
+| `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree, see [progression.md](progression.md) |
@@ -49,6 +50,7 @@ because the next sync overwrites them.
 | `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree |
 | `kubejs/server_scripts/sighmonk_advancements.js` | advancement counter for the advancement quest chain |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
+| `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe |
 | `kubejs/data/create/recipe/crushing/mithril_ore.json` | lets crushing wheels process mithril ore at the usual Create rate, so a factory is an alternative to hand mining instead of a gate |
 | `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip |
 
@@ -85,11 +87,13 @@ displayed advancements in `persistentData`, ignores recipe advancements, seeds t
 counter from the player's existing advancements on first join, and fires the
 `sighmonk_adv_<threshold>` dummies for the `Advancements` chapter.
 
-`kubejs/server_scripts/sighmonk_migration.js` resets every tree once per player on
-first login, then clears the legacy `puffish_skills:starting` source from the class
-and subclass pools. Older saves were created while those trees had 3 starting points
-and used category unlocks; resetting first refunds any spent points and prevents a
-negative balance after the source is cleared.
+`kubejs/server_scripts/sighmonk_migration.js` performs a one-time progression
+migration per player: it erases the class and subclass pools bottom-up, resets
+`dragon` and `base`, then clears the legacy point sources and unlock tags. Older saves
+were created while class trees carried starting points and the dragon tree owned every
+subclass gate; erasing first refunds spent points and stops old point sources from
+funding a tree before it is chosen. The `sighmonk_progression_v3` flag marks the
+migration.
 
 `kubejs/startup_scripts/sighmonk_items.js` registers `sighmonk:skill_reset` (Echo of
 Rebirth), `sighmonk/server_scripts/sighmonk_recipes.js` adds its expensive recipe,
@@ -347,9 +351,9 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   disabled, and `EYE_BREAK_PROBABILITY` is `100` so eyes always survive a throw.
 - `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
   spawns the boss eye item on the boss death, sets the first-dragon flag, pays the
-  first dragon's 3 Draconic Legacy points, counts reborn kills to pick the next
-  difficulty tier, watches the Dragon Crystal positions in the End, refunds and
-  discards every vanilla end crystal and dragon after the first kill, and spawns
+  first dragon's 1 Draconic Legacy point, counts reborn kills to pick the next
+  difficulty tier, watches the Dragon Crystal positions in the End, refuses vanilla
+  end crystals and sweeps the arena crystals after the first kill, and spawns
   `sighmonk_ender_dragon_reborn` when the four colours are in place.
 - `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
   dragon. Fiw Bosses validates it at load time; `/boss validate` reports problems.
@@ -394,10 +398,11 @@ and eight subclass trees) are documented in [progression.md](progression.md). Th
 quest reward bridge
 is the macro function
 `config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction`,
-which writes quest and advancement points into the Adventurer pool. Class and
-subclass trees are funded by the dragon gate nodes, not by quest rewards. The respec
-item and the advancement tracker live in `kubejs/`. The part that is behavioural
-config here is the summon setup that makes the Summoner class readable:
+which writes quest and advancement points into the Adventurer pool and adds 1 point to
+every class and subclass tree the player has unlocked. Dragon points buy class gates and
+class training gates; the trees themselves are funded by quests. The respec item and the
+advancement tracker live in `kubejs/`. The part that is behavioural config here is the
+summon setup that makes the Summoner class readable:
 
 | File | Setting | Why |
 | --- | --- | --- |
@@ -442,10 +447,12 @@ vanilla GUI textures, so the tabs match the dark theme instead of glaring. Both 
 use the same id, so one texture covers both tabs.
 
 `config/paxi/resourcepacks/sighmonk-skill-backgrounds/` is the same Paxi mechanism
-for the skill trees: thirteen 16x16 tiles under `assets/sighmonk/textures/gui/skills/`
-(the `dragon` tab reuses `base.png`),
-referenced by `category.json` as `sighmonk:textures/gui/skills/<id>.png`. Both packs
-are listed in `resourcepack_load_order.json`.
+for the skill trees: thirteen 16x16 noisy tiles under
+`assets/sighmonk/textures/gui/skills/` (the `dragon` tab reuses `base.png`),
+referenced by `category.json` as `sighmonk:textures/gui/skills/<id>.png`. The
+Arcanist, Spellslinger and Archmage tiles are muted indigo, slate and plum instead
+of the old bright gradients. Both packs are listed in
+`resourcepack_load_order.json`.
 
 Paxi force-loads every pack in `config/paxi/resourcepacks`, so no `options.txt` entry
 and no manual pack selection is involved; `config/paxi/resourcepack_load_order.json`
