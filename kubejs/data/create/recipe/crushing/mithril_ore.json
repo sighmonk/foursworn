@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/mithril"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "irons_spellbooks:raw_mithril"
+    },
+    {
+      "chance": 0.75,
+      "id": "irons_spellbooks:raw_mithril"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    }
+  ]
+}

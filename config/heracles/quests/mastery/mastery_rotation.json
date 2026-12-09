@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:water_wheel"
+      }
+    },
+    "title": "\"Turning Water\"",
+    "subtitle": "\"Mastery\"",
+    "description": [
+      "A water wheel on a shaft is the cheapest source of rotation.",
+      "Place the wheel in flowing water, then carry the rotation to a machine with shafts and cogwheels.",
+      "A wheel with nothing attached is just decoration."
+    ],
+    "groups": {
+      "Mastery": {
+        "position": [
+          -676,
+          -292
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [],
+  "tasks": {
+    "wheel": {
+      "type": "heracles:advancement",
+      "title": "Build a water wheel",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:water_wheel"
+        }
+      },
+      "advancements": [
+        "create:water_wheel"
+      ]
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "2 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 2
+    },
+    "cogwheels": {
+      "type": "heracles:item",
+      "title": "4 cogwheels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:cogwheel"
+        }
+      },
+      "item": {
+        "id": "create:cogwheel",
+        "count": 4
+      }
+    }
+  }
+}
