@@ -73,6 +73,9 @@ that directory is the authoritative list. The pieces that matter:
   integration, Waystones with teleport-companion, Xaero and Create recipes,
   Every Compat, Lootr, Comforts, Easy Anvils, Easy Magic, Visual Workbench,
   Universal Bone Meal, Better Beacons, Fancy Toasts and Advancements Reloaded.
+  Create is optional content: no chapter, class tree or progression recipe asks
+  for a machine. It earns its place through the Mastery quest chain and a
+  mithril crushing recipe, so a factory saves work without ever being required.
 - **Combat and RPG**: Better Combat, Simply Bows and Tooltips, Artifacts, Relics,
   Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic Attributes,
   Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Fiw Bosses for the

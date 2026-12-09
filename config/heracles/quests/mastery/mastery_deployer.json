@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:deployer"
+      }
+    },
+    "title": "\"The Hand\"",
+    "subtitle": "\"Mastery\"",
+    "description": [
+      "A deployer repeats the right-click of whatever it holds: place blocks, use tools, or strike a mob.",
+      "It is the first brass machine: an electron tube, an andesite casing and a brass hand.",
+      "Brass needs a heated basin and a blaze burner, so this step belongs to the Nether age."
+    ],
+    "groups": {
+      "Mastery": {
+        "position": [
+          -484,
+          -484
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [],
+  "tasks": {
+    "deployer": {
+      "type": "heracles:advancement",
+      "title": "Build a deployer",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:deployer"
+        }
+      },
+      "advancements": [
+        "create:deployer"
+      ]
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "3 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 3
+    },
+    "hand": {
+      "type": "heracles:item",
+      "title": "A brass hand",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:brass_hand"
+        }
+      },
+      "item": {
+        "id": "create:brass_hand",
+        "count": 1
+      }
+    }
+  }
+}

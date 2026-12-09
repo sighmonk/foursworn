@@ -58,7 +58,7 @@ hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "e5ce833ec9a7219ec49e90347e6f0e718a04d5f830157e4ff230aad9aeb1ab04"
+hash = "4eceab688a607560a0e001bf489ad36434afd733dccdd6bc130297ed850414cb"
 
 [[files]]
 file = "config/eyeconfig.json"
@@ -385,6 +385,10 @@ file = "config/heracles/quests/longnight/end_stronghold.json"
 hash = "8c9d95660258a69451ab0e9902c5a38ba0054f29872e222aaeb12b5bd22c7485"
 
 [[files]]
+file = "config/heracles/quests/mastery/mastery_alloy.json"
+hash = "756aaf2f289af815d5e35b07284f0823eac19d0dbf9b8a91a75915b11fc811f6"
+
+[[files]]
 file = "config/heracles/quests/mastery/mastery_cataclysm.json"
 hash = "4cde53d5d87ff747a293e8ea619a5db39f052ffdf6671c909fb2316b700bd084"
 
@@ -393,12 +397,24 @@ file = "config/heracles/quests/mastery/mastery_create.json"
 hash = "a31334e4c1346e5a993f2dd9e52a0c6415ab654e01a82f34865ad0754c8f671a"
 
 [[files]]
+file = "config/heracles/quests/mastery/mastery_crushing.json"
+hash = "3014a3ea478992d547e9455958482ee7f5e3973e73ff23f4bec30820e88559db"
+
+[[files]]
+file = "config/heracles/quests/mastery/mastery_deployer.json"
+hash = "e5fe4a5b48d95c40afd51b3fb98055982633572278440290945b6ad3fe1a4e0b"
+
+[[files]]
 file = "config/heracles/quests/mastery/mastery_factory.json"
 hash = "31c4e3434cfae644fc450be28c36c5cd50db63527a10bc3f6a48fea7053c5993"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_gateway.json"
 hash = "d0308512027febe26e071b167fbee593a64c780885fd01340ed28dbc35046fe1"
+
+[[files]]
+file = "config/heracles/quests/mastery/mastery_rotation.json"
+hash = "eb9ee6cd4298c290d21d6a8b532ee953cd32bbd5604b89a43dfaf0763bcb62cd"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_summoner.json"
@@ -959,6 +975,10 @@ hash = "ebeb89eed35ff99b57de039a095c564d23ff3331fb53c24721c613f3a6867219"
 [[files]]
 file = "kubejs/client_scripts/sighmonk_tooltips.js"
 hash = "58bda5472b588dc99e3fdbd96f6653a34dc7b5b2b553b439f0ef8cfa46e5a800"
+
+[[files]]
+file = "kubejs/data/create/recipe/crushing/mithril_ore.json"
+hash = "8aa82cdf01d39472d56e31c3d543122c49319d62f983839f8e10a2dcf31af164"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_advancements.js"

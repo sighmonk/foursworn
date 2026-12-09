@@ -179,11 +179,21 @@ summon dealt the damage.
 
 | id | Objective | Reward |
 | --- | --- | --- |
+| `mastery_alloy` | craft andesite alloy | 2 levels, 16 andesite alloy |
+| `mastery_rotation` | build a water wheel | 2 levels, 4 cogwheels |
 | `mastery_create` | build a working Create contraption | 2 points, andesite alloy stack |
+| `mastery_deployer` | build a deployer | 3 levels, a brass hand |
+| `mastery_crushing` | build crushing wheels | 3 levels, 2 builders' teas |
 | `mastery_factory` | produce 1000 of one Create item per hour | 3 points, factory blueprint |
 | `mastery_gateway` | clear a Gateways to Eternity wave | 2 points |
 | `mastery_cataclysm` | defeat the Cataclysm finale | 5 points, Cataclysm relic |
 | `mastery_summoner` | unlock the Summoner shared nodes and one branch | 5 points, Summoner cape |
+
+The Create quests form an optional teaching chain: alloy, rotation, press, deployer,
+crushing, factory. Nothing depends on them and they gate nothing, so a player who
+never builds a machine loses only the two point rewards that `mastery_create` and
+`mastery_factory` already paid; the four new steps pay experience levels and items
+instead, because the point budget is capped by the trees anyway.
 
 ### Side. Collector
 
@@ -585,13 +595,18 @@ Smoke test in a fresh world:
 
 ### Chapter 6 status
 
-Chapter 6 ships in `config/heracles/quests/mastery/` as five quests:
-`mastery_create`, `mastery_factory`, `mastery_gateway`, `mastery_cataclysm` and
+Chapter 6 ships in `config/heracles/quests/mastery/` as nine quests:
+`mastery_alloy`, `mastery_rotation`, `mastery_create`, `mastery_deployer`,
+`mastery_crushing`, `mastery_factory`, `mastery_gateway`, `mastery_cataclysm` and
 `mastery_summoner`. All are `hidden: LOCKED` with no dependencies.
 
 | Quest | Signal |
 | --- | --- |
+| `mastery_alloy` | `heracles:advancement` `create:andesite_alloy`, which fires on the first alloy craft |
+| `mastery_rotation` | `heracles:advancement` `create:water_wheel`, which fires when a Water Wheel is placed |
 | `mastery_create` | `heracles:advancement` `create:mechanical_press`, which fires when a Mechanical Press is built |
+| `mastery_deployer` | `heracles:advancement` `create:deployer`, which fires when a Deployer is placed |
+| `mastery_crushing` | `heracles:advancement` `create:crushing_wheel`, which fires when a Crushing Wheel is built |
 | `mastery_factory` | `heracles:dummy` `sighmonk_factory_output`, counted by `sighmonk_quests.js` from `create:andesite_alloy` pickups |
 | `mastery_gateway` | `heracles:advancement` `sighmonk:finish_gateway`, backed by the `gateways:finish_gateway` trigger |
 | `mastery_cataclysm` | `heracles:kill_entity` `cataclysm:maledictus`, the Frosted Prison finale |
