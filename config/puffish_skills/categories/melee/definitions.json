@@ -51,62 +51,6 @@
       }
     ]
   },
-  "melee_skirmisher": {
-    "title": "Skirmisher",
-    "description": "Trade armour for mobility and strike first.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:evasion_elixir"
-      }
-    },
-    "cost": 0,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s melee_skirmisher 14 sighmonk:melee_skirmisher",
-          "lock_command": "puffish_skills points set @s melee_skirmisher 0 sighmonk:melee_skirmisher"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.002,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_juggernaut": {
-    "title": "Juggernaut",
-    "description": "Wear the hit and keep the line.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "cataclysm:gauntlet_of_bulwark"
-      }
-    },
-    "cost": 0,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s melee_juggernaut 14 sighmonk:melee_juggernaut",
-          "lock_command": "puffish_skills points set @s melee_juggernaut 0 sighmonk:melee_juggernaut"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
   "melee_guard": {
     "title": "Guard",
     "icon": {

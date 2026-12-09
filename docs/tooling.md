@@ -94,11 +94,12 @@ Turns the Pufferfish Skills data into one self-contained page,
 .\scripts\generate-skill-trees.ps1 -Check   # fails when the page is stale
 ```
 
-The page has a tab per category plus an **All trees** tab. All trees uses the base
-category as the root, lays the four class trees in a row below it and each
-subclass tree under its class. The layout is computed from the JSON bounds, not
-hardcoded: cross-tree links come from the `puffish_skills:command` reward whose
-`unlock_command` sets points in another category. A node's tooltip shows its cost,
+The page has a tab per category plus an **All trees** tab. All trees puts the base
+tree and the Draconic Legacy tree in the top row, then lays every class and
+subclass tree the dragon tree opens in the row below it. The layout is computed
+from the JSON bounds, not hardcoded: cross-tree links come from the
+`puffish_skills:command` reward whose `unlock_command` sets points in another
+category. A node's tooltip shows its cost,
 `required_spent_points`, humanised attribute rewards, the class flag it sets, and
 its exclusive neighbours; hovering also dims everything that is not directly
 connected. Tabs are deep-linkable (`#summoner`), and every view zooms and pans.

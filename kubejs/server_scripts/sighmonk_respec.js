@@ -14,6 +14,7 @@ const SKILL_RESET_ORDER = [
   'ranger',
   'summoner',
   'arcanist',
+  'dragon',
   'base'
 ]
 

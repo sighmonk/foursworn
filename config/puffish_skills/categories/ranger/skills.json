@@ -49,15 +49,5 @@
     "x": 192,
     "y": 288,
     "definition": "ranger_reload"
-  },
-  "ranger_gunner": {
-    "x": -96,
-    "y": 384,
-    "definition": "ranger_gunner"
-  },
-  "ranger_marksman": {
-    "x": 96,
-    "y": 384,
-    "definition": "ranger_marksman"
   }
 }

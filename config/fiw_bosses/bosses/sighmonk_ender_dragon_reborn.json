@@ -220,6 +220,77 @@
     "minDamagePercent": 0.0,
     "commands": [
       "execute at {x} {y} {z} as @a[distance=..64] run heracles dummy sighmonk_final_dragon"
+    ],
+    "participantCommands": [
+      "puffish_skills points add {player} dragon 3 sighmonk:dragon_kill"
     ]
+  },
+  "variants": {
+    "tier_2": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 2]",
+      "healthMultiplier": 1.35,
+      "damageMultiplier": 1.15,
+      "lootMultiplier": 1.0
+    },
+    "tier_3": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 3]",
+      "healthMultiplier": 1.7,
+      "damageMultiplier": 1.3,
+      "lootMultiplier": 1.0
+    },
+    "tier_4": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 4]",
+      "healthMultiplier": 2.05,
+      "damageMultiplier": 1.45,
+      "lootMultiplier": 1.0
+    },
+    "tier_5": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 5]",
+      "healthMultiplier": 2.4,
+      "damageMultiplier": 1.6,
+      "lootMultiplier": 1.0
+    },
+    "tier_6": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 6]",
+      "healthMultiplier": 2.75,
+      "damageMultiplier": 1.75,
+      "lootMultiplier": 1.0
+    },
+    "tier_7": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 7]",
+      "healthMultiplier": 3.1,
+      "damageMultiplier": 1.9,
+      "lootMultiplier": 1.0
+    },
+    "tier_8": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 8]",
+      "healthMultiplier": 3.45,
+      "damageMultiplier": 2.05,
+      "lootMultiplier": 1.0
+    },
+    "tier_9": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 9]",
+      "healthMultiplier": 3.8,
+      "damageMultiplier": 2.2,
+      "lootMultiplier": 1.0
+    },
+    "tier_10": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 10]",
+      "healthMultiplier": 4.15,
+      "damageMultiplier": 2.35,
+      "lootMultiplier": 1.0
+    },
+    "tier_11": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 11]",
+      "healthMultiplier": 4.5,
+      "damageMultiplier": 2.5,
+      "lootMultiplier": 1.0
+    },
+    "tier_12": {
+      "displayName": "&5&lEnder Dragon Reborn &c[Tier 12]",
+      "healthMultiplier": 4.85,
+      "damageMultiplier": 2.65,
+      "lootMultiplier": 1.0
+    }
   }
 }
