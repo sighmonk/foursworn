@@ -23,8 +23,8 @@ The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 237 mods.
 **Modrinth App** works the same way: Add instance -> From file -> select the
 `.mrpack`. MultiMC and ATLauncher can import the format too.
 
-The import needs internet: 227 mods are downloaded from `cdn.modrinth.com`, four
-from the `sighmonk-mods` GitHub release, and the six CurseForge-only mods are
+The import needs internet: 229 mods are downloaded from `cdn.modrinth.com`, four
+from the `sighmonk-mods` GitHub release, and the three CurseForge-only mods are
 bundled inside the `.mrpack`.
 
 ## Dedicated server

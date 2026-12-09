@@ -14,9 +14,6 @@ $curseforge = @{
     '1091339' = @{ name = 'AllTheLeaks (Memory Leak Fix)'; author = 'Uncandango'; license = 'MIT'; slug = 'alltheleaks'; bundled = $true }
     '1492763' = @{ name = "Iron's Lib"; author = 'Iron431'; license = 'All Rights Reserved'; slug = 'irons-lib'; bundled = $false }
     '1751222' = @{ name = 'EndRemastered Eye Config'; author = 'od105'; license = 'MIT'; slug = 'endremastered-eye-config'; bundled = $true }
-    '326652'  = @{ name = 'Cupboard'; author = 'someaddon'; license = 'All Rights Reserved'; slug = 'cupboard'; bundled = $true }
-    '511733'  = @{ name = 'Clickable advancements'; author = 'someaddon'; license = 'All Rights Reserved'; slug = 'clickable-advancements'; bundled = $true }
-    '880483'  = @{ name = 'Cataclysmic Combat'; author = 'FaerMinded'; license = 'All Rights Reserved'; slug = 'cataclysmic-combat'; bundled = $true }
     '1038018' = @{ name = "Tax' Tree Giant"; author = 'Taknax, Leonxkingx'; license = 'All Rights Reserved, modpacks allowed'; slug = 'tax-tree-giant'; bundled = $true }
 }
 

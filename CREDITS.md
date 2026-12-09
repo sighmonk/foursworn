@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 238 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 236 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -12,6 +12,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Mod | Authors | Licence | Source |
 | --- | --- | --- | --- |
 | Ace's Spell Utils | AceTheEldritchKing | MIT License | [Modrinth](https://modrinth.com/mod/aces-spell-utils) |
+| Advancements Reloaded (AdvancementInfo) | 42atomys | MIT License | [Modrinth](https://modrinth.com/mod/advancements-reloaded) |
 | Ageing Spawners | Mrbysco | MIT License | [Modrinth](https://modrinth.com/mod/ageing-spawners) |
 | Alex's Caves Continued | Lynk | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/alexs-caves-continued) |
 | Alex's Caves Continued Delight | Lynk | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/alexs-caves-continued-delight) |
@@ -33,7 +34,6 @@ files it carries itself are the CurseForge-only jars listed under
 | Balm | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/balm) |
 | Beautiful Enchanted Books [MOD EDITION] | Lupin, Arkadyaaa, CerbonXD | All Rights Reserved | [Modrinth](https://modrinth.com/mod/beautiful-enchanted-books-mod-edition) |
 | Better Advanced Tooltips | Lat | MIT License | [Modrinth](https://modrinth.com/mod/better-advanced-tooltips) |
-| Better Advancements | way2muchnoise | Dont Be a Jerk | [Modrinth](https://modrinth.com/mod/better-advancements) |
 | Better Combat | ZsoltMolnarrr | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-combat) |
 | Better Compatibility Checker | Gaz492, Nanite | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-compatibility-checker) |
 | Better Days | wendall911 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/betterdays) |
@@ -50,7 +50,6 @@ files it carries itself are the CurseForge-only jars listed under
 | Caelus API | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/caelus) |
 | Cataclysm x YUNG's Better Nether Fortress | speekmc | MIT License | [Modrinth](https://modrinth.com/mod/cataclysm-x-yungs-better-nether-fortress) |
 | Cataclysm: Spellbooks | AceTheEldritchKing, StarOcean | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/cataclysm-spellbooks) |
-| Cataclysmic Combat | FaerMinded | All Rights Reserved | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/cataclysmic-combat) |
 | CERBON's API | CerbonXD | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cerbons-api) |
 | CERBON's Better Beacons | CerbonXD | CC BY NC SA 3.0 | [Modrinth](https://modrinth.com/mod/cerbons-better-beacons) |
 | Charm of Undying | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/charm-of-undying) |
@@ -59,7 +58,6 @@ files it carries itself are the CurseForge-only jars listed under
 | Chested Companions | Khajiitos | MIT License | [Modrinth](https://modrinth.com/mod/chested-companions) |
 | ChoiceTheorem's Overhauled Village | ChoiceTheorem | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/ct-overhaul-village) |
 | Chunksmith | Kishku7 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/chunksmith) |
-| Clickable advancements | someaddon | All Rights Reserved | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/clickable-advancements) |
 | Client Tweaks | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/client-tweaks) |
 | Cloth Config API | shedaniel | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cloth-config) |
 | CodxLib | Lynk | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/codxlib) |
@@ -74,13 +72,12 @@ files it carries itself are the CurseForge-only jars listed under
 | Create Waystones Recipes | Reggarf | All Rights Reserved | [Modrinth](https://modrinth.com/mod/create-waystones-recipes) |
 | Create: Central Kitchen | MarbleGateKeeper, RaymondBlaze | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/create-central-kitchen) |
 | Create: Curios Jetpack & Backtank | robinfrt | All Rights Reserved | [Modrinth](https://modrinth.com/mod/create-curios-jetpack) |
-| Create: Dragons Plus | MarbleGateKeeper, RaymondBlaze | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/create-dragons-plus) |
+| Create: Dragons Plus | MarbleGateKeeper | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/create-dragons-plus) |
 | Create: Ironworks | robinfrt | All Rights Reserved | [Modrinth](https://modrinth.com/mod/create-ironworks) |
 | Create: Structures Arise | SmartStreamLabs | MIT License | [Modrinth](https://modrinth.com/mod/create-structures-arise) |
 | CreateBetterFps | MoePus | MIT License | [Modrinth](https://modrinth.com/mod/createbetterfps) |
 | Critters and Companions | Joo5h, 3xpl01t, possible_triangle | All Rights Reserved | [Modrinth](https://modrinth.com/mod/critters-and-companions) |
 | Cubes Without Borders | Kira-NT | MIT License | [Modrinth](https://modrinth.com/mod/cubes-without-borders) |
-| Cupboard | someaddon | All Rights Reserved | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/cupboard) |
 | Curios API | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/curios) |
 | Dark Doppelganger - Irons Spells And Spellbooks Addon | Bandit-bytes, Alshanex | All Rights Reserved | [Modrinth](https://modrinth.com/mod/dark-doppelganger) |
 | Default Options | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/default-options) |
@@ -105,6 +102,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Explorer's Compass | Chaosyr | Creative Commons Attribution Non Commercial Share Alike 4.0 International | [Modrinth](https://modrinth.com/mod/explorers-compass) |
 | Explosive Enhancement: Reforged | Xylonity | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/explosive-enhancement-forge) |
 | Familiarslib | Alshanex | MIT License | [Modrinth](https://modrinth.com/mod/familiarslib) |
+| Fancy Toasts \| Better Advancements | Bivrik | MIT License | [Modrinth](https://modrinth.com/mod/fancy-toasts) |
 | Farmer's Delight | vectorwing | MIT License | [Modrinth](https://modrinth.com/mod/farmers-delight) |
 | FDLib | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/fdlib) |
 | FerriteCore | malte0811 | MIT License | [Modrinth](https://modrinth.com/mod/ferrite-core) |
@@ -123,7 +121,7 @@ files it carries itself are the CurseForge-only jars listed under
 | ImmediatelyFast | RaphiMC | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/immediatelyfast) |
 | Immersive Weathering: Renewed | QanoriaPorts | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/immersive-weather-renewed) |
 | Incendium Legacy | catter1, destroyer077, limesplatus, ReiTheGoat01, Rennen_Rig, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/incendium) |
-| Iris Shaders | coderbot | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/iris) |
+| Iris Shaders | coderbot, IMS | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/iris) |
 | Iron's Arms 'n Artifice | iron431 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-artifice) |
 | Iron's Lib | iron431 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-lib) |
 | Iron's Spells 'n Spellbooks | iron431, lab3 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-spells-n-spellbooks) |
@@ -165,7 +163,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Not Enough Crashes | natanfudge | MIT License | [Modrinth](https://modrinth.com/mod/notenoughcrashes) |
 | Nullscape | catter1, runcows, Starmute, TeraBuildsStuff | Stardust Labs License | [Modrinth](https://modrinth.com/mod/nullscape) |
 | Nyf's Spiders | Nyfaria | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/nyfs-spiders) |
-| Odyssey Quests | AlexNijjar, MsRandom, ThatGravyBoat | MIT License | [Modrinth](https://modrinth.com/mod/odyssey-quests) |
+| Odyssey Quests | CodexAdrian | MIT License | [Modrinth](https://modrinth.com/mod/odyssey-quests) |
 | Optimized Block Entities [OBE] | maDU59_ | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/obe) |
 | Overflowing Bars | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/overflowing-bars) |
 | Particle Rain | PigCart | MIT License | [Modrinth](https://modrinth.com/mod/particle-rain) |
@@ -244,10 +242,10 @@ files it carries itself are the CurseForge-only jars listed under
 | YUNG's Better Jungle Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-jungle-temples) |
 | YUNG's Better Mineshafts | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-mineshafts) |
 | YUNG's Better Nether Fortresses | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-nether-fortresses) |
-| YUNG's Better Ocean Monuments | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-ocean-monuments) |
+| YUNG's Better Ocean Monuments | YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-ocean-monuments) |
 | YUNG's Better Witch Huts | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-witch-huts) |
 | YUNG's Bridges | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-bridges) |
-| YUNG's Extras | YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-extras) |
+| YUNG's Extras | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-extras) |
 | Zeta | Vazkii, BrokenK3yboard, IThundxr, MehVahdJukaar, Partonetrain, quat, Siuolplex | Creative Commons Attribution Non Commercial Share Alike 3.0 Unported | [Modrinth](https://modrinth.com/mod/zeta) |
 
 ## Bundled files
@@ -255,9 +253,6 @@ files it carries itself are the CurseForge-only jars listed under
 These jars are copied unmodified into `overrides/mods/` of both `.mrpack` files:
 
 - AllTheLeaks (Memory Leak Fix) by Uncandango - MIT
-- Cataclysmic Combat by FaerMinded - All Rights Reserved
-- Clickable advancements by someaddon - All Rights Reserved
-- Cupboard by someaddon - All Rights Reserved
 - EndRemastered Eye Config by od105 - MIT
 - Tax' Tree Giant by Taknax, Leonxkingx - All Rights Reserved, modpacks allowed
 

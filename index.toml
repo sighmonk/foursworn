@@ -998,6 +998,11 @@ hash = "74861362fa4cd4d10b2d9f07937526e00c8a2c978ef548f5a7037ba4715261f2"
 metafile = true
 
 [[files]]
+file = "mods/advancements-reloaded.pw.toml"
+hash = "35709fe6effd2ae0200f21b662448cb602872ea8af8858d2f3b2826df114d75a"
+metafile = true
+
+[[files]]
 file = "mods/ageing-spawners.pw.toml"
 hash = "7cc4cc946d0bddb806065984efcb7c5800e968e892c500d6b058dc514100900f"
 metafile = true
@@ -1113,11 +1118,6 @@ hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
 metafile = true
 
 [[files]]
-file = "mods/better-advancements.pw.toml"
-hash = "93c4acd165a291c6d1e69c27b05b2747afc926b38a414712263fbc95f42da323"
-metafile = true
-
-[[files]]
 file = "mods/better-combat.pw.toml"
 hash = "438170e7e704a1b8ed67bf0521dc5d77cdeeaabf6f729dba9f8dfdad75330acf"
 metafile = true
@@ -1203,11 +1203,6 @@ hash = "a17774a86eb81c3c71c6aa0eebffd60d037cae6c33d0ce1838e45b589edf265f"
 metafile = true
 
 [[files]]
-file = "mods/cataclysmic-combat.pw.toml"
-hash = "c702a841526b4f214559f0d7f6550c11683423ca1e95df49d4e92582bec8d8a1"
-metafile = true
-
-[[files]]
 file = "mods/cerbons-api.pw.toml"
 hash = "479dab388743fb59d3399d2d87a0a7dc0819a4184b74f734fa9cc1eecdd6f6f6"
 metafile = true
@@ -1240,11 +1235,6 @@ metafile = true
 [[files]]
 file = "mods/chunksmith.pw.toml"
 hash = "5083a47cac2944e4a9fe83f1ce6d62f29fd10af5a1b013a908dfdd937ef167e5"
-metafile = true
-
-[[files]]
-file = "mods/clickable-advancements.pw.toml"
-hash = "8ba9f22d793ad0bc9013f8d3ef8a80e709f795a72ba9509cd9ff9de9a0de28ea"
 metafile = true
 
 [[files]]
@@ -1345,11 +1335,6 @@ metafile = true
 [[files]]
 file = "mods/cubes-without-borders.pw.toml"
 hash = "2484b38bf65c7eceef1902fa2a1c3de97333a18d220dab213390da887c4141ee"
-metafile = true
-
-[[files]]
-file = "mods/cupboard.pw.toml"
-hash = "55f8f5c6152e6c0ceb79d38ca741910665754d1ce0755234b09318923e586e43"
 metafile = true
 
 [[files]]
@@ -1470,6 +1455,11 @@ metafile = true
 [[files]]
 file = "mods/familiarslib.pw.toml"
 hash = "f59a5d28c796ad0f4e263d261710632954ca887cba5a892c3487c3480889ff5f"
+metafile = true
+
+[[files]]
+file = "mods/fancy-toasts.pw.toml"
+hash = "9bb08d909ea9fb10b51d8a0eb6c6f4dd5ac977da03e88fa5c4b5f1ec53b60b76"
 metafile = true
 
 [[files]]
