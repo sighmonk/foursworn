@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-238 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+236 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -72,9 +72,8 @@ that directory is the authoritative list. The pieces that matter:
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration, Waystones with teleport-companion, Xaero and Create recipes,
   Every Compat, Lootr, Comforts, Easy Anvils, Easy Magic, Visual Workbench,
-  Universal Bone Meal, Better Beacons, Clickable Advancements and Cupboard.
-- **Combat and RPG**: Better Combat, Cataclysmic Combat (Better Combat for
-  Cataclysm's bosses), Simply Bows and Tooltips, Artifacts, Relics,
+  Universal Bone Meal, Better Beacons, Fancy Toasts and Advancements Reloaded.
+- **Combat and RPG**: Better Combat, Simply Bows and Tooltips, Artifacts, Relics,
   Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic Attributes,
   Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Fiw Bosses for the
   custom final dragon, Wither Reincarnated and Second Chance.
@@ -85,7 +84,7 @@ that directory is the authoritative list. The pieces that matter:
   Enchanting, Loot, Ores, Professions and Emiffect addons, Polymorph with
   MezzConfig, Roughly Enough Resources, Jade with JadeAddons, Controlling,
   Searchables, Mouse Tweaks,
-  AppleSkin, Chat Heads, Better Advancements, Better Third Person, Explorer's
+  AppleSkin, Chat Heads, Better Third Person, Explorer's
   Compass, Nature's Compass, Xaero's Minimap and World Map, damage indicators,
   better mods button, smart completion, villager names, Ping Wheel and No Chat
   Reports.
@@ -147,6 +146,15 @@ pack.
   download. Its only 1.21.1 build (4.4.0.1) registers `KeyLootModifier` twice,
   throws `Adding duplicate value` during `RegisterEvent`, rolls the game back to
   vanilla and crashes. Keep it out until its author ships a working build.
+- **Cupboard, Clickable Advancements and Cataclysmic Combat are not shipped** -
+  all three are All Rights Reserved on CurseForge with no stated permission to
+  redistribute, and a `.mrpack` cannot link to CurseForge: the jar has to travel
+  inside `overrides/mods/`. A public pack cannot do that without a written grant,
+  so they are gone. Cupboard is Clickable Advancements' required dependency, so
+  those two always go together. Advancements Reloaded (searchable advancement
+  screen) and Fancy Toasts (toast styling) take over from Better Advancements.
+  Re-add any of them only after the author agrees in writing, and add the project
+  back to the `$curseforge` table in `scripts/generate-credits.ps1`.
 
 ## Adding, bumping, removing
 
