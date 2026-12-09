@@ -197,5 +197,75 @@
         }
       }
     ]
+  },
+  "melee_path_skirmisher": {
+    "title": "Skirmisher",
+    "description": "Open the Skirmisher tree. Requires 6 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evasion_elixir"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 9,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_subclass"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.002,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add sighmonk_tree_melee_skirmisher",
+          "lock_command": "tag @s remove sighmonk_tree_melee_skirmisher"
+        }
+      }
+    ]
+  },
+  "melee_path_juggernaut": {
+    "title": "Juggernaut",
+    "description": "Open the Juggernaut tree. Requires 6 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 9,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_subclass"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add sighmonk_tree_melee_juggernaut",
+          "lock_command": "tag @s remove sighmonk_tree_melee_juggernaut"
+        }
+      }
+    ]
   }
 }

@@ -201,23 +201,20 @@ function nextRebornTier(server) {
   return Math.min(kills + 1, REBORN_TIERS)
 }
 
-// Any leftover vanilla summoning crystal is refunded and removed. Without this
-// Better End Island finds four crystals and respawns the vanilla dragon forever,
-// which is what made the old ritual complain about missing items yet still
-// summon a dragon.
-function clearSummoningCrystals(server, level) {
-  const y = portalY(level)
-  const centerY = y === null ? 80 : y + 1
+// The island ships four invulnerable summoning crystals, and a leftover respawn
+// can leave more behind. Four of them are all Better End Island needs to start
+// the vanilla fight again, so the arena is swept after every dragon death. The
+// sweep waits a couple of ticks on purpose: removing an entity while it is still
+// being added leaves it in the level's entity list (Better End Island still
+// counts it) and spawns a ghost on the client.
+function clearArenaCrystals(level) {
   const crystals = []
-  level.getEntitiesWithin(AABB.of(-16, centerY - 6, -16, 16, centerY + 10, 16)).forEach(entity => {
+  level.getEntitiesWithin(AABB.of(-96, 0, -96, 96, 256, 96)).forEach(entity => {
     if (`${entity.type}` === 'minecraft:end_crystal') crystals.push(entity)
   })
-  crystals.forEach(crystal => {
-    refund(server, crystal.x, crystal.y, crystal.z, 'minecraft:end_crystal')
-    crystal.discard()
-  })
+  crystals.forEach(crystal => crystal.discard())
   if (crystals.length > 0) {
-    console.info(`[sighmonk] removed ${crystals.length} vanilla summoning crystals`)
+    console.info(`[sighmonk] removed ${crystals.length} end crystals from the arena`)
   }
 }
 
@@ -295,18 +292,26 @@ EntityEvents.death('minecraft:ender_dragon', event => {
   if (String(event.entity.level.dimension) !== END_DIMENSION) return
   const data = server.persistentData
   data.putBoolean(FIRST_DRAGON_FLAG, true)
-  clearSummoningCrystals(server, event.entity.level)
+
+  // The portal, the tower and the four summoning crystals all exist by the time
+  // the death is handled, so sweeping a couple of ticks later leaves every entity
+  // fully tracked and safe to remove.
+  const level = event.entity.level
+  server.scheduleInTicks(2, () => clearArenaCrystals(level))
 
   // Separate from the flag above: the advancement bridge may set that flag
-  // first, but these three points are paid exactly once per world.
+  // first, but this point is paid exactly once per world.
   if (data.getBoolean(FIRST_DRAGON_POINTS)) return
   data.putBoolean(FIRST_DRAGON_POINTS, true)
 
   // The first dragon pays for the second class. Every nearby player earns the
-  // same three points so a co-op group keeps the same unlock pace.
+  // same point so a co-op group keeps the same unlock pace.
   const { x, y, z } = event.entity
   server.runCommandSilent(
-    `execute in ${END_DIMENSION} positioned ${x} ${y} ${z} run puffish_skills points add @a[distance=..128] dragon 3 sighmonk:dragon_kill`
+    `execute in ${END_DIMENSION} positioned ${x} ${y} ${z} run puffish_skills points add @a[distance=..128] dragon 1 sighmonk:dragon_kill`
+  )
+  server.runCommandSilent(
+    `execute in ${END_DIMENSION} positioned ${x} ${y} ${z} as @a[distance=..128] run function sighmonk:tree_points`
   )
 })
 
@@ -322,6 +327,14 @@ EntityEvents.death('fiw_bosses:boss', event => {
   console.info(
     `[sighmonk] ${REBORN_BOSS_ID} defeated ${kills} time(s); next spawn tier ${Math.min(kills + 1, REBORN_TIERS)}`
   )
+
+  // Repeatable dragon kills stay useful after every class gate is bought: each
+  // nearby player's unlocked class and subclass trees gain a point.
+  const { x, y, z } = event.entity
+  const dimension = String(event.entity.level.dimension)
+  server.runCommandSilent(
+    `execute in ${dimension} positioned ${x} ${y} ${z} as @a[distance=..64] run function sighmonk:tree_points`
+  )
 })
 
 // A world that killed the dragon before this script existed still has the
@@ -332,28 +345,31 @@ PlayerEvents.advancement('minecraft:end/kill_dragon', event => {
 })
 
 // Vanilla end crystals are retired after the first dragon: Better End Island
-// would use them to respawn the vanilla dragon behind the ritual's back.
-EntityEvents.spawned('minecraft:end_crystal', event => {
+// checks for the four of them on the tick they are placed and would start a
+// respawn behind the ritual's back. Refuse the placement before the entity
+// exists; deleting it afterwards is always one tick too late.
+BlockEvents.rightClicked(event => {
+  const player = event.player
+  if (!player || !player.isServerPlayer()) return
+  if (`${event.item.id}` !== 'minecraft:end_crystal') return
+  if (String(player.level.dimension) !== END_DIMENSION) return
+  const server = player.server
+  if (!server || !firstDragonDefeated(server)) return
+
+  event.cancel()
+  tell(player, 'The dragon no longer answers to end crystals. Use the four Dragon Crystals.')
+})
+
+// A respawn that was already running when the fix landed can still produce a
+// vanilla dragon. Kill it instead of discarding it: the death is what lets the
+// dragon fight record `dragonKilled`, so Better End Island stops recreating it,
+// and a discard here would leave a ghost on every client.
+EntityEvents.spawned('minecraft:ender_dragon', event => {
   const server = event.entity.server
   if (!server) return
   if (!firstDragonDefeated(server)) return
   if (String(event.entity.level.dimension) !== END_DIMENSION) return
 
-  refund(server, event.entity.x, event.entity.y, event.entity.z, 'minecraft:end_crystal')
-  event.entity.discard()
-})
-
-// The first dragon stays on EDF. Every later vanilla dragon is removed; the
-// only way to fight the final boss is the four-crystal ritual.
-EntityEvents.spawned('minecraft:ender_dragon', event => {
-  const server = event.entity.server
-  if (!server) return
-  if (!firstDragonDefeated(server)) return
-
-  const level = event.entity.level
-  if (String(level.dimension) !== END_DIMENSION) return
-
-  console.info('[sighmonk] discarding a vanilla dragon spawn in the End; the ritual owns the respawn')
-  event.entity.discard()
-  clearSummoningCrystals(server, level)
+  console.info('[sighmonk] killing a stray vanilla dragon in the End; the ritual owns the respawn')
+  event.entity.kill()
 })

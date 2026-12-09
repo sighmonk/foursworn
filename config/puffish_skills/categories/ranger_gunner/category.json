@@ -4,12 +4,12 @@
   "icon": {
     "type": "item",
     "data": {
-      "item": "irons_artifice:musket"
+      "item": "irons_artifice:six_shooter"
     }
   },
   "background": "sighmonk:textures/gui/skills/ranger_gunner.png",
   "unlocked_by_default": true,
   "exclusive_root": true,
   "starting_points": 0,
-  "spent_points_limit": 16
+  "spent_points_limit": 23
 }

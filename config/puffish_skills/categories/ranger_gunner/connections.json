@@ -58,17 +58,5 @@
         "ranger_gunner_13"
       ]
     ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "ranger_gunner_4",
-        "ranger_gunner_5"
-      ],
-      [
-        "ranger_gunner_10",
-        "ranger_gunner_11"
-      ]
-    ]
   }
 }

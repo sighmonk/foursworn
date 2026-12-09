@@ -1,7 +1,7 @@
 {
   "dragon_root": {
     "title": "Draconic Legacy",
-    "description": "Every dragon you fell buys another path. Classes cost 1 point, subclasses 2.",
+    "description": "Each dragon you defeat adds one point. Finish the Adventurer tree to earn the first point.",
     "icon": {
       "type": "item",
       "data": {
@@ -12,7 +12,7 @@
   },
   "dragon_melee": {
     "title": "Melee",
-    "description": "Open the Melee tree. Close the distance and hold the line. +1 Armor.",
+    "description": "Open the Melee tree. Close the distance and hold the line. +1 Armor. The class tree is bought with quest points, not with dragon points.",
     "icon": {
       "type": "item",
       "data": {
@@ -25,8 +25,8 @@
         "type": "puffish_skills:command",
         "data": {
           "command": "heracles dummy sighmonk_pick_class",
-          "unlock_command": "puffish_skills points set @s melee 7 sighmonk:dragon_class_melee",
-          "lock_command": "puffish_skills points set @s melee 0 sighmonk:dragon_class_melee"
+          "unlock_command": "tag @s add sighmonk_class_melee",
+          "lock_command": "tag @s remove sighmonk_class_melee"
         }
       },
       {
@@ -41,7 +41,7 @@
   },
   "dragon_ranger": {
     "title": "Ranger",
-    "description": "Open the Ranger tree. Keep your distance with guns and ranged spells. +25 Max Mana.",
+    "description": "Open the Ranger tree. Keep your distance with guns and ranged spells. +25 Max Mana. The class tree is bought with quest points, not with dragon points.",
     "icon": {
       "type": "item",
       "data": {
@@ -54,8 +54,8 @@
         "type": "puffish_skills:command",
         "data": {
           "command": "heracles dummy sighmonk_pick_class",
-          "unlock_command": "puffish_skills points set @s ranger 7 sighmonk:dragon_class_ranger",
-          "lock_command": "puffish_skills points set @s ranger 0 sighmonk:dragon_class_ranger"
+          "unlock_command": "tag @s add sighmonk_class_ranger",
+          "lock_command": "tag @s remove sighmonk_class_ranger"
         }
       },
       {
@@ -70,7 +70,7 @@
   },
   "dragon_summoner": {
     "title": "Summoner",
-    "description": "Open the Summoner tree. Bind a spirit to fight at your side. +5% Summon Damage.",
+    "description": "Open the Summoner tree. Bind a spirit to fight at your side. +5% Summon Damage. The class tree is bought with quest points, not with dragon points.",
     "icon": {
       "type": "item",
       "data": {
@@ -83,8 +83,8 @@
         "type": "puffish_skills:command",
         "data": {
           "command": "heracles dummy sighmonk_pick_class",
-          "unlock_command": "puffish_skills points set @s summoner 7 sighmonk:dragon_class_summoner",
-          "lock_command": "puffish_skills points set @s summoner 0 sighmonk:dragon_class_summoner"
+          "unlock_command": "tag @s add sighmonk_class_summoner",
+          "lock_command": "tag @s remove sighmonk_class_summoner"
         }
       },
       {
@@ -99,7 +99,7 @@
   },
   "dragon_arcanist": {
     "title": "Arcanist",
-    "description": "Open the Arcanist tree. Spells are the weapon. +25 Max Mana.",
+    "description": "Open the Arcanist tree. Spells are the weapon. +25 Max Mana. The class tree is bought with quest points, not with dragon points.",
     "icon": {
       "type": "item",
       "data": {
@@ -112,8 +112,8 @@
         "type": "puffish_skills:command",
         "data": {
           "command": "heracles dummy sighmonk_pick_class",
-          "unlock_command": "puffish_skills points set @s arcanist 7 sighmonk:dragon_class_arcanist",
-          "lock_command": "puffish_skills points set @s arcanist 0 sighmonk:dragon_class_arcanist"
+          "unlock_command": "tag @s add sighmonk_class_arcanist",
+          "lock_command": "tag @s remove sighmonk_class_arcanist"
         }
       },
       {
@@ -126,226 +126,82 @@
       }
     ]
   },
-  "dragon_melee_skirmisher": {
-    "title": "Skirmisher",
-    "description": "Open the Skirmisher tree. Trade armour for mobility and strike first.",
+  "dragon_melee_training": {
+    "title": "Melee Training",
+    "description": "Unlock the second Melee discipline. The subclass path you skipped becomes available. Requires the class tree to be finished and one subclass chosen.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:evasion_elixir"
+        "item": "mowziesmobs:earthrend_gauntlet"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s melee_skirmisher 14 sighmonk:dragon_sub_melee_skirmisher",
-          "lock_command": "puffish_skills points set @s melee_skirmisher 0 sighmonk:dragon_sub_melee_skirmisher"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.002,
-          "operation": "addition"
+          "unlock_command": "tag @s add sighmonk_pending_training_melee",
+          "lock_command": "tag @s remove sighmonk_pending_training_melee"
         }
       }
     ]
   },
-  "dragon_melee_juggernaut": {
-    "title": "Juggernaut",
-    "description": "Open the Juggernaut tree. Wear the hit and keep the line.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "cataclysm:gauntlet_of_bulwark"
-      }
-    },
-    "cost": 2,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s melee_juggernaut 16 sighmonk:dragon_sub_melee_juggernaut",
-          "lock_command": "puffish_skills points set @s melee_juggernaut 0 sighmonk:dragon_sub_melee_juggernaut"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "dragon_ranger_gunner": {
-    "title": "Gunner",
-    "description": "Open the Gunner tree. Firearms: damage, fire rate and reload.",
+  "dragon_ranger_training": {
+    "title": "Ranger Training",
+    "description": "Unlock the second Ranger discipline. The subclass path you skipped becomes available. Requires the class tree to be finished and one subclass chosen.",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_artifice:musket"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s ranger_gunner 16 sighmonk:dragon_sub_ranger_gunner",
-          "lock_command": "puffish_skills points set @s ranger_gunner 0 sighmonk:dragon_sub_ranger_gunner"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_artifice:damage",
-          "value": 0.05,
-          "operation": "multiply_base"
+          "unlock_command": "tag @s add sighmonk_pending_training_ranger",
+          "lock_command": "tag @s remove sighmonk_pending_training_ranger"
         }
       }
     ]
   },
-  "dragon_ranger_marksman": {
-    "title": "Marksman",
-    "description": "Open the Marksman tree. Bows and crossbows: draw speed, velocity and crits.",
+  "dragon_summoner_training": {
+    "title": "Summoner Training",
+    "description": "Unlock the second Summoner discipline. The subclass path you skipped becomes available. Requires the class tree to be finished and one subclass chosen.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:bow"
+        "item": "irons_spellbooks:evoker_spell_book"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s ranger_marksman 16 sighmonk:dragon_sub_ranger_marksman",
-          "lock_command": "puffish_skills points set @s ranger_marksman 0 sighmonk:dragon_sub_ranger_marksman"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:arrow_damage",
-          "value": 0.05,
-          "operation": "addition"
+          "unlock_command": "tag @s add sighmonk_pending_training_summoner",
+          "lock_command": "tag @s remove sighmonk_pending_training_summoner"
         }
       }
     ]
   },
-  "dragon_summoner_fighter": {
-    "title": "Fighter",
-    "description": "Open the Fighter tree. Fight beside your summon with weapon and claw.",
+  "dragon_arcanist_training": {
+    "title": "Arcanist Training",
+    "description": "Unlock the second Arcanist discipline. The subclass path you skipped becomes available. Requires the class tree to be finished and one subclass chosen.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "cataclysm:gauntlet_of_maelstrom"
+        "item": "irons_spellbooks:arcane_essence"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s summoner_fighter 16 sighmonk:dragon_sub_summoner_fighter",
-          "lock_command": "puffish_skills points set @s summoner_fighter 0 sighmonk:dragon_sub_summoner_fighter"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.attack_damage",
-          "value": 1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "dragon_summoner_artillery": {
-    "title": "Artillery",
-    "description": "Open the Artillery tree. Stay back and let spell and summon do the work.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:fire_upgrade_orb"
-      }
-    },
-    "cost": 2,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s summoner_artillery 16 sighmonk:dragon_sub_summoner_artillery",
-          "lock_command": "puffish_skills points set @s summoner_artillery 0 sighmonk:dragon_sub_summoner_artillery"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:max_mana",
-          "value": 25,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "dragon_arcanist_spellslinger": {
-    "title": "Spellslinger",
-    "description": "Open the Spellslinger tree. Cheap spells, no pause: uptime beats burst.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:cooldown_ring"
-      }
-    },
-    "cost": 2,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s arcanist_spellslinger 16 sighmonk:dragon_sub_arcanist_spellslinger",
-          "lock_command": "puffish_skills points set @s arcanist_spellslinger 0 sighmonk:dragon_sub_arcanist_spellslinger"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:cooldown_reduction",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "dragon_arcanist_archmage": {
-    "title": "Archmage",
-    "description": "Open the Archmage tree. Long casts, huge payoffs: commit, and the room disappears.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:evocation_upgrade_orb"
-      }
-    },
-    "cost": 2,
-    "rewards": [
-      {
-        "type": "puffish_skills:command",
-        "data": {
-          "unlock_command": "puffish_skills points set @s arcanist_archmage 16 sighmonk:dragon_sub_arcanist_archmage",
-          "lock_command": "puffish_skills points set @s arcanist_archmage 0 sighmonk:dragon_sub_arcanist_archmage"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:spell_power",
-          "value": 0.1,
-          "operation": "addition"
+          "unlock_command": "tag @s add sighmonk_pending_training_arcanist",
+          "lock_command": "tag @s remove sighmonk_pending_training_arcanist"
         }
       }
     ]

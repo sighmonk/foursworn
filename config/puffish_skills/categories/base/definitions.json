@@ -430,5 +430,40 @@
         }
       }
     ]
+  },
+  "base_awakening": {
+    "title": "Choose Your Path",
+    "description": {
+      "text": "Your Adventurer training is complete. This grants the first Draconic Legacy point; spend it in the Draconic Legacy tab to open a class.",
+      "extra": [
+        {
+          "text": "\nRequires 10 points spent in the Adventurer tree.",
+          "color": "gold"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:compass"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 10,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "puffish_skills points set @s dragon 1 sighmonk:adventurer_awakening",
+          "lock_command": "puffish_skills points set @s dragon 0 sighmonk:adventurer_awakening"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_awakened"
+        }
+      }
+    ]
   }
 }
