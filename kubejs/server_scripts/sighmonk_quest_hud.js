@@ -56,7 +56,7 @@ function depth(quests, id, seen) {
 }
 
 function activeQuest(player, api) {
-  const progress = api.progress.getProgress(player.server, player.getUUID())
+  const progress = api.progress.getProgress(player.server, player.uuid)
   const quests = api.quests.quests()
 
   for (const group of CHAPTERS) {
