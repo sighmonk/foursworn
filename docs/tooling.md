@@ -251,18 +251,18 @@ The script runs `packwiz modrinth export` and then drops every file whose
 `env.client` or `env.server` is `unsupported` from that export's
 `modrinth.index.json` (and from `overrides/` if present). With today's metadata
 that means the client file omits `netherportalfix` and the server file omits the
-35 client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
+36 client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
 
 Modrinth-hosted mods and the Sighmonk GitHub releases stay as downloads in
-`modrinth.index.json`. Six CurseForge-only mods (`alltheleaks`,
-`cataclysmic-combat`, `clickable-advancements`, `cupboard`,
+`modrinth.index.json`. Three CurseForge-only mods (`alltheleaks`,
 `endremastered-eye-config`, `tax-tree-giant`) are bundled under
 `overrides/mods/`, because their metadata uses `metadata:curseforge` and the
 mrpack download allow-list does not cover CurseForge links. `irons-lib` used to be
 in that group; it is published on Modrinth with the same file, so it downloads
 from `cdn.modrinth.com` now. Anything bundled must have a licence that permits
-redistribution - see [CREDITS.md](../CREDITS.md). `dist/` and `*.mrpack` are
-gitignored.
+redistribution: that is why `cupboard`, `clickable-advancements` and
+`cataclysmic-combat` are not in the pack - see [CREDITS.md](../CREDITS.md).
+`dist/` and `*.mrpack` are gitignored.
 
 ## Troubleshooting
 
