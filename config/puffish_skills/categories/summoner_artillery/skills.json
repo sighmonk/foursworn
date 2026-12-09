@@ -64,5 +64,10 @@
     "x": 0,
     "y": 768,
     "definition": "summoner_artillery_12"
+  },
+  "summoner_artillery_13": {
+    "x": 0,
+    "y": 864,
+    "definition": "summoner_artillery_13"
   }
 }
