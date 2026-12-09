@@ -306,5 +306,25 @@
         }
       }
     ]
+  },
+  "arcanist_spellslinger_13": {
+    "title": "+5% Overheal",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:enchanted_golden_apple"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:overheal",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
   }
 }

@@ -64,5 +64,10 @@
     "x": 0,
     "y": 768,
     "definition": "arcanist_spellslinger_12"
+  },
+  "arcanist_spellslinger_13": {
+    "x": 0,
+    "y": 864,
+    "definition": "arcanist_spellslinger_13"
   }
 }

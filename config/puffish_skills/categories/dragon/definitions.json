@@ -168,7 +168,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s melee_juggernaut 14 sighmonk:dragon_sub_melee_juggernaut",
+          "unlock_command": "puffish_skills points set @s melee_juggernaut 16 sighmonk:dragon_sub_melee_juggernaut",
           "lock_command": "puffish_skills points set @s melee_juggernaut 0 sighmonk:dragon_sub_melee_juggernaut"
         }
       },
@@ -196,7 +196,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s ranger_gunner 14 sighmonk:dragon_sub_ranger_gunner",
+          "unlock_command": "puffish_skills points set @s ranger_gunner 16 sighmonk:dragon_sub_ranger_gunner",
           "lock_command": "puffish_skills points set @s ranger_gunner 0 sighmonk:dragon_sub_ranger_gunner"
         }
       },
@@ -224,7 +224,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s ranger_marksman 14 sighmonk:dragon_sub_ranger_marksman",
+          "unlock_command": "puffish_skills points set @s ranger_marksman 16 sighmonk:dragon_sub_ranger_marksman",
           "lock_command": "puffish_skills points set @s ranger_marksman 0 sighmonk:dragon_sub_ranger_marksman"
         }
       },
@@ -252,7 +252,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s summoner_fighter 14 sighmonk:dragon_sub_summoner_fighter",
+          "unlock_command": "puffish_skills points set @s summoner_fighter 16 sighmonk:dragon_sub_summoner_fighter",
           "lock_command": "puffish_skills points set @s summoner_fighter 0 sighmonk:dragon_sub_summoner_fighter"
         }
       },
@@ -280,7 +280,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s summoner_artillery 14 sighmonk:dragon_sub_summoner_artillery",
+          "unlock_command": "puffish_skills points set @s summoner_artillery 16 sighmonk:dragon_sub_summoner_artillery",
           "lock_command": "puffish_skills points set @s summoner_artillery 0 sighmonk:dragon_sub_summoner_artillery"
         }
       },
@@ -308,7 +308,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s arcanist_spellslinger 14 sighmonk:dragon_sub_arcanist_spellslinger",
+          "unlock_command": "puffish_skills points set @s arcanist_spellslinger 16 sighmonk:dragon_sub_arcanist_spellslinger",
           "lock_command": "puffish_skills points set @s arcanist_spellslinger 0 sighmonk:dragon_sub_arcanist_spellslinger"
         }
       },
@@ -336,7 +336,7 @@
       {
         "type": "puffish_skills:command",
         "data": {
-          "unlock_command": "puffish_skills points set @s arcanist_archmage 14 sighmonk:dragon_sub_arcanist_archmage",
+          "unlock_command": "puffish_skills points set @s arcanist_archmage 16 sighmonk:dragon_sub_arcanist_archmage",
           "lock_command": "puffish_skills points set @s arcanist_archmage 0 sighmonk:dragon_sub_arcanist_archmage"
         }
       },
