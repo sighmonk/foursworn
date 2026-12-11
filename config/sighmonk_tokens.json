@@ -1,0 +1,12 @@
+{
+  "always_listed": [
+    "puffish_skills:base"
+  ],
+  "hidden": [
+    "puffish_skills:dragon"
+  ],
+  "tag_templates": [
+    "sighmonk_class_%s",
+    "sighmonk_tree_%s"
+  ]
+}
