@@ -1022,7 +1022,7 @@ hash = "38263052a98df9427d2cff53bc639f809a065d2fe9ccfbd2c60faee70bb57f34"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_apocalypse.js"
-hash = "54139e9bc9858678be9fad4928eccc22f6f2ead4dc31a2d2c2452ae3febf3180"
+hash = "f1138fafd965f5505ffe7ed1e78fa3320150d1308c398d553145aa6a8acd10cf"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_arenas.js"
@@ -1034,7 +1034,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "f5ddbd4f937a0d1f2e300edf708a1c9d3827337a044deac8a430a0c063467527"
+hash = "43cb66727a324810773e2163cc45ae7918f685a9b33703ff66cc36f7f18a8c5c"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_migration.js"
