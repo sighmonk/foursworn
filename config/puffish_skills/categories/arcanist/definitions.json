@@ -190,5 +190,75 @@
         }
       }
     ]
+  },
+  "arcanist_path_spellslinger": {
+    "title": "Spellslinger",
+    "description": "Open the Spellslinger tree. Requires 6 points spent in the Arcanist tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:cooldown_ring"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 9,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_subclass"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add sighmonk_tree_arcanist_spellslinger",
+          "lock_command": "tag @s remove sighmonk_tree_arcanist_spellslinger"
+        }
+      }
+    ]
+  },
+  "arcanist_path_archmage": {
+    "title": "Archmage",
+    "description": "Open the Archmage tree. Requires 6 points spent in the Arcanist tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "required_spent_points": 9,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "heracles dummy sighmonk_pick_subclass"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add sighmonk_tree_arcanist_archmage",
+          "lock_command": "tag @s remove sighmonk_tree_arcanist_archmage"
+        }
+      }
+    ]
   }
 }

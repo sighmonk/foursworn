@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:andesite_alloy"
+      }
+    },
+    "title": "\"The First Alloy\"",
+    "subtitle": "\"Mastery\"",
+    "description": [
+      "Create starts with andesite alloy: two andesite and two iron or zinc nuggets in a checkerboard.",
+      "No machine is needed, and no class tree or chapter gate asks for it.",
+      "Every other Create machine is built from these ingots."
+    ],
+    "groups": {
+      "Mastery": {
+        "position": [
+          -868,
+          -292
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [],
+  "tasks": {
+    "alloy": {
+      "type": "heracles:advancement",
+      "title": "Obtain andesite alloy",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:andesite_alloy"
+        }
+      },
+      "advancements": [
+        "create:andesite_alloy"
+      ]
+    }
+  },
+  "rewards": {
+    "levels": {
+      "type": "heracles:xp",
+      "title": "2 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 2
+    },
+    "alloy": {
+      "type": "heracles:item",
+      "title": "16 andesite alloy",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "create:andesite_alloy"
+        }
+      },
+      "item": {
+        "id": "create:andesite_alloy",
+        "count": 16
+      }
+    }
+  }
+}

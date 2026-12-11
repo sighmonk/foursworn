@@ -1,53 +1,63 @@
 {
   "root_arcanist": {
-    "x": 0,
+    "x": -528,
     "y": 0,
     "definition": "root_arcanist",
     "root": true
   },
   "arcanist_core_1": {
-    "x": 0,
-    "y": 96,
+    "x": -432,
+    "y": 0,
     "definition": "arcanist_core_1"
   },
   "arcanist_core_2": {
-    "x": 0,
-    "y": 192,
+    "x": -336,
+    "y": 0,
     "definition": "arcanist_core_2"
   },
   "arcanist_cooldown": {
-    "x": -96,
-    "y": 96,
+    "x": -240,
+    "y": 0,
     "definition": "arcanist_cooldown"
   },
   "arcanist_cast_speed": {
-    "x": 96,
-    "y": 96,
+    "x": -144,
+    "y": 0,
     "definition": "arcanist_cast_speed"
   },
   "arcanist_regen": {
-    "x": -96,
-    "y": 192,
+    "x": -48,
+    "y": 0,
     "definition": "arcanist_regen"
   },
   "arcanist_mobility": {
-    "x": 96,
-    "y": 192,
+    "x": 144,
+    "y": 0,
     "definition": "arcanist_mobility"
   },
   "arcanist_reserve": {
-    "x": -192,
-    "y": 288,
+    "x": 240,
+    "y": 0,
     "definition": "arcanist_reserve"
   },
   "arcanist_resist": {
-    "x": 0,
-    "y": 288,
+    "x": 48,
+    "y": 0,
     "definition": "arcanist_resist"
   },
   "arcanist_focus": {
-    "x": 192,
-    "y": 288,
+    "x": 336,
+    "y": 0,
     "definition": "arcanist_focus"
+  },
+  "arcanist_path_spellslinger": {
+    "x": 432,
+    "y": -96,
+    "definition": "arcanist_path_spellslinger"
+  },
+  "arcanist_path_archmage": {
+    "x": 528,
+    "y": 96,
+    "definition": "arcanist_path_archmage"
   }
 }

@@ -54,17 +54,5 @@
         "ranger_marksman_12"
       ]
     ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "ranger_marksman_4",
-        "ranger_marksman_5"
-      ],
-      [
-        "ranger_marksman_10",
-        "ranger_marksman_11"
-      ]
-    ]
   }
 }

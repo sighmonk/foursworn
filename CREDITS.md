@@ -72,7 +72,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Create Waystones Recipes | Reggarf | All Rights Reserved | [Modrinth](https://modrinth.com/mod/create-waystones-recipes) |
 | Create: Central Kitchen | MarbleGateKeeper, RaymondBlaze | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/create-central-kitchen) |
 | Create: Curios Jetpack & Backtank | robinfrt | All Rights Reserved | [Modrinth](https://modrinth.com/mod/create-curios-jetpack) |
-| Create: Dragons Plus | MarbleGateKeeper | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/create-dragons-plus) |
+| Create: Dragons Plus | MarbleGateKeeper, RaymondBlaze | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/create-dragons-plus) |
 | Create: Ironworks | robinfrt | All Rights Reserved | [Modrinth](https://modrinth.com/mod/create-ironworks) |
 | Create: Structures Arise | SmartStreamLabs | MIT License | [Modrinth](https://modrinth.com/mod/create-structures-arise) |
 | CreateBetterFps | MoePus | MIT License | [Modrinth](https://modrinth.com/mod/createbetterfps) |
@@ -136,7 +136,6 @@ files it carries itself are the CurseForge-only jars listed under
 | KubeJS Iron's Spells | Wayfarer, Liopyu | MIT License | [Modrinth](https://modrinth.com/mod/isskjs) |
 | L_Ender's Cataclysm | mcl_ender | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/l_enders-cataclysm) |
 | LambDynamicLights - Dynamic Lights | LambdAurora | Lambda License | [Modrinth](https://modrinth.com/mod/lambdynamiclights) |
-| Late Game Golems | Korog_3 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/late-game-golems) |
 | Lionfish-API | mcl_ender | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lionfish-api) |
 | Lithium | 2No2Name, jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
 | Lithostitched | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/lithostitched) |
@@ -163,7 +162,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Not Enough Crashes | natanfudge | MIT License | [Modrinth](https://modrinth.com/mod/notenoughcrashes) |
 | Nullscape | catter1, runcows, Starmute, TeraBuildsStuff | Stardust Labs License | [Modrinth](https://modrinth.com/mod/nullscape) |
 | Nyf's Spiders | Nyfaria | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/nyfs-spiders) |
-| Odyssey Quests | CodexAdrian | MIT License | [Modrinth](https://modrinth.com/mod/odyssey-quests) |
+| Odyssey Quests | AlexNijjar, MsRandom, ThatGravyBoat | MIT License | [Modrinth](https://modrinth.com/mod/odyssey-quests) |
 | Optimized Block Entities [OBE] | maDU59_ | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/obe) |
 | Overflowing Bars | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/overflowing-bars) |
 | Particle Rain | PigCart | MIT License | [Modrinth](https://modrinth.com/mod/particle-rain) |
@@ -218,6 +217,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Streams Reflowing | nice.john | All Rights Reserved | [Modrinth](https://modrinth.com/mod/streams-reflowing) |
 | Structory | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory) |
 | Structory: Towers | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory-towers) |
+| Stylish Effects | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/stylish-effects) |
 | Tax' Tree Giant | Taknax, Leonxkingx | All Rights Reserved, modpacks allowed | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tax-tree-giant) |
 | Tectonic | Apollo, DawnKiro | MIT License | [Modrinth](https://modrinth.com/mod/tectonic) |
 | Terralith | Apollo, catter1, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/terralith) |
@@ -242,7 +242,7 @@ files it carries itself are the CurseForge-only jars listed under
 | YUNG's Better Jungle Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-jungle-temples) |
 | YUNG's Better Mineshafts | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-mineshafts) |
 | YUNG's Better Nether Fortresses | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-nether-fortresses) |
-| YUNG's Better Ocean Monuments | YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-ocean-monuments) |
+| YUNG's Better Ocean Monuments | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-ocean-monuments) |
 | YUNG's Better Witch Huts | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-witch-huts) |
 | YUNG's Bridges | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-bridges) |
 | YUNG's Extras | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-extras) |

@@ -132,6 +132,14 @@
       [
         "base_lethality",
         "base_fortune"
+      ],
+      [
+        "base_tenacity",
+        "base_awakening"
+      ],
+      [
+        "base_fortune",
+        "base_awakening"
       ]
     ]
   }

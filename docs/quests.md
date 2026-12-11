@@ -24,7 +24,7 @@ the world instead of the UI.
 
 | Chapter | Level band | Theme | Gate to next chapter |
 | --- | --- | --- | --- |
-| 1. Awakening | 0-10 | survive, settle, pick a class | a class gate bought in Draconic Legacy |
+| 1. Awakening | 0-10 | survive, settle, pick a class | a class gate bought in Draconic Legacy after the Adventurer capstone |
 | 2. Hearth and Trade | 10-20 | villages, Waystones, first villagers, first trades | a Waystone network of three stones |
 | 3. Beneath the Stone | 20-35 | Alex's Caves, Apotheosis enchanting, first dungeon boss | one Cataclysm or BOMD boss defeated |
 | 3b. Bosses (Eye Hunt) | 20-65 | sixteen eye bosses, twelve different eyes | End portal opened |
@@ -51,13 +51,16 @@ does, the reward is what they get.
 | `awakening_survive` | survive the first night (sleep in a bed) | 1 skill point |
 | `awakening_gather` | 64 cobblestone, 32 logs, 16 coal | 1 skill point, 8 bread |
 | `awakening_claim` | place and use a bed, a chest and a crafting table | Evocation upgrade orb, 16 torches |
-| `awakening_class` | open the skills screen, open Draconic Legacy and buy a class gate | 2 skill points |
+| `awakening_class` | finish the Adventurer tree, then buy a class gate in Draconic Legacy | 2 skill points |
 | `awakening_first_summon` | summon your first familiar | 1 skill point, 5 levels |
 | `awakening_spell` | cast a spell from Iron's Spellbooks | 1 skill point, Summon Vex scroll |
 
-Chapter 1 keeps the class-pick step on the `sighmonk_pick_class` dummy. The dragon
-tree offers four class gates (Melee, Ranger, Summoner, Arcanist), and any of them
-completes `awakening_class` and `tutorial_skills`.
+Chapter 1 keeps the class-pick step on the `sighmonk_pick_class` dummy. The Adventurer
+tree's **Choose Your Path** node grants the first Draconic Legacy point; the dragon
+tree then offers four class gates (Melee, Ranger, Summoner, Arcanist), and any of them
+completes `awakening_class` and `tutorial_skills`. Each class gate also has a training
+gate behind it for the second discipline, so a player needs dragon kills for both the
+second class and the second subclass.
 
 ### Side. Tutorials
 
@@ -66,8 +69,8 @@ completes `awakening_class` and `tutorial_skills`.
 every task is a plain "obtain this item", so progress is recorded before the player
 even finds the quest book. Rewards
 are experience levels only, never skill points; quest points go to the Adventurer
-pool, and the class and subclass trees get their budgets from the Draconic Legacy
-gate nodes.
+pool, the class trees get their budget from the Draconic Legacy gates, and the
+subclass trees get theirs from the choices at the end of a class tree.
 
 | id | Objective | Reward |
 | --- | --- | --- |
@@ -75,7 +78,7 @@ gate nodes.
 | `tutorial_spyglass` | obtain a spyglass, zoom with `` ` `` | 2 levels |
 | `tutorial_spellbook` | obtain any Iron's Spells spell book (`#curios:spellbook`), equip it on G | 2 levels |
 | `tutorial_curios` | obtain a curio (`#curios:curio`), equip it on G | 2 levels |
-| `tutorial_skills` | open the skills screen with K, open Draconic Legacy and buy a class gate | 2 levels |
+| `tutorial_skills` | open the skills screen with K, finish Adventurer and buy a class gate in Draconic Legacy | 2 levels |
 | `tutorial_waystones` | activate a Waystone and read the Xaero map with M/U/B | 2 levels |
 | `tutorial_jade_emi` | pick up an item, then inspect a block with Jade and open EMI with E | 2 levels |
 
@@ -179,11 +182,21 @@ summon dealt the damage.
 
 | id | Objective | Reward |
 | --- | --- | --- |
+| `mastery_alloy` | craft andesite alloy | 2 levels, 16 andesite alloy |
+| `mastery_rotation` | build a water wheel | 2 levels, 4 cogwheels |
 | `mastery_create` | build a working Create contraption | 2 points, andesite alloy stack |
+| `mastery_deployer` | build a deployer | 3 levels, a brass hand |
+| `mastery_crushing` | build crushing wheels | 3 levels, 2 builders' teas |
 | `mastery_factory` | produce 1000 of one Create item per hour | 3 points, factory blueprint |
 | `mastery_gateway` | clear a Gateways to Eternity wave | 2 points |
 | `mastery_cataclysm` | defeat the Cataclysm finale | 5 points, Cataclysm relic |
 | `mastery_summoner` | unlock the Summoner shared nodes and one branch | 5 points, Summoner cape |
+
+The Create quests form an optional teaching chain: alloy, rotation, press, deployer,
+crushing, factory. Nothing depends on them and they gate nothing, so a player who
+never builds a machine loses only the two point rewards that `mastery_create` and
+`mastery_factory` already paid; the four new steps pay experience levels and items
+instead, because the point budget is capped by the trees anyway.
 
 ### Side. Collector
 
@@ -297,7 +310,8 @@ Manual control still works:
 - open the book with `J`, select a quest and use its pin button, or
 - run `/heracles pin <quest-id>` (for example `/heracles pin bosses_first_dragon`);
 - the pinned list is drawn on screen and can be moved; `/heracles pin <quest-id>`
-  again unpins it.
+  again unpins it. It ships in the left-quarter slot (`pinnedIndex: 1`), so the
+  top-left corner stays free for the status-effect icons.
 
 Pinning is server-synced, so it survives a relog and works on a dedicated server.
 There is no keybind for it by default; `J` only opens the book.
@@ -315,11 +329,15 @@ existing `heracles:command` reward type and the `sighmonk:skillpoints` macro:
 ```
 
 `config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction`
-runs `puffish_skills points set @s base <amount> <source>`. The source is unique per
-quest, so `points set` is idempotent and reclaiming a reward cannot pay twice.
-Class and subclass trees are funded by their dragon-tree gates, not by quest rewards,
-so a player cannot pre-spend a tree before choosing it. Heracles runs command rewards as
-the player with permission 2, and `/puffish_skills points` requires the same.
+runs `puffish_skills points set @s base <amount> <source>`, then adds 1 point to every
+class and subclass tree the player has unlocked (the class gate sets a
+`sighmonk_class_*` tag, each subclass choice a `sighmonk_tree_*` tag). The source is
+unique per quest, so `points set` is idempotent and reclaiming a reward cannot pay twice.
+A class tree starts empty, so a player cannot pre-spend it before choosing the class, and
+both the class and subclass trees keep growing from questing. Dragon kills run
+`sighmonk:tree_points` for the same catch-up, and dragon points are only spent on class
+gates. Heracles runs command rewards as the player with permission 2, and
+`/puffish_skills points` requires the same.
 `autoClaimRewards: false` on every quest: a completed quest lists its rewards in
 the Rewards tab as Available, and the player clicks each one to claim it. Odyssey
 Quests 2.0.3 has no claim-all button, so this is one click per reward.
@@ -370,6 +388,8 @@ does the same for the advancement counter.
 | Value | Source | Quest |
 | --- | --- | --- |
 | `sighmonk_pick_class` | `puffish_skills:command` reward on every class gate in `dragon` | `awakening_class`, `tutorial_skills` |
+| `sighmonk_pick_subclass` | `puffish_skills:command` reward on every class-tree choice | none |
+| `sighmonk_awakened` | `puffish_skills:command` reward on the Adventurer **Choose Your Path** node | none |
 | `sighmonk_pick_summoner` | the same reward on `root_summoner`; kept for older saves | none |
 | `sighmonk_adv_<threshold>` | `kubejs/server_scripts/sighmonk_advancements.js` when the displayed advancement count reaches the threshold | `adv_01`–`adv_20` |
 | `sighmonk_summon_cast` | `kubejs/server_scripts/sighmonk_awakening.js` on a summon spell | `awakening_first_summon` |
@@ -406,10 +426,15 @@ Smoke test in a fresh world:
 2. Place and use a bed, a chest and a crafting table.
 3. Open the skills screen with `K`, buy a class gate.
 4. Cast `summon_vex` (or another summon spell), then any spell.
-5. Confirm the chapter points land in the Adventurer pool, open Draconic Legacy,
-   buy a class gate and confirm the class pool gets 7 points, then pick a subclass
-   gate and confirm the subclass pool gets 14 points. Relog and confirm they are
-   still there. No step uses a player command.
+5. Confirm the chapter points land in the Adventurer pool, spend 10 Adventurer points,
+   buy **Choose Your Path** and confirm Draconic Legacy gets 1 point. Buy a class gate
+   and confirm the class pool stays at 0 and the `sighmonk_class_*` tag is set. Claim
+   quests and confirm the class pool grows by 1 each time; after 10 class points pick one
+   subclass choice and confirm the subclass pool stays at 0 with the `sighmonk_tree_*`
+   tag. Confirm the other choice is unaffordable. Buy the class training gate in Draconic
+   Legacy and confirm the other choice turns unlocked while the subclass pool stays 0.
+   Claim more quests and confirm both subclass trees grow by 1. Relog and confirm the
+   values are still there. No step uses a player command.
 
 ### Chapter 2 status
 

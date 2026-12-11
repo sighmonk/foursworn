@@ -54,17 +54,5 @@
         "melee_skirmisher_12"
       ]
     ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "melee_skirmisher_4",
-        "melee_skirmisher_5"
-      ],
-      [
-        "melee_skirmisher_10",
-        "melee_skirmisher_11"
-      ]
-    ]
   }
 }

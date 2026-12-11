@@ -54,17 +54,5 @@
         "melee_juggernaut_12"
       ]
     ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "melee_juggernaut_4",
-        "melee_juggernaut_5"
-      ],
-      [
-        "melee_juggernaut_10",
-        "melee_juggernaut_11"
-      ]
-    ]
   }
 }

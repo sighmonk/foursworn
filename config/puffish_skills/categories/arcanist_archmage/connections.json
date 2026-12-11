@@ -54,17 +54,5 @@
         "arcanist_archmage_12"
       ]
     ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "arcanist_archmage_4",
-        "arcanist_archmage_5"
-      ],
-      [
-        "arcanist_archmage_10",
-        "arcanist_archmage_11"
-      ]
-    ]
   }
 }

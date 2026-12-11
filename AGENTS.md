@@ -100,7 +100,7 @@ config/puffish_skills/categories/<id>/      # [a-z0-9_-] only
 
 `definitions.json` rewards use `puffish_skills:attribute` with
 `minecraft:generic.<attribute>` ids on 1.21.1. Coordinates are pixels, 96 apart per
-tier.
+tier; trees run left to right, so tiers step along `x`.
 
 ## Verification
 
@@ -128,6 +128,11 @@ tier.
 Issue -> branch -> commits -> push -> pull request -> merge. Do not push to
 `main` directly; the first commit of the repository is the only exception,
 because a pull request needs a base branch.
+
+This is the default, not an opt-in: a change is not finished until it is
+committed, pushed and opened as a pull request. Do not wait to be told to
+commit, push or open the PR, and do not leave finished work uncommitted in the
+working tree. Only hold back when explicitly asked to.
 
 Everything committed here is written in English: code, configs, docs, commit
 messages and pull request text.

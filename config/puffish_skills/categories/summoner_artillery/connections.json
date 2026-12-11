@@ -54,17 +54,5 @@
         "summoner_artillery_12"
       ]
     ]
-  },
-  "exclusive": {
-    "bidirectional": [
-      [
-        "summoner_artillery_4",
-        "summoner_artillery_5"
-      ],
-      [
-        "summoner_artillery_10",
-        "summoner_artillery_11"
-      ]
-    ]
   }
 }

@@ -6,52 +6,44 @@
         "arcanist_core_1"
       ],
       [
-        "root_arcanist",
-        "arcanist_cooldown"
-      ],
-      [
-        "root_arcanist",
-        "arcanist_cast_speed"
-      ],
-      [
         "arcanist_core_1",
         "arcanist_core_2"
       ],
       [
-        "arcanist_core_1",
-        "arcanist_regen"
-      ],
-      [
-        "arcanist_core_1",
-        "arcanist_mobility"
-      ],
-      [
-        "arcanist_cooldown",
-        "arcanist_regen"
-      ],
-      [
-        "arcanist_cooldown",
-        "arcanist_reserve"
-      ],
-      [
-        "arcanist_cast_speed",
-        "arcanist_mobility"
-      ],
-      [
-        "arcanist_cast_speed",
-        "arcanist_focus"
-      ],
-      [
         "arcanist_core_2",
-        "arcanist_resist"
+        "arcanist_cooldown"
+      ],
+      [
+        "arcanist_cooldown",
+        "arcanist_cast_speed"
+      ],
+      [
+        "arcanist_cast_speed",
+        "arcanist_regen"
       ],
       [
         "arcanist_regen",
         "arcanist_resist"
       ],
       [
+        "arcanist_resist",
+        "arcanist_mobility"
+      ],
+      [
         "arcanist_mobility",
-        "arcanist_resist"
+        "arcanist_reserve"
+      ],
+      [
+        "arcanist_reserve",
+        "arcanist_focus"
+      ],
+      [
+        "arcanist_focus",
+        "arcanist_path_spellslinger"
+      ],
+      [
+        "arcanist_focus",
+        "arcanist_path_archmage"
       ]
     ]
   }
