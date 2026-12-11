@@ -1437,6 +1437,21 @@ hash = "a6967d761dde867ccc1af53dc9f4e530eb9917a9cb21d0fc15708e8cd2c0f2ba"
 metafile = true
 
 [[files]]
+file = "mods/diagonal-fences.pw.toml"
+hash = "632743d54d410c8b78fb92c94d8f3bb6a7a3faed45171f91e554877f94f82163"
+metafile = true
+
+[[files]]
+file = "mods/diagonal-walls.pw.toml"
+hash = "bbc15c019fd260bbb9058b14a8e03232a55df77608d9aca466d051007d62abd2"
+metafile = true
+
+[[files]]
+file = "mods/diagonal-windows.pw.toml"
+hash = "218dcd780f0251a15f78b097206ea22a519d57b974b39e2fdd43dce91ac07133"
+metafile = true
+
+[[files]]
 file = "mods/distanthorizons.pw.toml"
 hash = "5a7c1b20dfbc7f9d4816afe5f0a842d8cb718f6c08e7f78aef47bababe8c078a"
 metafile = true
@@ -1662,6 +1677,11 @@ hash = "4de3e4a1a49e332c1ad313283e0403c4273b628d634c17a9ff0c9da3d6b67f9a"
 metafile = true
 
 [[files]]
+file = "mods/jakes-build-tools.pw.toml"
+hash = "3165dc4ae8367f087c4140074995bbc60f65e856fc01d305d2a543fb140e1efd"
+metafile = true
+
+[[files]]
 file = "mods/jeremyseqs-damage-indicator.pw.toml"
 hash = "97af6a0c4d7be2b9aa08f871e1915bdc1e8cbc470f5a8c9d84223e8709b47b87"
 metafile = true
@@ -1739,6 +1759,11 @@ metafile = true
 [[files]]
 file = "mods/mindful-darkness.pw.toml"
 hash = "5caec0b7a1e4e4caf887e321d86146269267763232722d71a5c5ba13c145ebee"
+metafile = true
+
+[[files]]
+file = "mods/mmmmmmmmmmmm.pw.toml"
+hash = "616a78e83977651454abca863e6ec9766ea4ce8d559269cd4a7d9aa8bf0223aa"
 metafile = true
 
 [[files]]
@@ -1912,6 +1937,11 @@ hash = "3ed916cae5f62882fc2cadb4ef8352edd3968dd4a0fb74bc904bec12b1849b96"
 metafile = true
 
 [[files]]
+file = "mods/reconnectible-chains.pw.toml"
+hash = "8f607abf7d744c7e2b28e100ee4b033da7aff88319a120af5be9d1965e2c1b1e"
+metafile = true
+
+[[files]]
 file = "mods/reliable-requiem.pw.toml"
 hash = "ab5785a4fa102be003ac53d252db5c1a68c2f48ac170c00eec5d866c7f49a82d"
 metafile = true
@@ -1939,6 +1969,11 @@ metafile = true
 [[files]]
 file = "mods/rrls.pw.toml"
 hash = "624e7455a378da6bce5b9fdd97e27c4125472cdac0173c73a8406f2067ef07a9"
+metafile = true
+
+[[files]]
+file = "mods/scaffolding-drops-nearby.pw.toml"
+hash = "a8142860ee2d694bf63d4aabc1b490e97d14afd8ad0a851e95302da85fbd9fa2"
 metafile = true
 
 [[files]]
