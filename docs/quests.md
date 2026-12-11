@@ -13,7 +13,7 @@ implement.
   Backpacks and Relics.
 - Never gate vanilla progress behind a quest; quests unlock convenience and power,
   not the ability to play.
-- Rewards stay modest: skill points, experience, one or two themed items. No reward
+- Rewards stay modest: two skill tokens, experience, one or two themed items. No reward
   may skip a boss or hand out end-game gear.
 
 ## Shape
@@ -48,12 +48,12 @@ does, the reward is what they get.
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `awakening_survive` | survive the first night (sleep in a bed) | 1 skill point |
-| `awakening_gather` | 64 cobblestone, 32 logs, 16 coal | 1 skill point, 8 bread |
+| `awakening_survive` | survive the first night (sleep in a bed) | 2 skill tokens |
+| `awakening_gather` | 64 cobblestone, 32 logs, 16 coal | 2 skill tokens, 8 bread |
 | `awakening_claim` | place and use a bed, a chest and a crafting table | Evocation upgrade orb, 16 torches |
-| `awakening_class` | finish the Adventurer tree, then buy a class gate in Draconic Legacy | 2 skill points |
-| `awakening_first_summon` | summon your first familiar | 1 skill point, 5 levels |
-| `awakening_spell` | cast a spell from Iron's Spellbooks | 1 skill point, Summon Vex scroll |
+| `awakening_class` | finish the Adventurer tree, then buy a class gate in Draconic Legacy | 2 skill tokens |
+| `awakening_first_summon` | summon your first familiar | 2 skill tokens, 5 levels |
+| `awakening_spell` | cast a spell from Iron's Spellbooks | 2 skill tokens, Summon Vex scroll |
 
 Chapter 1 keeps the class-pick step on the `sighmonk_pick_class` dummy. The Adventurer
 tree's **Choose Your Path** node grants the first Draconic Legacy point; the dragon
@@ -68,9 +68,9 @@ second class and the second subclass.
 `hidden: LOCKED`, so the whole side chapter is on the map from the first join, and
 every task is a plain "obtain this item", so progress is recorded before the player
 even finds the quest book. Rewards
-are experience levels only, never skill points; quest points go to the Adventurer
-pool, the class trees get their budget from the Draconic Legacy gates, and the
-subclass trees get theirs from the choices at the end of a class tree.
+are experience levels only, never skill tokens; the quest tokens are the one budget
+for the Adventurer, class and subclass trees, and the Draconic Legacy gates decide
+which trees the player may spend on.
 
 | id | Objective | Reward |
 | --- | --- | --- |
@@ -94,41 +94,41 @@ binding there and the text has to change with it.
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `hearth_village` | enter a village and talk to three named villagers | 1 skill point |
-| `hearth_trade` | complete ten trades | 1 skill point, 8 emeralds |
-| `hearth_waystone` | activate a Waystone | 2 warp stones, 1 point |
-| `hearth_network` | activate three Waystones and link them | 3 warp scrolls, 2 points |
-| `hearth_guard` | defend a village during a raid | Guard banner, 1 point |
-| `hearth_cure` | cure a zombie villager | 1 point, golden apple |
+| `hearth_village` | enter a village and talk to three named villagers | 2 skill tokens |
+| `hearth_trade` | complete ten trades | 2 skill tokens, 8 emeralds |
+| `hearth_waystone` | activate a Waystone | 2 warp stones, 2 skill tokens |
+| `hearth_network` | activate three Waystones and link them | 3 warp scrolls, 2 skill tokens |
+| `hearth_guard` | defend a village during a raid | Guard banner, 2 skill tokens |
+| `hearth_cure` | cure a zombie villager | 2 skill tokens, golden apple |
 
 ### 3. Beneath the Stone
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `stone_cave` | visit three Alex's Caves biomes | 2 points, night vision potion |
-| `stone_enchant` | reach Apotheosis enchanting level 30 on one item | 1 point, Apothic Enchanting tome |
-| `stone_loot` | open twenty Lootr chests | 1 point, Loot Journal |
-| `stone_first_boss` | defeat a BOMD or Mowzie's boss | 2 points, boss trophy |
-| `stone_spawner` | convert a spawner with Apothic Spawners | 1 point, spawner upgrade |
+| `stone_cave` | visit three Alex's Caves biomes | 2 skill tokens, night vision potion |
+| `stone_enchant` | reach Apotheosis enchanting level 30 on one item | 2 skill tokens, Apothic Enchanting tome |
+| `stone_loot` | open twenty Lootr chests | 2 skill tokens, Loot Journal |
+| `stone_first_boss` | defeat a BOMD or Mowzie's boss | 2 skill tokens, boss trophy |
+| `stone_spawner` | convert a spawner with Apothic Spawners | 2 skill tokens, spawner upgrade |
 
 ### 4. The Burning Gate
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `nether_portal` | build and enter a Nether portal | 1 point |
-| `nether_fortress` | reach a Nether fortress | 1 point, fire resistance potion |
-| `nether_blaze` | collect twelve blaze rods | 1 point, blaze burner |
-| `nether_incendium` | find an Incendium structure | 2 points, Incendium map |
-| `nether_boss` | defeat the Nether boss of Cataclysm | 3 points, Cataclysm weapon |
+| `nether_portal` | build and enter a Nether portal | 2 skill tokens |
+| `nether_fortress` | reach a Nether fortress | 2 skill tokens, fire resistance potion |
+| `nether_blaze` | collect twelve blaze rods | 2 skill tokens, blaze burner |
+| `nether_incendium` | find an Incendium structure | 2 skill tokens, Incendium map |
+| `nether_boss` | defeat the Nether boss of Cataclysm | 2 skill tokens, Cataclysm weapon |
 
 ### 5. The Long Night
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `end_eyes` | collect 12 different End Remastered eyes | 3 points, End Remastered journal |
-| `end_stronghold` | locate a stronghold | 1 point, 16 ender pearls |
-| `end_elytra` | obtain an elytra | 1 point, firework stack |
-| `end_shulker` | bring back a shulker box | 1 point, shulker shell |
+| `end_eyes` | collect 12 different End Remastered eyes | 2 skill tokens, End Remastered journal |
+| `end_stronghold` | locate a stronghold | 2 skill tokens, 16 ender pearls |
+| `end_elytra` | obtain an elytra | 2 skill tokens, firework stack |
+| `end_shulker` | bring back a shulker box | 2 skill tokens, shulker shell |
 
 The first Ender Dragon kill lives in `bosses_first_dragon`, not here: the Bosses
 chapter owns every boss kill, and The Long Night only covers the End route.
@@ -164,7 +164,7 @@ is the twelve different eyes accepted by End Remastered, not a quest dependency.
 | `bosses_scylla` | Scylla | Guardian Eye | 1 XP level |
 | `bosses_leviathan` | The Leviathan | Black Eye | 1 XP level |
 | `bosses_twelve_eyes` | enter the End with twelve different eyes | - | 3 XP levels |
-| `bosses_first_dragon` | first Ender Dragon (EDF Remastered) | - | 5 XP levels, 5 skill points, dragon head |
+| `bosses_first_dragon` | first Ender Dragon (EDF Remastered) | - | 5 XP levels, 2 skill tokens, dragon head |
 | `bosses_ender_guardian` | Ender Guardian (optional) | - | 2 XP levels |
 | `bosses_obsidilith` | Obsidilith (optional) | - | 2 XP levels |
 | `bosses_ritual` | the four apocalypse bosses | - | 3 XP levels |
@@ -184,17 +184,17 @@ summon dealt the damage.
 | --- | --- | --- |
 | `mastery_alloy` | craft andesite alloy | 2 levels, 16 andesite alloy |
 | `mastery_rotation` | build a water wheel | 2 levels, 4 cogwheels |
-| `mastery_create` | build a working Create contraption | 2 points, andesite alloy stack |
+| `mastery_create` | build a working Create contraption | 2 skill tokens, andesite alloy stack |
 | `mastery_deployer` | build a deployer | 3 levels, a brass hand |
 | `mastery_crushing` | build crushing wheels | 3 levels, 2 builders' teas |
-| `mastery_factory` | produce 1000 of one Create item per hour | 3 points, factory blueprint |
-| `mastery_gateway` | clear a Gateways to Eternity wave | 2 points |
-| `mastery_cataclysm` | defeat the Cataclysm finale | 5 points, Cataclysm relic |
-| `mastery_summoner` | unlock the Summoner shared nodes and one branch | 5 points, Summoner cape |
+| `mastery_factory` | produce 1000 of one Create item per hour | 2 skill tokens, factory blueprint |
+| `mastery_gateway` | clear a Gateways to Eternity wave | 2 skill tokens |
+| `mastery_cataclysm` | defeat the Cataclysm finale | 2 skill tokens, Cataclysm relic |
+| `mastery_summoner` | unlock the Summoner shared nodes and one branch | 2 skill tokens, Summoner cape |
 
 The Create quests form an optional teaching chain: alloy, rotation, press, deployer,
 crushing, factory. Nothing depends on them and they gate nothing, so a player who
-never builds a machine loses only the two point rewards that `mastery_create` and
+never builds a machine loses only the two token rewards that `mastery_create` and
 `mastery_factory` already paid; the four new steps pay experience levels and items
 instead, because the point budget is capped by the trees anyway.
 
@@ -202,14 +202,14 @@ instead, because the point budget is capped by the trees anyway.
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `collector_relic` | find five Relics | 1 point each five |
-| `collector_artifact` | collect ten Artifacts | 1 point |
-| `collector_apotheosis` | roll a mythic affix | 2 points |
+| `collector_relic` | find five Relics | 2 skill tokens |
+| `collector_artifact` | collect ten Artifacts | 2 skill tokens |
+| `collector_apotheosis` | roll a mythic affix | 2 skill tokens |
 
 ## Reward rules
 
-- Skill points are the default currency, delivered through Pufferfish Skills so the
-  tree stays the single progression system.
+- Skill tokens are the default reward, spent through Pufferfish Skills so the tree
+  stays the single progression system.
 - Item rewards must be obtainable elsewhere in the pack. A quest may save time, it
   may not be the only source of a powerful item.
 - Experience rewards are capped at five levels per quest so death stays painful
@@ -316,28 +316,26 @@ Manual control still works:
 Pinning is server-synced, so it survives a relog and works on a dedicated server.
 There is no keybind for it by default; `J` only opens the book.
 
-### Skill point rewards
+### Skill token rewards
 
-Quest rewards pay into the Adventurer pool, not into a second currency, using the
-existing `heracles:command` reward type and the `sighmonk:skillpoints` macro:
+Quest rewards hand out `sighmonk_tokens:skill_token` items through the
+`heracles:item` reward type:
 
 ```json
-{
-  "type": "heracles:command",
-  "command": "function sighmonk:skillpoints {amount:1,source:\"heracles:awakening_survive\"}"
+"points": {
+  "type": "heracles:item",
+  "title": "2 Skill Tokens",
+  "icon": { "type": "heracles:item", "item": { "id": "sighmonk_tokens:skill_token" } },
+  "item": { "id": "sighmonk_tokens:skill_token", "count": 2 }
 }
 ```
 
-`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction`
-runs `puffish_skills points set @s base <amount> <source>`, then adds 1 point to every
-class and subclass tree the player has unlocked (the class gate sets a
-`sighmonk_class_*` tag, each subclass choice a `sighmonk_tree_*` tag). The source is
-unique per quest, so `points set` is idempotent and reclaiming a reward cannot pay twice.
-A class tree starts empty, so a player cannot pre-spend it before choosing the class, and
-both the class and subclass trees keep growing from questing. Dragon kills run
-`sighmonk:tree_points` for the same catch-up, and dragon points are only spent on class
-gates. Heracles runs command rewards as the player with permission 2, and
-`/puffish_skills points` requires the same.
+The item comes from the `sighmonk-tokens` mod. Right-clicking it opens a menu that
+lists `base` and every class and subclass tree the player has unlocked, with a slider
+capped at `min(held tokens, Category.getPointsLeft)`. The server re-checks the amount,
+consumes the tokens and calls `Category.addPoints`, so a token never lands in a full
+tree and a forged packet changes nothing. Draconic Legacy points stay dragon-only: the
+menu never lists `dragon` and the token cannot buy a class gate.
 `autoClaimRewards: false` on every quest: a completed quest lists its rewards in
 the Rewards tab as Available, and the player clicks each one to claim it. Odyssey
 Quests 2.0.3 has no claim-all button, so this is one click per reward.
@@ -347,8 +345,7 @@ Quests 2.0.3 has no claim-all button, so this is one click per reward.
 The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855. Each
 task is a `heracles:dummy` with value `sighmonk_adv_<threshold>`; the KubeJS bridge
 sets it when the player reaches that many displayed advancements. The chain is
-linear: each quest depends on the previous one, and each pays one Adventurer point
-through `sighmonk:skillpoints`.
+linear: each quest depends on the previous one, and each grants two skill tokens.
 
 `kubejs/server_scripts/sighmonk_advancements.js` counts displayed advancements in
 `persistentData`, ignores recipe advancements, seeds the counter from the player's
@@ -368,8 +365,8 @@ Debug commands for a test world:
 # reset one tree
 /puffish_skills skills reset @s melee
 
-# exercise the quest routing macro
-/function sighmonk:skillpoints {amount:5,source:"debug:test"}
+# grant a token stack without playing
+/give @s sighmonk_tokens:skill_token 5
 
 # advance the chain without playing
 /heracles dummy sighmonk_adv_5
@@ -426,13 +423,13 @@ Smoke test in a fresh world:
 2. Place and use a bed, a chest and a crafting table.
 3. Open the skills screen with `K`, buy a class gate.
 4. Cast `summon_vex` (or another summon spell), then any spell.
-5. Confirm the chapter points land in the Adventurer pool, spend 10 Adventurer points,
+5. Confirm the chapter rewards give skill tokens. Spend 10 in the Adventurer tree,
    buy **Choose Your Path** and confirm Draconic Legacy gets 1 point. Buy a class gate
-   and confirm the class pool stays at 0 and the `sighmonk_class_*` tag is set. Claim
-   quests and confirm the class pool grows by 1 each time; after 10 class points pick one
-   subclass choice and confirm the subclass pool stays at 0 with the `sighmonk_tree_*`
-   tag. Confirm the other choice is unaffordable. Buy the class training gate in Draconic
-   Legacy and confirm the other choice turns unlocked while the subclass pool stays 0.
+   and confirm the `sighmonk_class_*` tag is set and the token menu lists that class.
+   Claim quests and allocate their tokens into the class tree; after 10 class points pick
+   one subclass choice and confirm the `sighmonk_tree_*` tag is set. Confirm the other
+   choice is unaffordable. Buy the class training gate in Draconic Legacy and confirm the
+   other choice turns unlocked.
    Claim more quests and confirm both subclass trees grow by 1. Relog and confirm the
    values are still there. No step uses a player command.
 
@@ -548,7 +545,7 @@ dummy value, set by the final boss reward command in
 
 The reward currency is mostly XP, because the chapter is class-agnostic: 1 XP
 level per boss, 3 for entering the End, and 5 for each dragon. `bosses_first_dragon`
-is the one exception: it also pays 5 skill points and the dragon head, because the
+is the one exception: it also pays 2 skill tokens and the dragon head, because the
 first dragon is the chapter's milestone.
 
 ### Chapter 4 status

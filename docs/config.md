@@ -37,6 +37,7 @@ because the next sync overwrites them.
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree, see [progression.md](progression.md) |
+| `config/sighmonk_tokens.json` | which trees the skill token menu lists and which tags unlock the rest, see [progression.md](progression.md) |
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
 | `config/eyeconfig.json` | strips every default End Remastered eye source so only bosses drop eyes |
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
@@ -419,15 +420,12 @@ Hunt remain the difficulty ceiling; the raid configs deliberately stay below it.
 ## Classes and summons
 
 The fourteen Pufferfish categories (one base tree, one dragon tree, four class trees
-and eight subclass trees) are documented in [progression.md](progression.md). The
-quest reward bridge
-is the macro function
-`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction`,
-which writes quest and advancement points into the Adventurer pool and adds 1 point to
-every class and subclass tree the player has unlocked. Dragon points buy class gates and
-class training gates; the trees themselves are funded by quests. The respec item and the
-advancement tracker live in `kubejs/`. The part that is behavioural config here is the
-summon setup that makes the Summoner class readable:
+and eight subclass trees) are documented in [progression.md](progression.md). Quest
+rewards grant `sighmonk_tokens:skill_token` items from the `sighmonk-tokens` mod; the
+token menu writes the chosen amount into one tree and never into another. Dragon points
+buy class gates and class training gates; the trees themselves are funded by quest
+tokens. The respec item and the advancement tracker live in `kubejs/`. The part that is
+behavioural config here is the summon setup that makes the Summoner class readable:
 
 | File | Setting | Why |
 | --- | --- | --- |

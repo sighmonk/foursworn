@@ -10,7 +10,7 @@
     "subtitle": "\"Advancements\"",
     "description": [
       "Every displayed advancement counts; recipe unlocks do not.",
-      "Reach 450 displayed advancements to earn one Adventurer skill point.",
+      "Reach 450 displayed advancements to earn two skill tokens.",
       "Each step asks for more than the last one."
     ],
     "groups": {
@@ -49,15 +49,18 @@
   },
   "rewards": {
     "points": {
-      "type": "heracles:command",
-      "title": "1 Adventurer skill point",
+      "type": "heracles:item",
+      "title": "2 Skill Tokens",
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "minecraft:experience_bottle"
+          "id": "sighmonk_tokens:skill_token"
         }
       },
-      "command": "function sighmonk:skillpoints {amount:1,source:\"heracles:adv_13\"}"
+      "item": {
+        "id": "sighmonk_tokens:skill_token",
+        "count": 2
+      }
     }
   }
 }
