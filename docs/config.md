@@ -208,6 +208,30 @@ config (I/O throttle, auto-pause, LOD settings) stays at the values Chunksmith
 wrote. Per-world `tasks/` and `chunksmith-lod.properties` are runtime state and
 are not shipped.
 
+## Storage: quick stack
+
+Quick Stack Inventory sends matching items from the player's inventory into
+nearby containers on a keypress, which Sophisticated Inventory Interactions does
+not cover: its transfer buttons only act on the container that is already open.
+`config/quickstack-common.toml` pins the behaviour that matters:
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| `radius` | `8` | blocks scanned around the player, far enough for a row of chests, short enough not to reach the next room |
+| `min_slots` | `9` | skips furnaces (3 slots) and brewing stands (5), keeps chests, barrels and Sophisticated Storage |
+| `button_offset_x`, `button_offset_y` | `176`, `120` | the `QS` button sits just right of the inventory panel, clear of the vanilla slot grid |
+
+The scan goes through the NeoForge `IItemHandler` capability, so modded storage
+counts as a target. Items move only into containers that already hold a matching
+item and only where there is room; the hotbar is never emptied.
+
+The mod default is `V`, but Create's toolbelt owns that key, so
+`config/defaultoptions/options.txt` moves `key.quickstack.quick_stack` to `Z`. On
+foot `Z` is otherwise unused; riding an Icy's horse it still shifts the gear, so
+the `QS` button in the inventory screen is the cleaner option in the saddle. The
+dump modifier stays `Left Shift` and clears the unmatched remainder into
+containers assigned with `Z` + right click.
+
 ## Maps: Xaero's minimap and world map
 
 The point is to keep navigation and waypoints while removing anything that reads
@@ -300,6 +324,7 @@ interesting ones:
 | Voice chat push-to-talk, mute | `O`, `N` |
 | Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
 | Create toolbelt / schematic focus | `V` / `;` |
+| Quick stack to nearby containers / dump remainder | `Z` / `Shift+Z` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
 transfer keys on `[` and `]`) are left at their mod defaults. Create's toolbelt and

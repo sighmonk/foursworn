@@ -76,6 +76,7 @@
     "key.sophisticatedbackpacks.inventory_interaction": { "label": "Inventory interaction", "group": "inventory", "mod": "sophisticated-backpacks" },
     "key.sophisticatedcore.transfer_to_storage": { "label": "Transfer to storage", "group": "inventory", "mod": "sophisticated-core" },
     "key.sophisticatedcore.transfer_to_inventory": { "label": "Transfer to inventory", "group": "inventory", "mod": "sophisticated-core" },
+    "key.quickstack.quick_stack": { "label": "Quick stack", "group": "inventory", "mod": "quick-stack-inventory" },
     "key.curios.open.desc": { "label": "Curios menu", "group": "inventory", "mod": "curios" },
     "gui.xaero_open_map": { "label": "Open world map", "group": "map", "mod": "xaeros-world-map" },
     "gui.xaero_open_settings": { "label": "World map settings", "group": "map", "mod": "xaeros-world-map" },

@@ -44,13 +44,12 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-237 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+238 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
   Iron's Spells 'n Spellbooks with Iron's Lib, Iron's Arms 'n Artifice,
-  Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, Sighmonk End, Sighmonk
-  Tokens, KubeJS
+  Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, Sighmonk End, KubeJS
   Iron's Spells, Reliquified Iron's Spells and Dark Doppelganger; L_Ender's
   Cataclysm with
   Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib; the sixteen-boss
@@ -71,7 +70,8 @@ that directory is the authoritative list. The pieces that matter:
   Immersive Weathering and TreeChop.
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
-  integration, Waystones with teleport-companion, Xaero and Create recipes,
+  integration and Inventory Interactions, Quick Stack Inventory, Waystones with
+  teleport-companion, Xaero and Create recipes,
   Every Compat, Lootr, Comforts, Easy Anvils, Easy Magic, Visual Workbench,
   Universal Bone Meal, Better Beacons, Fancy Toasts and Advancements Reloaded.
   Create is optional content: no chapter, class tree or progression recipe asks

@@ -13,7 +13,7 @@ generated from that file, so it cannot drift: change a binding there, run
 every binding that combines with it. It is generated as well and needs JavaScript;
 the picture above stays the static view for GitHub.
 
-62 bindings, 13 of them with a modifier, 6 colliding combinations.
+63 bindings, 13 of them with a modifier, 7 colliding combinations.
 The picture labels single-key bindings and outlines a key in red when two
 bindings share the same combination; modifier bindings are listed under
 [Combinations](#combinations) because one key cap cannot show them. Untouched vanilla
@@ -37,6 +37,7 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 | Curios menu | `G` | Curios API |
 | Inventory interaction | `I` | Sophisticated Backpacks |
 | Open backpack | `Shift+E` | Sophisticated Backpacks |
+| Quick stack | `Z` | Quick Stack Inventory |
 | Transfer to inventory | `]` | Sophisticated Core |
 | Transfer to storage | `[` | Sophisticated Core |
 
@@ -192,3 +193,5 @@ uses; check the controls screen before moving one.
 | `Left Shift` | Compare equipment | Apotheosis |
 | `Left Shift` | Jade details | Jade 🔍 |
 | `Left Shift` | Research relic | Relics |
+| `Z` | Horse gear down | Icy's Better Horses |
+| `Z` | Quick stack | Quick Stack Inventory |
