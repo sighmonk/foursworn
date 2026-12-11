@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 238 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 245 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -81,6 +81,9 @@ files it carries itself are the CurseForge-only jars listed under
 | Curios API | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/curios) |
 | Dark Doppelganger - Irons Spells And Spellbooks Addon | Bandit-bytes, Alshanex | All Rights Reserved | [Modrinth](https://modrinth.com/mod/dark-doppelganger) |
 | Default Options | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/default-options) |
+| Diagonal Fences | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-fences) |
+| Diagonal Walls | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-walls) |
+| Diagonal Windows | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-windows) |
 | Distant Horizons | jeseibel, cola98765, coolGi, jckf, Karnatour, larvey, Morippi, Ran, s809, TomTheFurry, yeshi__ | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/distanthorizons) |
 | Easy Anvils | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-anvils) |
 | Easy Magic | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-magic) |
@@ -127,6 +130,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Iron's Spells 'n Spellbooks | iron431, lab3 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-spells-n-spellbooks) |
 | Jade 🔍 | Snownee | Creative Commons Attribution Non Commercial Share Alike 4.0 International | [Modrinth](https://modrinth.com/mod/jade) |
 | Jade Addons (Neo/Forge) | Snownee | All Rights Reserved | [Modrinth](https://modrinth.com/mod/jade-addons-forge) |
+| Jake's Build Tools | maybejake, Psydoux | JBT License | [Modrinth](https://modrinth.com/mod/jakes-build-tools) |
 | JeremySeq's Damage Indicator | JeremySeq | MIT License | [Modrinth](https://modrinth.com/mod/jeremyseqs-damage-indicator) |
 | JinxedLib | KekeCreations | KekeCreations License Version 1.0 January 2025 | [Modrinth](https://modrinth.com/mod/jinxedlib) |
 | Kiwi 🥝 | Snownee, settingdust | MIT License | [Modrinth](https://modrinth.com/mod/kiwi) |
@@ -144,6 +148,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Luki's Strongholds | lukidonu | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lukis-strongholds) |
 | MezzConfig | mezz | MIT License | [Modrinth](https://modrinth.com/mod/mezzconfig) |
 | Mindful Darkness | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/mindful-darkness) |
+| MmmMmmMmmMmm | MehVahdJukaar, Plantkillable | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
 | ModernFix | embeddedt | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/modernfix) |
 | Modonomicon | klikli-dev | MIT License, Creative Commons Attribution 4.0 International | [Modrinth](https://modrinth.com/mod/modonomicon) |
 | Moonlight Lib | MehVahdJukaar, xelbayria | LGPL with additional dependency clause | [Modrinth](https://modrinth.com/mod/moonlight) |
@@ -180,6 +185,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Puzzles Lib | Fuzs | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/puzzles-lib) |
 | Quick Stack Inventory | TickingClockWork | MIT License | [Modrinth](https://modrinth.com/mod/quick-stack-inventory) |
 | Raids:Enhanced | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/raidsenhanced) |
+| Reconnectible Chains | evanbones | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/reconnectible-chains) |
 | Reliable Requiem | evanbones | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/reliable-requiem) |
 | Relics | SSKirillSS, Jiffar, JuleWernVVP | All Rights Reserved | [Modrinth](https://modrinth.com/mod/relics-mod) |
 | Reliquified Iron's Spells 'n Spellbooks | SSKirillSS | All Rights Reserved | [Modrinth](https://modrinth.com/mod/reliquified-irons-spells-n-spellbooks) |
@@ -187,6 +193,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Resourceful Lib | epic_oreo, ThatGravyBoat | MIT License | [Modrinth](https://modrinth.com/mod/resourceful-lib) |
 | Rhino | Lat | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/rhino) |
 | Sawmill | MehVahdJukaar | All Rights Reserved | [Modrinth](https://modrinth.com/mod/universal-sawmill) |
+| Scaffolding Drops Nearby | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/scaffolding-drops-nearby) |
 | ScalableLux | ishland | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/scalablelux) |
 | ScalingMobs | 24na7 | Apache License 2.0 | [Modrinth](https://modrinth.com/mod/scalingmobs) |
 | Searchables | jaredlll08 | MIT License | [Modrinth](https://modrinth.com/mod/searchables) |
