@@ -120,10 +120,68 @@ function updatePin(player) {
   }
 }
 
+// Heracles ships SyncQuests and PinnedQuests in the same join batch, and the client
+// decodes PinnedQuests before it applies the quest list. A pin that exists at login
+// therefore makes the decoder skip the progress NBT and disconnects the player with
+// "found 71 bytes extra". Pins never survive a logout: they are dropped from the saved
+// data on quit and re-created in game, once the client knows the quest.
+let pinnedStore
+
+// Rhino rejects const/let inside a try block ("redeclaration of var"), so every local
+// is declared with var at the top of its function and only assigned afterwards.
+function pinnedData(server) {
+  if (pinnedStore) return pinnedStore
+  var pinClass
+  var pinHandler
+  var pinField
+  try {
+    pinClass = Java.loadClass('earth.terrarium.heracles.common.handlers.pinned.PinnedQuestHandler')
+    pinHandler = pinClass.read(server)
+    pinField = pinHandler.getClass().getDeclaredField('pinned')
+    pinField.setAccessible(true)
+    pinnedStore = { handler: pinHandler, map: pinField.get(pinHandler) }
+  } catch (error) {
+    if (!hudWarned) {
+      console.warn(`[sighmonk] pinned quest data unavailable: ${error}`)
+      hudWarned = true
+    }
+    pinnedStore = null
+  }
+  return pinnedStore
+}
+
+function dropPin(server, uuid) {
+  var pinData = pinnedData(server)
+  if (!pinData || !uuid) return
+  try {
+    pinData.map.remove(uuid)
+    pinData.handler.setDirty()
+  } catch (error) {
+    console.warn(`[sighmonk] could not drop pin: ${error}`)
+  }
+}
+
+// Heals worlds saved before a pin was scoped to one session.
+ServerEvents.loaded(event => {
+  var pinData = pinnedData(event.server)
+  if (!pinData) return
+  pinData.map.clear()
+  pinData.handler.setDirty()
+})
+
+PlayerEvents.loggedOut(event => {
+  const player = event.player || event.entity
+  if (!player || !player.isServerPlayer()) return
+  dropPin(player.server, player.uuid)
+})
+
+const JOIN_GRACE_TICKS = 100
+const joinedAt = new Map()
+
 PlayerEvents.loggedIn(event => {
   const player = event.entity
   if (!player || !player.isServerPlayer()) return
-  updatePin(player)
+  joinedAt.set(player.uuid.toString(), player.server.tickCount)
 })
 
 let hudTicks = 0
@@ -131,5 +189,15 @@ let hudTicks = 0
 ServerEvents.tick(event => {
   hudTicks++
   if (hudTicks % 100 !== 0) return
-  event.server.players.forEach(player => updatePin(player))
+  const now = event.server.tickCount
+  event.server.players.forEach(player => {
+    const key = player.uuid.toString()
+    const since = joinedAt.get(key)
+    if (since === undefined) {
+      joinedAt.set(key, now)
+      return
+    }
+    if (now - since < JOIN_GRACE_TICKS) return
+    updatePin(player)
+  })
 })
