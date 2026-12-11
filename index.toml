@@ -2038,7 +2038,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-tokens.pw.toml"
-hash = "b562594beb2d289e130984c92f4b80749fb79450b780351b6311a7485c38aa76"
+hash = "397526cdba2f46bc20dccaaf6d0436407bbffdd7383f232454b364b24f393bca"
 metafile = true
 
 [[files]]
