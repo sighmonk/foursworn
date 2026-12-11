@@ -33,6 +33,10 @@ file = "config/betterdays-common.toml"
 hash = "54ad24ea23ab35b54982f69c78092aa1c87e6627ad8d9ff2abf85ef186424d50"
 
 [[files]]
+file = "config/c2me.toml"
+hash = "d23f6ab9a71091a6b2ddfcfc1eeedf4389873065a3dc4570cd48def763bc5c38"
+
+[[files]]
 file = "config/cataclysm-client.toml"
 hash = "60a93fbbdd17a6775241f8227b34dbfa71da706bc905444fc3f8c6de0dcbaa4c"
 
@@ -1046,7 +1050,7 @@ hash = "ad4bee3093ff636f8635b81cac94ba526939a8ac2c4003ba1e0b433d6e074122"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
-hash = "bfc51f298891668a5e6ab3369a1f4d639694f60845a6b31c7aabe37463d9fe46"
+hash = "57931793f5458e976785bb61ba406829ea5ee80ddaf5e9b3f53f4598ae828bd3"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quests.js"
