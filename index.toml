@@ -897,6 +897,10 @@ file = "config/serilum/villagernames/customnames.txt"
 hash = "1856fd455365c1a0f5a70638e10eb1e1c7270048907c01d34d60aa91500c5b13"
 
 [[files]]
+file = "config/sighmonk_tokens.json"
+hash = "7aefafe63317f055a06ce774290fecbe80bafcffd81165d83f6f025be5cc2887"
+
+[[files]]
 file = "config/sparsestructures.json5"
 hash = "c2d671636a1791937b3e1e8ce54b5ca0aab636ca9b9c5cccaf21881243dd8a24"
 
@@ -1976,6 +1980,11 @@ metafile = true
 [[files]]
 file = "mods/sighmonk-summons.pw.toml"
 hash = "e3879b9388a5b17719d2aec62e69e61df70a79f4f0fe5830d1eaf4be084509f1"
+metafile = true
+
+[[files]]
+file = "mods/sighmonk-tokens.pw.toml"
+hash = "5f6c2c45ac917e47a31047954b0d4e38492f19d59c6514d0d0f92041d971d9c3"
 metafile = true
 
 [[files]]
