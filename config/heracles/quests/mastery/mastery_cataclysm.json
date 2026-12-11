@@ -48,15 +48,18 @@
   },
   "rewards": {
     "points": {
-      "type": "heracles:command",
-      "title": "5 Adventurer skill points",
+      "type": "heracles:item",
+      "title": "2 Skill Tokens",
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "minecraft:experience_bottle"
+          "id": "sighmonk_tokens:skill_token"
         }
       },
-      "command": "function sighmonk:skillpoints {amount:5,source:\"heracles:mastery_cataclysm\"}"
+      "item": {
+        "id": "sighmonk_tokens:skill_token",
+        "count": 2
+      }
     },
     "horn": {
       "type": "heracles:item",
