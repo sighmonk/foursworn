@@ -222,9 +222,9 @@ Points come from these places:
 2. **Adventurer start.** `base` starts with 1 point, so the first stat node is free.
    The Awakening capstone grants the first Draconic Legacy point.
 3. **Dragon kills.** The first Ender Dragon pays 1 Draconic Legacy point to every player
-   within 128 blocks of the death, and each Ender Dragon Reborn pays 1 point to every
-   participant through the boss definition's `participantCommands`. The source is
-   `sighmonk:dragon_kill`.
+   within 128 blocks of the death. Every Ender Dragon Reborn pays 1 Draconic Legacy
+   point and 1 Adventurer point to every participant through the boss definition's
+   `participantCommands`. The source is `sighmonk:dragon_kill`.
 4. **Dragon catch-up.** Every dragon kill also runs `sighmonk:tree_points`, which adds 1
    point to each unlocked class and subclass tree of every nearby player. Repeatable
    dragons therefore stay useful after every class gate is bought, and a player who
@@ -234,10 +234,33 @@ The Adventurer limit is 21, the twenty stat nodes plus Awakening, and Awakening 
 needs 10 of them spent. The quests award 80 points in total. The dragon limit is 8: four
 class gates and four training gates. A player needs the Awakening point plus 7 dragon
 kills to unlock every class and both disciplines of every class; further dragons only
-feed the tree catch-up.
+feed the tree catch-up. Repeatable Reborn kills also pay Adventurer points, so the base
+tree can be finished without every quest; once all 21 base points are spent the extra
+points sit in a full pool and buy nothing.
 
 There is no XP-to-point conversion. `experience.json` is absent from every category,
 so killing mobs or mining blocks does not feed a tree.
+
+### Token economy (planned)
+
+The quest drip pays several trees at once, so one quest is worth more as the player
+unlocks more classes. The planned replacement is a single token item: a quest grants a
+fixed number of tokens, and the player spends them on one tree from an item menu. The
+menu caps the amount at `getPointsLeft`, so no point lands in a full tree. Draconic
+Legacy points stay dragon-only and must never come from the token.
+
+Sizing snapshot, taken when the plan was written; recompute it as content grows:
+
+| Measure | Value |
+| --- | --- |
+| Quest rewards that pay points | 54 |
+| Tokens per quest | 2 |
+| Tokens from quests | 108 |
+| Points to fill every tree | 255 |
+
+The gap is paid by dragons, the repeatable source. Recount the quests with
+`Select-String -Path config/heracles/quests -Pattern 'sighmonk:skillpoints'`, and add
+the `cost` value of every node for the last row.
 
 ### Debug commands
 
