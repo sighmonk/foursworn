@@ -124,10 +124,10 @@ The last third is the End and the optional endgame:
 The final boss is **Ender Dragon Reborn**, defined in
 `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`. It is a Fiw Bosses
 custom encounter that renders as an Ender Dragon, hovers, has 1500 HP in its base
-tier, three phases and new attacks. It spawns only from the four-crystal ritual
-below; a vanilla dragon that a leftover respawn still produces is killed and
-reported in the log, which also makes Better End Island stop recreating it. On
-death, Fiw Bosses runs
+tier, three phases and new attacks. It spawns from the four-crystal ritual below.
+Four vanilla end crystals on Better End Island's four bedrock anchors still start
+the normal Ender Dragon respawn; that is a separate, repeatable fight and never
+produces the reborn boss. On death, Fiw Bosses runs
 `execute at {x} {y} {z} as @a[distance=..64] run heracles dummy
 sighmonk_final_dragon`, so every nearby player gets quest credit, including a
 Summoner whose summons did the damage, and
@@ -165,11 +165,11 @@ The spawn is defensive:
 
 ## The reborn ritual
 
-The second dragon needs four **Dragon Crystals**, one of each colour. Vanilla end
-crystals are retired: after the first dragon a vanilla end crystal cannot be
-placed in the End, and the summoning crystals the island spawned for the first
-fight are swept after the kill, so Better End Island cannot respawn the vanilla
-dragon on its own.
+The custom final boss needs four **Dragon Crystals**, one of each colour. Vanilla
+end crystals stay available, recipe included: after the first dragon, four of them
+on Better End Island's four bedrock anchors (or the vanilla portal spots) start the
+normal Ender Dragon respawn. The two summons use different items, so the normal
+fight and the reborn fight cannot be confused.
 
 The chain is four steps deep:
 
@@ -214,15 +214,25 @@ stops counting instead of leaving a phantom fourth.
 
 On a placement in the End the script reports `x/4` and the colours still missing.
 When the fourth distinct colour stands on a valid support the script removes all
-four, announces the ritual and runs
-`/boss spawn sighmonk_ender_dragon_reborn variant tier_<n> 0 <max(portalY + 10, 80)> 0`,
-where `<n>` comes from the kill counter and is capped at 12. If the boss is already
-alive the crystals stay in place instead of being wasted.
+four, sweeps any stray crystal left around the portal, announces the ritual and runs
+`execute in minecraft:the_end run boss spawn sighmonk_ender_dragon_reborn
+variant tier_<n> 0 <max(portalY + 25, 100)> 0`, where `<n>` comes from the kill
+counter and is capped at 12. The spawn is above the Better End Island roof,
+because a dragon-sized hitbox does not fit inside the tower; the boss then hovers
+down. If the boss is already alive the crystals stay in place instead of being
+wasted, and if the spawn is refused the four crystals are returned above the
+portal.
 
-The old failure mode is gone by construction: the ritual no longer depends on
-items the player carries, and the vanilla dragon cannot be respawned at all, so
-the "missing items" message can never appear next to a spontaneously spawned
-dragon.
+Every command is scoped with `execute in minecraft:the_end run`. Server console
+commands otherwise run in the overworld, which is what used to leave the crystals
+standing in the End and spawn the boss in the wrong world.
+
+Older builds can still have Dragon Crystals standing in the End whose positions
+were cleared. The first ritual check after the update scans the area around the
+exit portal once, adopts those crystals and consumes them with the rest.
+
+The ritual no longer depends on items the player carries, and a normal vanilla
+dragon is a separate summon, so a reborn fight can never be confused with one.
 
 The quest `bosses_ritual` tracks the four boss kills through the
 `sighmonk_apocalypse_<color>` dummies, and `bosses_final_dragon` depends on
@@ -289,9 +299,8 @@ attribute mod rather than adding a second boss framework.
    own boss bar. `logs/latest.log` shows
    `[sighmonk] spawning sighmonk_ender_dragon_reborn at ... (tier n)`.
 8. Try placing a crystal on dirt in the End: it is refunded and removed.
-9. Try a vanilla end crystal in the End after the first dragon: the placement is
-   refused with a chat hint, the item stays in the hand, and no vanilla dragon
-   appears.
+9. Place four vanilla end crystals on the four bedrock anchors inside the Better
+   End Island tower: a normal Ender Dragon respawns and no reborn boss appears.
 10. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter and
     every participant gains 1 Draconic Legacy point. Respawn it and confirm the
     next spawn logs `tier 2`.
