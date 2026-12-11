@@ -1,7 +1,7 @@
 // Economy of the reborn ritual. Any End Remastered eye trades for a sigil, and
 // a core from the matching apocalypse boss crafts the Dragon Crystal of that
-// colour. The vanilla end crystal is retired: it would respawn the dragon
-// without the ritual.
+// colour. The vanilla end crystal keeps its recipe: four of them respawn the
+// normal Ender Dragon, while the Dragon Crystals summon the reborn boss.
 const COLORS = ['red', 'green', 'blue', 'purple']
 
 const SIGIL_MATERIAL = {
@@ -33,8 +33,6 @@ ServerEvents.tags('item', event => {
 })
 
 ServerEvents.recipes(event => {
-  event.remove({ output: 'minecraft:end_crystal' })
-
   COLORS.forEach(color => {
     event.shapeless(`kubejs:apocalypse_sigil_${color}`, [
       '#sighmonk:end_eyes',

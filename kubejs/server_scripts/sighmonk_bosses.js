@@ -36,8 +36,9 @@ EntityEvents.death(event => {
   if (!eye) return
 
   const { x, y, z } = event.entity
+  const dimension = String(event.entity.level.dimension)
   server.runCommandSilent(
-    `summon item ${x} ${y} ${z} {Item:{id:"${eye}",count:1},PickupDelay:0s,Invulnerable:1b,Age:-32768s}`
+    `execute in ${dimension} run summon item ${x} ${y} ${z} {Item:{id:"${eye}",count:1},PickupDelay:0s,Invulnerable:1b,Age:-32768s}`
   )
 })
 
@@ -53,6 +54,11 @@ const END_DIMENSION = 'minecraft:the_end'
 const SUPPORT_BLOCKS = ['minecraft:bedrock', 'minecraft:obsidian']
 const CRYSTAL_PREFIX = 'sighmonk_end:dragon_crystal_'
 const CRYSTAL_COLORS = ['red', 'green', 'blue', 'purple']
+// Older builds cleared crystal positions but ran the setblock in the overworld,
+// leaving the blocks behind. One bounded scan adopts those strays; the same box
+// is swept when the ritual fires so no crystal survives it.
+const CRYSTAL_SCAN_FLAG = 'sighmonk_crystal_scan_v1'
+const CRYSTAL_SCAN_RADIUS = 16
 
 function tell(player, text) {
   try {
@@ -111,14 +117,15 @@ function writePositions(server, color, list) {
   server.persistentData.putString(positionKey(color), formatPositions(list.slice(-8)))
 }
 
-function savePosition(server, color, block) {
-  const x = block.getX()
-  const y = block.getY()
-  const z = block.getZ()
+function savePositionAt(server, color, x, y, z) {
   const list = parsePositions(`${server.persistentData.getString(positionKey(color))}`)
     .filter(p => p.x !== x || p.y !== y || p.z !== z)
   list.push({ x: x, y: y, z: z })
   writePositions(server, color, list)
+}
+
+function savePosition(server, color, block) {
+  savePositionAt(server, color, block.getX(), block.getY(), block.getZ())
 }
 
 function forgetPosition(server, color, x, y, z) {
@@ -143,14 +150,64 @@ function liveCrystals(server, level, color) {
   return live
 }
 
+// Every command from `server.runCommandSilent` runs in the overworld, so the
+// End has to be named explicitly or the block and the item land in the wrong world.
 function clearBlock(server, block) {
-  server.runCommandSilent(`setblock ${block.getX()} ${block.getY()} ${block.getZ()} air`)
+  server.runCommandSilent(
+    `execute in ${END_DIMENSION} run setblock ${block.getX()} ${block.getY()} ${block.getZ()} air`
+  )
 }
 
 function refund(server, x, y, z, item) {
   server.runCommandSilent(
-    `summon item ${x} ${y} ${z} {Item:{id:"${item}",count:1},PickupDelay:0s,Invulnerable:1b,Age:-32768s}`
+    `execute in ${END_DIMENSION} run summon item ${x} ${y} ${z} {Item:{id:"${item}",count:1},PickupDelay:0s,Invulnerable:1b,Age:-32768s}`
   )
+}
+
+// Walk the island around the exit portal once and record every crystal older
+// builds left behind. Bounded on purpose: the tower and its four anchors are all
+// inside this box, and 33x33x25 reads happen once per world.
+function adoptNearbyCrystals(server, level) {
+  if (server.persistentData.getBoolean(CRYSTAL_SCAN_FLAG)) return
+
+  const y = portalY(level)
+  if (y === null) return
+  server.persistentData.putBoolean(CRYSTAL_SCAN_FLAG, true)
+
+  let adopted = 0
+  for (let dx = -CRYSTAL_SCAN_RADIUS; dx <= CRYSTAL_SCAN_RADIUS; dx++) {
+    for (let dz = -CRYSTAL_SCAN_RADIUS; dz <= CRYSTAL_SCAN_RADIUS; dz++) {
+      for (let dy = -4; dy <= 20; dy++) {
+        const id = blockId(level.getBlock(dx, y + dy, dz))
+        if (id.indexOf(CRYSTAL_PREFIX) !== 0) continue
+        const color = id.substring(CRYSTAL_PREFIX.length)
+        if (CRYSTAL_COLORS.indexOf(color) === -1) continue
+        savePositionAt(server, color, dx, y + dy, dz)
+        adopted++
+      }
+    }
+  }
+
+  if (adopted > 0) {
+    console.info(`[sighmonk] adopted ${adopted} dragon crystals left by an older ritual`)
+  }
+}
+
+// Tracked crystals can sit anywhere on the island, so they are cleared one by
+// one; this sweep catches any stray the tracking did not know about.
+function consumeNearbyCrystals(server, level) {
+  const y = portalY(level)
+  if (y !== null) {
+    for (let dx = -CRYSTAL_SCAN_RADIUS; dx <= CRYSTAL_SCAN_RADIUS; dx++) {
+      for (let dz = -CRYSTAL_SCAN_RADIUS; dz <= CRYSTAL_SCAN_RADIUS; dz++) {
+        for (let dy = -4; dy <= 20; dy++) {
+          const block = level.getBlock(dx, y + dy, dz)
+          if (blockId(block).indexOf(CRYSTAL_PREFIX) === 0) clearBlock(server, block)
+        }
+      }
+    }
+  }
+  CRYSTAL_COLORS.forEach(color => writePositions(server, color, []))
 }
 
 function rebornAlive(level) {
@@ -201,11 +258,11 @@ function nextRebornTier(server) {
   return Math.min(kills + 1, REBORN_TIERS)
 }
 
-// The island ships four invulnerable summoning crystals, and a leftover respawn
-// can leave more behind. Four of them are all Better End Island needs to start
-// the vanilla fight again, so the arena is swept after every dragon death. The
-// sweep waits a couple of ticks on purpose: removing an entity while it is still
-// being added leaves it in the level's entity list (Better End Island still
+// The island ships four invulnerable summoning crystals, and an aborted respawn
+// can leave more behind. They are cleared after every dragon death so the next
+// vanilla respawn starts from a clean arena and cannot be triggered by leftovers.
+// The sweep waits a couple of ticks on purpose: removing an entity while it is
+// still being added leaves it in the level's entity list (Better End Island still
 // counts it) and spawns a ghost on the client.
 function clearArenaCrystals(level) {
   const crystals = []
@@ -236,16 +293,27 @@ function tryRitual(server, level, player) {
     return false
   }
 
-  const y = Math.max((portalY(level) || 70) + 10, 80)
+  // Spawning inside the Better End Island tower is refused for a dragon-sized
+  // hitbox, so the boss appears above the roof and hovers down to the players.
+  const y = Math.max((portalY(level) || 70) + 25, 100)
   CRYSTAL_COLORS.forEach(color => {
     crystals[color].forEach(block => clearBlock(server, block))
-    writePositions(server, color, [])
   })
+  consumeNearbyCrystals(server, level)
   const tier = nextRebornTier(server)
   const variant = tier > 1 ? ` variant tier_${tier}` : ''
   console.info(`[sighmonk] spawning ${REBORN_BOSS_ID} at 0 ${y} 0 (tier ${tier}) for ${player.username}`)
-  server.runCommandSilent(`boss spawn ${REBORN_BOSS_ID}${variant} 0 ${y} 0`)
+  server.runCommandSilent(`execute in ${END_DIMENSION} run boss spawn ${REBORN_BOSS_ID}${variant} 0 ${y} 0`)
   tell(player, 'The four crystals shatter and the dragon answers wrong.')
+
+  // `boss spawn` refuses a spot without room. If nothing appeared, hand the
+  // four crystals back instead of swallowing them.
+  server.scheduleInTicks(2, () => {
+    if (rebornAlive(level)) return
+    console.warn(`[sighmonk] ${REBORN_BOSS_ID} did not spawn at 0 ${y} 0; refunding the ritual crystals`)
+    CRYSTAL_COLORS.forEach(color => refund(server, 0.5, y, 0.5, `${CRYSTAL_PREFIX}${color}`))
+    tell(player, 'The ritual fizzled above the island. The four crystals were returned.')
+  })
   return true
 }
 
@@ -273,6 +341,7 @@ CRYSTAL_COLORS.forEach(color => {
 
       savePosition(server, color, placed)
       if (!firstDragonDefeated(server)) return
+      adoptNearbyCrystals(server, level)
       if (!player) return
       tryRitual(server, level, player)
     })
@@ -344,32 +413,6 @@ PlayerEvents.advancement('minecraft:end/kill_dragon', event => {
   if (server) server.persistentData.putBoolean(FIRST_DRAGON_FLAG, true)
 })
 
-// Vanilla end crystals are retired after the first dragon: Better End Island
-// checks for the four of them on the tick they are placed and would start a
-// respawn behind the ritual's back. Refuse the placement before the entity
-// exists; deleting it afterwards is always one tick too late.
-BlockEvents.rightClicked(event => {
-  const player = event.player
-  if (!player || !player.isServerPlayer()) return
-  if (`${event.item.id}` !== 'minecraft:end_crystal') return
-  if (String(player.level.dimension) !== END_DIMENSION) return
-  const server = player.server
-  if (!server || !firstDragonDefeated(server)) return
-
-  event.cancel()
-  tell(player, 'The dragon no longer answers to end crystals. Use the four Dragon Crystals.')
-})
-
-// A respawn that was already running when the fix landed can still produce a
-// vanilla dragon. Kill it instead of discarding it: the death is what lets the
-// dragon fight record `dragonKilled`, so Better End Island stops recreating it,
-// and a discard here would leave a ghost on every client.
-EntityEvents.spawned('minecraft:ender_dragon', event => {
-  const server = event.entity.server
-  if (!server) return
-  if (!firstDragonDefeated(server)) return
-  if (String(event.entity.level.dimension) !== END_DIMENSION) return
-
-  console.info('[sighmonk] killing a stray vanilla dragon in the End; the ritual owns the respawn')
-  event.entity.kill()
-})
+// Vanilla end crystals stay available after the first dragon. Better End Island
+// turns the four placed on its tower anchors into a normal Ender Dragon, which is
+// a separate fight from the four-crystal reborn ritual above.
