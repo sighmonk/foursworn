@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 245 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 247 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -141,7 +141,7 @@ files it carries itself are the CurseForge-only jars listed under
 | L_Ender's Cataclysm | mcl_ender | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/l_enders-cataclysm) |
 | LambDynamicLights - Dynamic Lights | LambdAurora | Lambda License | [Modrinth](https://modrinth.com/mod/lambdynamiclights) |
 | Lionfish-API | mcl_ender | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lionfish-api) |
-| Lithium | jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
+| Lithium | 2No2Name, jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
 | Lithostitched | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/lithostitched) |
 | Loot Journal: Pickup Notifier | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/loot-journal) |
 | Lootr | noobanidus, embeddedt, ZestyBlaze | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lootr) |
@@ -200,8 +200,10 @@ files it carries itself are the CurseForge-only jars listed under
 | Second Chance (Forge) | HellionGames, Astrazoey, InfernalStudios, SwanX1 | MIT License | [Modrinth](https://modrinth.com/mod/second-chance-forge) |
 | Serene Seasons | Adubbz, Forstride | All Rights Reserved | [Modrinth](https://modrinth.com/mod/serene-seasons) |
 | ShatterLib \| OctoLib | SSKirillSS, catboybinary | All Rights Reserved | [Modrinth](https://modrinth.com/mod/shatterbyte-lib) |
+| Sighmonk Bosses | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk Core | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk End | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| Sighmonk Gear | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk Spells | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk Summons | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk Tokens | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
