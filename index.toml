@@ -82,7 +82,7 @@ hash = "8f3b4810b79f0994f281dde3d3dd17eedf7bc286f7ebd20822041fb6367f8aa3"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json"
-hash = "5ba51b61bc3ed3a378dfa5ec82f0a35a993ec2b2ed94261d62d61fe8ea5aa4d0"
+hash = "fd039b2586b99eef83db50f3126a1267ef07a84eab66fb2c6a4860f82f796422"
 
 [[files]]
 file = "config/fml.toml"
