@@ -58,7 +58,7 @@ hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "4eceab688a607560a0e001bf489ad36434afd733dccdd6bc130297ed850414cb"
+hash = "a6ace96246a05ae0b378e814e0e3561fa99f961e305d0d45cd6d6899ad9d2945"
 
 [[files]]
 file = "config/eyeconfig.json"
@@ -879,6 +879,10 @@ hash = "0974484ed9d60453f9db524b4d026dfd8c012cda162c264f5a381c2d21c616d4"
 [[files]]
 file = "config/puffish_skills/config.json"
 hash = "45d099e1d7e943a303e8cb7a85f4d4f84eb32bc344884c7b42dd0e4ec1501752"
+
+[[files]]
+file = "config/quickstack-common.toml"
+hash = "aaf616e2f0b3029a1328bddb4c4a695470396ef5eb25b63613de37b66464876b"
 
 [[files]]
 file = "config/raidsenhanced/raidsenhanced.json"
@@ -1895,6 +1899,11 @@ metafile = true
 [[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "d465abcc806c0d4fdeefb6a5e774cca4fff0ffd27d7c75954ab4688f4c9eaf05"
+metafile = true
+
+[[files]]
+file = "mods/quick-stack-inventory.pw.toml"
+hash = "d5b3d4fa7d838633dc13e98f477c2007a8ee5c42cf5d2f15f0c468c09e56cdac"
 metafile = true
 
 [[files]]
