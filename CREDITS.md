@@ -141,7 +141,7 @@ files it carries itself are the CurseForge-only jars listed under
 | L_Ender's Cataclysm | mcl_ender | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/l_enders-cataclysm) |
 | LambDynamicLights - Dynamic Lights | LambdAurora | Lambda License | [Modrinth](https://modrinth.com/mod/lambdynamiclights) |
 | Lionfish-API | mcl_ender | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lionfish-api) |
-| Lithium | 2No2Name, jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
+| Lithium | jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
 | Lithostitched | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/lithostitched) |
 | Loot Journal: Pickup Notifier | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/loot-journal) |
 | Lootr | noobanidus, embeddedt, ZestyBlaze | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lootr) |
