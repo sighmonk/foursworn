@@ -241,15 +241,17 @@ the extra points sit in a full pool and buy nothing.
 There is no XP-to-point conversion. `experience.json` is absent from every category,
 so killing mobs or mining blocks does not feed a tree.
 
-### Token economy (planned)
+### Token economy
 
-The old drip paid several trees at once, so one quest was worth more as the player
-unlocked more classes. The replacement is a single token item: a quest grants two
-tokens, and the player spends them on one tree from an item menu. The menu caps the
-amount at `getPointsLeft`, so no point lands in a full tree. Draconic Legacy points stay
-dragon-only and must never come from the token.
+Quests hand out `sighmonk_tokens:skill_token` instead of writing points directly. The
+old drip paid several trees at once, so one quest was worth more as the player unlocked
+more classes; a token is worth the same at any progress. Right-clicking the item opens
+a menu that lists `base` plus every class and subclass the player has tagged, with a
+slider capped at `min(held tokens, Category.getPointsLeft)`. The server re-checks the
+amount, consumes the tokens and calls `Category.addPoints`, so no point lands in a full
+tree. Draconic Legacy points stay dragon-only and never come from the token.
 
-Sizing snapshot, taken when the plan was written; recompute it as content grows:
+Sizing snapshot, taken when the token landed; recompute it as content grows:
 
 | Measure | Value |
 | --- | --- |

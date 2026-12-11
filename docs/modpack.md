@@ -44,12 +44,13 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-236 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+237 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
   Iron's Spells 'n Spellbooks with Iron's Lib, Iron's Arms 'n Artifice,
-  Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, Sighmonk End, KubeJS
+  Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, Sighmonk End, Sighmonk
+  Tokens, KubeJS
   Iron's Spells, Reliquified Iron's Spells and Dark Doppelganger; L_Ender's
   Cataclysm with
   Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib; the sixteen-boss
