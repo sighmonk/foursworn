@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-238 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+245 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -80,7 +80,12 @@ that directory is the authoritative list. The pieces that matter:
 - **Combat and RPG**: Better Combat, Simply Bows and Tooltips, Artifacts, Relics,
   Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic Attributes,
   Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Fiw Bosses for the
-  custom final dragon, Wither Reincarnated and Second Chance.
+  custom final dragon, Wither Reincarnated, Second Chance and MmmMmmMmmMmm
+  target dummies for measuring damage output.
+- **Building**: Diagonal Fences, Diagonal Walls and Diagonal Windows for
+  non-block-aligned shapes, Reconnectible Chains, Scaffolding Drops Nearby and
+  Jake's Build Tools. Storage convenience lives in Quick Stack Inventory and
+  Sophisticated Inventory Interactions, see [config.md](config.md).
 - **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
   for Raids: Enhanced, Ageing Spawners, Born In Configuration and Explosive
   Enhancement.
