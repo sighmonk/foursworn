@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 236 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 237 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -196,6 +196,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Sighmonk End | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk Spells | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk Summons | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| Sighmonk Tokens | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Simple Voice Chat | henkelmax, BreadLoaf, Stridey | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
 | Simply Bows | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-bows) |
 | Simply Tooltips | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-tooltips) |
