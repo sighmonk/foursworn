@@ -131,17 +131,19 @@ produces the reborn boss. On death, Fiw Bosses runs
 `execute at {x} {y} {z} as @a[distance=..64] run heracles dummy
 sighmonk_final_dragon`, so every nearby player gets quest credit, including a
 Summoner whose summons did the damage, and
-`puffish_skills points add {player} dragon 1 sighmonk:dragon_kill` for every
+`puffish_skills points add {player} dragon 1 sighmonk:dragon_kill` and
+`puffish_skills points add {player} base 1 sighmonk:dragon_kill` for every
 participant through `rewards.participantCommands`. That is 1 Draconic Legacy point
-per kill, see [progression.md](progression.md).
+and 1 Adventurer point per kill, see [progression.md](progression.md).
 
 ## Dragon points and tiers
 
-The first Ender Dragon pays 1 point to every player within 128 blocks of the death.
-Every Ender Dragon Reborn pays 1 point to every player who damaged it. A class gate or
-a class training gate costs 1 point; the trees themselves are funded by quests. Each
-kill also runs `sighmonk:tree_points`, which adds 1 point to every class and subclass
-tree the nearby players have unlocked.
+The first Ender Dragon pays 1 Draconic Legacy point to every player within 128 blocks
+of the death. Every Ender Dragon Reborn pays 1 Draconic Legacy point and 1 Adventurer
+point to every player who damaged it. A class gate or a class training gate costs 1
+Draconic Legacy point; the class and subclass trees are funded by quests and Adventurer
+points. Each kill also runs `sighmonk:tree_points`, which adds 1 point to every class
+and subclass tree the nearby players have unlocked.
 
 `kubejs/server_scripts/sighmonk_bosses.js` counts reborn kills in world data and
 picks the spawn tier: `tier = min(kills + 1, 12)`. Tier 1 is the base definition;
