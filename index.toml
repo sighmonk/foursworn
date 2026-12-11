@@ -2007,6 +2007,11 @@ hash = "3a181c58191972f82c8d5b4f364d206da330acccc0fc4d3a4706d791e3cff7b1"
 metafile = true
 
 [[files]]
+file = "mods/sighmonk-bosses.pw.toml"
+hash = "2d4d9eea7b57d8c51e56c75729e4deebe394970c85a5eb47c6778edf7e51b679"
+metafile = true
+
+[[files]]
 file = "mods/sighmonk-core.pw.toml"
 hash = "e70c09275e425ed3e8beb30a95b05e9802f22448f72da466c562dbcccba14f36"
 metafile = true
@@ -2017,8 +2022,13 @@ hash = "552bd14a4e336e535b7bff352150030f0e3bbad3144ebda6a779586ac6a8396f"
 metafile = true
 
 [[files]]
+file = "mods/sighmonk-gear.pw.toml"
+hash = "456e40391b93905298143cff15a3ee9a6950e383d0de229211e5318ef0ef3056"
+metafile = true
+
+[[files]]
 file = "mods/sighmonk-spells.pw.toml"
-hash = "4cba4657bc2f544e0e9a44f134cb2c0b49fa4c5c772e3198341d56dccfa495c0"
+hash = "72fb9423ac2950927faa12964926362f7a986ce66a2239ece541976e5bd95e66"
 metafile = true
 
 [[files]]
