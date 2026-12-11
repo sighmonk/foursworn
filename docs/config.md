@@ -394,15 +394,12 @@ Hunt remain the difficulty ceiling; the raid configs deliberately stay below it.
 ## Classes and summons
 
 The fourteen Pufferfish categories (one base tree, one dragon tree, four class trees
-and eight subclass trees) are documented in [progression.md](progression.md). The
-quest reward bridge
-is the macro function
-`config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/skillpoints.mcfunction`,
-which writes quest and advancement points into the Adventurer pool and adds 1 point to
-every class and subclass tree the player has unlocked. Dragon points buy class gates and
-class training gates; the trees themselves are funded by quests. The respec item and the
-advancement tracker live in `kubejs/`. The part that is behavioural config here is the
-summon setup that makes the Summoner class readable:
+and eight subclass trees) are documented in [progression.md](progression.md). Quest
+rewards grant `sighmonk_tokens:skill_token` items from the `sighmonk-tokens` mod; the
+token menu writes the chosen amount into one tree and never into another. Dragon points
+buy class gates and class training gates; the trees themselves are funded by quest
+tokens. The respec item and the advancement tracker live in `kubejs/`. The part that is
+behavioural config here is the summon setup that makes the Summoner class readable:
 
 | File | Setting | Why |
 | --- | --- | --- |
