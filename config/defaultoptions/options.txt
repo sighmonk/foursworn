@@ -218,6 +218,7 @@ key_key.sophisticatedbackpacks.toggle_upgrade_1:key.keyboard.unknown
 key_key.sophisticatedbackpacks.toggle_upgrade_5:key.keyboard.unknown
 key_key.sophisticatedbackpacks.toggle_upgrade_4:key.keyboard.unknown
 key_key.sophisticatedbackpacks.toggle_upgrade_3:key.keyboard.unknown
+key_key.quickstack.quick_stack:key.keyboard.z
 key_key.relics.research_relic:key.keyboard.left.shift
 key_key.relics.active_abilities_list:key.keyboard.left.alt
 key_key.cataclysm.ability:key.keyboard.c
