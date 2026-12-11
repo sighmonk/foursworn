@@ -1,0 +1,6 @@
+version = 3
+
+[fixes]
+# FamiliarsLib spawns familiar entities during the tag reload, which trips C2ME's
+# hard failure on off-thread world random access and aborts world creation.
+enforceSafeWorldRandomAccess = false
