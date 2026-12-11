@@ -125,54 +125,34 @@ function updatePin(player) {
 // therefore makes the decoder skip the progress NBT and disconnects the player with
 // "found 71 bytes extra". Pins never survive a logout: they are dropped from the saved
 // data on quit and re-created in game, once the client knows the quest.
-let pinnedStore
+let pinnedClass
 
-// Rhino rejects const/let inside a try block ("redeclaration of var"), so every local
-// is declared with var at the top of its function and only assigned afterwards.
-function pinnedData(server) {
-  if (pinnedStore) return pinnedStore
-  var pinClass
-  var pinHandler
-  var pinField
-  try {
-    pinClass = Java.loadClass('earth.terrarium.heracles.common.handlers.pinned.PinnedQuestHandler')
-    pinHandler = pinClass.read(server)
-    pinField = pinHandler.getClass().getDeclaredField('pinned')
-    pinField.setAccessible(true)
-    pinnedStore = { handler: pinHandler, map: pinField.get(pinHandler) }
-  } catch (error) {
-    if (!hudWarned) {
-      console.warn(`[sighmonk] pinned quest data unavailable: ${error}`)
-      hudWarned = true
-    }
-    pinnedStore = null
+// KubeJS installs a Rhino ClassShutter, so a wrapped Java object has no getClass() and
+// reflection cannot reach PinnedQuestHandler's private map. The public API is enough:
+// getPinned(player) hands back the live set and read(server) the SavedData to dirty.
+function heraclesPins() {
+  if (!pinnedClass) {
+    pinnedClass = Java.loadClass('earth.terrarium.heracles.common.handlers.pinned.PinnedQuestHandler')
   }
-  return pinnedStore
+  return pinnedClass
 }
 
-function dropPin(server, uuid) {
-  var pinData = pinnedData(server)
-  if (!pinData || !uuid) return
+function clearPin(server, player) {
   try {
-    pinData.map.remove(uuid)
-    pinData.handler.setDirty()
+    var pins = heraclesPins().getPinned(player)
+    if (pins.size() === 0) return
+    pins.clear()
+    heraclesPins().read(server).setDirty()
   } catch (error) {
-    console.warn(`[sighmonk] could not drop pin: ${error}`)
+    console.warn(`[sighmonk] could not clear pin: ${error}`)
   }
 }
 
-// Heals worlds saved before a pin was scoped to one session.
-ServerEvents.loaded(event => {
-  var pinData = pinnedData(event.server)
-  if (!pinData) return
-  pinData.map.clear()
-  pinData.handler.setDirty()
-})
-
+// A world saved while the pin survived a logout heals on the next join.
 PlayerEvents.loggedOut(event => {
   const player = event.player || event.entity
   if (!player || !player.isServerPlayer()) return
-  dropPin(player.server, player.uuid)
+  clearPin(player.server, player)
 })
 
 const JOIN_GRACE_TICKS = 100
@@ -181,6 +161,7 @@ const joinedAt = new Map()
 PlayerEvents.loggedIn(event => {
   const player = event.entity
   if (!player || !player.isServerPlayer()) return
+  clearPin(player.server, player)
   joinedAt.set(player.uuid.toString(), player.server.tickCount)
 })
 
