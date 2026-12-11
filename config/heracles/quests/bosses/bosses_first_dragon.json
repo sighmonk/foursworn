@@ -59,15 +59,18 @@
       "amount": 5
     },
     "points": {
-      "type": "heracles:command",
-      "title": "5 skill points",
+      "type": "heracles:item",
+      "title": "2 Skill Tokens",
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "minecraft:experience_bottle"
+          "id": "sighmonk_tokens:skill_token"
         }
       },
-      "command": "function sighmonk:skillpoints {amount:5,source:\"heracles:bosses_first_dragon\"}"
+      "item": {
+        "id": "sighmonk_tokens:skill_token",
+        "count": 2
+      }
     },
     "head": {
       "type": "heracles:item",

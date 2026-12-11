@@ -45,15 +45,18 @@
   },
   "rewards": {
     "points": {
-      "type": "heracles:command",
-      "title": "1 Adventurer skill point",
+      "type": "heracles:item",
+      "title": "2 Skill Tokens",
       "icon": {
         "type": "heracles:item",
         "item": {
-          "id": "minecraft:experience_bottle"
+          "id": "sighmonk_tokens:skill_token"
         }
       },
-      "command": "function sighmonk:skillpoints {amount:1,source:\"heracles:nether_fortress\"}"
+      "item": {
+        "id": "sighmonk_tokens:skill_token",
+        "count": 2
+      }
     },
     "fire_resistance": {
       "type": "heracles:item",

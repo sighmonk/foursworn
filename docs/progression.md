@@ -85,9 +85,10 @@ with zero spendable points except `base`, which starts with one.
   capstone; every later point comes from a dragon kill.
 - A class gate grants **no tree points**. It tags the player with
   `sighmonk_class_<class>` and opens that class tree, which starts at 0 points.
-- Quest and advancement rewards pay 1 point to every tagged class tree and 1 point to
-  every tagged subclass tree through the `sighmonk:skillpoints` macro. The class and
-  subclass trees are therefore earned by playing, not handed over on unlock.
+- Quest and advancement rewards grant two `sighmonk_tokens:skill_token` items. The
+  player spends them on one tree from the token menu, which caps the amount at that
+  tree's remaining spendable points. The class and subclass trees are therefore earned
+  by playing, not handed over on unlock.
 - A class tree is a nine-node path followed by two subclass choice nodes. Each choice
   costs 1 point and requires 9 spent class points, and the class limit is 10, so only one
   choice can be bought. A choice tags the player with
@@ -213,12 +214,11 @@ is unreachable and can never be bought, even if it is valid JSON.
 
 Points come from these places:
 
-1. **Quests and advancements.** Every reward calls
-   `function sighmonk:skillpoints {amount:<n>,source:"heracles:<id>"}`. The macro writes
-   `amount` into the Adventurer pool with
-   `puffish_skills points set @s base <amount> <source>`, then adds 1 point to every
-   class and subclass tree whose `sighmonk_class_*` or `sighmonk_tree_*` tag the player
-   carries. The source is the quest id, so a reward cannot pay twice.
+1. **Quests and advancements.** Every point quest grants two
+   `sighmonk_tokens:skill_token` items. The token menu lists `base` and every class and
+   subclass whose `sighmonk_class_*` or `sighmonk_tree_*` tag the player carries, and
+   spends the chosen amount through Pufferfish's `Category.addPoints` after checking
+   `getPointsLeft`. The item is defined by the `sighmonk-tokens` mod.
 2. **Adventurer start.** `base` starts with 1 point, so the first stat node is free.
    The Awakening capstone grants the first Draconic Legacy point.
 3. **Dragon kills.** The first Ender Dragon pays 1 Draconic Legacy point to every player
@@ -231,25 +231,27 @@ Points come from these places:
    starts a tree late can still finish it.
 
 The Adventurer limit is 21, the twenty stat nodes plus Awakening, and Awakening only
-needs 10 of them spent. The quests award 80 points in total. The dragon limit is 8: four
-class gates and four training gates. A player needs the Awakening point plus 7 dragon
-kills to unlock every class and both disciplines of every class; further dragons only
-feed the tree catch-up. Repeatable Reborn kills also pay Adventurer points, so the base
-tree can be finished without every quest; once all 21 base points are spent the extra
-points sit in a full pool and buy nothing.
+needs 10 of them spent. The 54 point quests award 108 tokens, one point each. The dragon
+limit is 8: four class gates and four training gates. A player needs the Awakening point
+plus 7 dragon kills to unlock every class and both disciplines of every class; further
+dragons only feed the tree catch-up. Repeatable Reborn kills also pay Adventurer points,
+so the base tree can be finished without every quest; once all 21 base points are spent
+the extra points sit in a full pool and buy nothing.
 
 There is no XP-to-point conversion. `experience.json` is absent from every category,
 so killing mobs or mining blocks does not feed a tree.
 
-### Token economy (planned)
+### Token economy
 
-The quest drip pays several trees at once, so one quest is worth more as the player
-unlocks more classes. The planned replacement is a single token item: a quest grants a
-fixed number of tokens, and the player spends them on one tree from an item menu. The
-menu caps the amount at `getPointsLeft`, so no point lands in a full tree. Draconic
-Legacy points stay dragon-only and must never come from the token.
+Quests hand out `sighmonk_tokens:skill_token` instead of writing points directly. The
+old drip paid several trees at once, so one quest was worth more as the player unlocked
+more classes; a token is worth the same at any progress. Right-clicking the item opens
+a menu that lists `base` plus every class and subclass the player has tagged, with a
+slider capped at `min(held tokens, Category.getPointsLeft)`. The server re-checks the
+amount, consumes the tokens and calls `Category.addPoints`, so no point lands in a full
+tree. Draconic Legacy points stay dragon-only and never come from the token.
 
-Sizing snapshot, taken when the plan was written; recompute it as content grows:
+Sizing snapshot, taken when the token landed; recompute it as content grows:
 
 | Measure | Value |
 | --- | --- |
@@ -259,8 +261,8 @@ Sizing snapshot, taken when the plan was written; recompute it as content grows:
 | Points to fill every tree | 255 |
 
 The gap is paid by dragons, the repeatable source. Recount the quests with
-`Select-String -Path config/heracles/quests -Pattern 'sighmonk:skillpoints'`, and add
-the `cost` value of every node for the last row.
+`Select-String -Path config/heracles/quests -Pattern '"title": "2 Skill Tokens"'`, and
+add the `cost` value of every node for the last row.
 
 ### Debug commands
 
@@ -280,18 +282,17 @@ the `cost` value of every node for the last row.
 /tag @s add sighmonk_pending_training_melee
 /function sighmonk:training_tick
 
-# simulate the quest drip into an unlocked class or subclass tree
+# simulate a token allocation into an unlocked class or subclass tree
 /tag @s add sighmonk_class_melee
 /tag @s add sighmonk_tree_melee_skirmisher
-/function sighmonk:skillpoints {amount:1,source:"debug:test"}
 /puffish_skills points add @s melee 1
 /puffish_skills points add @s melee_skirmisher 1
 
 # reset one tree (refunds the points spent in that pool)
 /puffish_skills skills reset @s melee
 
-# exercise the quest routing macro
-/function sighmonk:skillpoints {amount:5,source:"debug:test"}
+# grant a token stack without playing
+/give @s sighmonk_tokens:skill_token 5
 ```
 
 The respec item resets from the bottom up: subclasses first, then classes, then
@@ -481,7 +482,7 @@ is claimed even if the player earns no new advancement in that moment. A full re
 every 1200 ticks raises the stored counter if the advancement event was ever missed.
 
 The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855. Each
-quest pays one Adventurer point through `sighmonk:skillpoints`. After removing
+quest grants two skill tokens. After removing
 Simply Swords the pack has 1006 advancement files without recipes, 879 of them
 displayed, so the last step leaves a small buffer.
 
