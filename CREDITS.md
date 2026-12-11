@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 237 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 238 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -178,6 +178,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Pufferfish's Skills | Pufferfish | Custom | [Modrinth](https://modrinth.com/mod/skills) |
 | Pufferfish's Unofficial Additions | Cadentem | MIT License | [Modrinth](https://modrinth.com/mod/pufferfishs-unofficial-additions) |
 | Puzzles Lib | Fuzs | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/puzzles-lib) |
+| Quick Stack Inventory | TickingClockWork | MIT License | [Modrinth](https://modrinth.com/mod/quick-stack-inventory) |
 | Raids:Enhanced | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/raidsenhanced) |
 | Reliable Requiem | evanbones | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/reliable-requiem) |
 | Relics | SSKirillSS, Jiffar, JuleWernVVP | All Rights Reserved | [Modrinth](https://modrinth.com/mod/relics-mod) |
