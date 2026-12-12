@@ -43,7 +43,6 @@ EntityEvents.death(event => {
 })
 
 const FIRST_DRAGON_FLAG = 'sighmonk_first_dragon_defeated'
-const FIRST_DRAGON_POINTS = 'sighmonk_first_dragon_points'
 const REBORN_BOSS_ID = 'sighmonk_ender_dragon_reborn'
 const REBORN_KILLS = 'sighmonk_reborn_kills'
 const REBORN_TIERS = 12
@@ -367,21 +366,6 @@ EntityEvents.death('minecraft:ender_dragon', event => {
   // fully tracked and safe to remove.
   const level = event.entity.level
   server.scheduleInTicks(2, () => clearArenaCrystals(level))
-
-  // Separate from the flag above: the advancement bridge may set that flag
-  // first, but this point is paid exactly once per world.
-  if (data.getBoolean(FIRST_DRAGON_POINTS)) return
-  data.putBoolean(FIRST_DRAGON_POINTS, true)
-
-  // The first dragon pays for the second class. Every nearby player earns the
-  // same point so a co-op group keeps the same unlock pace.
-  const { x, y, z } = event.entity
-  server.runCommandSilent(
-    `execute in ${END_DIMENSION} positioned ${x} ${y} ${z} run puffish_skills points add @a[distance=..128] dragon 1 sighmonk:dragon_kill`
-  )
-  server.runCommandSilent(
-    `execute in ${END_DIMENSION} positioned ${x} ${y} ${z} as @a[distance=..128] run function sighmonk:tree_points`
-  )
 })
 
 // The reborn dragon is repeatable; each kill raises the world tier for the next
@@ -395,14 +379,6 @@ EntityEvents.death('fiw_bosses:boss', event => {
   server.persistentData.putInt(REBORN_KILLS, kills)
   console.info(
     `[sighmonk] ${REBORN_BOSS_ID} defeated ${kills} time(s); next spawn tier ${Math.min(kills + 1, REBORN_TIERS)}`
-  )
-
-  // Repeatable dragon kills stay useful after every class gate is bought: each
-  // nearby player's unlocked class and subclass trees gain a point.
-  const { x, y, z } = event.entity
-  const dimension = String(event.entity.level.dimension)
-  server.runCommandSilent(
-    `execute in ${dimension} positioned ${x} ${y} ${z} as @a[distance=..64] run function sighmonk:tree_points`
   )
 })
 

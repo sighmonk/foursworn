@@ -59,8 +59,10 @@ Chapter 1 keeps the class-pick step on the `sighmonk_pick_class` dummy. The Adve
 tree's **Choose Your Path** node grants the first Draconic Legacy point; the dragon
 tree then offers four class gates (Melee, Ranger, Summoner, Arcanist), and any of them
 completes `awakening_class` and `tutorial_skills`. Each class gate also has a training
-gate behind it for the second discipline, so a player needs dragon kills for both the
-second class and the second subclass.
+gate behind it for the second discipline, so every class costs two Draconic Legacy
+points in total. Dragon kills no longer pay those points; they come from the repeatable
+`bosses_final_dragon_repeat` quest tokens and, once the mod ships, from
+`sighmonk_tokens:dragon_token`.
 
 ### Side. Tutorials
 

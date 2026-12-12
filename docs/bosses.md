@@ -130,20 +130,20 @@ the normal Ender Dragon respawn; that is a separate, repeatable fight and never
 produces the reborn boss. On death, Fiw Bosses runs
 `execute at {x} {y} {z} as @a[distance=..64] run heracles dummy
 sighmonk_final_dragon`, so every nearby player gets quest credit, including a
-Summoner whose summons did the damage, and
-`puffish_skills points add {player} dragon 1 sighmonk:dragon_kill` and
-`puffish_skills points add {player} base 1 sighmonk:dragon_kill` for every
-participant through `rewards.participantCommands`. That is 1 Draconic Legacy point
-and 1 Adventurer point per kill, see [progression.md](progression.md).
+Summoner whose summons did the damage. That dummy completes the one-time
+`bosses_final_dragon` card and the repeatable `bosses_final_dragon_repeat` card, so
+the kill pays quest tokens only; the boss definition grants no points.
 
 ## Dragon points and tiers
 
-The first Ender Dragon pays 1 Draconic Legacy point to every player within 128 blocks
-of the death. Every Ender Dragon Reborn pays 1 Draconic Legacy point and 1 Adventurer
-point to every player who damaged it. A class gate or a class training gate costs 1
-Draconic Legacy point; the class and subclass trees are funded by quests and Adventurer
-points. Each kill also runs `sighmonk:tree_points`, which adds 1 point to every class
-and subclass tree the nearby players have unlocked.
+Dragons no longer hand out skill points. The first Ender Dragon used to pay 1 Draconic
+Legacy point within 128 blocks, and every Reborn kill used to pay 1 Draconic Legacy and
+1 Adventurer point per participant through `rewards.participantCommands`, plus
+`sighmonk:tree_points` into every unlocked class and subclass tree. All of that is
+gone. A kill is worth exactly the quest tokens it completes, and
+`bosses_final_dragon_repeat` is the repeatable source. A separate
+`sighmonk_tokens:dragon_token`, which can only be spent in Draconic Legacy, is tracked
+in [sighmonk-mods#139](https://github.com/sighmonk/sighmonk-mods/issues/139).
 
 `kubejs/server_scripts/sighmonk_bosses.js` counts reborn kills in world data and
 picks the spawn tier: `tier = min(kills + 1, 12)`. Tier 1 is the base definition;
@@ -303,9 +303,9 @@ attribute mod rather than adding a second boss framework.
 8. Try placing a crystal on dirt in the End: it is refunded and removed.
 9. Place four vanilla end crystals on the four bedrock anchors inside the Better
    End Island tower: a normal Ender Dragon respawns and no reborn boss appears.
-10. Kill the final boss: `bosses_final_dragon` completes in the Bosses chapter and
-    every participant gains 1 Draconic Legacy point. Respawn it and confirm the
-    next spawn logs `tier 2`.
+10. Kill the final boss: `bosses_final_dragon` and `bosses_final_dragon_repeat`
+    complete in the Bosses chapter and every nearby player can claim their tokens.
+    No skill points are granted. Respawn it and confirm the next spawn logs `tier 2`.
 11. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
 12. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
    two skulls and the empty third neck; details in [boss-arenas.md](boss-arenas.md).
