@@ -117,6 +117,7 @@
     "create.keyinfo.toolmenu": { "label": "Tool menu", "group": "create", "mod": "create" },
     "create.keyinfo.toolbelt": { "label": "Toolbelt menu", "group": "create", "mod": "create" },
     "placebo.toggleTrails": { "label": "Toggle trails", "group": "cosmetics", "mod": "placebo" },
-    "placebo.toggleWings": { "label": "Toggle wings", "group": "cosmetics", "mod": "placebo" }
+    "placebo.toggleWings": { "label": "Toggle wings", "group": "cosmetics", "mod": "placebo" },
+    "weaponmaster_ydm.opengui": { "label": "Weapon display settings", "group": "cosmetics", "mod": "weaponmaster" }
   }
 }

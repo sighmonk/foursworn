@@ -1,0 +1,7 @@
+{
+  "dimension": "minecraft:the_nether",
+  "weight": 8,
+  "biomes": [
+    "minecraft:nether_wastes"
+  ]
+}
