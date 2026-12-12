@@ -319,7 +319,7 @@
       {
         "type": "sighmonk:item_unlock",
         "data": {
-          "item": "sighmonk_gear:juggernaut_grimoire",
+          "item": "sighmonk_spells_gear:juggernaut_grimoire",
           "count": 1
         }
       }

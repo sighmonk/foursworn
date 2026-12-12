@@ -49,7 +49,7 @@ that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
   Iron's Spells 'n Spellbooks with Iron's Lib, Iron's Arms 'n Artifice,
-  Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, Sighmonk End, KubeJS
+  Spells Gone Wrong, Sighmonk Summons with Sighmonk Core, Sighmonk Bosses, KubeJS
   Iron's Spells, Reliquified Iron's Spells and Dark Doppelganger; L_Ender's
   Cataclysm with
   Cataclysm: Spellbooks; Alshanex's Familiars with Familiarslib; the sixteen-boss
@@ -152,8 +152,9 @@ pack.
 - **Summon Guard is not shipped** - `sighmonk_summons` declares it `discouraged`
   because it rewrites every summon target each tick and conflicts with per-summon
   orders. All Sighmonk mods are pinned to one `sighmonk-mods` release
-  (`sighmonk_summons` 0.12.0, `sighmonk_core` 0.1.0 and `sighmonk_end` 0.1.1 from
-  v0.13.8); bump them together.
+  (`sighmonk_core` 0.2.1, `sighmonk_summons` 0.15.1, `sighmonk_spells_gear` 1.0.0,
+  `sighmonk_bosses` 1.0.0, `sighmonk_tokens` 0.3.2 and `sighmonk_advancements`
+  0.1.2 from v0.22.0); bump them together.
 - **Traveloptics is not in the pack** - All Rights Reserved jar with no public
   download. Its only 1.21.1 build (4.4.0.1) registers `KeyLootModifier` twice,
   throws `Adding duplicate value` during `RegisterEvent`, rolls the game back to
