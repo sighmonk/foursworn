@@ -497,12 +497,8 @@ file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/function/locate
 hash = "958ef2c6595ef1b7158ecf3d01b5c3e22f4082ec2dad1c87201dfb4b0cff560a"
 
 [[files]]
-file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/loot_table/chests/wither_mausoleum.json"
-hash = "0819966cb9a39f98c961a97f18d7fbfe291ef8969b0a1b609e0c964c77fd80bf"
-
-[[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/structure/wither_mausoleum.nbt"
-hash = "d5e68f049c175812c8793b856e1b91c512d412e00a1fa42a37ea3d4e6fd111cd"
+hash = "de8f3f9bd94228a570296f9c4ed445e2634ba4721992f170afc5dbc85c33c3c5"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/tags/worldgen/biome/has_structure/wither_mausoleum.json"
@@ -510,7 +506,7 @@ hash = "285a1322aeada3a1fca9e93e25583b7202f75957bda317962798507c09119126"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/worldgen/structure/wither_mausoleum.json"
-hash = "625c4c8bdc17b2aa13833afa64eee799e30f1b1dcc3032a721ea745f57812401"
+hash = "664dacda9b42f97f3c192ab7c6e719dd753fb31fd19963d9fd3c704fab968bac"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/worldgen/structure_set/wither_mausoleum.json"
