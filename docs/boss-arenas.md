@@ -13,7 +13,7 @@ structure to be.
 | 2 | Night Lich | `bosses_of_mass_destruction:lich_tower` | Overworld | spacing 100, factor 0.75 | cold biomes |
 | 3 | The Dead King | `irons_spellbooks:catacombs` | Overworld | spacing 72, factor 0.75 | underground |
 | 4 | Umvuthi | `mowziesmobs:umvuthana_grove` | Overworld | spacing 25 | jungle |
-| 5 | Frostmaw | `mowziesmobs:frostmaw_spawn` | Overworld | spacing 25 | snowy biomes |
+| 5 | Frostmaw | `mowziesmobs:frostmaw_spawn` | Overworld | spacing 40 | snowy plains, ice spikes, snowy beach |
 | 6 | Tongbi | `mowziesmobs:monastery` | Overworld | spacing 25 | surface |
 | 7 | Invoker | `illagerinvasion:illager_fort` | Overworld | spacing 42 | surface |
 | 8 | Netherite Monstrosity | `cataclysm:burning_arena` | Nether | spacing 80, factor 0.5 | Nether |
@@ -48,6 +48,28 @@ rarer, but gives the boss structure sets their own factors in
 The file is a runtime config, so a game restart is required after changing it.
 `Sparse Structures` also has `/dumpstructuresets` for checking the final
 placement values.
+
+### Frostmaw
+
+`mowziesmobs:frostmaw_spawn` is a **code structure**: its template is a 371-byte marker,
+and the visible "arena" is only the `beard_thin` platform the mod raises under it. There is
+nothing to rebuild in a datapack, so the pack controls placement instead, through
+`config/paxi/datapacks/sighmonk-frostmaw-lair/`:
+
+- `data/mowziesmobs/worldgen/structure/frostmaw_spawn.json` - same code type, but
+  `biomes: "#sighmonk:frostmaw_lair"` instead of the mod's broad
+  `#mowziesmobs:has_structure/has_mowzie_structure`.
+- `data/sighmonk/tags/worldgen/biome/frostmaw_lair.json` - `ice_spikes`, `snowy_plains`,
+  `snowy_beach`, `grove`, `snowy_slopes`, `snowy_taiga`. Deliberately vanilla ids: the mod's
+  own tag also admits every modded snowy biome, which is why Frostmaw turned up on mountain
+  horizons instead of in a findable place.
+- `data/mowziesmobs/worldgen/structure_set/frostmaw_spawns.json` - spacing `25` -> `40`,
+  separation `8` -> `16`, so it is a find rather than scenery.
+
+The mob's own settings (boss bar, healing, ice-crystal theft, spawn heights) stay at the
+mod's defaults; the pack ships no `mowziesmobs-common.toml` on purpose, because that file is
+857 generated lines covering every Mowzie's mob and would have to be re-copied after each
+update.
 
 ### Wither Mausoleum
 
