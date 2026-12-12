@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 255 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 259 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -33,6 +33,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Architectury API | Juuz, MaxNeedsSnacks | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/architectury-api) |
 | Artifacts | ochotonida, florens | MIT License | [Modrinth](https://modrinth.com/mod/artifacts) |
 | AttributeFix | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/attributefix) |
+| Axes Are Weapons | Fourmisain | MIT License | [Modrinth](https://modrinth.com/mod/axes-are-weapons) |
 | AzureLib | AzureDoom, DerToaster98, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/azurelib) |
 | Bad Wither No Cookie - Reloaded | kreezxil, Mrbysco | MIT License | [Modrinth](https://modrinth.com/mod/bad-wither-no-cookie) |
 | Balm | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/balm) |
@@ -86,6 +87,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Critters and Companions | Joo5h, 3xpl01t, possible_triangle | All Rights Reserved | [Modrinth](https://modrinth.com/mod/critters-and-companions) |
 | Cubes Without Borders | Kira-NT | MIT License | [Modrinth](https://modrinth.com/mod/cubes-without-borders) |
 | Curios API | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/curios) |
+| Custom Villager Trades | SpaceCat97 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/custom-villager-trades) |
 | Dark Doppelganger - Irons Spells And Spellbooks Addon | Bandit-bytes, Alshanex | All Rights Reserved | [Modrinth](https://modrinth.com/mod/dark-doppelganger) |
 | Default Options | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/default-options) |
 | Diagonal Fences | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-fences) |
@@ -107,7 +109,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | End Remastered | jack-bagel, maxmitchelson | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/endrem) |
 | Ender Dragon Fight Remastered | MrGenie151 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/edf-remastered) |
 | EndRemastered Eye Config | od105 | MIT | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/endremastered-eye-config) |
-| Entity Culling | tr7zw | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/entityculling) |
+| Entity Culling | tr7zw, Pelotrio, vicisacat | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/entityculling) |
 | Eternal Hunts [Cataclysm & Mowzie's Mobs & Born in Chaos] | ringoway | All Rights Reserved | [Modrinth](https://modrinth.com/mod/eternal-hunts) |
 | Every Compat (Wood Good) | MehVahdJukaar, Plantkillable, xelbayria | All Rights Reserved | [Modrinth](https://modrinth.com/mod/every-compat) |
 | Explorer's Compass | Chaosyr | Creative Commons Attribution Non Commercial Share Alike 4.0 International | [Modrinth](https://modrinth.com/mod/explorers-compass) |
@@ -148,6 +150,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | KubeJS Iron's Spells | Wayfarer, Liopyu | MIT License | [Modrinth](https://modrinth.com/mod/isskjs) |
 | L_Ender's Cataclysm | mcl_ender | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/l_enders-cataclysm) |
 | LambDynamicLights - Dynamic Lights | LambdAurora | Lambda License | [Modrinth](https://modrinth.com/mod/lambdynamiclights) |
+| Leaf Me Alone | Nord_Act | MIT License | [Modrinth](https://modrinth.com/mod/leaf-me-alone) |
 | Lionfish-API | mcl_ender | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lionfish-api) |
 | Lithium | 2No2Name, jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
 | Lithostitched | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/lithostitched) |
@@ -254,6 +257,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Xaero's Minimap | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-minimap) |
 | Xaero's Minimap & World Map - Waystones Compatibility | arcanealloy | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-minimap-world-map-waystones-compatibility-forge) |
 | Xaero's World Map | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-world-map) |
+| YDM's Weapon Master | YourDailyModder | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/weaponmaster) |
 | YetAnotherConfigLib (YACL) | isxander | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/yacl) |
 | YUNG's API | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-api) |
 | YUNG's Better Desert Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-desert-temples) |
