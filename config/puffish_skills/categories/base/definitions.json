@@ -437,7 +437,7 @@
       "text": "Your Adventurer training is complete. This grants the first Draconic Legacy point; spend it in the Draconic Legacy tab to open a class.",
       "extra": [
         {
-          "text": "\nRequires 5 points spent in the Adventurer tree.",
+          "text": "\nRequires 16 points spent in the Adventurer tree.",
           "color": "gold"
         }
       ]
@@ -449,7 +449,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 5,
+    "required_spent_points": 16,
     "rewards": [
       {
         "type": "puffish_skills:command",

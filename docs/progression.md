@@ -79,7 +79,7 @@ tree cannot be previewed; the pack gates progress with points instead. Every tre
 with zero spendable points except `base`, which starts with one.
 
 - `base` (Adventurer) starts with 1 point. Quest and advancement rewards add more. Its
-  last node, **Choose Your Path**, requires 5 spent points, costs 1 and grants the first
+  last node, **Choose Your Path**, requires 16 spent points, costs 1 and grants the first
   Draconic Legacy point (`sighmonk:adventurer_awakening`).
 - `dragon` (Draconic Legacy) starts with 0 points. It has four class gates and four
   training gates, each costing 1 point. The first point comes from the Adventurer
@@ -240,8 +240,8 @@ Dragon kills, boss kills and any other event no longer grant points. The old
 `sighmonk:dragon_kill` grants and the `sighmonk:tree_points` drip are gone, so a kill
 is worth exactly the quest tokens it completes.
 
-The Adventurer limit is 28, the 27 stat nodes plus Awakening, and Awakening only
-needs 5 of them spent. The 88 one-time quests award 176 tokens, one point each, and
+The Adventurer limit is 28, the 27 stat nodes plus Awakening, and Awakening needs
+16 of them spent. The 88 one-time quests award 176 tokens, one point each, and
 the repeatable Reborn dragon bounty adds four more per clear. The dragon limit is 8:
 four class gates and four training gates. A player needs the Awakening point plus
 seven more dragon points, each bought with a `sighmonk_tokens:dragon_token` from the
@@ -362,7 +362,7 @@ root: Adventurer
 `-- 27 stat nodes over seven tiers: vitality, armor, agility, power, haste, mana,
     toughness, endurance, luck, sprint, focus, force, quickness, reserve, stability,
     recovery, warding, lethality, tenacity, fortune, boon_1 .. boon_7
-`-- Choose Your Path (1, requires 5 spent): grants the first Draconic Legacy point
+`-- Choose Your Path (1, requires 16 spent): grants the first Draconic Legacy point
 
 Draconic Legacy (dragon, 0 starting points, limit 8)
 root: Draconic Legacy
