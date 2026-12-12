@@ -319,7 +319,7 @@
       {
         "type": "sighmonk:item_unlock",
         "data": {
-          "item": "sighmonk_gear:marksman_grimoire",
+          "item": "sighmonk_spells_gear:marksman_grimoire",
           "count": 1
         }
       }
