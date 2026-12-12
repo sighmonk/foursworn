@@ -319,7 +319,7 @@
       {
         "type": "sighmonk:item_unlock",
         "data": {
-          "item": "sighmonk_gear:spellslinger_grimoire",
+          "item": "sighmonk_spells_gear:spellslinger_grimoire",
           "count": 1
         }
       }

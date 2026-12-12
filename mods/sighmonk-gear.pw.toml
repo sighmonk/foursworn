@@ -1,8 +1,0 @@
-name = "Sighmonk Gear"
-filename = "sighmonk_gear-0.2.1.jar"
-side = "both"
-
-[download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.19.0/sighmonk_gear-0.2.1.jar"
-hash-format = "sha256"
-hash = "ac24acff5d38446de121b6e1685f5e35addf937f2fb2f27f5beaeef659d451e6"
