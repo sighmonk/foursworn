@@ -426,7 +426,7 @@ Smoke test in a fresh world:
 2. Place and use a bed, a chest and a crafting table.
 3. Open the skills screen with `K`, buy a class gate.
 4. Cast `summon_vex` (or another summon spell), then any spell.
-5. Confirm the chapter rewards give skill tokens. Spend 5 in the Adventurer tree,
+5. Confirm the chapter rewards give skill tokens. Spend 16 in the Adventurer tree,
    buy **Choose Your Path** and confirm Draconic Legacy gets 1 point. Buy a class gate
    and confirm the `sighmonk_class_*` tag is set and the token menu lists that class.
    Claim quests and allocate their tokens into the class tree; after 22 class points pick

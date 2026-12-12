@@ -710,7 +710,7 @@ hash = "f4f9a239660a45d94ce12a6c18b5c205bdd199cf2ffe32c1368b543cae49de28"
 
 [[files]]
 file = "config/puffish_skills/categories/base/definitions.json"
-hash = "405982abc3fb7951a1871bce2ab5c32b590953cc69ecf4fef4f067f7012600ae"
+hash = "d8de90caec8c8e4a14086cc1a1df4cd9ae3bd93156186ecb629a7624e4143ad6"
 
 [[files]]
 file = "config/puffish_skills/categories/base/skills.json"
