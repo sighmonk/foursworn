@@ -1,29 +1,32 @@
 {
   "id": "sighmonk_apocalypse_red",
   "displayName": "&c&lEcho of Tyros, the Crimson Flame",
-  "health": 900.0,
+  "health": 1180.0,
   "baseEntity": "custom",
   "renderEntity": "irons_spellbooks:fire_boss",
   "scale": 1.0,
-  "armor": 12.0,
-  "speed": 0.3,
+  "armor": 6.0,
+  "speed": 0.33,
   "movement": "sniper",
-  "knockbackResistance": 0.9,
-  "attackDamage": 16.0,
+  "knockbackResistance": 0.8,
+  "attackDamage": 12.0,
   "bossBar": {
     "color": "RED",
     "overlay": "NOTCHED_10",
     "showHealth": true
   },
   "protection": {
-    "minecraft:mace": 0.5,
-    "projectile": 0.8,
-    "magic": 0.7
+    "melee": 0.95,
+    "projectile": 0.85,
+    "magic": 1.0,
+    "fire": 1.0,
+    "explosion": 0.9,
+    "minecraft:mace": 0.5
   },
   "idleTimeout": 6000,
   "idleAction": "despawn",
   "arena": {
-    "radius": 48.0,
+    "radius": 40.0,
     "resetMessage": "&c&lThe flame retreats into the ash."
   },
   "fluid": {
@@ -46,19 +49,117 @@
       "hpThresholdPercent": 1.0,
       "abilities": [
         {
-          "type": "fire_arrow",
-          "cooldownTicks": 90,
+          "type": "arrow_rain",
+          "cooldownTicks": 240,
           "params": {
-            "chargeTime": 18,
-            "damage": 16.0,
-            "explosionRadius": 4.0,
-            "speed": 2.5,
-            "range": 32.0
+            "arrowCount": 8,
+            "damage": 5.0,
+            "height": 16.0,
+            "radius": 7.0,
+            "rainTicks": 40,
+            "warnTicks": 36
+          }
+        },
+        {
+          "type": "fire_arrow",
+          "cooldownTicks": 110,
+          "params": {
+            "chargeTime": 30,
+            "damage": 12.0,
+            "explosionRadius": 3.0,
+            "speed": 2.2,
+            "range": 26.0
+          }
+        }
+      ]
+    },
+    {
+      "hpThresholdPercent": 0.6,
+      "speedMultiplier": 1.1,
+      "damageMultiplier": 1.1,
+      "protection": {
+        "melee": 0.85,
+        "projectile": 1.0,
+        "magic": 0.95,
+        "fire": 0.95
+      },
+      "abilities": [
+        {
+          "type": "slash_wave",
+          "cooldownTicks": 165,
+          "params": {
+            "chargeTime": 22,
+            "damage": 12.0,
+            "range": 24.0,
+            "width": 2.4,
+            "speed": 1.4,
+            "taunt": "&c&lThe ash cuts."
+          }
+        },
+        {
+          "type": "fire_arrow",
+          "cooldownTicks": 95,
+          "params": {
+            "chargeTime": 26,
+            "damage": 12.0,
+            "explosionRadius": 2.5,
+            "speed": 2.4,
+            "range": 24.0
           }
         },
         {
           "type": "summon_minions",
+          "cooldownTicks": 460,
+          "params": {
+            "taunt": "&c&lThe flame splits."
+          }
+        }
+      ],
+      "minions": [
+        {
+          "entityType": "minecraft:blaze",
+          "count": 2,
+          "maxAlive": 4,
+          "spawnRadius": 7.0
+        }
+      ],
+      "transitionMessage": "&c&lThe First Flamebearer stops retreating."
+    },
+    {
+      "hpThresholdPercent": 0.3,
+      "speedMultiplier": 1.15,
+      "damageMultiplier": 1.2,
+      "protection": {
+        "melee": 0.9,
+        "projectile": 0.9,
+        "magic": 1.0,
+        "fire": 1.0
+      },
+      "abilities": [
+        {
+          "type": "meteor",
           "cooldownTicks": 260,
+          "params": {
+            "count": 4,
+            "height": 28.0,
+            "type": "fireball",
+            "taunt": "&c&lNothing is left standing."
+          }
+        },
+        {
+          "type": "fire_arrow",
+          "cooldownTicks": 85,
+          "params": {
+            "chargeTime": 24,
+            "damage": 15.0,
+            "explosionRadius": 3.0,
+            "speed": 2.6,
+            "range": 28.0
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 520,
           "params": {
             "taunt": "&c&lEverything burns."
           }
@@ -67,108 +168,12 @@
       "minions": [
         {
           "entityType": "minecraft:blaze",
-          "count": 2,
-          "maxAlive": 4,
-          "spawnRadius": 6.0
-        }
-      ]
-    },
-    {
-      "hpThresholdPercent": 0.6,
-      "speedMultiplier": 1.15,
-      "damageMultiplier": 1.2,
-      "abilities": [
-        {
-          "type": "meteor",
-          "cooldownTicks": 170,
-          "params": {
-            "count": 5,
-            "height": 22.0,
-            "type": "fireball"
-          }
-        },
-        {
-          "type": "tracking_orb",
-          "cooldownTicks": 200,
-          "params": {
-            "damage": 10.0,
-            "duration": 200,
-            "fireRate": 30
-          }
-        },
-        {
-          "type": "summon_minions",
-          "cooldownTicks": 240,
-          "params": {
-            "taunt": "&c&lThe First Flamebearer remembers."
-          }
-        }
-      ],
-      "minions": [
-        {
-          "entityType": "minecraft:blaze",
-          "count": 3,
-          "maxAlive": 6,
-          "spawnRadius": 7.0
-        },
-        {
-          "entityType": "minecraft:wither_skeleton",
-          "count": 2,
-          "maxAlive": 4,
-          "spawnRadius": 7.0
-        }
-      ],
-      "transitionMessage": "&c&lTyros calls the old fire."
-    },
-    {
-      "hpThresholdPercent": 0.3,
-      "speedMultiplier": 1.25,
-      "damageMultiplier": 1.35,
-      "abilities": [
-        {
-          "type": "lightning_radial",
-          "cooldownTicks": 200,
-          "params": {
-            "bladeCount": 20,
-            "bladeRange": 13.0,
-            "damage": 14.0,
-            "channelTime": 16
-          }
-        },
-        {
-          "type": "fire_arrow",
-          "cooldownTicks": 80,
-          "params": {
-            "chargeTime": 12,
-            "damage": 20.0,
-            "explosionRadius": 5.0,
-            "speed": 3.0,
-            "range": 34.0
-          }
-        },
-        {
-          "type": "summon_minions",
-          "cooldownTicks": 220,
-          "params": {
-            "taunt": "&c&lBurn with me."
-          }
-        }
-      ],
-      "minions": [
-        {
-          "entityType": "minecraft:blaze",
-          "count": 4,
-          "maxAlive": 8,
-          "spawnRadius": 8.0
-        },
-        {
-          "entityType": "minecraft:wither_skeleton",
           "count": 3,
           "maxAlive": 6,
           "spawnRadius": 8.0
         }
       ],
-      "transitionMessage": "&c&lThe crimson flame devours the field."
+      "transitionMessage": "&c&lThe sky answers the crimson flame."
     }
   ],
   "loot": [

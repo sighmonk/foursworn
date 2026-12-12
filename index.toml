@@ -70,19 +70,19 @@ hash = "9a8c853952434abb7d84f30abf89b3e91203379aa0ab26df17369c173f6a2c01"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_apocalypse_blue.json"
-hash = "a33c1ea9549759721fe1447a2d6913c0bf6c756c971618fed5d2371f4099ec74"
+hash = "71665378f40c1df13352692ce7b4e5331c43d25700bd57ed8c2cfc97d5489e34"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_apocalypse_green.json"
-hash = "f7f549807d12ea35d77dfd8ef86ce6254677b58416cd8f259091530e4f34f6ab"
+hash = "0e6e975b95ba919dce92358b3af73a75eeff70a88a4abbf29d0b6cdf787ad100"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_apocalypse_purple.json"
-hash = "0422b1f6dd9c9beeeabb9d9691464f651ebfb89bf87391f6aca503dc9fa8cc9b"
+hash = "9963ffb5cfce7a92824313639ac961eaf48864bea47166f516b4721e145096b1"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_apocalypse_red.json"
-hash = "8f3b4810b79f0994f281dde3d3dd17eedf7bc286f7ebd20822041fb6367f8aa3"
+hash = "fc2e0293aabab327320dfa7be6c7c15c5171db8a9d6e7aec623f0d1922d63748"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json"

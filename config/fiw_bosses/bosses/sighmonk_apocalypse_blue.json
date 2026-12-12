@@ -1,29 +1,32 @@
 {
   "id": "sighmonk_apocalypse_blue",
   "displayName": "&b&lVoid Blossom, the Azure Bloom",
-  "health": 950.0,
+  "health": 940.0,
   "baseEntity": "custom",
   "renderEntity": "bosses_of_mass_destruction:void_blossom",
   "scale": 1.0,
   "armor": 10.0,
-  "speed": 0.32,
-  "movement": "hit_and_run",
-  "knockbackResistance": 0.9,
-  "attackDamage": 15.0,
+  "speed": 0.3,
+  "movement": "side",
+  "knockbackResistance": 0.85,
+  "attackDamage": 12.0,
   "bossBar": {
     "color": "BLUE",
-    "overlay": "NOTCHED_10",
+    "overlay": "NOTCHED_12",
     "showHealth": true
   },
   "protection": {
-    "minecraft:mace": 0.5,
-    "projectile": 0.7,
-    "magic": 0.75
+    "melee": 0.9,
+    "projectile": 1.0,
+    "magic": 0.95,
+    "fire": 0.95,
+    "explosion": 0.95,
+    "minecraft:mace": 0.5
   },
   "idleTimeout": 6000,
   "idleAction": "despawn",
   "arena": {
-    "radius": 48.0,
+    "radius": 44.0,
     "resetMessage": "&b&lThe bloom closes."
   },
   "fluid": {
@@ -46,57 +49,81 @@
       "hpThresholdPercent": 1.0,
       "abilities": [
         {
-          "type": "tracking_orb",
-          "cooldownTicks": 170,
+          "type": "potion_field",
+          "cooldownTicks": 300,
           "params": {
-            "damage": 9.0,
-            "duration": 220,
-            "fireRate": 28
+            "effect": "minecraft:weakness",
+            "amplifier": 0,
+            "effectDuration": 120,
+            "applyInterval": 40,
+            "fieldDuration": 120,
+            "fieldRadius": 6.0,
+            "damage": 3.0,
+            "throwSpeed": 0.9
           }
         },
         {
-          "type": "summon_minions",
-          "cooldownTicks": 240,
+          "type": "tracking_orb",
+          "cooldownTicks": 260,
           "params": {
-            "taunt": "&b&lThe deep is patient."
+            "damage": 6.0,
+            "duration": 160,
+            "fireRate": 40,
+            "projectileSpeed": 1.2,
+            "projectileRange": 22.0,
+            "orbRadius": 1.5
           }
-        }
-      ],
-      "minions": [
-        {
-          "entityType": "minecraft:cave_spider",
-          "count": 3,
-          "maxAlive": 6,
-          "spawnRadius": 6.0
         }
       ]
     },
     {
       "hpThresholdPercent": 0.6,
-      "speedMultiplier": 1.15,
-      "damageMultiplier": 1.2,
+      "speedMultiplier": 1.1,
+      "damageMultiplier": 1.1,
+      "protection": {
+        "melee": 1.0,
+        "projectile": 0.9,
+        "magic": 1.0,
+        "fire": 1.0
+      },
       "abilities": [
         {
-          "type": "meteor",
-          "cooldownTicks": 180,
+          "type": "curse_bomb",
+          "cooldownTicks": 300,
           "params": {
-            "count": 6,
-            "height": 24.0,
-            "type": "largefireball"
+            "targetRadius": 22.0,
+            "blastRadius": 4.0,
+            "damage": 12.0,
+            "knockback": 0.6,
+            "markTicks": 55,
+            "maxTargets": 2,
+            "hitMarkedPlayer": false
           }
         },
         {
-          "type": "pull",
-          "cooldownTicks": 190,
+          "type": "teleport",
+          "cooldownTicks": 200,
           "params": {
-            "radius": 15.0,
-            "strength": 1.0,
-            "duration": 30
+            "minDistance": 8.0,
+            "maxDistance": 14.0,
+            "taunt": "&b&lThe bloom folds away."
+          }
+        },
+        {
+          "type": "tracking_orb",
+          "cooldownTicks": 220,
+          "params": {
+            "damage": 7.0,
+            "duration": 200,
+            "fireRate": 34,
+            "projectileSpeed": 1.3,
+            "projectileRange": 24.0,
+            "orbRadius": 1.5
           }
         },
         {
           "type": "summon_minions",
-          "cooldownTicks": 220,
+          "cooldownTicks": 480,
           "params": {
             "taunt": "&b&lFeed the roots."
           }
@@ -105,12 +132,6 @@
       "minions": [
         {
           "entityType": "minecraft:cave_spider",
-          "count": 4,
-          "maxAlive": 8,
-          "spawnRadius": 7.0
-        },
-        {
-          "entityType": "minecraft:vex",
           "count": 2,
           "maxAlive": 4,
           "spawnRadius": 7.0
@@ -120,49 +141,50 @@
     },
     {
       "hpThresholdPercent": 0.3,
-      "speedMultiplier": 1.25,
-      "damageMultiplier": 1.35,
+      "speedMultiplier": 1.2,
+      "damageMultiplier": 1.25,
+      "protection": {
+        "melee": 0.85,
+        "projectile": 1.0,
+        "magic": 0.9,
+        "fire": 0.9
+      },
       "abilities": [
         {
-          "type": "gravity_well",
-          "cooldownTicks": 180,
+          "type": "singularity_cannon",
+          "cooldownTicks": 340,
           "params": {
-            "radius": 14.0,
-            "pullStrength": 0.85,
-            "levitationAmplifier": 2,
-            "duration": 50,
-            "impactDamage": 10.0
+            "chargeTime": 44,
+            "damage": 18.0,
+            "range": 36.0,
+            "beamWidth": 2.0,
+            "beamSpeed": 2.2
+          }
+        },
+        {
+          "type": "curse_bomb",
+          "cooldownTicks": 280,
+          "params": {
+            "targetRadius": 24.0,
+            "blastRadius": 4.5,
+            "damage": 14.0,
+            "knockback": 0.6,
+            "markTicks": 45,
+            "maxTargets": 2,
+            "hitMarkedPlayer": false
           }
         },
         {
           "type": "tracking_orb",
-          "cooldownTicks": 150,
+          "cooldownTicks": 190,
           "params": {
-            "damage": 12.0,
-            "duration": 240,
-            "fireRate": 22
+            "damage": 8.0,
+            "duration": 220,
+            "fireRate": 30,
+            "projectileSpeed": 1.4,
+            "projectileRange": 26.0,
+            "orbRadius": 1.5
           }
-        },
-        {
-          "type": "summon_minions",
-          "cooldownTicks": 200,
-          "params": {
-            "taunt": "&b&lEverything returns to the void."
-          }
-        }
-      ],
-      "minions": [
-        {
-          "entityType": "minecraft:cave_spider",
-          "count": 5,
-          "maxAlive": 10,
-          "spawnRadius": 8.0
-        },
-        {
-          "entityType": "minecraft:vex",
-          "count": 3,
-          "maxAlive": 6,
-          "spawnRadius": 8.0
         }
       ],
       "transitionMessage": "&b&lThe azure bloom is starving."
