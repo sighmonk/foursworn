@@ -196,10 +196,20 @@ documented below.
 | Pack | Ships as | Licence | What it changes |
 | --- | --- | --- | --- |
 | Glowing Ender Dragon (Eianex) | `sighmonk-glowing-ender-dragon/` | MIT, author allows modpack use | dragon, eyes, fireball and death textures |
+| Iron's Spells 'n Spellbooks Reimagined 1.8 (Waffy) | `sighmonk-irons-spells-reimagined/` | All Rights Reserved, author states "you can use this resource pack in your modpacks" | 3D models and GUI icons for the Iron's Spells weapons, staves and wands |
+| Motschen's Better Leaves 9.6 | `sighmonk-better-leaves.zip` | MIT | bushy leaf block models, with generated textures for vanilla and the supported mods |
 
-The files are the author's, byte for byte: `pack_format` 9 with `supported_formats`
-up to 999 is accepted by 1.21.1 as is. The reborn dragon renders as
-`minecraft:ender_dragon`, so the vanilla dragon textures apply to it.
+The files are the authors', byte for byte: Glowing Ender Dragon's `pack_format` 9 with
+`supported_formats` up to 999 and Better Leaves' `pack_format` 15..255 are both
+accepted by 1.21.1 as they are. The reborn dragon renders as
+`minecraft:ender_dragon`, so the vanilla dragon textures apply to it. Better Leaves
+ships as a zip because the 9.x line generates a texture per leaf for every supported
+mod; extracted it would add thousands of files for content the pack never loads.
+
+Iron's Spells Reimagined is the build that matches the pinned Iron's Spells 3.16.4 -
+it is `pack_format` 34, overrides only `assets/irons_spellbooks/{models,textures}`
+and uses the NeoForge `neoforge:separate_transforms` model loader, so it needs
+NeoForge and nothing else. It does not touch EMI, Curios or any vanilla texture.
 
 ### Entity models need EMF and ETF
 
@@ -226,6 +236,7 @@ though the player can download it for free.
 | Magex's Better Ender Dragon 1.21X | All Rights Reserved | no grant to redistribute | EMF (`.jem` dragon model) and ETF (emissive `dragon_e.png`) |
 | Low On Fire 1.4 | All Rights Reserved | no grant to redistribute | nothing |
 | Enhanced Boss Bars 1.6 | All Rights Reserved | no grant to redistribute | nothing |
+| Reimagined GUI - Dark 1.10 | All Rights Reserved | grant covers public modpacks on Modrinth/CurseForge only, and forbids distributing the assets on other platforms | nothing |
 
 To install one, drop it into the instance `resourcepacks/` folder and enable it in
 **Options -> Resource Packs**; do not copy it into `config/paxi/resourcepacks/`,
@@ -236,6 +247,25 @@ in the list, or delete `sighmonk-glowing-ender-dragon` from
 covers the boss bar textures that [bosses.md](bosses.md) and issue #262 ask for,
 at the cost of overriding every modded bar back to the vanilla frame; install it
 when that uniform look is wanted.
+
+### GUI slot: one winner, and it stays manual
+
+Reimagined GUI - Dark is the only 1.21.1 pack found that restyles both the EMI and
+the Curios screens instead of the vanilla containers alone, so it is the pick for
+that slot. Its terms allow use in public modpacks on Modrinth and CurseForge only
+and forbid distributing the assets anywhere else, and Foursworn is published from
+GitHub, so it cannot be bundled and stays in the manual list above.
+
+The alternatives were rejected rather than shipped as a substitute:
+
+- **Default Dark Mode** - CC-BY-NC-SA-4.0, so it could be bundled, but its mod
+  support covers EMI and not Curios, and it would fight any container pack the
+  player adds.
+- **Dark Smooth GUI** - GPL-2.0, EMI supported, no Curios.
+
+Nothing ships for the GUI slot, so no two packs override the same container
+textures. If a permissively licensed pack covering EMI and Curios appears, bundle
+it here instead of stacking it on top of a manual install.
 
 ## Adding, bumping, removing
 

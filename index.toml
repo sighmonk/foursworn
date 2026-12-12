@@ -754,7 +754,7 @@ hash = "099f9195accce4aaa9f53a67c06262bfa29236f0e77a371cd99339c09d30e9ce"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "77746e1aa41a904ee6c9349166124251c4e0c6b0ea2c7659c54056c55c53ace4"
+hash = "5352d4e43d0783e2ec8ee7c887da706c43cec68f8581e2fa9b5107e986ca0cf4"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/assets/minecraft/gui/advancements/backgrounds/adventure"
@@ -763,6 +763,10 @@ hash = "8991f15896d9baf5fc31a8c9aac5b1975920bf1dd8f4a2f043678231e5d91464"
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/pack.mcmeta"
 hash = "e5c97999df8ff90b5d170eda703b5259531694287f22591fe6960e94cd59dea4"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-better-leaves.zip"
+hash = "cbeeccd774f910ed270dbe9651d789a8f785d055499f846e466d86f9cae91e90"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/assets/minecraft/textures/entity/enderdragon/dragon.png"
@@ -791,6 +795,334 @@ hash = "88029a41f363c3abc3d0f61631dccda3607c2f42431c3a57f1e1aaaffeb79e61"
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/pack.png"
 hash = "42854dc82593f4bde4e74b7c31a74f1683dcca2e8a071b4534df886225bbb8f6"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/amethyst_rapier.json"
+hash = "43c65c03c04c8cc359c42737a074a641cb12b220e33afe9bbf2351672ac45039"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/amethyst_rapier_gui.json"
+hash = "ee74f77a9ba0fbfe34cca5bfaf07cafea56b7064f5673a2058e888ccb0aabad1"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/amethyst_rapier_handled.json"
+hash = "879c3b6bb10cff49ed72ec62302f533ea40e9655b2b4d518b9096445ea777f6a"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/artificer_cane.json"
+hash = "045ca9088b85d9d66ca897082991e49d56381376c7073059800f885becc3d9a3"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/artificer_cane_gui.json"
+hash = "4371fcadbe3b0b5bf69cc9f29305e6bdd2d61d7c7f4f46ab2a0e78d549ebd0c7"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/artificer_cane_handled.json"
+hash = "1808da42d353a4055edaef21968eddb62562f2e0ea8f63437346c517fdb0a3ce"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/blood_staff.json"
+hash = "6060d2116fd54f48d861bc843ca028edecc2357ecbce40c53cc48c78521c19b6"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/blood_staff_gui.json"
+hash = "1476127f0b117804f26b91d6923e8c2b7b0cbb0710d772f23c7b0d5c5bec904d"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/blood_staff_handled.json"
+hash = "9b21e0b4f390f0d2e54d80aa718f260275d8bfda9857e9fc5b8d965ed0a87a25"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/boreal_blade.json"
+hash = "750e4204bfeeaa95588fc516767a9efc885da3f629307bd8a9201a1cfb1a8eb7"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/boreal_blade_gui.json"
+hash = "0c2f7481d00b7fcacaa36569e7bb6b56bf60fe97171ddb2f182f399ccf4ed714"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/boreal_blade_handled.json"
+hash = "e5d6876d3bc4d3a4a24e8f030b71d36f2fda12d7f0f8ca2fcdd7ca789a1876de"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/decrepit_scythe.json"
+hash = "5e9c12a61bd4bb8363d9188443db85ba3ad0ea29ada92c3f4c439d1e620062ce"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/decrepit_scythe_gui.json"
+hash = "cc061b7f83d6c2f32cbd1512e91625f43eeebfec5f525229a4fbea30c6dc5051"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/decrepit_scythe_hand.json"
+hash = "b5f593e793ce91a9f9ff7ae30aaf6de0ce9b0ba8729ab7d98c266264f1bf35b7"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/graybeard_staff.json"
+hash = "cf57b4064e5491b0b3df511a03460592257ccdf552d50d72d0f103a3c84f1a89"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/graybeard_staff_gui.json"
+hash = "14aa217c22c39df01ebb3c4634487538635cec891ab443f0117679ced34d61a0"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/graybeard_staff_handled.json"
+hash = "a4134f6cc2f70013d162c8b3110b56ae7366607bcb4453b88dd026ecf4851440"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/hellrazor.json"
+hash = "88ca23838a494234b1d528ec8a89bb1458a1bc9a5e94689954701a07f7e4a9bb"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/hellrazor_gui.json"
+hash = "9764a8a768f736503a88847d9db4d16199b89282eefadf3e6cd79bd8e94f700d"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/hellrazor_hand.json"
+hash = "37695f9791c28f8c6ab37a29ec2d5c3c9dab81203690da930c7a0db06544f5c2"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/hither_thither_wand.json"
+hash = "6efdc0214e90dcc0ce5584c6889bca7313ad346d8e92bf561bbc989bc413d22c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/hither_thither_wand_gui.json"
+hash = "3111ae0c9a3c6d741c2efc77714cfa21e07bb8c8159807037d2ad0559727ee71"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/hither_thither_wand_handled.json"
+hash = "78a2068da3c5c8afd2fee7d6ec381028a751d9ad3ada075e64bf7b11229093a8"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/ice_staff.json"
+hash = "f222f6227897f15ab2509353067079f72470fefb16b8e99061b1f8257a7d5c35"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/ice_staff_gui.json"
+hash = "defb01f371451e1885120784c66a2acd016d03cc7497b278eca30ad027c0b0e8"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/ice_staff_handled.json"
+hash = "19be7b5397b84ec0cd7d95f041ef87aec6fa1f3229363b4565e4a94d2c763e3f"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/keeper_flamberge.json"
+hash = "3ab3b6a191159136b6c6e40dcbacaa736e722328d4872493c8ae84d54bc46dbf"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/keeper_flamberge_gui.json"
+hash = "386e0372d36d566bb60f714fbfcde273f39f2ede8a2170925f2539b4b9f8b2a5"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/keeper_flamberge_handled.json"
+hash = "43d6ab388aec413dcef8156ce5087cc1a2c7a0a7aa1581f1b81159d1579b57f8"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/legionnaire_flamberge.json"
+hash = "13f41ef134d6ce74e862e6e0a26f417cf3545fc9c03f44130d4f32208974d5a9"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/legionnaire_flamberge_gui.json"
+hash = "daa685866d015905bde4cb402514b5df01b680e68fe6524aa5d664d4a71fd550"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/legionnaire_flamberge_handled.json"
+hash = "f907b4ba8d468ec1dfb5f362e185d0b206cc155c994564f23f4e4ed60017eaab"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/lightning_rod.json"
+hash = "02c50577dee171863225d9b4c43cb317cc939b0ee8f1d3600a3d98091a22ed81"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/lightning_rod_gui.json"
+hash = "33b2c484fb3039e232d0d4a974c7d18d51af54e00ca9e72787dac157f8ede8ec"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/lightning_rod_handled.json"
+hash = "74daebec09e0551dd7a0d582a6621eca2a7ae7ad0d2d76cefba796155b99705c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/magehunter.json"
+hash = "081000ed1f4f640997426dc214c8e234110e4e4cfcbad204bca1e388504c351e"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/magehunter_gui.json"
+hash = "6881c4b7db616122d8527d9ebf9d908fb0ff0eb8e16c8a65be4672bc1a09ab69"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/magehunter_hand.json"
+hash = "0120da476eed3909e35be4d63c14a4dc0abb8f5809d9af174d141906a42cb0e1"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/pyrium_staff.json"
+hash = "b71ade7f7d97a0a40f9a3740c5918ea97b3417933081f3c7655e5d19a0807fad"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/pyrium_staff_gui.json"
+hash = "b3b0e5a257064ea81f6b09d7ac5192233ca9701ea23fc67f24e2718c869842bf"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/pyrium_staff_handled.json"
+hash = "5a65ac90e007364bbb43ab6f5845af5ba40ce8617784752387098c65609b2322"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/spellbreaker.json"
+hash = "03dcd3926b686600be802efbd1cdef8fb5df1e73341dfe17670df89362720c23"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/spellbreaker_gui.json"
+hash = "ce04ec99012e7fd198703805ccc653413a4990a8ffe64cd9364885c5a0fd1bba"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/spellbreaker_handled.json"
+hash = "61605dbfed9ace70bdfd3104fe1f2e8e93d94ac83f53f1d62d20c15d6d23716b"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/twilight_gale.json"
+hash = "f111be31b6806cebeaa13f22fd9a58bb7ab5c1faf9eb25f4d17b229e2ecc3fbc"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/twilight_gale_gui.json"
+hash = "1c8aba1233b887d6452fd7c250fc6e8c02bae392477ca7dd4b1a8fbf55ab9c2d"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/models/item/twilight_gale_hand.json"
+hash = "67a0e70483be36958337aa92661d27424c51550c42ad79f45606a71ed383334b"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/amethyst_rapier.png"
+hash = "ed45a9c84573d7dc0cd142989bf49dbb91372829ba94207efb7bfb0c40c70ffa"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/amethyst_rapier_gui.png"
+hash = "149b5d03286f6c2833be453a15df3c9a4e326f6be7ab55a43020d5130fa732bd"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/amethyst_rapier_gui.png.mcmeta"
+hash = "9b53d9769418604cb936e1e76b0a8264741f7229dcc4674d5343d484925b1c4b"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/artificer_cane.png"
+hash = "9986c102c10ac5d8eb486c9118288d7c543f424d3cae2e86ddaf191958d6bdb6"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/artificer_cane_gui.png"
+hash = "1615da6f8e6491b3ec1db170f6cec91202b7e93f11992edf4146278bae88b235"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/blood_staff.png"
+hash = "0d9079fb0ad696db97875c1663a1f8a5e64b204fca8ca5e986187507d1ecc783"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/blood_staff_gui.png"
+hash = "aecdb2c8f20a79032ed549d2bb60c2db45e857765d887c8124ad89db772ee2df"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/blood_staff_gui.png.mcmeta"
+hash = "7dc16041541801a5bbfd3e98fc2e939ca860cc063a19393da16841eca4212b37"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/boreal_blade.png"
+hash = "2c66516c64c8ed340960f2f29492eedddbceb377746303a82f023e097cb9513a"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/decrepit_scythe.png"
+hash = "48860f30ad0c180340d91468e44ce22d5ee2fb0eb7c08ecdfc8064e72315ce38"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/graybeard_staff.png"
+hash = "65f630e5b538fcd0669ce9ee690d8b69037baf83f89ae57437aeb806811bb1d0"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/graybeard_staff_gui.png"
+hash = "7e14b1c8b8ff9fd58015c119e46dfa8a243c5118df32627f9e51e5789ac948db"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/hellrazor.png"
+hash = "a2a4dfd2d900a12d05f3c79fdf93101071f2bc74ffb4f0c92f3cad06acae93e0"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/hither_thither_wand_handled.png"
+hash = "44fbc2f09b052adfc90e9621e1477d51bd4b1e6189c27d64e48fd0d274c97457"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/ice_staff.png"
+hash = "b358aaf74d1b888c4be752ba3d1116da5c896a3709a264f55361b3838d352eb0"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/ice_staff_gui.png"
+hash = "8b36ead35a7bde8c50cbb42ea166c2be3d64474f625d391df2ea2eb1584b686f"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/ice_staff_gui.png.mcmeta"
+hash = "3c29912ce13abcb8ecf4b0d5b4112896036531b58d3ab3f68b869d23ca5b41e4"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/keeper_flamberge.png"
+hash = "30daf21373f2f6fc5238a65128fc6153bc710671eeca2f6b7c525e58bbee4a6a"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/keeper_flamberge_gui.png"
+hash = "ed9efd26b20420ed82854c7fed7795d6afbbd7fb6271ec663d1650cfe6dba7e7"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/keeper_flamberge_gui.png.mcmeta"
+hash = "771082e12d8cba3dd980ec88caf2c8be3c6445af6b4e13a00d450449c6de9867"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/legionnaire_flamberge.png"
+hash = "69895ae18d2f210c0c3500ebfd9836f241746fb37bc6852f2c3bf28fe9824f1c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/lightning_rod.png"
+hash = "a8be8475b5722a1da99f8ff5457b0878cd3f77dd7d72eec45abc53fc2a8e570f"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/lightning_rod_gui.png"
+hash = "8022d9f9b0e91059f062c921f208a93a8b5f9552f86de24753618be48618e84e"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/lightning_rod_gui.png.mcmeta"
+hash = "7dc16041541801a5bbfd3e98fc2e939ca860cc063a19393da16841eca4212b37"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/magehunter.png"
+hash = "b26f869d423be51c9f725e52da45eed04221c5e14e8fefb7fc5cd2d736e9d599"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/magehunter_gui.png"
+hash = "e9c6d0f2b4c9d30d0513b17963dd0879740a67225e63c200c2d3951018b078a0"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/magehunter_gui.png.mcmeta"
+hash = "7dc16041541801a5bbfd3e98fc2e939ca860cc063a19393da16841eca4212b37"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/pyrium_staff_gui.png"
+hash = "c7b2cb01d51dcb3612281a2355f2e991824cf7a68f88136c6eb6b18faa572e61"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/spellbreaker.png"
+hash = "6418d742c80e96e698d96019af6c6ba248234ec6dab466738c607ff3876eded1"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/spellbreaker_gui.png"
+hash = "bc687a6ed048d1c07c995db366b50518d32d776f1b296f5c2e32300ad5c109c4"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/spellbreaker_gui.png.mcmeta"
+hash = "9b53d9769418604cb936e1e76b0a8264741f7229dcc4674d5343d484925b1c4b"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/assets/irons_spellbooks/textures/item/twilight_gale.png"
+hash = "763f30dd3ab492079dc5201624d18728466665ed6118caba110092efd86eb30b"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/pack.mcmeta"
+hash = "1d2ebc1879504fb46b36b02878c266099b5668814b45b91dde841a7fab2bda0b"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/pack.png"
+hash = "5bb7bb7f86cc8a7e019964bfb7e51874c2b16a785831b474eafd90cf98ab24f8"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-language-names/assets/regions_unexplored/lang/en_us.json"

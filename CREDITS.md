@@ -163,7 +163,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | MmmMmmMmmMmm | MehVahdJukaar, Plantkillable | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
 | ModernFix | embeddedt | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/modernfix) |
 | Modonomicon | klikli-dev | MIT License, Creative Commons Attribution 4.0 International | [Modrinth](https://modrinth.com/mod/modonomicon) |
-| Moonlight Lib | MehVahdJukaar | LGPL with additional dependency clause | [Modrinth](https://modrinth.com/mod/moonlight) |
+| Moonlight Lib | MehVahdJukaar, xelbayria | LGPL with additional dependency clause | [Modrinth](https://modrinth.com/mod/moonlight) |
 | More Culling | FX, 1Foxy2 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/moreculling) |
 | More Wolf Armors | lcy0x1 | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/more-wolf-armors) |
 | Mouse Tweaks | YaLTeR | BSD 3-Clause "New" or "Revised" License | [Modrinth](https://modrinth.com/mod/mouse-tweaks) |
@@ -287,4 +287,6 @@ These jars are copied unmodified into `overrides/mods/` of both `.mrpack` files:
 These packs are copied unmodified into `config/paxi/resourcepacks/` and loaded by Paxi:
 
 - Glowing Ender Dragon by Eianex - MIT - [Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon) - shipped as `config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/`
+- Iron's Spells 'n Spellbooks Reimagined by Waffy - All Rights Reserved, modpack use allowed - [Modrinth](https://modrinth.com/resourcepack/irons-spells-n-spellbooks-reimagined) - shipped as `config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/`
+- Motschen's Better Leaves by Motschen - MIT - [Modrinth](https://modrinth.com/resourcepack/better-leaves) - shipped as `config/paxi/resourcepacks/sighmonk-better-leaves.zip`
 
