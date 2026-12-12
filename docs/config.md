@@ -154,12 +154,13 @@ off still keeps their gear.
 
 Tectonic's `vertical_scale` is the one knob that decides how far terrain rises above
 sea level: doubling it doubles the surface height at a given point. The pack ships
-`0.6` instead of the shipped `1.125`, which makes hills and mountains roughly 47%
-shorter. The values that depend on height follow it down:
+`0.7` instead of Tectonic's `1.125`, which is 62% of the default relief and makes
+hills and mountains roughly 38% shorter. The values that depend on height follow it
+down:
 
 | Setting | Shipped | Was | Why |
 | --- | --- | --- | --- |
-| `global_terrain.vertical_scale` | `0.6` | `1.125` | flatter world, same horizontal scale |
+| `global_terrain.vertical_scale` | `0.7` | `1.125` | flatter world, same horizontal scale |
 | `general.snow_start_offset` | `64` | `128` | snow line drops with the terrain |
 | `oceans.ocean_depth` | `-0.15` | `-0.22` | oceans stay proportional to the lower land |
 | `oceans.deep_ocean_depth` | `-0.3` | `-0.45` | same for deep oceans |
@@ -173,8 +174,9 @@ The file is written as plain JSON, without the `//` comments Tectonic generates:
 strict JSON parsing.
 
 Terrain height is world generation, not a runtime toggle: chunks generated before a
-change keep their old height, so an existing world gets a visible cliff at the
-border of the new chunks. The pack assumes a new world.
+change keep their old height. Raising `vertical_scale` from `0.6` to `0.7` therefore
+only shapes newly generated chunks, and an existing world gets a visible cliff at
+the border of the new ones. The pack assumes a new world.
 
 ## Alex's Caves and Distant Horizons
 

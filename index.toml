@@ -918,7 +918,7 @@ hash = "5b886b16f08d81f23240336e542de71feffa6bc8e6f610cac099c6595bb2d715"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "aefa9933db3bdbc504d374a58c783454072b6503532c25d45b84c86fdb83bb4f"
+hash = "b97aaff6fe58c09c2aa1d04e2cefa8660c4d6e3ade36b1f0f31f1f8b80b28f8e"
 
 [[files]]
 file = "config/terralith.json"
