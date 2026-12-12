@@ -870,3 +870,29 @@ count.
 
 This is a first pass aimed at narrowing the gap between an epic drop and a fully
 invested build; it has not been playtested against a finished character.
+
+## Incendium biome names
+
+`Incendium_1.21.x_v5.4.4.jar` ships no `assets/` folder at all. Its language map is
+empty, so every one of its eight Nether biomes renders as the raw key
+`biome.incendium.<id>` - in the debug screen, in `/locate biome` output and as the
+biome label on Xaero's minimap. The ids match
+`data/incendium/tags/worldgen/biome/all_incendium_biomes.json` in the jar:
+
+| Id | Shipped name |
+| --- | --- |
+| `incendium:ash_barrens` | Ash Barrens |
+| `incendium:infernal_dunes` | Infernal Dunes |
+| `incendium:inverted_forest` | Inverted Forest |
+| `incendium:quartz_flats` | Quartz Flats |
+| `incendium:toxic_heap` | Toxic Heap |
+| `incendium:volcanic_deltas` | Volcanic Deltas |
+| `incendium:weeping_valley` | Weeping Valley |
+| `incendium:withered_forest` | Withered Forest |
+
+All eight keys are added through `ClientEvents.lang('en_us', ...)` in
+`kubejs/client_scripts/sighmonk_tooltips.js`, next to the Astral Satchel entry and
+for the same reason: the pack already ships that file, and a key added there wins
+over any mod language file. Only `en_us` is covered - a client in another language
+still shows the raw key until the pack translates those languages too. Only the
+display names are pack-owned; terrain, features and structures stay Incendium's.

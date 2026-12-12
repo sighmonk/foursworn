@@ -1162,7 +1162,7 @@ hash = "ebeb89eed35ff99b57de039a095c564d23ff3331fb53c24721c613f3a6867219"
 
 [[files]]
 file = "kubejs/client_scripts/sighmonk_tooltips.js"
-hash = "a5eb064d67d7539b4e433fdc2baa5a8f27a7d93385d7b35b8faa184e97df8af1"
+hash = "120a1a71c279944886c827c4b36632478259b59b22e435eafb452e1eb1d65804"
 
 [[files]]
 file = "kubejs/data/create/recipe/crushing/mithril_ore.json"
