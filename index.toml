@@ -1042,7 +1042,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "bf20cd83b1b03a15fdaf7c740c1def264c460260797944ae07bb62166643e990"
+hash = "aff68a8699d51b0a3152713e3bc5d0f8acd03f4c5f38042629b125be5ebb8c59"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_migration.js"
@@ -2018,7 +2018,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-end.pw.toml"
-hash = "552bd14a4e336e535b7bff352150030f0e3bbad3144ebda6a779586ac6a8396f"
+hash = "624886db85fccee0d713b5ad1157ed031b059140dfc8f5d27018844ea96ba05a"
 metafile = true
 
 [[files]]
