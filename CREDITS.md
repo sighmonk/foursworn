@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 254 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 259 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -56,7 +56,7 @@ files it carries itself are the CurseForge-only jars listed under
 | CERBON's API | CerbonXD | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cerbons-api) |
 | CERBON's Better Beacons | CerbonXD | CC BY NC SA 3.0 | [Modrinth](https://modrinth.com/mod/cerbons-better-beacons) |
 | Charm of Undying | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/charm-of-undying) |
-| Chat Heads | dzwdz | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/chat-heads) |
+| Chat Heads | dzwdz, Fourmisain | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/chat-heads) |
 | Chef's Delight - Farmer's Delight Villagers | redstonegamesb | MIT License | [Modrinth](https://modrinth.com/mod/chefs-delight) |
 | Chested Companions | Khajiitos | MIT License | [Modrinth](https://modrinth.com/mod/chested-companions) |
 | ChoiceTheorem's Overhauled Village | ChoiceTheorem | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/ct-overhaul-village) |
@@ -68,6 +68,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Comforts | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/comforts) |
 | Concurrent Chunk Management Engine (NeoForge) | ishland | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/c2me-neoforge) |
 | Controlling | jaredlll08 | MIT License | [Modrinth](https://modrinth.com/mod/controlling) |
+| CoroUtil | Corosus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/coroutil) |
 | Cozy's Improved Cats | cozycharm | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cozys-improved-cats) |
 | Cozy's Improved Wolves | cozycharm | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/cozys-improved-wolves) |
 | Create | simibubi, IThundxr | Create Mod License | [Modrinth](https://modrinth.com/mod/create) |
@@ -79,6 +80,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Create: Ironworks | robinfrt | All Rights Reserved | [Modrinth](https://modrinth.com/mod/create-ironworks) |
 | Create: Structures Arise | SmartStreamLabs | MIT License | [Modrinth](https://modrinth.com/mod/create-structures-arise) |
 | CreateBetterFps | MoePus | MIT License | [Modrinth](https://modrinth.com/mod/createbetterfps) |
+| Creeper Overhaul | Joo5h, ThatGravyBoat | All Rights Reserved | [Modrinth](https://modrinth.com/mod/creeper-overhaul) |
 | Critters and Companions | Joo5h, 3xpl01t, possible_triangle | All Rights Reserved | [Modrinth](https://modrinth.com/mod/critters-and-companions) |
 | Cubes Without Borders | Kira-NT | MIT License | [Modrinth](https://modrinth.com/mod/cubes-without-borders) |
 | Curios API | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/curios) |
@@ -103,6 +105,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Enchantment Descriptions | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/enchantment-descriptions) |
 | End Remastered | jack-bagel, maxmitchelson | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/endrem) |
 | Ender Dragon Fight Remastered | MrGenie151 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/edf-remastered) |
+| Enderman Overhaul | Joo5h, AlexNijjar, HellionGames, Tenebris_Mors | All Rights Reserved | [Modrinth](https://modrinth.com/mod/enderman-overhaul) |
 | EndRemastered Eye Config | od105 | MIT | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/endremastered-eye-config) |
 | Entity Culling | tr7zw, Pelotrio, vicisacat | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/entityculling) |
 | Eternal Hunts [Cataclysm & Mowzie's Mobs & Born in Chaos] | ringoway | All Rights Reserved | [Modrinth](https://modrinth.com/mod/eternal-hunts) |
@@ -147,7 +150,7 @@ files it carries itself are the CurseForge-only jars listed under
 | LambDynamicLights - Dynamic Lights | LambdAurora | Lambda License | [Modrinth](https://modrinth.com/mod/lambdynamiclights) |
 | Leaf Me Alone | Nord_Act | MIT License | [Modrinth](https://modrinth.com/mod/leaf-me-alone) |
 | Lionfish-API | mcl_ender | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lionfish-api) |
-| Lithium | 2No2Name, jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
+| Lithium | jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
 | Lithostitched | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/lithostitched) |
 | Loot Journal: Pickup Notifier | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/loot-journal) |
 | Lootr | noobanidus, embeddedt, ZestyBlaze | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lootr) |
@@ -158,7 +161,7 @@ files it carries itself are the CurseForge-only jars listed under
 | ModernFix | embeddedt | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/modernfix) |
 | Modonomicon | klikli-dev | MIT License, Creative Commons Attribution 4.0 International | [Modrinth](https://modrinth.com/mod/modonomicon) |
 | Moonlight Lib | MehVahdJukaar, xelbayria | LGPL with additional dependency clause | [Modrinth](https://modrinth.com/mod/moonlight) |
-| More Culling | FX, 1Foxy2 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/moreculling) |
+| More Culling | FX | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/moreculling) |
 | More Wolf Armors | lcy0x1 | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/more-wolf-armors) |
 | Mouse Tweaks | YaLTeR | BSD 3-Clause "New" or "Revised" License | [Modrinth](https://modrinth.com/mod/mouse-tweaks) |
 | Mowzie's Cataclysm | CyberRat2 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/mowzies-cataclysm) |
@@ -196,6 +199,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Relics | SSKirillSS, Jiffar, JuleWernVVP | All Rights Reserved | [Modrinth](https://modrinth.com/mod/relics-mod) |
 | Reliquified Iron's Spells 'n Spellbooks | SSKirillSS | All Rights Reserved | [Modrinth](https://modrinth.com/mod/reliquified-irons-spells-n-spellbooks) |
 | Remove Reloading Screen | dima_dencep | Open Software License 3.0 | [Modrinth](https://modrinth.com/mod/rrls) |
+| Resourceful Config | epic_oreo, ThatGravyBoat | MIT License | [Modrinth](https://modrinth.com/mod/resourceful-config) |
 | Resourceful Lib | epic_oreo, ThatGravyBoat | MIT License | [Modrinth](https://modrinth.com/mod/resourceful-lib) |
 | Rhino | Lat | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/rhino) |
 | Sawmill | MehVahdJukaar | All Rights Reserved | [Modrinth](https://modrinth.com/mod/universal-sawmill) |
@@ -265,6 +269,7 @@ files it carries itself are the CurseForge-only jars listed under
 | YUNG's Extras | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-extras) |
 | YUNG's Menu Tweaks | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-menu-tweaks) |
 | Zeta | Vazkii, BrokenK3yboard, IThundxr, MehVahdJukaar, Partonetrain, quat, Siuolplex | Creative Commons Attribution Non Commercial Share Alike 3.0 Unported | [Modrinth](https://modrinth.com/mod/zeta) |
+| Zombie Awareness | Corosus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/zombie-awareness) |
 
 ## Bundled files
 
