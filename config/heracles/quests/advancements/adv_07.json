@@ -16,8 +16,8 @@
     "groups": {
       "Advancements": {
         "position": [
-          0,
-          576
+          96,
+          96
         ]
       }
     }
@@ -35,7 +35,7 @@
   ],
   "tasks": {
     "threshold": {
-      "type": "heracles:dummy",
+      "type": "heracles:stat",
       "title": "Reach 140 advancements",
       "icon": {
         "type": "heracles:item",
@@ -43,8 +43,8 @@
           "id": "minecraft:knowledge_book"
         }
       },
-      "value": "sighmonk_adv_140",
-      "description": "Earn 140 displayed advancements. Recipes do not count."
+      "stat": "sighmonk:advancements",
+      "target": 140
     }
   },
   "rewards": {

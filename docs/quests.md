@@ -345,18 +345,31 @@ Quests 2.0.3 has no claim-all button, so this is one click per reward.
 
 ### Advancement chain
 
-The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855. Each
-task is a `heracles:dummy` with value `sighmonk_adv_<threshold>`; the KubeJS bridge
-sets it when the player reaches that many displayed advancements. The chain is
-linear: each quest depends on the previous one, and each grants two skill tokens.
+The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855. They sit
+in a wrapped grid, four columns by five rows and 96 px apart, so the whole chain
+fits a 1080p quest screen. The chain stays linear, each quest depends on the
+previous one, and each grants two skill tokens. Rows alternate direction, so every
+arrow is one step left or right, never a jump back across the screen.
+
+Each task is a `heracles:stat` on the custom stat `sighmonk:advancements`, with
+`target` set to the threshold. Heracles formats a stat task as `current/target`, so
+the card reads `3/5` instead of the old boolean `0/1`. The stat is registered in
+`kubejs/startup_scripts/sighmonk_stats.js`; an id that is missing from
+`minecraft:custom_stat` is dropped when the player's stats file loads.
 
 `kubejs/server_scripts/sighmonk_advancements.js` counts displayed advancements in
 `persistentData`, ignores recipe advancements, seeds the counter from the player's
-existing advancements on first join, and fires every reached dummy on each
-advancement, on login and on a 200-tick timer. A full recount runs every 1200 ticks
-and only ever raises the counter, so a missed event cannot stall the chain. The
-timer is what completes the next quest after the previous reward is claimed even if
-no new advancement is earned in that moment.
+existing advancements on first join, and publishes the total to the stat on each
+advancement, on login and on a 200-tick timer. Writing the stat is silent, so the
+script also awards it at zero; that runs the stat hook Heracles listens to. This
+counter is the only source of truth: the stat is a projection of it. A full recount
+runs every 1200 ticks and only ever raises the counter, so a missed event cannot
+stall the chain. The timer is what completes the next quest after the previous
+reward is claimed even if no new advancement is earned in that moment.
+
+The task key is still `threshold`, so saves from the dummy version load unchanged:
+the stored boolean byte is read as the integer `1` and the first publish raises it
+to the real total.
 
 Debug commands for a test world:
 
@@ -371,8 +384,8 @@ Debug commands for a test world:
 # grant a token stack without playing
 /give @s sighmonk_tokens:skill_token 5
 
-# advance the chain without playing
-/heracles dummy sighmonk_adv_5
+# advance the hunter counter without playing
+/advancement grant @s only minecraft:adventure/kill_a_mob
 ```
 
 ### State bridges
@@ -383,7 +396,9 @@ only progresses quests that are currently unlocked (`CompletableQuests`), so
 dependencies stay honest. `sighmonk_quests.js` keeps a per-player counter for blaze
 rods and andesite alloy in `persistentData`, so the two counting quests are not
 limited to a full stack in the inventory at one moment. `sighmonk_advancements.js`
-does the same for the advancement counter.
+does the same for the advancement counter, but publishes it as the
+`sighmonk:advancements` stat instead of a dummy because the hunter quests need a
+numeric `current/target` (see the advancement chain above).
 
 | Value | Source | Quest |
 | --- | --- | --- |
@@ -391,7 +406,6 @@ does the same for the advancement counter.
 | `sighmonk_pick_subclass` | `puffish_skills:command` reward on every class-tree choice | none |
 | `sighmonk_awakened` | `puffish_skills:command` reward on the Adventurer **Choose Your Path** node | none |
 | `sighmonk_pick_summoner` | the same reward on `root_summoner`; kept for older saves | none |
-| `sighmonk_adv_<threshold>` | `kubejs/server_scripts/sighmonk_advancements.js` when the displayed advancement count reaches the threshold | `adv_01`–`adv_20` |
 | `sighmonk_summon_cast` | `kubejs/server_scripts/sighmonk_awakening.js` on a summon spell | `awakening_first_summon` |
 | `sighmonk_spell_cast` | the same script on any Iron's Spells cast | `awakening_spell` |
 | `sighmonk_blaze_rods` | `kubejs/server_scripts/sighmonk_quests.js` on blaze rod pickups | `nether_blaze` |
