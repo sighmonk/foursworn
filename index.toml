@@ -33,6 +33,26 @@ file = "config/betterdays-common.toml"
 hash = "54ad24ea23ab35b54982f69c78092aa1c87e6627ad8d9ff2abf85ef186424d50"
 
 [[files]]
+file = "config/boss_checklist/boss_checklist-client.json"
+hash = "f5ea9f520266f9da4cb14b86cddd726d8a78c2295860ffbf5c7ad7b01ebeb74d"
+
+[[files]]
+file = "config/boss_checklist/boss_checklist-server.json"
+hash = "9b244cf61e462f3f60bcd92de5ed37568a3a49a791b2db6a38d7cb799451cbcc"
+
+[[files]]
+file = "config/boss_checklist/override/bosses.json"
+hash = "8669e0a5cf797ace30bcdecd872ba8f4b280a4f3be3017f47be6448f5973f6c5"
+
+[[files]]
+file = "config/boss_checklist/override/en_us.json"
+hash = "642e14d72d7e07312908632a409c77ae8f792b9b09a2b7f747d7aa138186080a"
+
+[[files]]
+file = "config/boss_checklist/override/server_bosses_ids.json"
+hash = "bfdc730ceb7a688cd4c27f7dafe3131ebeec3b8b5e75b3ac6f245bf2e7a81003"
+
+[[files]]
 file = "config/c2me.toml"
 hash = "d23f6ab9a71091a6b2ddfcfc1eeedf4389873065a3dc4570cd48def763bc5c38"
 
