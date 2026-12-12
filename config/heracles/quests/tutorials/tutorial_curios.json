@@ -47,6 +47,20 @@
     }
   },
   "rewards": {
+    "points": {
+      "type": "heracles:item",
+      "title": "2 Skill Tokens",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "sighmonk_tokens:skill_token"
+        }
+      },
+      "item": {
+        "id": "sighmonk_tokens:skill_token",
+        "count": 2
+      }
+    },
     "xp": {
       "type": "heracles:command",
       "title": "2 experience levels",

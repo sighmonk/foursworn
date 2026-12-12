@@ -50,7 +50,7 @@ does, the reward is what they get.
 | --- | --- | --- |
 | `awakening_survive` | survive the first night (sleep in a bed) | 2 skill tokens |
 | `awakening_gather` | 64 cobblestone, 32 logs, 16 coal | 2 skill tokens, 8 bread |
-| `awakening_claim` | place and use a bed, a chest and a crafting table | Evocation upgrade orb, 16 torches |
+| `awakening_claim` | place and use a bed, a chest and a crafting table | 2 skill tokens, Evocation upgrade orb, 16 torches |
 | `awakening_class` | finish the Adventurer tree, then buy a class gate in Draconic Legacy | 2 skill tokens |
 | `awakening_first_summon` | summon your first familiar | 2 skill tokens, 5 levels |
 | `awakening_spell` | cast a spell from Iron's Spellbooks | 2 skill tokens, Summon Vex scroll |
@@ -67,20 +67,19 @@ second class and the second subclass.
 `config/heracles/quests/tutorials/`, group `Tutorials`. Every quest is
 `hidden: LOCKED`, so the whole side chapter is on the map from the first join, and
 every task is a plain "obtain this item", so progress is recorded before the player
-even finds the quest book. Rewards
-are experience levels only, never skill tokens; the quest tokens are the one budget
-for the Adventurer, class and subclass trees, and the Draconic Legacy gates decide
-which trees the player may spend on.
+even finds the quest book. Rewards keep the tutorial tone: experience levels plus the
+same two skill tokens every other quest pays, so the side chapter still feeds the
+Adventurer, class and subclass trees.
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `tutorial_backpack` | obtain a Sophisticated Backpack, open it with Shift+E | 2 levels |
-| `tutorial_spyglass` | obtain a spyglass, zoom with `` ` `` | 2 levels |
-| `tutorial_spellbook` | obtain any Iron's Spells spell book (`#curios:spellbook`), equip it on G | 2 levels |
-| `tutorial_curios` | obtain a curio (`#curios:curio`), equip it on G | 2 levels |
-| `tutorial_skills` | open the skills screen with K, finish Adventurer and buy a class gate in Draconic Legacy | 2 levels |
-| `tutorial_waystones` | activate a Waystone and read the Xaero map with M/U/B | 2 levels |
-| `tutorial_jade_emi` | pick up an item, then inspect a block with Jade and open EMI with E | 2 levels |
+| `tutorial_backpack` | obtain a Sophisticated Backpack, open it with Shift+E | 2 levels, 2 skill tokens |
+| `tutorial_spyglass` | obtain a spyglass, zoom with `` ` `` | 2 levels, 2 skill tokens |
+| `tutorial_spellbook` | obtain any Iron's Spells spell book (`#curios:spellbook`), equip it on G | 2 levels, 2 skill tokens |
+| `tutorial_curios` | obtain a curio (`#curios:curio`), equip it on G | 2 levels, 2 skill tokens |
+| `tutorial_skills` | open the skills screen with K, finish Adventurer and buy a class gate in Draconic Legacy | 2 levels, 2 skill tokens |
+| `tutorial_waystones` | activate a Waystone and read the Xaero map with M/U/B | 2 levels, 2 skill tokens |
+| `tutorial_jade_emi` | pick up an item, then inspect a block with Jade and open EMI with E | 2 levels, 2 skill tokens |
 
 The last two tutorials have no server-side keybind signal. `tutorial_skills` reuses
 the `sighmonk_pick_class` dummy that the dragon tree sets on any class choice, and
@@ -147,28 +146,29 @@ is the twelve different eyes accepted by End Remastered, not a quest dependency.
 
 | id | Boss | Eye | Reward |
 | --- | --- | --- | --- |
-| `bosses_wroughtnaut` | Ferrous Wroughtnaut | Lost Eye | 1 XP level |
-| `bosses_night_lich` | Night Lich | Undead Eye | 1 XP level |
-| `bosses_dead_king` | The Dead King | Magical Eye | 1 XP level |
-| `bosses_umvuthi` | Umvuthi | Evil Eye | 1 XP level |
-| `bosses_frostmaw` | Frostmaw | Cold Eye | 1 XP level |
-| `bosses_sculptor` | Tongbi the Sculptor | Cryptic Eye | 1 XP level |
-| `bosses_invoker` | Invoker | Witch Eye | 1 XP level |
-| `bosses_monstrosity` | Netherite Monstrosity | Cursed Eye | 1 XP level |
-| `bosses_ignis` | Ignis | Nether Eye | 1 XP level |
-| `bosses_wither` | The Wither | Wither Eye | 1 XP level |
-| `bosses_harbinger` | The Harbinger | Rogue Eye | 1 XP level |
-| `bosses_ancient_remnant` | Ancient Remnant | Old Eye | 1 XP level |
-| `bosses_luxtructosaurus` | Luxtructosaurus | Exotic Eye | 1 XP level |
-| `bosses_maledictus` | Maledictus | Corrupted Eye | 1 XP level |
-| `bosses_scylla` | Scylla | Guardian Eye | 1 XP level |
-| `bosses_leviathan` | The Leviathan | Black Eye | 1 XP level |
-| `bosses_twelve_eyes` | enter the End with twelve different eyes | - | 3 XP levels |
+| `bosses_wroughtnaut` | Ferrous Wroughtnaut | Lost Eye | 1 XP level, 2 skill tokens |
+| `bosses_night_lich` | Night Lich | Undead Eye | 1 XP level, 2 skill tokens |
+| `bosses_dead_king` | The Dead King | Magical Eye | 1 XP level, 2 skill tokens |
+| `bosses_umvuthi` | Umvuthi | Evil Eye | 1 XP level, 2 skill tokens |
+| `bosses_frostmaw` | Frostmaw | Cold Eye | 1 XP level, 2 skill tokens |
+| `bosses_sculptor` | Tongbi the Sculptor | Cryptic Eye | 1 XP level, 2 skill tokens |
+| `bosses_invoker` | Invoker | Witch Eye | 1 XP level, 2 skill tokens |
+| `bosses_monstrosity` | Netherite Monstrosity | Cursed Eye | 1 XP level, 2 skill tokens |
+| `bosses_ignis` | Ignis | Nether Eye | 1 XP level, 2 skill tokens |
+| `bosses_wither` | The Wither | Wither Eye | 1 XP level, 2 skill tokens |
+| `bosses_harbinger` | The Harbinger | Rogue Eye | 1 XP level, 2 skill tokens |
+| `bosses_ancient_remnant` | Ancient Remnant | Old Eye | 1 XP level, 2 skill tokens |
+| `bosses_luxtructosaurus` | Luxtructosaurus | Exotic Eye | 1 XP level, 2 skill tokens |
+| `bosses_maledictus` | Maledictus | Corrupted Eye | 1 XP level, 2 skill tokens |
+| `bosses_scylla` | Scylla | Guardian Eye | 1 XP level, 2 skill tokens |
+| `bosses_leviathan` | The Leviathan | Black Eye | 1 XP level, 2 skill tokens |
+| `bosses_twelve_eyes` | enter the End with twelve different eyes | - | 3 XP levels, 2 skill tokens |
 | `bosses_first_dragon` | first Ender Dragon (EDF Remastered) | - | 5 XP levels, 2 skill tokens, dragon head |
-| `bosses_ender_guardian` | Ender Guardian (optional) | - | 2 XP levels |
-| `bosses_obsidilith` | Obsidilith (optional) | - | 2 XP levels |
-| `bosses_ritual` | the four apocalypse bosses | - | 3 XP levels |
-| `bosses_final_dragon` | Ender Dragon Reborn (custom) | - | 5 XP levels |
+| `bosses_ender_guardian` | Ender Guardian (optional) | - | 2 XP levels, 2 skill tokens |
+| `bosses_obsidilith` | Obsidilith (optional) | - | 2 XP levels, 2 skill tokens |
+| `bosses_ritual` | the four apocalypse bosses | - | 3 XP levels, 2 skill tokens |
+| `bosses_final_dragon` | Ender Dragon Reborn (custom) | - | 5 XP levels, 2 skill tokens |
+| `bosses_final_dragon_repeat` | kill the Ender Dragon Reborn again (repeatable) | - | 4 skill tokens |
 
 `bosses_twelve_eyes` uses `heracles:changed_dimension` from Overworld to the End;
 the portal itself enforces the twelve distinct eyes. `bosses_final_dragon` uses a
@@ -182,11 +182,11 @@ summon dealt the damage.
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `mastery_alloy` | craft andesite alloy | 2 levels, 16 andesite alloy |
-| `mastery_rotation` | build a water wheel | 2 levels, 4 cogwheels |
+| `mastery_alloy` | craft andesite alloy | 2 levels, 2 skill tokens, 16 andesite alloy |
+| `mastery_rotation` | build a water wheel | 2 levels, 2 skill tokens, 4 cogwheels |
 | `mastery_create` | build a working Create contraption | 2 skill tokens, andesite alloy stack |
-| `mastery_deployer` | build a deployer | 3 levels, a brass hand |
-| `mastery_crushing` | build crushing wheels | 3 levels, 2 builders' teas |
+| `mastery_deployer` | build a deployer | 3 levels, 2 skill tokens, a brass hand |
+| `mastery_crushing` | build crushing wheels | 3 levels, 2 skill tokens, 2 builders' teas |
 | `mastery_factory` | produce 1000 of one Create item per hour | 2 skill tokens, factory blueprint |
 | `mastery_gateway` | clear a Gateways to Eternity wave | 2 skill tokens |
 | `mastery_cataclysm` | defeat the Cataclysm finale | 2 skill tokens, Cataclysm relic |
@@ -194,9 +194,8 @@ summon dealt the damage.
 
 The Create quests form an optional teaching chain: alloy, rotation, press, deployer,
 crushing, factory. Nothing depends on them and they gate nothing, so a player who
-never builds a machine loses only the two token rewards that `mastery_create` and
-`mastery_factory` already paid; the four new steps pay experience levels and items
-instead, because the point budget is capped by the trees anyway.
+never builds a machine simply skips four quest payouts; every step pays the default
+two skill tokens plus its experience levels and items.
 
 ### Side. Collector
 
@@ -208,8 +207,9 @@ instead, because the point budget is capped by the trees anyway.
 
 ## Reward rules
 
-- Skill tokens are the default reward, spent through Pufferfish Skills so the tree
-  stays the single progression system.
+- Every quest pays two skill tokens, spent through Pufferfish Skills so the tree
+  stays the single progression system. The only exception is
+  `bosses_final_dragon_repeat`, which pays four because it is repeatable.
 - Item rewards must be obtainable elsewhere in the pack. A quest may save time, it
   may not be the only source of a powerful item.
 - Experience rewards are capped at five levels per quest so death stays painful
@@ -470,8 +470,8 @@ Smoke test in a fresh world:
 1. Complete Awakening, then find a village and right-click three villagers.
 2. Trade ten times, activate a Waystone, then activate two more.
 3. Kill a pillager during a raid and cure a zombie villager.
-4. Confirm 7 points from the chapter and that `hearth_network` is complete; chapter 3
-   can then depend on it.
+4. Confirm 12 skill tokens from the chapter and that `hearth_network` is complete;
+   chapter 3 can then depend on it.
 
 ### Chapter 3 status
 
@@ -509,13 +509,14 @@ Smoke test in a fresh world:
 2. Enchant one item at Apotheosis level 30, open 25 Lootr containers and apply a
    spawner modifier.
 3. Kill one BOMD or Mowzie's boss.
-4. Confirm 7 points from the chapter, then relog and confirm they persist.
+4. Confirm 10 skill tokens from the chapter, then relog and confirm they persist.
 
 ### Bosses status
 
-The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-three quests:
+The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-four quests:
 `bosses_start`, sixteen `heracles:kill_entity` boss quests, `bosses_twelve_eyes`,
-`bosses_first_dragon`, two optional End bosses and `bosses_final_dragon`.
+`bosses_first_dragon`, two optional End bosses, `bosses_final_dragon` and the
+repeatable `bosses_final_dragon_repeat`.
 
 Every boss quest is independent: no dependencies, `hidden: LOCKED`. Heracles
 only records task progress for an unlocked quest, so a dependency chain would
@@ -543,10 +544,12 @@ uses `changed_dimension`
 dummy value, set by the final boss reward command in
 `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`.
 
-The reward currency is mostly XP, because the chapter is class-agnostic: 1 XP
-level per boss, 3 for entering the End, and 5 for each dragon. `bosses_first_dragon`
-is the one exception: it also pays 2 skill tokens and the dragon head, because the
-first dragon is the chapter's milestone.
+Every boss quest pays the default 2 skill tokens on top of its XP: 1 level per boss,
+3 for entering the End, and 5 for each dragon. `bosses_first_dragon` also pays the
+dragon head. `bosses_final_dragon_repeat` is the repeatable bounty for the custom
+Reborn dragon: its `heracles:dummy` task uses the same `sighmonk_final_dragon` value
+as the one-time quest, and `repeatable: true` resets it after every claim, so each
+later kill pays 4 more tokens.
 
 ### Chapter 4 status
 
@@ -576,8 +579,8 @@ Smoke test in a fresh world:
 2. Pick up twelve blaze rods over several trips; the card completes on the twelfth
    pickup even if the rods were used or stored in between.
 3. Enter any Incendium structure and kill Ignis.
-4. Confirm 8 points from the chapter, then relog and confirm the rods counter did
-   not reset.
+4. Confirm 10 skill tokens from the chapter, then relog and confirm the rods counter
+   did not reset.
 
 ### Chapter 5 status
 
@@ -602,7 +605,7 @@ Smoke test in a fresh world:
 1. Collect twelve different End Remastered eyes.
 2. Locate a stronghold, defeat the remastered dragon, take an elytra from an End
    ship and bring back a shulker box.
-3. Confirm 11 points from the chapter and that `end_eyes` needs exactly twelve
+3. Confirm 8 skill tokens from the chapter and that `end_eyes` needs exactly twelve
    distinct eyes.
 
 ### Chapter 6 status
@@ -631,7 +634,7 @@ Smoke test in a fresh world:
 1. Build a Mechanical Press and a line that produces andesite alloy.
 2. Collect 1000 andesite alloy from the line.
 3. Clear a Gateways wave, defeat Maledictus and unlock the shared Summoner nodes and one branch.
-4. Confirm 17 points from the chapter, and that relogging does not reset the
+4. Confirm 18 skill tokens from the chapter, and that relogging does not reset the
    factory counter.
 
 ### Collector status
@@ -664,7 +667,7 @@ Smoke test in a fresh world:
 
 1. Hold five Relics and ten Artifacts in the inventory at the same time.
 2. Roll or find one mythic Apotheosis item.
-3. Confirm 4 points from the side chapter and that the Collector tab is visible
+3. Confirm 6 skill tokens from the side chapter and that the Collector tab is visible
    without finishing any main chapter.
 
 Smoke test in a fresh world:
@@ -680,5 +683,8 @@ Smoke test in a fresh world:
    and the matching `bosses_ritual` task completes.
 7. Place the four Dragon Crystals on bedrock or obsidian in the End; confirm the
    custom boss spawns and `bosses_final_dragon` completes after the kill.
+8. Claim the reward, confirm `bosses_final_dragon_repeat` also completed, claim its
+   4 tokens, then kill the Reborn dragon again and confirm the quest resets and
+   completes a second time.
 
 
