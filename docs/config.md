@@ -556,12 +556,15 @@ interesting ones:
 | Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
 | Create toolbelt / schematic focus | `V` / `;` |
 | Quick stack to nearby containers / dump remainder | `Z` / `Shift+Z` |
+| Weapon display settings (YDM's Weapon Master) | `F6` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
 transfer keys on `[` and `]`) are left at their mod defaults. Create's toolbelt and
 schematic-overlay keys are the exception: both defaulted to `Left Alt`, which the pack
 already uses for Relics abilities, the Iron's spell bar modifier and the horse cart
-menu, so they move to `V` and `;`. The generated keyboard
+menu, so they move to `V` and `;`. YDM's Weapon Master opens its item-visibility
+window on `F6` for a separate reason: its own default is `V`, which Create's toolbelt
+already owns. The generated keyboard
 map is in [keybinds.md](keybinds.md); regenerate it with
 `.\scripts\generate-keybind-map.ps1` after changing a binding.
 
@@ -896,3 +899,98 @@ for the same reason: the pack already ships that file, and a key added there win
 over any mod language file. Only `en_us` is covered - a client in another language
 still shows the raw key until the pack translates those languages too. Only the
 display names are pack-owned; terrain, features and structures stay Incendium's.
+
+## Apotheosis towers removed from worldgen
+
+Apotheosis' four surface towers (`apotheosis:tower_main`, `tower_leaf`, `tower_sand`
+and `tower_spruce`) hand out Apotheosis-tier loot from their own chests, away from the
+pack's boss progression. The mod stays installed - affixes, gems, spawners and its
+rarity balance (above) are untouched; only the four structure files are overridden, in
+`sighmonk-structure-placement`, each a full copy with one line changed:
+
+```json
+"start_pool": "minecraft:empty"
+```
+
+`minecraft:empty` is vanilla's element-less pool, so `JigsawPlacement` returns no start
+and nothing is placed - no tower, no `beard_thin` platform. The structures stay
+registered under their ids, so the mod's own data (`#apotheosis:tower_*` biome tags,
+template pools, loot tables, the mod's own advancement files) still loads
+and `/place structure apotheosis:tower_main` still works for an admin who wants one.
+The four files differ from the mod only in `start_pool`; `biomes`, `step`,
+`terrain_adaptation`, `start_height`, `project_start_to_heightmap` and `size` are
+copied verbatim.
+
+The alternative was one override of the structure set `apotheosis:towers` with an
+empty `structures` list. That set holds exactly these four towers and nothing else, so
+it would have been equivalent in scope, but the empty start pool is the mechanism the
+pack already uses for `createminiskyvillage` and `towerofochrum`, and a per-structure
+file cannot silence anything the author did not intend to silence.
+
+Verify in a fresh world with `/locate structure apotheosis:tower_main` (and the other
+three ids): no result. Chunks generated before the change keep any tower they already
+hold.
+
+## The old ruin on the water edge
+
+`create_structures_arise:createoldruine` is a six by six ruin (`ruinegp`, 6 x 6 x 5,
+mossy cobblestone and zinc) that kept generating half on land and half over the water.
+Its file in the mod is a plain surface jigsaw: `step: surface_structures`,
+`terrain_adaptation: beard_thin`, `start_height: absolute 0`,
+`project_start_to_heightmap: WORLD_SURFACE_WG`, `biomes: #structures_arise:landbiomes`,
+owned alone by `create_structures_arise:createoldruine` (spacing 90, separation 15).
+
+Two independent causes, and both had to go:
+
+1. `WORLD_SURFACE_WG` is the topmost non-air block, so over water it reports the
+   *water surface*. Where Tectonic drops a `plains`/`forest` chunk below sea level the
+   chunk keeps its land biome, the heightmap still says "surface", and the ruin is
+   planted at the waterline instead of on the seabed. This is the #228/#257 defect, so
+   the override copies the file with `"project_start_to_heightmap": "OCEAN_FLOOR_WG"`,
+   exactly like the four structures above.
+2. The biome tag is wider than its name. `#structures_arise:landbiomes` lists the
+   mod's land biomes and then `#minecraft:stronghold_biased_to`. Vanilla's list is land
+   only, but Terralith and Regions Unexplored both append their whole overworld sets to
+   that tag (`values` without `"replace": true`), which drags in
+   `regions_unexplored:rocky_reef` and `hyacinth_deeps` (both in `#minecraft:is_ocean`
+   through RU's own `is_ocean` tag), RU's `cold_river`/`muddy_river`/`tropical_river`
+   (`#minecraft:is_river`), and the beaches - `regions_unexplored:grassy_beach`,
+   `gravel_beach` and `terralith:gravel_beach`, all in `#minecraft:is_beach`. On a
+   beach the heightmap fix does not help: the sand is the surface, and a ruin whose
+   start lands a few blocks from the waterline hangs over the sea whatever height it is
+   projected to.
+
+The override keeps `start_pool`, `size`, `step`, `terrain_adaptation`, `start_height`
+and `use_expansion_hack` verbatim and changes the two fields that cause the defect.
+`biomes` becomes `#structures_arise:landbiomes` minus the three water tags, written
+with the NeoForge biome operators Apotheosis' own structure files already use:
+
+```json
+"biomes": {
+  "type": "neoforge:and",
+  "values": [
+    "#structures_arise:landbiomes",
+    { "type": "neoforge:not", "value": "#minecraft:is_ocean" },
+    { "type": "neoforge:not", "value": "#minecraft:is_river" },
+    { "type": "neoforge:not", "value": "#minecraft:is_beach" }
+  ]
+}
+```
+
+Land placement is unchanged: every biome that already worked is still in the tag, and
+`OCEAN_FLOOR_WG` equals `WORLD_SURFACE_WG` on a column without water.
+
+What is left is the usual residual of a one-column heightmap: in a land chunk that
+Tectonic drowned, the ruin now sits on the seabed with `beard_thin` blending the
+terrain, which reads as a half-submerged ruin rather than a building on the water, and
+a placement whose start point lands just above the waterline can still touch the sea at
+its edge.
+
+The other `create_structures_arise` structures still use `#structures_arise:landbiomes`
+unnarrowed, so the reef, river and beach pollution of that tag applies to them too until
+each one is reported and given the same treatment.
+
+Verify on a fresh coastline world with `/locate structure
+create_structures_arise:createoldruine`: it must not answer with a site whose biome is
+`#minecraft:is_beach`, `#minecraft:is_river` or `#minecraft:is_ocean`, and an
+`/execute if block` on the ruins that remain must find ground under the whole footprint.

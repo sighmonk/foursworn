@@ -82,7 +82,7 @@ hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "a6ace96246a05ae0b378e814e0e3561fa99f961e305d0d45cd6d6899ad9d2945"
+hash = "950f5df163a20ec3731e3e1841f4c1c5e0d8219bc833bbcfc1d840d456478197"
 
 [[files]]
 file = "config/eyeconfig.json"
@@ -661,6 +661,22 @@ file = "config/paxi/datapacks/sighmonk-structure-placement/data/alshanex_familia
 hash = "cef11a815bd921942b8996b3c5483a5d1149832a397af4fcf511b5d6f0e41575"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/apotheosis/worldgen/structure/tower_leaf.json"
+hash = "5430e16d71c46301965862615effe0ddab2acc80d36dd56d308aa852460b4b35"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/apotheosis/worldgen/structure/tower_main.json"
+hash = "8a48d586438d040020945c1cbd33f1d39cffd4042b2d8f3e5a2272aae9c337eb"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/apotheosis/worldgen/structure/tower_sand.json"
+hash = "d07d60eabbd98198569e6613b04fb41d282a406276a2ba5b1b73388c09693957"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/apotheosis/worldgen/structure/tower_spruce.json"
+hash = "bc6e55bee157e306d9696022167772fa6ce78da9a3f63959263368207ce8ae6c"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/born_in_chaos_v1/worldgen/structure/dark_tower_forest.json"
 hash = "b02cd86944a9a9de2d0c4f386a218f505e032fe3eb3f642058039f0450eb0da6"
 
@@ -687,6 +703,10 @@ hash = "95886c8a9829a1efe7f489a281b82c785cc6d97efa95037aa23daf4d5fa1cfa8"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createmonsterroom.json"
 hash = "a7044f5d584afc48a91335623245a0873e7a82d537c52a19ae6585f03226a742"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createoldruine.json"
+hash = "ce1ad24c5f14e110a62f36bdc8f19b7e54c2efcbf0a0a3f019d7a629771cad4b"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createpickaxestatue.json"
@@ -1321,6 +1341,11 @@ hash = "acebd1b64e0dd1a2dbd112629cc6df124d11ea902a1bf9bfa7ee4a7f864428f2"
 metafile = true
 
 [[files]]
+file = "mods/axes-are-weapons.pw.toml"
+hash = "a64f4667220f39cef98e182b6926188ed6a29b5b3a17888e16ed77af736e9470"
+metafile = true
+
+[[files]]
 file = "mods/azurelib.pw.toml"
 hash = "657a6084cf1182147733898726828d28583ca4362abd3bdce5b679444a66d17a"
 metafile = true
@@ -1588,6 +1613,11 @@ metafile = true
 [[files]]
 file = "mods/curios.pw.toml"
 hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
+metafile = true
+
+[[files]]
+file = "mods/custom-villager-trades.pw.toml"
+hash = "00e3d4fe49418e0d3e50d91a3a91388416facf8b7d8ce91a8988379eddd9411c"
 metafile = true
 
 [[files]]
@@ -1888,6 +1918,11 @@ metafile = true
 [[files]]
 file = "mods/lambdynamiclights.pw.toml"
 hash = "ebf0dae777cc19c354a662dc8144009dff7269b2d05624b4591fcb7de56fc14e"
+metafile = true
+
+[[files]]
+file = "mods/leaf-me-alone.pw.toml"
+hash = "c6fdcaa3992278d5edcab405da4a4bdef7a18c76fa57e7f9b4357ebe26842d3e"
 metafile = true
 
 [[files]]
@@ -2388,6 +2423,11 @@ metafile = true
 [[files]]
 file = "mods/weaker-spiderwebs.pw.toml"
 hash = "dd1c16cefb9a8f5f3f529c370702dbd86184e571aa89e75da77a9fbb03416e5c"
+metafile = true
+
+[[files]]
+file = "mods/weaponmaster.pw.toml"
+hash = "bdb59a2dd484d41b477a8f3eb28a05cd9aad77e6073fda7d44420f0b510fd35b"
 metafile = true
 
 [[files]]
