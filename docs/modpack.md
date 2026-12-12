@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-253 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+257 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -79,7 +79,8 @@ that directory is the authoritative list. The pieces that matter:
   Create is optional content: no chapter, class tree or progression recipe asks
   for a machine. It earns its place through the Mastery quest chain and a
   mithril crushing recipe, so a factory saves work without ever being required.
-- **Combat and RPG**: Better Combat, Simply Tooltips, Artifacts, Relics,
+- **Combat and RPG**: Better Combat, Axes Are Weapons, YDM's Weapon Master,
+  Simply Tooltips, Artifacts, Relics,
   Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic Attributes,
   Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Fiw Bosses for the
   custom final dragon, Wither Reincarnated, Second Chance and MmmMmmMmmMmm
@@ -91,7 +92,9 @@ that directory is the authoritative list. The pieces that matter:
   Sophisticated Inventory Interactions, see [config.md](config.md).
 - **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
   for Raids: Enhanced, Ageing Spawners, Born In Configuration and Explosive
-  Enhancement.
+  Enhancement; Leaf Me Alone lets mounts ride through leaves and Custom Villager
+  Trades reads the trade JSON under `config/custom villager trades/` (no trade
+  files are shipped yet; the economy rebalance adds them).
 - **Recipe viewers and UI**: EMI with the
   Enchanting, Loot, Ores, Professions and Emiffect addons, Polymorph with
   MezzConfig, Roughly Enough Resources, Jade with JadeAddons, Controlling,
