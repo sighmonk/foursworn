@@ -10,7 +10,7 @@
     "subtitle": "\"Hearth and Trade\"",
     "description": [
       "A village is more than walls and fields.",
-      "Enter a village and talk to three villagers."
+      "Enter two villages in different lands: one in temperate country, one in the cold or the mountains. Talk to three villagers in either."
     ],
     "groups": {
       "Hearth and Trade": {
@@ -33,16 +33,27 @@
     "awakening_spell"
   ],
   "tasks": {
-    "village": {
+    "village_temperate": {
       "type": "heracles:structure",
-      "title": "Enter a village",
+      "title": "Enter a village in temperate lands",
       "icon": {
         "type": "heracles:item",
         "item": {
           "id": "minecraft:bell"
         }
       },
-      "structures": "#sighmonk:villages"
+      "structures": "#sighmonk:villages_temperate"
+    },
+    "village_cold": {
+      "type": "heracles:structure",
+      "title": "Enter a village in cold or mountain lands",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:bell"
+        }
+      },
+      "structures": "#sighmonk:villages_cold"
     },
     "talk": {
       "type": "heracles:stat",
