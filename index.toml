@@ -182,7 +182,7 @@ hash = "8fd452f305edb5e4b36af809f75a297017d6e32c52d370c3933eed327d0f1f09"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
-hash = "5c5fe07139594f2dec2c0355309f0d8cbd9f5985ed928726d44f3d140e45f8ec"
+hash = "8c965ac25516c135b55b624477047eefef5726d333a35d49ccafd9e9a2850f7f"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_class.json"
@@ -226,19 +226,23 @@ hash = "fb78eff6eab491e0041b3ce187db6a442ddf63c1689e8826ed45fa8726bc23de"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ancient_remnant.json"
-hash = "c3669c4c4dcb8afccef3889ddf276c7c66e05e2643f858b83672e985d5dc4e4a"
+hash = "245113b5d48aa20ac7335527ca98a1ecfd9c884769cc84d9e4c0b696f54c56ff"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_dead_king.json"
-hash = "dce8c3fb949b2d623a345bc52f4bb8642295d05ca1b8ae3393aefd564643d27e"
+hash = "e245190153f0ebedc79990170e158635dfda38e1c74428e35c289ecf505ee891"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ender_guardian.json"
-hash = "0887231b3f037b760bcc591dcbeeb2b656d158001c2bd18ea22289a6b266d4ea"
+hash = "19421ade3d6ee70aac0aeb69ba9dca782b235a367ca67d20390905045c2b584b"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_final_dragon.json"
-hash = "dbf5cf2b0b0128ad85f8949d9baaf0d258ab121cd789afb1e976c1b347db6899"
+hash = "0966356fe8687693fe038f00894f65321bbc28021da5a7fbd6c42e44b22ed0e2"
+
+[[files]]
+file = "config/heracles/quests/bosses/bosses_final_dragon_repeat.json"
+hash = "f5ee5722fe89b6a50c5bb2331b70be81e41f0f92da9c64a0e66f2481c6397a00"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_first_dragon.json"
@@ -246,75 +250,75 @@ hash = "74bfeaf7cc240cfaacee916eca812f3ff7892c1bf99ee0ae0b2174d2cbd8473c"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_frostmaw.json"
-hash = "4d03410e16e76811056ad1c7bec4a0afc47e3457a4d7fb6a89d036bb8ef7202a"
+hash = "f46c558e05e84bc437f2d8b0619017914e1fa37cfb62ebe03d56563946cc13c4"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_harbinger.json"
-hash = "66b7b2d6f4cbad37e10454fb63e169876e3cc4083ed7cf092da2e63d16e3a8de"
+hash = "0adf5ec51cdfa2196c63995960f8cbae4537c4e14af9f1cc578735be23b4e2e5"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ignis.json"
-hash = "f5dbfe9897f76b27298e47d61bc248ebd576791372961ac0cdcae368f6bb020b"
+hash = "bae97d52500af93ba0c8ffb034907ddefc8b4ab4eabcbe0df393a500bf0dbf1d"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_invoker.json"
-hash = "a5f53e7503ba85fac17370a312857528765510bfdf3825fd1f1aee046a98f954"
+hash = "a8ee362996830313acf55989ef4858319ca7e4469423eabdc6462f235c2a6ba4"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_leviathan.json"
-hash = "829820a7c77ed11b215ad651f4d60b4baea3c903feb6b5d87831dc4ffc4cc377"
+hash = "a91e843b738ad0c2c57436cf08bc965734ab152dcd232ac760a025b10153dc5b"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_luxtructosaurus.json"
-hash = "2b873bd7b3593e4a4bbf8cd0509a0d2b949cad52a936b7bbd95a9b4bb58eab80"
+hash = "2b5ddbf6d84aaececdbdec571e05156feebaaeb6996c27641d33c651a7a45749"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_maledictus.json"
-hash = "047cdedf1255946b0286ad9823ead03ede1c0a5f8b9e32aba785785f7cc9668e"
+hash = "52ca6206e8dcb46f28ad9c977918849d05676c7c1dd36beb4e3d21e464593d07"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_monstrosity.json"
-hash = "75d5686add2532ee18e6064de5cb246e9ff9c5fd4211baac9d742c01c29d8d45"
+hash = "f916ee98b61866493a390862e1203439cd8d2e446695d04958f955ad92d190a8"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_night_lich.json"
-hash = "87da918a0f064190688eff9db8d03a6457578e8be40a756cffbc02b7fa69662d"
+hash = "6d1bde53e492a1fa141c952ece071ad3a0cdb7668c4e4164cafb729eb98ba86b"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_obsidilith.json"
-hash = "afca2863f17e16c51831dbe11535c3285fa639ffe293fb818c41691ea50569a6"
+hash = "7b7d2753a77999a9dd97beaec248ca7af5fe3899beab0ff3353781fc7352006b"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_ritual.json"
-hash = "294f3db9b6ad57b5fe2f250fd94a180117f2c3fc90ac62b3ed4bb5f20c393e46"
+hash = "5dae1b76d565ac63ce5798d0ae2e5ba4ac0fd6a0499b5342ae959b4970ef254d"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_sculptor.json"
-hash = "4c62b0e1da1cea66a5a21b1140c6c9018d491501789d5ada916a944fcd9b5b24"
+hash = "16065d698cb931731573b610e8e4e221774e7d054087c1825343c62ab6f1ee70"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_scylla.json"
-hash = "be5daae5f53633db0db53422a6c340ed147dc8db7fb524a44f7b4b2b547a2a04"
+hash = "8ab3007ca67b9c8d402541bbec53e8e32821dfcf8e0908c63000e55825476f25"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_start.json"
-hash = "b20bb2e078b80b6e869989a845ca858b547f96c537ec888594252affa3379dc5"
+hash = "b584d56c30a4fde55641525d09f417efe5eece7532629c03af5ffcbe32215b64"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_twelve_eyes.json"
-hash = "5a6f43424e287e24c6f11d1c621108cfd5fce55ee7ac5b7c0c4da4c733d17202"
+hash = "7847ee9cca2379ae0fdbe16732a36328569a884e1bfcd5710a5244a1473c43ef"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_umvuthi.json"
-hash = "5cbff6777df8626307c395edaeeb3467e60ee514c45e305b29ffac66a65385c7"
+hash = "e2d53ad6d1b6e0235e5ee6e01eb942072b77574a4b9a80e078fe185d6054d6ae"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_wither.json"
-hash = "f6d738393fee4977e09007349596c4ff247d3edf170ee5ee7c186c631e690d9a"
+hash = "11432eeec40f2550648484a7e1f074756fefee8b6f40f1d186f9cc4da6900740"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_wroughtnaut.json"
-hash = "d573591dc9c0f5dad49eea4cb0abbd32d070888a9e51d59473efd9d405620cc0"
+hash = "0ef065a36ab7fbe0b977cc4cf4d1ff8be982cc53bd986a916250728241e0ecbf"
 
 [[files]]
 file = "config/heracles/quests/burninggate/nether_blaze.json"
@@ -390,7 +394,7 @@ hash = "29b937b0e57870aa92e79f0dc7165e2eecbe863e1de950308c32cfcd14b061ff"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_alloy.json"
-hash = "756aaf2f289af815d5e35b07284f0823eac19d0dbf9b8a91a75915b11fc811f6"
+hash = "3d91a69f5c311900001de0237ae6e50c5fa939de6a5392ead9ebeb768b656302"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_cataclysm.json"
@@ -402,11 +406,11 @@ hash = "0f82b95ceea0102b33b0f301fd30da1f5bbd0293923921b02e1837e07b41823e"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_crushing.json"
-hash = "3014a3ea478992d547e9455958482ee7f5e3973e73ff23f4bec30820e88559db"
+hash = "af5f3c1168102e48617d9d8b8ac4ecff2007364eb3c6df2849f7ca8b5ccb1c7a"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_deployer.json"
-hash = "e5fe4a5b48d95c40afd51b3fb98055982633572278440290945b6ad3fe1a4e0b"
+hash = "eef8d8c7220b8c7ea3d223861075203d1cee18233a7fceb5ef12f2143bcf0e62"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_factory.json"
@@ -418,7 +422,7 @@ hash = "d20beb7e094e2d5240d1de710b51f69c5892b51bf4cdfa798f375d031e8d4688"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_rotation.json"
-hash = "eb9ee6cd4298c290d21d6a8b532ee953cd32bbd5604b89a43dfaf0763bcb62cd"
+hash = "c1068039e927c714594dd5190e4b6f033c542cc71daa9b49cd1b6cda0c17bd47"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_summoner.json"
@@ -426,31 +430,31 @@ hash = "b361e1f8fb86b0415e06b0319080fa463e7edc4d8f405ad2021c3ebcaad70403"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_backpack.json"
-hash = "2a27f550552ce312f1319f1460b64760078738ad94bb17200c473f382b49fbcf"
+hash = "e97a3b66fa43b7a09865202afa6241b63df98eab3766767ebcaf80ee0b267d4c"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_curios.json"
-hash = "fef97e8f118b6c5b5e4b86875c17431fbf4106ababdfd8c399b8bfcceaf96e55"
+hash = "2c9e766b5cea908bb9b4a7235c839205e7c627638df012fe5d2ccf483970afa3"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_jade_emi.json"
-hash = "218243aa178d410a564693540f89f4fee2e67f820c8c3d71bd5df420e4f718ef"
+hash = "90370e0be67ba452e1a26c3f718fd6109fc1db423d46da2804331e8e8214869d"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_skills.json"
-hash = "e1d22b8e19a51fd6f3d87d8793bb9d28f8e3b6e3ff0721daa2cc2275f7bcc3ac"
+hash = "1aa540803a5f85135d7b8f4438706f550629f96e1eaa0bed1444e583516b9ba9"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_spellbook.json"
-hash = "f1faaf12ebbe91440144e306222d184dbdadc344a12249b7f21587bda4d25ebf"
+hash = "5da848c7d19792e76b8c6aa41e7ea3c64d0df7c8529dfb590d30688714d51d49"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_spyglass.json"
-hash = "5d4495b65ea6fdc437bdb1e85d99a87f52b4a63db381b4cf2bb6960dbcbf967a"
+hash = "cd978b5ec6d9bfe0fa92f915aaab7b8bf483108492a366c2342243672334934c"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_waystones.json"
-hash = "710427e1b3356b968edc07c150e7c71d1a40372f6629a1a349de5b53d24c2494"
+hash = "0ce3c800af9ec583f144ad915280aa613bd50c7b1223713ccb08200a7b80f269"
 
 [[files]]
 file = "config/illagerinvasion-server.toml"

@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dragon_egg"
+      }
+    },
+    "title": "\"The Dragon Reborn, Again\"",
+    "subtitle": "\"Bosses\"",
+    "description": [
+      "The four-crystal ritual can be repeated. Kill the Ender Dragon Reborn again for a fresh bounty.",
+      "The quest resets after every claim."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          -100,
+          -100
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "tasks": {
+    "final": {
+      "type": "heracles:dummy",
+      "title": "Defeat the Ender Dragon Reborn",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:dragon_egg"
+        }
+      },
+      "value": "sighmonk_final_dragon",
+      "description": "Kill the custom boss spawned by the four-crystal ritual."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:item",
+      "title": "4 Skill Tokens",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "sighmonk_tokens:skill_token"
+        }
+      },
+      "item": {
+        "id": "sighmonk_tokens:skill_token",
+        "count": 4
+      }
+    }
+  }
+}
