@@ -3,10 +3,6 @@
     "bidirectional": [
       [
         "root_summoner",
-        "summoner_core_1"
-      ],
-      [
-        "summoner_core_1",
         "summoner_core_2"
       ],
       [
@@ -15,34 +11,66 @@
       ],
       [
         "summoner_bond",
-        "summoner_vigor"
-      ],
-      [
-        "summoner_vigor",
-        "summoner_agility"
-      ],
-      [
-        "summoner_agility",
-        "summoner_ward"
-      ],
-      [
-        "summoner_ward",
-        "summoner_mana"
-      ],
-      [
-        "summoner_mana",
         "summoner_focus"
       ],
       [
         "summoner_focus",
+        "summoner_cap_legion"
+      ],
+      [
+        "root_summoner",
+        "summoner_core_1"
+      ],
+      [
+        "summoner_core_1",
+        "summoner_vigor"
+      ],
+      [
+        "summoner_vigor",
+        "summoner_ward"
+      ],
+      [
+        "summoner_ward",
+        "summoner_cap_vigor"
+      ],
+      [
+        "root_summoner",
+        "summoner_mana"
+      ],
+      [
+        "summoner_mana",
         "summoner_regen"
       ],
       [
         "summoner_regen",
+        "summoner_agility"
+      ],
+      [
+        "summoner_agility",
+        "summoner_cap_arcanum"
+      ],
+      [
+        "summoner_cap_legion",
         "summoner_path_fighter"
       ],
       [
-        "summoner_regen",
+        "summoner_cap_vigor",
+        "summoner_path_fighter"
+      ],
+      [
+        "summoner_cap_arcanum",
+        "summoner_path_fighter"
+      ],
+      [
+        "summoner_cap_legion",
+        "summoner_path_artillery"
+      ],
+      [
+        "summoner_cap_vigor",
+        "summoner_path_artillery"
+      ],
+      [
+        "summoner_cap_arcanum",
         "summoner_path_artillery"
       ]
     ]

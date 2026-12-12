@@ -1,72 +1,92 @@
 {
   "melee_juggernaut_root": {
-    "x": -384,
+    "x": -432,
     "y": 0,
     "definition": "melee_juggernaut_root",
     "root": true
   },
   "melee_juggernaut_1": {
-    "x": -288,
+    "x": -336,
     "y": 0,
     "definition": "melee_juggernaut_1"
   },
   "melee_juggernaut_2": {
-    "x": -192,
+    "x": -240,
     "y": 0,
     "definition": "melee_juggernaut_2"
   },
   "melee_juggernaut_3": {
-    "x": -96,
+    "x": -144,
     "y": 0,
     "definition": "melee_juggernaut_3"
   },
   "melee_juggernaut_4": {
-    "x": 0,
-    "y": -96,
+    "x": -48,
+    "y": -192,
     "definition": "melee_juggernaut_4"
   },
-  "melee_juggernaut_5": {
-    "x": 0,
-    "y": 96,
-    "definition": "melee_juggernaut_5"
-  },
   "melee_juggernaut_6": {
-    "x": 96,
-    "y": -96,
+    "x": 48,
+    "y": -192,
     "definition": "melee_juggernaut_6"
   },
-  "melee_juggernaut_7": {
-    "x": 96,
-    "y": 96,
-    "definition": "melee_juggernaut_7"
-  },
   "melee_juggernaut_8": {
-    "x": 192,
-    "y": -96,
+    "x": 144,
+    "y": -192,
     "definition": "melee_juggernaut_8"
   },
-  "melee_juggernaut_9": {
-    "x": 192,
-    "y": 96,
-    "definition": "melee_juggernaut_9"
-  },
   "melee_juggernaut_10": {
-    "x": 288,
-    "y": -96,
+    "x": 240,
+    "y": -192,
     "definition": "melee_juggernaut_10"
   },
+  "melee_juggernaut_5": {
+    "x": -48,
+    "y": 192,
+    "definition": "melee_juggernaut_5"
+  },
+  "melee_juggernaut_7": {
+    "x": 48,
+    "y": 192,
+    "definition": "melee_juggernaut_7"
+  },
+  "melee_juggernaut_9": {
+    "x": 144,
+    "y": 192,
+    "definition": "melee_juggernaut_9"
+  },
   "melee_juggernaut_11": {
-    "x": 288,
-    "y": 96,
+    "x": 240,
+    "y": 192,
     "definition": "melee_juggernaut_11"
   },
+  "melee_juggernaut_14": {
+    "x": -48,
+    "y": 0,
+    "definition": "melee_juggernaut_14"
+  },
+  "melee_juggernaut_15": {
+    "x": 48,
+    "y": 0,
+    "definition": "melee_juggernaut_15"
+  },
+  "melee_juggernaut_16": {
+    "x": 144,
+    "y": 0,
+    "definition": "melee_juggernaut_16"
+  },
+  "melee_juggernaut_17": {
+    "x": 240,
+    "y": 0,
+    "definition": "melee_juggernaut_17"
+  },
   "melee_juggernaut_12": {
-    "x": 384,
+    "x": 336,
     "y": 0,
     "definition": "melee_juggernaut_12"
   },
   "melee_juggernaut_13": {
-    "x": 480,
+    "x": 432,
     "y": 0,
     "definition": "melee_juggernaut_13"
   }

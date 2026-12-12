@@ -1,62 +1,77 @@
 {
   "root_arcanist": {
-    "x": -528,
+    "x": -240,
     "y": 0,
     "definition": "root_arcanist",
     "root": true
   },
-  "arcanist_core_1": {
-    "x": -432,
-    "y": 0,
-    "definition": "arcanist_core_1"
-  },
   "arcanist_core_2": {
-    "x": -336,
-    "y": 0,
+    "x": -144,
+    "y": -192,
     "definition": "arcanist_core_2"
   },
+  "arcanist_focus": {
+    "x": -48,
+    "y": -192,
+    "definition": "arcanist_focus"
+  },
+  "arcanist_cast_speed": {
+    "x": 48,
+    "y": -192,
+    "definition": "arcanist_cast_speed"
+  },
+  "arcanist_cap_destruction": {
+    "x": 144,
+    "y": -192,
+    "definition": "arcanist_cap_destruction"
+  },
   "arcanist_cooldown": {
-    "x": -240,
+    "x": -144,
     "y": 0,
     "definition": "arcanist_cooldown"
   },
-  "arcanist_cast_speed": {
-    "x": -144,
-    "y": 0,
-    "definition": "arcanist_cast_speed"
-  },
-  "arcanist_regen": {
-    "x": -48,
-    "y": 0,
-    "definition": "arcanist_regen"
-  },
   "arcanist_mobility": {
-    "x": 144,
+    "x": -48,
     "y": 0,
     "definition": "arcanist_mobility"
   },
-  "arcanist_reserve": {
-    "x": 240,
+  "arcanist_regen": {
+    "x": 48,
     "y": 0,
+    "definition": "arcanist_regen"
+  },
+  "arcanist_cap_tempo": {
+    "x": 144,
+    "y": 0,
+    "definition": "arcanist_cap_tempo"
+  },
+  "arcanist_core_1": {
+    "x": -144,
+    "y": 192,
+    "definition": "arcanist_core_1"
+  },
+  "arcanist_reserve": {
+    "x": -48,
+    "y": 192,
     "definition": "arcanist_reserve"
   },
   "arcanist_resist": {
     "x": 48,
-    "y": 0,
+    "y": 192,
     "definition": "arcanist_resist"
   },
-  "arcanist_focus": {
-    "x": 336,
-    "y": 0,
-    "definition": "arcanist_focus"
+  "arcanist_cap_ward": {
+    "x": 144,
+    "y": 192,
+    "definition": "arcanist_cap_ward"
   },
   "arcanist_path_spellslinger": {
-    "x": 432,
+    "x": 240,
     "y": -96,
     "definition": "arcanist_path_spellslinger"
   },
   "arcanist_path_archmage": {
-    "x": 528,
+    "x": 240,
     "y": 96,
     "definition": "arcanist_path_archmage"
   }

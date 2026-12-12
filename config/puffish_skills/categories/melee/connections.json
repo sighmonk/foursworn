@@ -3,30 +3,6 @@
     "bidirectional": [
       [
         "root_melee",
-        "melee_core_1"
-      ],
-      [
-        "melee_core_1",
-        "melee_core_2"
-      ],
-      [
-        "melee_core_2",
-        "melee_guard"
-      ],
-      [
-        "melee_guard",
-        "melee_momentum"
-      ],
-      [
-        "melee_momentum",
-        "melee_toughness"
-      ],
-      [
-        "melee_toughness",
-        "melee_endurance"
-      ],
-      [
-        "melee_endurance",
         "melee_power"
       ],
       [
@@ -35,14 +11,66 @@
       ],
       [
         "melee_precision",
+        "melee_core_2"
+      ],
+      [
+        "melee_core_2",
+        "melee_cap_blade"
+      ],
+      [
+        "root_melee",
+        "melee_core_1"
+      ],
+      [
+        "melee_core_1",
+        "melee_guard"
+      ],
+      [
+        "melee_guard",
+        "melee_toughness"
+      ],
+      [
+        "melee_toughness",
+        "melee_cap_bulwark"
+      ],
+      [
+        "root_melee",
+        "melee_momentum"
+      ],
+      [
+        "melee_momentum",
+        "melee_endurance"
+      ],
+      [
+        "melee_endurance",
         "melee_stability"
       ],
       [
         "melee_stability",
+        "melee_cap_stride"
+      ],
+      [
+        "melee_cap_blade",
         "melee_path_skirmisher"
       ],
       [
-        "melee_stability",
+        "melee_cap_bulwark",
+        "melee_path_skirmisher"
+      ],
+      [
+        "melee_cap_stride",
+        "melee_path_skirmisher"
+      ],
+      [
+        "melee_cap_blade",
+        "melee_path_juggernaut"
+      ],
+      [
+        "melee_cap_bulwark",
+        "melee_path_juggernaut"
+      ],
+      [
+        "melee_cap_stride",
         "melee_path_juggernaut"
       ]
     ]

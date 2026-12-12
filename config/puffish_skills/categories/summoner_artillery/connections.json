@@ -18,10 +18,6 @@
         "summoner_artillery_4"
       ],
       [
-        "summoner_artillery_3",
-        "summoner_artillery_5"
-      ],
-      [
         "summoner_artillery_4",
         "summoner_artillery_6"
       ],
@@ -32,6 +28,14 @@
       [
         "summoner_artillery_8",
         "summoner_artillery_10"
+      ],
+      [
+        "summoner_artillery_10",
+        "summoner_artillery_12"
+      ],
+      [
+        "summoner_artillery_3",
+        "summoner_artillery_5"
       ],
       [
         "summoner_artillery_5",
@@ -46,11 +50,27 @@
         "summoner_artillery_11"
       ],
       [
-        "summoner_artillery_10",
+        "summoner_artillery_11",
         "summoner_artillery_12"
       ],
       [
-        "summoner_artillery_11",
+        "summoner_artillery_3",
+        "summoner_artillery_14"
+      ],
+      [
+        "summoner_artillery_14",
+        "summoner_artillery_15"
+      ],
+      [
+        "summoner_artillery_15",
+        "summoner_artillery_16"
+      ],
+      [
+        "summoner_artillery_16",
+        "summoner_artillery_17"
+      ],
+      [
+        "summoner_artillery_17",
         "summoner_artillery_12"
       ],
       [

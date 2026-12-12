@@ -11,67 +11,6 @@
     "cost": 0,
     "required_spent_points": 0
   },
-  "melee_core_1": {
-    "title": "+2 Armor",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "cataclysm:gauntlet_of_guard"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 2,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_core_2": {
-    "title": "+10% Spell Power",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:evocation_upgrade_orb"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:spell_power",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_guard": {
-    "title": "Guard",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:iron_chestplate"
-      }
-    },
-    "cost": 1,
-    "description": "+1 Armor",
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
   "melee_power": {
     "title": "Power",
     "icon": {
@@ -88,27 +27,6 @@
         "data": {
           "attribute": "minecraft:generic.attack_damage",
           "value": 1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "melee_momentum": {
-    "title": "Momentum",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "cost": 1,
-    "description": "+3% Movement Speed",
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.003,
           "operation": "addition"
         }
       }
@@ -135,6 +53,104 @@
       }
     ]
   },
+  "melee_core_2": {
+    "title": "+10% Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_cap_blade": {
+    "title": "Warlord's Edge",
+    "description": "Finish the Blade branch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_core_1": {
+    "title": "+2 Armor",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_guard"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_guard": {
+    "title": "Guard",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "cost": 1,
+    "description": "+1 Armor",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
   "melee_toughness": {
     "title": "Toughness",
     "icon": {
@@ -151,6 +167,64 @@
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
           "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_cap_bulwark": {
+    "title": "Ironclad",
+    "description": "Finish the Bulwark branch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_momentum": {
+    "title": "Momentum",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "cost": 1,
+    "description": "+3% Movement Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.003,
           "operation": "addition"
         }
       }
@@ -198,9 +272,46 @@
       }
     ]
   },
+  "melee_cap_stride": {
+    "title": "Unbroken Stride",
+    "description": "Finish the Stride branch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.01,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
   "melee_path_skirmisher": {
     "title": "Skirmisher",
-    "description": "Open the Skirmisher tree. Requires 6 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Skirmisher tree. Requires 15 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -208,7 +319,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 9,
+    "required_spent_points": 15,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -235,7 +346,7 @@
   },
   "melee_path_juggernaut": {
     "title": "Juggernaut",
-    "description": "Open the Juggernaut tree. Requires 6 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Juggernaut tree. Requires 15 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -243,7 +354,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 9,
+    "required_spent_points": 15,
     "rewards": [
       {
         "type": "puffish_skills:command",

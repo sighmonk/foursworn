@@ -426,7 +426,7 @@ Smoke test in a fresh world:
 5. Confirm the chapter rewards give skill tokens. Spend 10 in the Adventurer tree,
    buy **Choose Your Path** and confirm Draconic Legacy gets 1 point. Buy a class gate
    and confirm the `sighmonk_class_*` tag is set and the token menu lists that class.
-   Claim quests and allocate their tokens into the class tree; after 10 class points pick
+   Claim quests and allocate their tokens into the class tree; after 15 class points pick
    one subclass choice and confirm the `sighmonk_tree_*` tag is set. Confirm the other
    choice is unaffordable. Buy the class training gate in Draconic Legacy and confirm the
    other choice turns unlocked.
