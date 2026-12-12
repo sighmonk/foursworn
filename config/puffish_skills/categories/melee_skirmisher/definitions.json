@@ -311,7 +311,7 @@
       {
         "type": "sighmonk:item_unlock",
         "data": {
-          "item": "sighmonk_gear:skirmisher_grimoire",
+          "item": "sighmonk_spells_gear:skirmisher_grimoire",
           "count": 1
         }
       }

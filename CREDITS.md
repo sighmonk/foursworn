@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 256 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 254 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -153,7 +153,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Luki's Strongholds | lukidonu | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lukis-strongholds) |
 | MezzConfig | mezz | MIT License | [Modrinth](https://modrinth.com/mod/mezzconfig) |
 | Mindful Darkness | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/mindful-darkness) |
-| MmmMmmMmmMmm | MehVahdJukaar | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
+| MmmMmmMmmMmm | MehVahdJukaar, Plantkillable | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
 | ModernFix | embeddedt | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/modernfix) |
 | Modonomicon | klikli-dev | MIT License, Creative Commons Attribution 4.0 International | [Modrinth](https://modrinth.com/mod/modonomicon) |
 | Moonlight Lib | MehVahdJukaar, xelbayria | LGPL with additional dependency clause | [Modrinth](https://modrinth.com/mod/moonlight) |
@@ -205,14 +205,12 @@ files it carries itself are the CurseForge-only jars listed under
 | Second Chance (Forge) | HellionGames, Astrazoey, InfernalStudios, SwanX1 | MIT License | [Modrinth](https://modrinth.com/mod/second-chance-forge) |
 | Serene Seasons | Adubbz, Forstride | All Rights Reserved | [Modrinth](https://modrinth.com/mod/serene-seasons) |
 | ShatterLib \| OctoLib | SSKirillSS, catboybinary | All Rights Reserved | [Modrinth](https://modrinth.com/mod/shatterbyte-lib) |
-| Sighmonk Advancements | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Sighmonk Bosses | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Sighmonk Core | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Sighmonk End | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Sighmonk Gear | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Sighmonk Spells | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Sighmonk Summons | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Sighmonk Tokens | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Advancements | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Bosses | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Core | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Spells & Gear | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Summons | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Tokens | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Simple Voice Chat | henkelmax, BreadLoaf, Stridey | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
 | Simply Tooltips | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-tooltips) |
 | Smart Completion | endorh | MIT License | [Modrinth](https://modrinth.com/mod/smart-completion) |

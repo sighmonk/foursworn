@@ -144,7 +144,7 @@ gone. A kill is worth exactly the quest tokens it completes, and
 `bosses_final_dragon_repeat` is the repeatable source: four skill tokens and one
 `sighmonk_tokens:dragon_token`, which can only be spent in Draconic Legacy.
 
-The `sighmonk-end` mod stores the next spawn tier in its saved ritual data and
+The `sighmonk-bosses` mod stores the next spawn tier in its saved ritual data and
 reads the live boss variant when the boss dies: `tier = min(currentTier + 1, 12)`.
 Tier 1 is the base definition; `tier_2` to `tier_12` are Fiw Bosses difficulty
 variants with
@@ -180,7 +180,7 @@ The chain is four steps deep:
 | Any End eye -> sigil | one eye from `#sighmonk:end_eyes` + the colour block | redstone=red, emerald=green, lapis=blue, amethyst=purple |
 | Sigil -> boss | right-click with the sigil | Fiw Bosses `summon`, one alive at a time |
 | Boss -> core | guaranteed loot drop | `kubejs:apocalypse_core_<color>` |
-| Core -> crystal | 7 glass + core + eye of ender | `sighmonk_end:dragon_crystal_<color>` |
+| Core -> crystal | 7 glass + core + eye of ender | `sighmonk_bosses:dragon_crystal_<color>` |
 
 The four apocalypse bosses are placeholders on top of existing mod bosses that the
 sixteen-eye route does not use:
@@ -216,7 +216,7 @@ Outside the End the block is only decorative and is not restricted.
 
 ### Placement and spawn
 
-`sighmonk-end` watches placement and breaking of the four crystal blocks. Every
+`sighmonk-bosses` watches placement and breaking of the four crystal blocks. Every
 placement on an anchor reports `x/4` and the colours still missing; a broken or
 displaced crystal stops counting. Nothing is stored per colour in KubeJS any more.
 
@@ -442,7 +442,7 @@ needed.
 
 EDF Remastered still owns the first dragon: the Better End Island layout changes
 the terrain, not the dragon entity, so the scoreboards and the Mad phase keep
-working. The `sighmonk-end` ritual runs on top of both, and the Ender Dragon Reborn
+working. The `sighmonk-bosses` ritual runs on top of both, and the Ender Dragon Reborn
 keeps the island as its arena.
 
 ## Tuning
