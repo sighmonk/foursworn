@@ -184,17 +184,21 @@ off still keeps their gear.
 
 Tectonic's `vertical_scale` is the one knob that decides how far terrain rises above
 sea level: doubling it doubles the surface height at a given point. The pack ships
-`0.7` instead of Tectonic's `1.125`, which is 62% of the default relief and makes
-hills and mountains roughly 38% shorter. The values that depend on height follow it
+`0.75` instead of Tectonic's `1.125`, which is 67% of the default relief and makes
+hills and mountains roughly 33% shorter. The values that depend on height follow it
 down:
 
 | Setting | Shipped | Was | Why |
 | --- | --- | --- | --- |
-| `global_terrain.vertical_scale` | `0.7` | `1.125` | flatter world, same horizontal scale |
+| `global_terrain.vertical_scale` | `0.75` | `1.125` | flatter world, same horizontal scale |
 | `general.snow_start_offset` | `64` | `128` | snow line drops with the terrain |
 | `oceans.ocean_depth` | `-0.15` | `-0.22` | oceans stay proportional to the lower land |
 | `oceans.deep_ocean_depth` | `-0.3` | `-0.45` | same for deep oceans |
 | `oceans.monument_offset` | `-20` | `-30` | ocean monuments sit on the shallower floor |
+
+The four height-dependent values are still tuned for `0.7`: `0.75` is 7% more relief
+than they were chosen for, which keeps the snow line and the ocean floors in the same
+proportion to the land, so they stay as they are.
 
 `min_y`/`max_y` (`-64`/`320`), `elevation_boost` and `ore_fix` stay at their
 defaults, because the world height is not lowered, only compressed.
@@ -204,9 +208,30 @@ The file is written as plain JSON, without the `//` comments Tectonic generates:
 strict JSON parsing.
 
 Terrain height is world generation, not a runtime toggle: chunks generated before a
-change keep their old height. Raising `vertical_scale` from `0.6` to `0.7` therefore
-only shapes newly generated chunks, and an existing world gets a visible cliff at
-the border of the new ones. The pack assumes a new world.
+change keep their old height. Raising `vertical_scale` from `0.7` to `0.75`
+therefore only shapes newly generated chunks, and an existing world gets a visible
+cliff at the border of the new ones. The pack assumes a new world.
+
+## Terralith modules
+
+`config/terralith.json` is the only module switch in the pack that can produce
+floating terrain. `modules.skylands` ships `false`: the flying islands carried
+third-party structures out of reach, dropped mobs off their edges and hid the
+horizon the eye hunt reads.
+
+| Module | Shipped | Why |
+| --- | --- | --- |
+| `skylands` | `false` | no floating islands, so nothing spawns on or falls off sky terrain |
+| `terrain_slabs` | `true` | shapes cliffs and coastlines in place; it never detaches terrain |
+| `custom_structures` | `true` | Terralith's own structures, all built on the surface |
+| `intro_message` | `false` | its one-time chat notice, see [Load chatter](#load-chatter) |
+| `recipe_changes`, `vanilla_stone_gen` | `false` | they change items and stone, not world shape |
+
+Nothing in the pack assumed the skylands existed: no quest, structure list or
+document names them, so disabling the module changed no other content. Biomes,
+caves and ocean depth are untouched. Like every terrain feature, skylands belong
+to the chunk that generated them, so worlds created before the switch keep their
+islands and a new world is the only way to see the change.
 
 ## Structures that used to float on water
 
