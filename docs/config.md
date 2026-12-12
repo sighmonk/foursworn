@@ -583,10 +583,21 @@ same datapack already silences the two mods that used to be the only ones:
 | `endfight:load` | empty function |
 | `villager_heal_golem:load` | the same scoreboard setup minus the `tellraw` |
 | `h-nigh:ref/tellraw/load` | empty function; Horde Nights' own `h-nigh:load` init still runs |
+| `h-nigh:ref/tellraw/init` | empty function; the mod's `h-nigh:ref/init` still creates every objective, sets `rrc.init` to 13 and schedules this function |
 
 They live in `config/paxi/datapacks/sighmonk-quiet-load/` and are listed in
 `config/paxi/datapack_load_order.json`, so the override loads after the mod
 datapacks and wins.
+
+Horde Nights sends two separate chats. `h-nigh:load` (the `minecraft:load` entry)
+calls `h-nigh:ref/init`, which does all the scoreboard setup, ends with
+`scoreboard players set h-nigh rrc.init 13` and then
+`schedule function h-nigh:ref/tellraw/init 1s` - that is the "Successfully
+Initialized - Init v13" line. The same `load` schedules `h-nigh:ref/tellraw/load`
+for the "Successfully loaded" line. Both `tellraw` functions now have a
+comment-only body in the datapack, and both are scheduled, not called: the
+initialisation cannot be cut short by silencing them. If horde nights ever stop
+triggering, check `h-nigh.status` scores first; this override only removes text.
 
 Alex's Caves still treats Tectonic as an incompatible generator, because its cave
 biomes are placed with continentalness and depth noise that Tectonic remaps. The
