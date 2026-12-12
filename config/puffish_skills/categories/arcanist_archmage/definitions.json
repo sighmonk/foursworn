@@ -311,7 +311,7 @@
       {
         "type": "sighmonk:item_unlock",
         "data": {
-          "item": "sighmonk_gear:archmage_grimoire",
+          "item": "sighmonk_spells_gear:archmage_grimoire",
           "count": 1
         }
       }

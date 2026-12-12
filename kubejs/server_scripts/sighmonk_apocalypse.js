@@ -39,7 +39,7 @@ ServerEvents.recipes(event => {
       SIGIL_MATERIAL[color]
     ]).id(`sighmonk:apocalypse_sigil_${color}`)
 
-    event.shaped(`sighmonk_end:dragon_crystal_${color}`, [
+    event.shaped(`sighmonk_bosses:dragon_crystal_${color}`, [
       'GGG',
       'GCG',
       'GEG'
