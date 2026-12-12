@@ -40,6 +40,7 @@ because the next sync overwrites them.
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree, see [progression.md](progression.md) |
 | `config/sighmonk_tokens.json` | which trees each token menu lists (`always_listed`, `hidden`, `dragon_token_listed`) and which tags unlock the rest, see [progression.md](progression.md) |
+| `config/sighmonk.json` | pack-owned KubeJS switches; today only `respec.enabled`, which gates the Echo of Rebirth respec item (off) |
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
 | `config/eyeconfig.json` | strips every default End Remastered eye source so only bosses drop eyes |
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
@@ -49,8 +50,8 @@ because the next sync overwrites them.
 | `kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag |
 | `kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores |
 | `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
-| `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe |
-| `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree |
+| `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe, registered only when `config/sighmonk.json` enables it |
+| `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree, behind the same switch |
 | `kubejs/server_scripts/sighmonk_advancements.js` | advancement counter for the advancement quest chain |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
 | `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe |
@@ -104,6 +105,33 @@ and `sighmonk/server_scripts/sighmonk_respec.js` resets the trees bottom-up.
 `sighmonk/client_scripts/sighmonk_tooltips.js` adds the usage tooltip. The item is
 consumed on use and does not touch quest point sources, so earned points stay
 earned.
+
+## Echo of Rebirth switch
+
+`config/sighmonk.json` is the pack's own KubeJS switchboard. It ships with the
+respec item **off**:
+
+```json
+{
+  "respec": {
+    "enabled": false
+  }
+}
+```
+
+Both server scripts read it at load time with `JsonIO.read('config/sighmonk.json')`
+(the KubeJS 2101 `JsonIO` global, which resolves relative paths against the game
+directory), so a `/reload` or a restart picks up an edit.
+
+| Value | What the pack does |
+| --- | --- |
+| `false` (shipped) | `sighmonk_recipes.js` registers no recipe, so no recipe viewer shows a way to craft the Echo, and `sighmonk_respec.js` answers any right-click on an existing copy with "disabled in this pack", resetting nothing and consuming nothing |
+| `true` | the recipe is registered and sneak + right-click runs the full reset: every tree bottom-up, the unlock tags cleared, the item consumed, the sound played |
+
+The item itself stays registered either way, because `sighmonk:skill_reset` is a
+stable id that quests and Fiw Bosses reference. Turning the switch off therefore
+removes the way to obtain it, not the item. A missing or unparsable file falls back
+to off. The player-facing semantics are in [progression.md](progression.md).
 
 The pack-registered items carry a real rarity set on the KubeJS `ItemBuilder`:
 `.rarity('rare')` on the four sigils and the Echo of Rebirth, `.rarity('epic')`
