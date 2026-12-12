@@ -1,6 +1,6 @@
 name = "Foursworn"
 author = "Sighmonk"
-version = "0.3.65"
+version = "0.3.66"
 pack-format = "packwiz:1.1.0"
 
 [index]
