@@ -28,6 +28,7 @@ because the next sync overwrites them.
 | `config/mindfuldarkness-client.toml` | dark theme and the screens excluded from text recoloring |
 | `config/stylisheffects-client.toml` | moves the status-effect icons from the top-right minimap corner to the top-left, keeping the vanilla 24 px size |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
+| `config/jade/hide-entities.json` | entity types Jade never shows a tooltip for |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
@@ -322,6 +323,24 @@ inventories or stats from a distance:
 
 `entity_health` stays on: mob health is visible, which the owner wants for the RPG
 combat. Container contents and hidden stats remain hidden.
+
+### Mobs that carry their own bossbar
+
+`config/jade/hide-entities.json` is Jade's own ignore list
+(`WailaClientRegistration.reloadIgnoreLists` reads `jade/hide-entities.json` into
+`hideEntities`, and `RayTracing.canBeTarget` skips any entity type in it). It ships
+the vanilla defaults plus the entity types whose bossbar already prints the same
+health bar, so the overlay does not repeat it:
+
+| Entity | Why it is listed |
+| --- | --- |
+| `fiw_bosses:boss` | the single entity FIW Bosses spawns for all four `sighmonk_apocalypse_*` arenas and `sighmonk_ender_dragon_reborn`; it owns a `ServerBossEvent` |
+| `minecraft:wither`, `minecraft:ender_dragon` | vanilla bossbars |
+| `cataclysm:*` (eight types) | `CMBossInfoServer`, and `cataclysm-client.toml` keeps `custombossbar` on |
+| `mowziesmobs:sculptor`, `:umvuthi`, `:frostmaw`, `:ferrous_wroughtnaut` | the only Mowzie's entities whose `hasBossBar()` can be true |
+
+`entity_health` is untouched, so every other mob keeps the readout. The list also
+accepts `/regex/` entries, which is the cheap way to add a family of bosses later.
 
 ## Villager names
 
