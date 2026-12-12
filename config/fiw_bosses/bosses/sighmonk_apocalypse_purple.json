@@ -1,29 +1,32 @@
 {
   "id": "sighmonk_apocalypse_purple",
   "displayName": "&5&lEnder Guardian, the Violet Warden",
-  "health": 1100.0,
+  "health": 760.0,
   "baseEntity": "custom",
   "renderEntity": "cataclysm:ender_guardian",
   "scale": 1.0,
-  "armor": 20.0,
-  "speed": 0.28,
-  "movement": "guard_point",
+  "armor": 12.0,
+  "speed": 0.27,
+  "movement": "berserk",
   "knockbackResistance": 1.0,
   "attackDamage": 22.0,
   "bossBar": {
     "color": "PURPLE",
-    "overlay": "NOTCHED_10",
+    "overlay": "NOTCHED_6",
     "showHealth": true
   },
   "protection": {
-    "minecraft:mace": 0.45,
-    "projectile": 0.6,
-    "magic": 0.8
+    "melee": 0.85,
+    "projectile": 0.95,
+    "magic": 0.9,
+    "fire": 0.9,
+    "explosion": 0.9,
+    "minecraft:mace": 0.4
   },
   "idleTimeout": 6000,
   "idleAction": "despawn",
   "arena": {
-    "radius": 48.0,
+    "radius": 36.0,
     "resetMessage": "&5&lThe warden returns to its gate."
   },
   "fluid": {
@@ -46,60 +49,77 @@
       "hpThresholdPercent": 1.0,
       "abilities": [
         {
-          "type": "sonic_boom",
-          "cooldownTicks": 170,
+          "type": "slam",
+          "cooldownTicks": 200,
           "params": {
-            "damage": 22.0,
-            "radius": 20.0,
-            "coneAngle": 100.0,
-            "chargeTime": 32,
-            "knockback": 2.5,
-            "darkness": true
+            "windupTicks": 26,
+            "damage": 14.0,
+            "radius": 5.5,
+            "knockback": 1.6,
+            "teleportRange": 8.0,
+            "taunt": "&5&lThe gate falls."
           }
         },
         {
-          "type": "summon_minions",
-          "cooldownTicks": 250,
+          "type": "shockwave",
+          "cooldownTicks": 280,
           "params": {
-            "taunt": "&5&lThe gate does not open twice."
+            "windupTicks": 30,
+            "damage": 9.0,
+            "waves": 2,
+            "waveSpeed": 0.4,
+            "maxRadius": 12.0,
+            "knockback": 1.0
           }
-        }
-      ],
-      "minions": [
-        {
-          "entityType": "cataclysm:endermaptera",
-          "count": 3,
-          "maxAlive": 6,
-          "spawnRadius": 6.0
         }
       ]
     },
     {
       "hpThresholdPercent": 0.6,
-      "speedMultiplier": 1.1,
-      "damageMultiplier": 1.2,
+      "speedMultiplier": 1.05,
+      "damageMultiplier": 1.1,
+      "protection": {
+        "melee": 1.0,
+        "projectile": 0.9,
+        "magic": 1.0,
+        "fire": 1.0
+      },
       "abilities": [
         {
-          "type": "lightning_radial",
-          "cooldownTicks": 200,
+          "type": "shield",
+          "cooldownTicks": 360,
           "params": {
-            "bladeCount": 24,
-            "bladeRange": 14.0,
-            "damage": 17.0,
-            "channelTime": 16
+            "durationTicks": 100,
+            "damageReduction": 0.45,
+            "taunt": "&5&lThe ward closes."
           }
         },
         {
-          "type": "shield",
-          "cooldownTicks": 320,
+          "type": "sonic_boom",
+          "cooldownTicks": 260,
           "params": {
-            "durationTicks": 100,
-            "damageReduction": 0.5
+            "chargeTime": 34,
+            "damage": 15.0,
+            "radius": 18.0,
+            "coneAngle": 80.0,
+            "knockback": 1.4,
+            "darkness": false
+          }
+        },
+        {
+          "type": "slam",
+          "cooldownTicks": 180,
+          "params": {
+            "windupTicks": 24,
+            "damage": 15.0,
+            "radius": 6.0,
+            "knockback": 1.7,
+            "teleportRange": 8.0
           }
         },
         {
           "type": "summon_minions",
-          "cooldownTicks": 230,
+          "cooldownTicks": 480,
           "params": {
             "taunt": "&5&lWitness the old order."
           }
@@ -108,70 +128,89 @@
       "minions": [
         {
           "entityType": "cataclysm:endermaptera",
-          "count": 4,
-          "maxAlive": 10,
+          "count": 2,
+          "maxAlive": 4,
           "spawnRadius": 7.0
         },
         {
           "entityType": "minecraft:shulker",
-          "count": 2,
-          "maxAlive": 4,
-          "spawnRadius": 8.0
+          "count": 1,
+          "maxAlive": 1,
+          "spawnRadius": 10.0
         }
       ],
       "transitionMessage": "&5&lThe warden sheds its restraint."
     },
     {
       "hpThresholdPercent": 0.3,
-      "speedMultiplier": 1.2,
-      "damageMultiplier": 1.35,
+      "speedMultiplier": 1.15,
+      "damageMultiplier": 1.2,
+      "protection": {
+        "melee": 0.9,
+        "projectile": 1.0,
+        "magic": 0.85,
+        "fire": 0.85
+      },
       "abilities": [
         {
-          "type": "gravity_well",
-          "cooldownTicks": 175,
+          "type": "rift_cleave",
+          "cooldownTicks": 300,
           "params": {
-            "radius": 12.0,
-            "pullStrength": 0.8,
-            "levitationAmplifier": 2,
-            "duration": 55,
-            "impactDamage": 11.0
+            "windupTicks": 28,
+            "damage": 18.0,
+            "range": 9.0,
+            "width": 2.6,
+            "knockback": 1.3,
+            "lingerTicks": 10,
+            "taunt": "&5&lThe End has no mercy."
           }
         },
         {
           "type": "sonic_boom",
-          "cooldownTicks": 150,
+          "cooldownTicks": 220,
           "params": {
-            "damage": 28.0,
-            "radius": 24.0,
-            "coneAngle": 120.0,
             "chargeTime": 28,
-            "knockback": 3.0,
+            "damage": 18.0,
+            "radius": 20.0,
+            "coneAngle": 90.0,
+            "knockback": 1.6,
             "darkness": true
           }
         },
         {
-          "type": "summon_minions",
-          "cooldownTicks": 210,
+          "type": "slam",
+          "cooldownTicks": 160,
           "params": {
-            "taunt": "&5&lThe End remembers its keeper."
+            "windupTicks": 20,
+            "damage": 16.0,
+            "radius": 6.5,
+            "knockback": 1.8,
+            "teleportRange": 10.0
+          }
+        },
+        {
+          "type": "summon_minions",
+          "cooldownTicks": 440,
+          "params": {
+            "taunt": "&5&lThe violet ward closes."
           }
         }
       ],
       "minions": [
         {
           "entityType": "cataclysm:endermaptera",
-          "count": 6,
-          "maxAlive": 12,
+          "count": 3,
+          "maxAlive": 8,
           "spawnRadius": 8.0
         },
         {
           "entityType": "minecraft:shulker",
-          "count": 3,
-          "maxAlive": 6,
-          "spawnRadius": 8.0
+          "count": 2,
+          "maxAlive": 4,
+          "spawnRadius": 10.0
         }
       ],
-      "transitionMessage": "&5&lThe violet ward closes."
+      "transitionMessage": "&5&lOnly the warden remains."
     }
   ],
   "loot": [
