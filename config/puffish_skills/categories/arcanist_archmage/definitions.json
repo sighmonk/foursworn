@@ -307,9 +307,16 @@
           "value": 0.1,
           "operation": "addition"
         }
+      },
+      {
+        "type": "sighmonk:item_unlock",
+        "data": {
+          "item": "sighmonk_gear:archmage_grimoire",
+          "count": 1
+        }
       }
     ],
-    "description": "+15% Spell Power, +50 Max Mana, +10% Fire Spell Power, +10% Lightning Spell Power, +10% Spell Resist."
+    "description": "+15% Spell Power, +50 Max Mana, +10% Fire Spell Power, +10% Lightning Spell Power, +10% Spell Resist. Grants the Archmage's Grimoire."
   },
   "arcanist_archmage_13": {
     "title": "+2% Life Steal",

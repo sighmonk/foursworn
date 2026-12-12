@@ -283,9 +283,16 @@
           "value": 50,
           "operation": "addition"
         }
+      },
+      {
+        "type": "sighmonk:item_unlock",
+        "data": {
+          "item": "sighmonk_gear:artillery_grimoire",
+          "count": 1
+        }
       }
     ],
-    "description": "+10% Spell Power, +50 Max Mana."
+    "description": "+10% Spell Power, +50 Max Mana. Grants the Artillery Grimoire."
   },
   "summoner_artillery_13": {
     "title": "+10% Healing Received",

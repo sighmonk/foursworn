@@ -283,9 +283,16 @@
           "value": 0.1,
           "operation": "addition"
         }
+      },
+      {
+        "type": "sighmonk:item_unlock",
+        "data": {
+          "item": "sighmonk_gear:fighter_grimoire",
+          "count": 1
+        }
       }
     ],
-    "description": "+2 Attack Damage, +10% Summon Damage."
+    "description": "+2 Attack Damage, +10% Summon Damage. Grants the Fighter's Grimoire."
   },
   "summoner_fighter_13": {
     "title": "+3% Dodge Chance",

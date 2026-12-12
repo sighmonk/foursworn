@@ -307,9 +307,16 @@
           "value": 0.05,
           "operation": "addition"
         }
+      },
+      {
+        "type": "sighmonk:item_unlock",
+        "data": {
+          "item": "sighmonk_gear:skirmisher_grimoire",
+          "count": 1
+        }
       }
     ],
-    "description": "+10% Movement Speed, +10% Attack Speed, +5% Crit Chance."
+    "description": "+10% Movement Speed, +10% Attack Speed, +5% Crit Chance. Grants the Skirmisher's Grimoire."
   },
   "melee_skirmisher_14": {
     "title": "Evasion",
