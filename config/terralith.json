@@ -4,7 +4,7 @@
     "custom_structures": true,
     "intro_message": false,
     "recipe_changes": false,
-    "skylands": true,
+    "skylands": false,
     "terrain_slabs": true,
     "vanilla_stone_gen": false
   }
