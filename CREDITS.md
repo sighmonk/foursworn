@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 259 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 261 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -37,7 +37,6 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | AzureLib | AzureDoom, DerToaster98, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/azurelib) |
 | Bad Wither No Cookie - Reloaded | kreezxil, Mrbysco | MIT License | [Modrinth](https://modrinth.com/mod/bad-wither-no-cookie) |
 | Balm | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/balm) |
-| BCLib: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/bclib-neoforge) |
 | Beautiful Enchanted Books [MOD EDITION] | Lupin, Arkadyaaa, CerbonXD | All Rights Reserved | [Modrinth](https://modrinth.com/mod/beautiful-enchanted-books-mod-edition) |
 | Better Advanced Tooltips | Lat | MIT License | [Modrinth](https://modrinth.com/mod/better-advanced-tooltips) |
 | Better Combat | ZsoltMolnarrr | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-combat) |
@@ -46,7 +45,6 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Better Enchantment Bookshelf Placement Mod | codenamemeleon | All Rights Reserved | [Modrinth](https://modrinth.com/mod/bebpm) |
 | Better Mods Button | Fuzs, LunaPixelStudios, SHXRKIE | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/better-mods-button) |
 | Better Third Person | Socolio | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-third-person) |
-| BetterEnd: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/betterend-neoforge) |
 | Boat Item View | 50ap5ud5 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/boat-item-view) |
 | Bookshelf | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/bookshelf-lib) |
 | Born in Chaos | Mongoose_artist | All Rights Reserved | [Modrinth](https://modrinth.com/mod/borninchaos) |
@@ -73,6 +71,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Comforts | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/comforts) |
 | Concurrent Chunk Management Engine (NeoForge) | ishland | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/c2me-neoforge) |
 | Controlling | jaredlll08 | MIT License | [Modrinth](https://modrinth.com/mod/controlling) |
+| CoroUtil | Corosus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/coroutil) |
 | Cozy's Improved Cats | cozycharm | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cozys-improved-cats) |
 | Cozy's Improved Wolves | cozycharm | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/cozys-improved-wolves) |
 | Create | simibubi, IThundxr | Create Mod License | [Modrinth](https://modrinth.com/mod/create) |
@@ -84,6 +83,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Create: Ironworks | robinfrt | All Rights Reserved | [Modrinth](https://modrinth.com/mod/create-ironworks) |
 | Create: Structures Arise | SmartStreamLabs | MIT License | [Modrinth](https://modrinth.com/mod/create-structures-arise) |
 | CreateBetterFps | MoePus | MIT License | [Modrinth](https://modrinth.com/mod/createbetterfps) |
+| Creeper Overhaul | Joo5h, ThatGravyBoat | All Rights Reserved | [Modrinth](https://modrinth.com/mod/creeper-overhaul) |
 | Critters and Companions | Joo5h, 3xpl01t, possible_triangle | All Rights Reserved | [Modrinth](https://modrinth.com/mod/critters-and-companions) |
 | Cubes Without Borders | Kira-NT | MIT License | [Modrinth](https://modrinth.com/mod/cubes-without-borders) |
 | Curios API | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/curios) |
@@ -108,6 +108,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Enchantment Descriptions | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/enchantment-descriptions) |
 | End Remastered | jack-bagel, maxmitchelson | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/endrem) |
 | Ender Dragon Fight Remastered | MrGenie151 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/edf-remastered) |
+| Enderman Overhaul | Joo5h, AlexNijjar, HellionGames, Tenebris_Mors | All Rights Reserved | [Modrinth](https://modrinth.com/mod/enderman-overhaul) |
 | EndRemastered Eye Config | od105 | MIT | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/endremastered-eye-config) |
 | Entity Culling | tr7zw, Pelotrio, vicisacat | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/entityculling) |
 | Eternal Hunts [Cataclysm & Mowzie's Mobs & Born in Chaos] | ringoway | All Rights Reserved | [Modrinth](https://modrinth.com/mod/eternal-hunts) |
@@ -201,6 +202,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Relics | SSKirillSS, Jiffar, JuleWernVVP | All Rights Reserved | [Modrinth](https://modrinth.com/mod/relics-mod) |
 | Reliquified Iron's Spells 'n Spellbooks | SSKirillSS | All Rights Reserved | [Modrinth](https://modrinth.com/mod/reliquified-irons-spells-n-spellbooks) |
 | Remove Reloading Screen | dima_dencep | Open Software License 3.0 | [Modrinth](https://modrinth.com/mod/rrls) |
+| Resourceful Config | epic_oreo, ThatGravyBoat | MIT License | [Modrinth](https://modrinth.com/mod/resourceful-config) |
 | Resourceful Lib | epic_oreo, ThatGravyBoat | MIT License | [Modrinth](https://modrinth.com/mod/resourceful-lib) |
 | Rhino | Lat | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/rhino) |
 | Sawmill | MehVahdJukaar | All Rights Reserved | [Modrinth](https://modrinth.com/mod/universal-sawmill) |
@@ -239,7 +241,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Structory: Towers | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory-towers) |
 | Stylish Effects | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/stylish-effects) |
 | Tax' Tree Giant | Taknax, Leonxkingx | All Rights Reserved, modpacks allowed | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tax-tree-giant) |
-| Tectonic | Apollo, DawnKiro | MIT License | [Modrinth](https://modrinth.com/mod/tectonic) |
+| Tectonic | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/tectonic) |
 | Terralith | Apollo, catter1, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/terralith) |
 | The Roads More Travelled [TRMT] | milkucha | Creative Commons Attribution Non Commercial 4.0 International | [Modrinth](https://modrinth.com/mod/the-roads-more-travelled) |
 | Twigs | Ninni, Orcinus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/twigs) |
@@ -252,8 +254,6 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Waystones Teleport Pets | arcanealloy | All Rights Reserved | [Modrinth](https://modrinth.com/mod/waystones-teleport-pets) |
 | Weaker Spiderwebs | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/weaker-spiderwebs) |
 | WITS (What Is This Structure?) | TelepathicGrunt | MIT License | [Modrinth](https://modrinth.com/mod/wits) |
-| WorldWeaver: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/worldweaver-neoforge) |
-| WunderLib: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/wunderlib-neoforge) |
 | Xaero's Minimap | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-minimap) |
 | Xaero's Minimap & World Map - Waystones Compatibility | arcanealloy | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-minimap-world-map-waystones-compatibility-forge) |
 | Xaero's World Map | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-world-map) |
@@ -262,6 +262,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | YUNG's API | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-api) |
 | YUNG's Better Desert Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-desert-temples) |
 | YUNG's Better Dungeons | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-dungeons) |
+| YUNG's Better End Island | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-end-island) |
 | YUNG's Better Jungle Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-jungle-temples) |
 | YUNG's Better Mineshafts | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-mineshafts) |
 | YUNG's Better Nether Fortresses | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-nether-fortresses) |
@@ -271,6 +272,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | YUNG's Extras | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-extras) |
 | YUNG's Menu Tweaks | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-menu-tweaks) |
 | Zeta | Vazkii, BrokenK3yboard, IThundxr, MehVahdJukaar, Partonetrain, quat, Siuolplex | Creative Commons Attribution Non Commercial Share Alike 3.0 Unported | [Modrinth](https://modrinth.com/mod/zeta) |
+| Zombie Awareness | Corosus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/zombie-awareness) |
 
 ## Bundled files
 
