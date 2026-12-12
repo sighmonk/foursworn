@@ -653,6 +653,10 @@ file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structure
 hash = "b0951a3753b76a5118d50027f4d0910b61304d9d79e0aba3a2563181d62c78da"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/template_pool/pillager_boat.json"
+hash = "aaf630a8bda175d12520c5840b85972fb0b0e211a2243798bdd444b89e1cdf53"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/illagerinvasion/worldgen/structure/sorcerer_hut.json"
 hash = "dc37b20cafdd00ac860b584b53b9755a967d77c9be095df7181cec6723fd9ac7"
 
