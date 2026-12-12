@@ -613,6 +613,10 @@ file = "config/paxi/datapacks/sighmonk-quiet-load/pack.mcmeta"
 hash = "d5b5ae680ea7c3c38785aa0ad5e1aba9dedfa4eb1dc9013e8f9cdd0cf8cc28b2"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/alshanex_familiars/worldgen/structure/hunter_campsite.json"
+hash = "cef11a815bd921942b8996b3c5483a5d1149832a397af4fcf511b5d6f0e41575"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/born_in_chaos_v1/worldgen/structure/dark_tower_forest.json"
 hash = "b02cd86944a9a9de2d0c4f386a218f505e032fe3eb3f642058039f0450eb0da6"
 
@@ -625,8 +629,24 @@ file = "config/paxi/datapacks/sighmonk-structure-placement/data/born_in_chaos_v1
 hash = "8b68279e1676ed79be154eb7f9613c0050f5975f647f9288cfb95cfa9a62bb85"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/born_in_chaos_v1/worldgen/structure/farm.json"
+hash = "9c4217957f3daa38a33b4c5d54d5ec9548c44e5d82a9439242d81a5d2bc4111d"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createlosttrainstation.json"
+hash = "e6deefbdddffa1ca07735845c1fb2ff18cf614583d46b2969dc838e0d3fb4e2a"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createmonsterroom.json"
+hash = "a7044f5d584afc48a91335623245a0873e7a82d537c52a19ae6585f03226a742"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createpickaxestatue.json"
 hash = "3ee2a73f5ce07734217826ee219a6276c20d4787ec48135d81acfc0a7099cca4"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/illagerinvasion/worldgen/structure/sorcerer_hut.json"
+hash = "dc37b20cafdd00ac860b584b53b9755a967d77c9be095df7181cec6723fd9ac7"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/pack.mcmeta"
