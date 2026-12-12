@@ -1,127 +1,127 @@
 {
   "root_melee": {
-    "x": 0,
+    "x": -630,
     "y": 0,
     "definition": "root_melee",
     "root": true
   },
   "melee_power": {
-    "x": 180,
-    "y": -120.0,
+    "x": -450,
+    "y": -120,
     "definition": "melee_power"
   },
   "melee_core_1": {
-    "x": 180,
-    "y": 0.0,
+    "x": -450,
+    "y": 0,
     "definition": "melee_core_1"
   },
   "melee_momentum": {
-    "x": 180,
-    "y": 120.0,
+    "x": -450,
+    "y": 120,
     "definition": "melee_momentum"
   },
   "melee_precision": {
-    "x": 360,
-    "y": -180.0,
+    "x": -270,
+    "y": -180,
     "definition": "melee_precision"
   },
   "melee_14": {
-    "x": 360,
-    "y": -60.0,
+    "x": -270,
+    "y": -60,
     "definition": "melee_14"
   },
   "melee_guard": {
-    "x": 360,
-    "y": 60.0,
+    "x": -270,
+    "y": 60,
     "definition": "melee_guard"
   },
   "melee_endurance": {
-    "x": 360,
-    "y": 180.0,
+    "x": -270,
+    "y": 180,
     "definition": "melee_endurance"
   },
   "melee_core_2": {
-    "x": 540,
-    "y": -180.0,
+    "x": -90,
+    "y": -180,
     "definition": "melee_core_2"
   },
   "melee_toughness": {
-    "x": 540,
-    "y": -60.0,
+    "x": -90,
+    "y": -60,
     "definition": "melee_toughness"
   },
   "melee_15": {
-    "x": 540,
-    "y": 60.0,
+    "x": -90,
+    "y": 60,
     "definition": "melee_15"
   },
   "melee_stability": {
-    "x": 540,
-    "y": 180.0,
+    "x": -90,
+    "y": 180,
     "definition": "melee_stability"
   },
   "melee_cap_blade": {
-    "x": 720,
-    "y": -180.0,
+    "x": 90,
+    "y": -180,
     "definition": "melee_cap_blade"
   },
   "melee_cap_bulwark": {
-    "x": 720,
-    "y": -60.0,
+    "x": 90,
+    "y": -60,
     "definition": "melee_cap_bulwark"
   },
   "melee_cap_stride": {
-    "x": 720,
-    "y": 60.0,
+    "x": 90,
+    "y": 60,
     "definition": "melee_cap_stride"
   },
   "melee_16": {
-    "x": 720,
-    "y": 180.0,
+    "x": 90,
+    "y": 180,
     "definition": "melee_16"
   },
   "melee_17": {
-    "x": 900,
-    "y": -180.0,
+    "x": 270,
+    "y": -180,
     "definition": "melee_17"
   },
   "melee_20": {
-    "x": 900,
-    "y": -60.0,
+    "x": 270,
+    "y": -60,
     "definition": "melee_20"
   },
   "melee_18": {
-    "x": 900,
-    "y": 60.0,
+    "x": 270,
+    "y": 60,
     "definition": "melee_18"
   },
   "melee_19": {
-    "x": 900,
-    "y": 180.0,
+    "x": 270,
+    "y": 180,
     "definition": "melee_19"
   },
   "melee_23": {
-    "x": 1080,
-    "y": -120.0,
+    "x": 450,
+    "y": -120,
     "definition": "melee_23"
   },
   "melee_21": {
-    "x": 1080,
-    "y": 0.0,
+    "x": 450,
+    "y": 0,
     "definition": "melee_21"
   },
   "melee_22": {
-    "x": 1080,
-    "y": 120.0,
+    "x": 450,
+    "y": 120,
     "definition": "melee_22"
   },
   "melee_path_skirmisher": {
-    "x": 1260,
+    "x": 630,
     "y": -60,
     "definition": "melee_path_skirmisher"
   },
   "melee_path_juggernaut": {
-    "x": 1260,
+    "x": 630,
     "y": 60,
     "definition": "melee_path_juggernaut"
   }

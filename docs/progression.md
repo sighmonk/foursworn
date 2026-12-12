@@ -196,14 +196,19 @@ Coordinates are pixels in the tree canvas and every tree reads left to right: `x
 by 180 per tier, `y` splits the branches at 120 px, and every tree is centred on the
 canvas origin so the screen opens on the middle of the graph. The spacing is sized for
 the rendered cards (168x76 in `docs/skills.html`), so two nodes never overlap at 100%
-zoom. The base tree runs from its root at `x = 0` through seven tiers to `x = 1260`, with
-the Awakening node at `x = 1440`. The dragon tree puts its root at `x = -180`, the four
-class gates at `x = 0` and the four training gates at `x = 180`, one row per class. A
-class tree runs `x = 0` (root) to `x = 1260` (the two choices), six tiers of three to five
-nodes in between; both choices connect from every node of the last tier. A subclass tree
-keeps its trunk on `y = 0` through `x = 180 / 360 / 540`, then five tiers of four or five
-nodes, and converges on a capstone at `x = 1620` followed by the sustain node at
-`x = 1800`.
+zoom. The base tree runs from its root at `x = -720` through eight tiers to `x = 720`,
+which is where the Awakening node sits. The dragon tree puts its root at `x = -180`, the
+four class gates at `x = 0` and the four training gates at `x = 180`, one row per class. A
+class tree runs `x = -630` (root) to `x = 630` (the two choices), six tiers of three to
+five nodes in between; both choices connect from every node of the last tier. A subclass
+tree keeps its trunk on `y = 0` through `x = -720 / -540 / -360`, then five tiers of four
+or five nodes, and converges on a capstone at `x = 720` followed by the sustain node at
+`x = 900`.
+
+That centring is deliberate: Pufferfish draws the canvas origin at the middle of the
+screen, so a tree whose coordinates start at `x = 0` opens with its root pinned to the
+centre and the rest of the graph off-screen to the right. `scripts/generate-skill-trees.ps1`
+re-centres the rendered page from the same data, so the two views agree.
 
 `connections.json` uses the v3 object form. `normal` edges make a node available;
 `exclusive` edges make two nodes mutually exclusive, and every pair in the group must
