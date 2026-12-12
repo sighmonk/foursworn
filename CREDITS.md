@@ -107,7 +107,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | End Remastered | jack-bagel, maxmitchelson | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/endrem) |
 | Ender Dragon Fight Remastered | MrGenie151 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/edf-remastered) |
 | EndRemastered Eye Config | od105 | MIT | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/endremastered-eye-config) |
-| Entity Culling | tr7zw, Pelotrio, vicisacat | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/entityculling) |
+| Entity Culling | tr7zw | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/entityculling) |
 | Eternal Hunts [Cataclysm & Mowzie's Mobs & Born in Chaos] | ringoway | All Rights Reserved | [Modrinth](https://modrinth.com/mod/eternal-hunts) |
 | Every Compat (Wood Good) | MehVahdJukaar, Plantkillable, xelbayria | All Rights Reserved | [Modrinth](https://modrinth.com/mod/every-compat) |
 | Explorer's Compass | Chaosyr | Creative Commons Attribution Non Commercial Share Alike 4.0 International | [Modrinth](https://modrinth.com/mod/explorers-compass) |
@@ -281,4 +281,6 @@ These jars are copied unmodified into `overrides/mods/` of both `.mrpack` files:
 These packs are copied unmodified into `config/paxi/resourcepacks/` and loaded by Paxi:
 
 - Glowing Ender Dragon by Eianex - MIT - [Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon) - shipped as `config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/`
+- Iron's Spells 'n Spellbooks Reimagined by Waffy - All Rights Reserved, modpack use allowed - [Modrinth](https://modrinth.com/resourcepack/irons-spells-n-spellbooks-reimagined) - shipped as `config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/`
+- Motschen's Better Leaves by Motschen - MIT - [Modrinth](https://modrinth.com/resourcepack/better-leaves) - shipped as `config/paxi/resourcepacks/sighmonk-better-leaves.zip`
 

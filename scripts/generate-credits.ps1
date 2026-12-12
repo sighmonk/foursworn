@@ -22,6 +22,8 @@ $curseforge = @{
 # the SPDX id: the path and the grant are recorded next to each entry.
 $resourcepacks = @(
     @{ name = 'Glowing Ender Dragon'; author = 'Eianex'; license = 'MIT'; path = 'config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/'; link = '[Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon)' }
+    @{ name = "Iron's Spells 'n Spellbooks Reimagined"; author = 'Waffy'; license = 'All Rights Reserved, modpack use allowed'; path = 'config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/'; link = '[Modrinth](https://modrinth.com/resourcepack/irons-spells-n-spellbooks-reimagined)' }
+    @{ name = "Motschen's Better Leaves"; author = 'Motschen'; license = 'MIT'; path = 'config/paxi/resourcepacks/sighmonk-better-leaves.zip'; link = '[Modrinth](https://modrinth.com/resourcepack/better-leaves)' }
 )
 
 $root = Split-Path -Parent $PSScriptRoot
