@@ -1,0 +1,14 @@
+{
+  "config_version": 1,
+  "biome_placements": {
+    "regions_unexplored:gravel_beach": {
+      "enabled": false
+    },
+    "regions_unexplored:shrubland": {
+      "enabled": false
+    },
+    "regions_unexplored:steppe": {
+      "enabled": false
+    }
+  }
+}
