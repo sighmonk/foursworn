@@ -746,8 +746,7 @@ patches, while `ecologics:azalea_flower` is an ingredient in Ecologics' own
 flowering-azalea wood recipes. Both stay usable; only the Twigs name changes.
 
 Blocks that share a name but not a role are left alone: `regions_unexplored:bamboo_sapling`
-against the hidden vanilla block of the same name, and `betterend:bubble_coral` against
-the vanilla coral plant.
+against the hidden vanilla block of the same name.
 
 ## Regions Unexplored biomes
 

@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-253 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+250 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -56,8 +56,8 @@ that directory is the authoritative list. The pieces that matter:
   Eye Hunt, see [bosses.md](bosses.md).
 - **World generation**: Terralith, Tectonic, Regions Unexplored with Apollib,
   Ecologics, Twigs, Incendium, Structory,
-  Structory: Towers and Lithostitched; BetterEnd: New Dawn with BCLib, WunderLib
-  and WorldWeaver owns the End; the structure overhauls: YUNG's Better
+  Structory: Towers and Lithostitched; YUNG's Better End Island rebuilds the
+  central End island and its tower; the structure overhauls: YUNG's Better
   Dungeons, Desert Temples, Jungle Temples, Mineshafts, Nether Fortresses, Ocean
   Monuments and Witch Huts, YUNG's Bridges and Extras, Cataclysm x YUNG's Better
   Nether Fortresses, Luki's Strongholds, Tax' Tree Giant and Create: Structures
