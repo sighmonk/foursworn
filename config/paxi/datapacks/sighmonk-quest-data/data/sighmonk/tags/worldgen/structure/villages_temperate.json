@@ -1,0 +1,23 @@
+{
+  "values": [
+    "minecraft:village_plains",
+    "minecraft:village_desert",
+    "minecraft:village_savanna",
+    "#ctov:village_plains",
+    "#ctov:village_plains_fortified",
+    "#ctov:village_desert",
+    "#ctov:village_desert_oasis",
+    "#ctov:village_savanna",
+    "#ctov:village_savanna_na",
+    "#ctov:village_mesa",
+    "#ctov:village_mesa_fortified",
+    "#ctov:village_beach",
+    "#ctov:village_jungle",
+    "#ctov:village_jungle_tree",
+    "#ctov:village_swamp",
+    "#ctov:village_swamp_fortified",
+    "#ctov:village_dark_forest",
+    "#ctov:village_mushroom",
+    "#ctov:village_underground"
+  ]
+}
