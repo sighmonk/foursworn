@@ -5,7 +5,7 @@ const APOCALYPSE_COLORS = ['red', 'green', 'blue', 'purple']
 
 StartupEvents.registry('item', event => {
   APOCALYPSE_COLORS.forEach(color => {
-    event.create(`apocalypse_sigil_${color}`).maxStackSize(16)
-    event.create(`apocalypse_core_${color}`)
+    event.create(`apocalypse_sigil_${color}`).maxStackSize(16).rarity('rare')
+    event.create(`apocalypse_core_${color}`).rarity('epic')
   })
 })

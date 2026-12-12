@@ -1070,11 +1070,11 @@ hash = "0fcd06124fea4b6d02b016dcba34740d1be12768c228deb2b8eef90465f53978"
 
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_apocalypse_items.js"
-hash = "f7ba677a71411bd668aa9cb30066cbbeda4f6b81787b03b25c23fc7437bc3621"
+hash = "e942e1ac56e1a349b15f15e5af22f5af2c7c34c1f185b6dd64c7642d9d553e93"
 
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_items.js"
-hash = "96251504074f9403062e77d5b6a3be509cde6bfa507ba00d91040a6035c06303"
+hash = "e292dc44ee3190d4d5d351c5fe205296798690a0d9b5451acb5a075b650cf5a5"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
