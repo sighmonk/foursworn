@@ -101,7 +101,15 @@ with zero spendable points except `base`, which starts with one.
 - A training gate sets `sighmonk_pending_training_<class>`. The tick function
   `sighmonk:training_tick` waits until the player has one subclass tag, then force-unlocks
   both choice nodes with `puffish_skills skills unlock`. That is how the skipped
-  discipline becomes available later without an exclusive edge.
+  discipline becomes available later without an exclusive edge. Until that tag appears
+  the node is dormant: the dragon point is already spent, and the discipline arrives with
+  the subclass, not with the click.
+- A training gate costs 1 dragon point and carries two requirement keys, because
+  Pufferfish cannot look outside its own category: `required_spent_points: 1`, so the
+  first dragon point has to buy a class gate before any training is offered, and
+  `required_points: 2`, so a training needs two unspent points and always leaves one
+  behind for the next gate. With two dragon points a player can buy one training and not
+  a second; see [Requirement fields](#requirement-fields).
 - Each gate writes a `puffish_skills:command` reward. Access is a tag, and the matching
   `lock_command` removes it, so a reset revokes the drip cleanly.
 - A class tree starts with no points and a subclass tree starts with no points, so they
@@ -181,6 +189,39 @@ A map from skill id to a template. `cost` is paid once when the node is bought;
   `sighmonk_tree_<class>_<subclass>`) and `lock_command` removes the same tag. Tags are
   idempotent, so re-evaluating the reward on login or config reload does nothing. The
   quest macro reads those tags and pays the matching tree.
+
+### Requirement fields
+
+Pufferfish 0.19.2 reads four requirement keys from a definition, plus a mod list, in
+`net.puffish.skillsmod.config.skill.SkillDefinitionConfig`: `required_skills`,
+`required_points`, `required_spent_points`, `required_exclusions` and `required_mods`.
+All of them are evaluated against the node's **own** category:
+`CategoryData.canUnlockSkill(CategoryConfig, SkillConfig, boolean)` and
+`CategoryData.canAfford(CategoryConfig, SkillDefinitionConfig)` take a single
+`CategoryConfig`, and `getSpentPoints` / `getPointsLeft` are per category. No key names
+another category, another skill id or a tag, so a node cannot require "the Melee tree is
+finished" or "`sighmonk_class_melee` is set".
+
+| Field | What Pufferfish checks |
+| --- | --- |
+| `required_skills` | unlocked *normal* neighbours of the node reach this count |
+| `required_points` | `getPointsLeft(category) >= max(required_points, cost)`, so this many points must still be unspent |
+| `required_spent_points` | `getSpentPoints(category) >= required_spent_points` |
+| `required_exclusions` | tolerance for unlocked exclusive neighbours; the default `0` means any unlocked exclusive neighbour excludes the node for good |
+| `required_mods` | every listed mod is loaded |
+
+Only `required_points` can hold a point in reserve. `required_exclusions` is not a gate
+here: an exclusive edge is permanent, and the pack wants all four classes and all four
+trainings reachable across the eight dragon points.
+
+The four training gates use the two keys that apply: `required_spent_points: 1` keeps the
+first dragon point for a class gate, and `required_points: 2` makes a training need two
+unspent points, so one is always left for the next gate. Everything else about the
+training stays prose, because the mod cannot enforce it - the node pays out only when
+`sighmonk:training_tick` finds that class's subclass tag. There is no purchase veto
+either: `SkillsAPI` registers `Events.SkillUnlock`, `Events.SkillLock` and
+`Events.NewPoint`, all `void` callbacks, and the jar ships no KubeJS plugin, so a script
+cannot refuse the click.
 
 ## skills.json and connections.json
 
@@ -376,6 +417,7 @@ root: Draconic Legacy
 |   melee / ranger / summoner / arcanist -> access tag, 0 tree points
 `-- four training gates, cost 1 each, behind their class gate
     melee / ranger / summoner / arcanist -> force-unlocks the second discipline
+    requires 1 spent point (a class gate first) and 2 unspent, so 1 always stays free
 ```
 
 The class gates give a small stat: Melee +1 Armor, Ranger +25 Max Mana, Summoner +5%
