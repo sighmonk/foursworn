@@ -791,3 +791,30 @@ the pack adds no duplicate definitions for any of them.
 
 
 
+
+## Apotheosis rarity balance
+
+Apotheosis is the pack's item-power layer: affixes, sockets and rarity decide how much
+of a character's strength comes from loot rather than from skill points. The mod's own
+rarity definitions ship seven affixes on a mythic item and five on an epic, which is
+more than a finished class tree adds.
+
+`config/paxi/datapacks/sighmonk-apotheosis-balance/` overrides the five
+`data/apotheosis/rarities/*.json` files, loaded last by
+`config/paxi/datapack_load_order.json` so it wins over the mod:
+
+| Rarity | Affixes before | Affixes after | Sockets | Durability | Notes |
+| --- | --- | --- | --- | --- | --- |
+| common | 1 | 1 | - | - | unchanged |
+| uncommon | 2 | 2 | 1 | - | unchanged |
+| rare | 3 | 3 | 1 | yes | unchanged |
+| epic | 5 (+1 chanced) | 4 (+1 chanced) | 1 | yes | one guaranteed affix removed |
+| mythic | 7 | 6 | - | - | one guaranteed affix removed, the two `select` slots stay |
+
+Rarity weights (`haven`/`frontier`/`ascent`/`summit`/`pinnacle`) are untouched, so
+epic and mythic still appear at the same depth - only their ceiling is lower. The
+`chanced` rule keeps the same probability, so a lucky roll can still reach the old
+count.
+
+This is a first pass aimed at narrowing the gap between an epic drop and a fully
+invested build; it has not been playtested against a finished character.

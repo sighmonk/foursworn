@@ -514,7 +514,31 @@ hash = "f1e4349dbdb404ad09ea08343a0cf4240ad3f6673ae138ea6f47f6a4dbf636b4"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "ffaf52071f56becd0301dc31f4809f1c03a0d454bdedcaacdf8881e121a9f133"
+hash = "64f245614b2417ed0f4dac044d9820adbb32d11a50e5ab9b4c0fe3e2a6b6df9f"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-apotheosis-balance/data/apotheosis/rarities/common.json"
+hash = "7ac99b0d472b8bf311ad1b08e59c44aadb92773f0c8c987fa6902edd20cd6d01"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-apotheosis-balance/data/apotheosis/rarities/epic.json"
+hash = "d57ac82efcbced26480947a09b8059a2337164d46c117467b1f03e51b59ecfc8"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-apotheosis-balance/data/apotheosis/rarities/mythic.json"
+hash = "3876ad0178f8d2dfceeb55f630aa3d0a2c4152b838ee4d40f6a323f76cc3f224"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-apotheosis-balance/data/apotheosis/rarities/rare.json"
+hash = "4c555e0cd7fc6d26d7674563e69882119c1ac2027940d4e32c577dc9cabb1aad"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-apotheosis-balance/data/apotheosis/rarities/uncommon.json"
+hash = "28c24717e6b1a3125f0d9afa50280379f5679474c23966a1e57b2db2421cec28"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-apotheosis-balance/pack.mcmeta"
+hash = "75d9ccd310ff9a15c911b033afe441d1a91bf64d71664906197c4899528d9731"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/data/sighmonk/function/locate_bosses.mcfunction"
