@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-245 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+249 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -83,7 +83,8 @@ that directory is the authoritative list. The pieces that matter:
   custom final dragon, Wither Reincarnated, Second Chance and MmmMmmMmmMmm
   target dummies for measuring damage output.
 - **Building**: Diagonal Fences, Diagonal Walls and Diagonal Windows for
-  non-block-aligned shapes, Reconnectible Chains, Scaffolding Drops Nearby and
+  non-block-aligned shapes, Reconnectible Chains, Scaffolding Drops Nearby,
+  Bridging Mod for Bedrock-style reacharound placement and bridging forward and
   Jake's Build Tools. Storage convenience lives in Quick Stack Inventory and
   Sophisticated Inventory Interactions, see [config.md](config.md).
 - **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
@@ -96,7 +97,7 @@ that directory is the authoritative list. The pieces that matter:
   AppleSkin, Chat Heads, Better Third Person, Explorer's
   Compass, Nature's Compass, Xaero's Minimap and World Map, damage indicators,
   better mods button, smart completion, villager names, Ping Wheel and No Chat
-  Reports.
+  Reports, plus YUNG's Menu Tweaks for the title and settings screens.
 - **Performance and rendering**: Sodium 0.6.13, spark, Lithium, c2me,
   FerriteCore, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
   AllTheLeaks, OBE, CreateBetterFps, Distant Horizons, LambDynamicLights, Sound

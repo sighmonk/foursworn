@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 247 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 249 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -47,6 +47,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Boss Checklist | Yori3o | MIT License | [Modrinth](https://modrinth.com/mod/boss-checklist) |
 | Boss Checklist - Incendium Compatibility | TheExiIedFeIIow | MIT License | [Modrinth](https://modrinth.com/mod/boss-checklist-incendium-compatibility) |
 | Bosses of Mass Destruction Forge | CerbonXD | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/bosses-of-mass-destruction-forge) |
+| Bridging Mod | CG360 | MIT License | [Modrinth](https://modrinth.com/mod/bridging-mod) |
 | Caelus API | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/caelus) |
 | Cataclysm x YUNG's Better Nether Fortress | speekmc | MIT License | [Modrinth](https://modrinth.com/mod/cataclysm-x-yungs-better-nether-fortress) |
 | Cataclysm: Spellbooks | AceTheEldritchKing, StarOcean | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/cataclysm-spellbooks) |
@@ -257,6 +258,7 @@ files it carries itself are the CurseForge-only jars listed under
 | YUNG's Better Witch Huts | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-witch-huts) |
 | YUNG's Bridges | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-bridges) |
 | YUNG's Extras | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-extras) |
+| YUNG's Menu Tweaks | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-menu-tweaks) |
 | Zeta | Vazkii, BrokenK3yboard, IThundxr, MehVahdJukaar, Partonetrain, quat, Siuolplex | Creative Commons Attribution Non Commercial Share Alike 3.0 Unported | [Modrinth](https://modrinth.com/mod/zeta) |
 
 ## Bundled files
