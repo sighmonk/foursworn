@@ -208,6 +208,27 @@ change keep their old height. Raising `vertical_scale` from `0.6` to `0.7` there
 only shapes newly generated chunks, and an existing world gets a visible cliff at
 the border of the new ones. The pack assumes a new world.
 
+## Terralith modules
+
+`config/terralith.json` is the only module switch in the pack that can produce
+floating terrain. `modules.skylands` ships `false`: the flying islands carried
+third-party structures out of reach, dropped mobs off their edges and hid the
+horizon the eye hunt reads.
+
+| Module | Shipped | Why |
+| --- | --- | --- |
+| `skylands` | `false` | no floating islands, so nothing spawns on or falls off sky terrain |
+| `terrain_slabs` | `true` | shapes cliffs and coastlines in place; it never detaches terrain |
+| `custom_structures` | `true` | Terralith's own structures, all built on the surface |
+| `intro_message` | `false` | its one-time chat notice, see [Load chatter](#load-chatter) |
+| `recipe_changes`, `vanilla_stone_gen` | `false` | they change items and stone, not world shape |
+
+Nothing in the pack assumed the skylands existed: no quest, structure list or
+document names them, so disabling the module changed no other content. Biomes,
+caves and ocean depth are untouched. Like every terrain feature, skylands belong
+to the chunk that generated them, so worlds created before the switch keep their
+islands and a new world is the only way to see the change.
+
 ## Structures that used to float on water
 
 Born in Chaos' three dark towers (`born_in_chaos_v1:dark_tower_plain`,

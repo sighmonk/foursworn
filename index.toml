@@ -946,7 +946,7 @@ hash = "b97aaff6fe58c09c2aa1d04e2cefa8660c4d6e3ade36b1f0f31f1f8b80b28f8e"
 
 [[files]]
 file = "config/terralith.json"
-hash = "de592f6eb46c9b12150d3eb3ac704ddb816dc361fefa7a827619cb0f84e6d204"
+hash = "3a290205c35763b6ec51bb61e67f4e69759ebd8283d4edb39659188bdc696f3f"
 
 [[files]]
 file = "config/xaero/minimap/profiles/default.cfg"
