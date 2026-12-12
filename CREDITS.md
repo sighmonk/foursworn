@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 254 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 253 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -129,7 +129,7 @@ files it carries itself are the CurseForge-only jars listed under
 | ImmediatelyFast | RaphiMC | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/immediatelyfast) |
 | Immersive Weathering: Renewed | QanoriaPorts | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/immersive-weather-renewed) |
 | Incendium Legacy | catter1, destroyer077, limesplatus, ReiTheGoat01, Rennen_Rig, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/incendium) |
-| Iris Shaders | coderbot, IMS | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/iris) |
+| Iris Shaders | coderbot | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/iris) |
 | Iron's Arms 'n Artifice | iron431 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-artifice) |
 | Iron's Lib | iron431 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-lib) |
 | Iron's Spells 'n Spellbooks | iron431, lab3 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-spells-n-spellbooks) |
@@ -255,7 +255,6 @@ files it carries itself are the CurseForge-only jars listed under
 | YUNG's API | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-api) |
 | YUNG's Better Desert Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-desert-temples) |
 | YUNG's Better Dungeons | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-dungeons) |
-| YUNG's Better End Island | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-end-island) |
 | YUNG's Better Jungle Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-jungle-temples) |
 | YUNG's Better Mineshafts | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-mineshafts) |
 | YUNG's Better Nether Fortresses | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-nether-fortresses) |

@@ -38,6 +38,8 @@ because the next sync overwrites them.
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
+| `config/paxi/resourcepacks/sighmonk-language-names/` | disambiguates blocks two mods register under the same name, see [Overlapping names](#overlapping-names) |
+| `config/regions_unexplored/common.json` | which Regions Unexplored biomes may generate; disables the three that share a name with a Terralith biome |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree, see [progression.md](progression.md) |
 | `config/sighmonk_tokens.json` | which trees each token menu lists (`always_listed`, `hidden`, `dragon_token_listed`) and which tags unlock the rest, see [progression.md](progression.md) |
 | `config/sighmonk.json` | pack-owned KubeJS switches; today only `respec.enabled`, which gates the Echo of Rebirth respec item (off) |
@@ -722,6 +724,49 @@ and no manual pack selection is involved; `config/paxi/resourcepack_load_order.j
 holds the ordering file Paxi reads on startup. The unusual asset path is deliberate.
 If a mod update fixes its reference to a proper `minecraft:textures/...` path, the tab
 stops using this file and the override can be deleted.
+
+## Overlapping names
+
+Language files merge across resource packs, so a pack that ships only the changed keys
+renames blocks without touching models, textures or recipes.
+`config/paxi/resourcepacks/sighmonk-language-names/` renames two collisions introduced
+with the wood and biome mods:
+
+| Block | Vanilla or pack name | Shipped name |
+| --- | --- | --- |
+| `regions_unexplored:maple_*` | Maple Planks | Autumn Maple Planks |
+| `twigs:azalea_flowers` | Azalea Flowers | Azalea Blossoms |
+
+`ecologics` ships its own maple set, and both read "Maple Planks" in a recipe viewer.
+Regions Unexplored keeps the id and the recipes; only the display name changes. Its
+`maple_forest` biome stays "Maple Forest", which matches the wood grown in it.
+
+`twigs:azalea_flowers` is the decoration block Twigs generates in flowering azalea
+patches, while `ecologics:azalea_flower` is an ingredient in Ecologics' own
+flowering-azalea wood recipes. Both stay usable; only the Twigs name changes.
+
+Blocks that share a name but not a role are left alone: `regions_unexplored:bamboo_sapling`
+against the hidden vanilla block of the same name, and `betterend:bubble_coral` against
+the vanilla coral plant.
+
+## Regions Unexplored biomes
+
+`config/regions_unexplored/common.json` is the mod's own config, shipped as plain JSON
+because it is also read as JSON5, and because `validate.ps1` parses every `.json` file.
+The mod fills in its defaults for every key the file omits, so the file lists only the
+overrides:
+
+| Biome | Why it is off |
+| --- | --- |
+| `regions_unexplored:steppe` | same name as `terralith:steppe` |
+| `regions_unexplored:shrubland` | same name as `terralith:shrubland` |
+| `regions_unexplored:gravel_beach` | same name as `terralith:gravel_beach` |
+
+The five Nether biomes and the four cave biomes added by the mod still generate
+alongside Incendium and Alex's Caves. Turning those off is the same
+`biome_placements` entry with `"enabled": false`; a Nether biome also needs
+`"dimension": "minecraft:the_nether"` when it keeps generating, because the field
+defaults to the overworld.
 
 ## Boss Checklist
 

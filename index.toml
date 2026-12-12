@@ -710,7 +710,7 @@ hash = "099f9195accce4aaa9f53a67c06262bfa29236f0e77a371cd99339c09d30e9ce"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "1b8f85f57fa4d6959ad65b291b205d2fc2543519df37692bf4e51fd2025176dc"
+hash = "b1b1f5acac0fc1f65b19055bfe935ab33bb204093ed1f9845b89aeafb657148b"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/assets/minecraft/gui/advancements/backgrounds/adventure"
@@ -719,6 +719,18 @@ hash = "8991f15896d9baf5fc31a8c9aac5b1975920bf1dd8f4a2f043678231e5d91464"
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/pack.mcmeta"
 hash = "e5c97999df8ff90b5d170eda703b5259531694287f22591fe6960e94cd59dea4"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-language-names/assets/regions_unexplored/lang/en_us.json"
+hash = "3668bc4b5a8d5d65177aac2f24128f969876ef9cc004a62ca9fb9885cef7d2e2"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-language-names/assets/twigs/lang/en_us.json"
+hash = "8af8a55d1f227607a2908d60160273655b09e54b8e284b0e52e0c3122a23bf03"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-language-names/pack.mcmeta"
+hash = "f6582f547a545b7c76d39d08dab1f22b7852efffa48521579aa80aa508457b7f"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/arcanist.png"
@@ -1013,6 +1025,10 @@ file = "config/raidsenhanced/raidsenhanced.json"
 hash = "968c5dafa23eca5a0fc6f76b1ef6f1bf3fc6b786c0a0d0bd4411ffd7319c3928"
 
 [[files]]
+file = "config/regions_unexplored/common.json"
+hash = "9e0fbe62d7163bc62920f356bfc4e47c6fa25b3f67090365a30251f7aa8196d1"
+
+[[files]]
 file = "config/reliable_requiem.json"
 hash = "bf4d84f55fc936d1718e3a6d525f8a3a9c67b4e94c3d5565786d44c1844dc991"
 
@@ -1194,7 +1210,7 @@ hash = "dee2fe97065c11a3cc66744da3c2716d69967eb203cd6d85b50d422f05e07c36"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_unification.js"
-hash = "0fcd06124fea4b6d02b016dcba34740d1be12768c228deb2b8eef90465f53978"
+hash = "2796f1dd7e7e7777414721f741f8fa3b36dfb76b82f274566405ce3b9046dd5d"
 
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_apocalypse_items.js"
@@ -2422,11 +2438,6 @@ metafile = true
 [[files]]
 file = "mods/yungs-better-dungeons.pw.toml"
 hash = "1496ffa30020676979e65921b91e583a2fdc77e50001e2ed55f99edf1a0ae880"
-metafile = true
-
-[[files]]
-file = "mods/yungs-better-end-island.pw.toml"
-hash = "03d964cba45be30fbcbef52f89f3953185737f55c8934d12e199b67194c2b368"
 metafile = true
 
 [[files]]
