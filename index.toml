@@ -2245,7 +2245,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-bosses.pw.toml"
-hash = "c28303af4f93b8d2630dbaa140fb4a8f2ff16957d3a7e5885c668159ae24031e"
+hash = "99c54090f3f48a63f0d9aaf6d00a2dccfa54bc829cf8e24e98b18603fc50fcc5"
 metafile = true
 
 [[files]]
