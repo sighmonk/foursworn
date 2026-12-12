@@ -1,9 +1,10 @@
 # Credits
 
-Foursworn ships 257 mods. Every one of them is the work of its authors and keeps
-its own licence; the pack pins versions and links to the official download. The only
-files it carries itself are the CurseForge-only jars listed under
-[Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
+Foursworn ships 259 mods. Every one of them is the work of its authors and keeps
+its own licence; the pack pins versions and links to the official download. The files it
+carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
+because a `.mrpack` cannot link to them, and the resource packs listed under
+[Bundled resource packs](#bundled-resource-packs), which Paxi loads from `config/`.
 
 [LICENSE](LICENSE) covers the files authored for this pack, not the mods below.
 
@@ -11,6 +12,8 @@ files it carries itself are the CurseForge-only jars listed under
 
 | Mod | Authors | Licence | Source |
 | --- | --- | --- | --- |
+| [EMF] Entity Model Features | Traben | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/entity-model-features) |
+| [ETF] Entity Texture Features | Traben | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/entitytexturefeatures) |
 | Ace's Spell Utils | AceTheEldritchKing | MIT License | [Modrinth](https://modrinth.com/mod/aces-spell-utils) |
 | Advancements Reloaded (AdvancementInfo) | 42atomys | MIT License | [Modrinth](https://modrinth.com/mod/advancements-reloaded) |
 | Ageing Spawners | Mrbysco | MIT License | [Modrinth](https://modrinth.com/mod/ageing-spawners) |
@@ -88,7 +91,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Dark Doppelganger - Irons Spells And Spellbooks Addon | Bandit-bytes, Alshanex | All Rights Reserved | [Modrinth](https://modrinth.com/mod/dark-doppelganger) |
 | Default Options | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/default-options) |
 | Diagonal Fences | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-fences) |
-| Diagonal Walls | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-walls) |
+| Diagonal Walls | Fuzs | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-walls) |
 | Diagonal Windows | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-windows) |
 | Distant Horizons | jeseibel, cola98765, coolGi, jckf, Karnatour, larvey, Morippi, Ran, s809, TomTheFurry, yeshi__ | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/distanthorizons) |
 | Easy Anvils | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-anvils) |
@@ -131,7 +134,7 @@ files it carries itself are the CurseForge-only jars listed under
 | ImmediatelyFast | RaphiMC | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/immediatelyfast) |
 | Immersive Weathering: Renewed | QanoriaPorts | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/immersive-weather-renewed) |
 | Incendium Legacy | catter1, destroyer077, limesplatus, ReiTheGoat01, Rennen_Rig, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/incendium) |
-| Iris Shaders | coderbot, IMS | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/iris) |
+| Iris Shaders | coderbot | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/iris) |
 | Iron's Arms 'n Artifice | iron431 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-artifice) |
 | Iron's Lib | iron431 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-lib) |
 | Iron's Spells 'n Spellbooks | iron431, lab3 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-spells-n-spellbooks) |
@@ -259,7 +262,7 @@ files it carries itself are the CurseForge-only jars listed under
 | YUNG's API | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-api) |
 | YUNG's Better Desert Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-desert-temples) |
 | YUNG's Better Dungeons | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-dungeons) |
-| YUNG's Better Jungle Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-jungle-temples) |
+| YUNG's Better Jungle Temples | YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-jungle-temples) |
 | YUNG's Better Mineshafts | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-mineshafts) |
 | YUNG's Better Nether Fortresses | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-nether-fortresses) |
 | YUNG's Better Ocean Monuments | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-ocean-monuments) |
@@ -276,4 +279,10 @@ These jars are copied unmodified into `overrides/mods/` of both `.mrpack` files:
 - AllTheLeaks (Memory Leak Fix) by Uncandango - MIT
 - EndRemastered Eye Config by od105 - MIT
 - Tax' Tree Giant by Taknax, Leonxkingx - All Rights Reserved, modpacks allowed
+
+## Bundled resource packs
+
+These packs are copied unmodified into `config/paxi/resourcepacks/` and loaded by Paxi:
+
+- Glowing Ender Dragon by Eianex - MIT - [Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon) - shipped as `config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/`
 
