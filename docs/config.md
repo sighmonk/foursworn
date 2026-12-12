@@ -34,7 +34,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
-| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps four third-party surface structures on solid ground instead of the water surface |
+| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, and takes the monster room out of the oceans |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
@@ -239,6 +239,43 @@ born_in_chaos_v1:dark_tower_plain` (and the other three ids): the coordinates mu
 not land on open water with nothing underneath. `/execute if biome` at the site
 confirms the biome is the expected land one. Chunks generated before the change
 keep the old placement.
+
+### The second batch of drowned structures
+
+Four more surface structures had the same defect and now ship the same
+`OCEAN_FLOOR_WG` override in `sighmonk-structure-placement`:
+`born_in_chaos_v1:farm` (`WORLD_SURFACE`, `meadow`/`plains`/`savanna`),
+`create_structures_arise:createlosttrainstation` and
+`alshanex_familiars:hunter_campsite` (`WORLD_SURFACE_WG`, the latter in
+`#minecraft:is_forest`), and `illagerinvasion:sorcerer_hut` (`WORLD_SURFACE_WG`,
+`dark_forest`). The familiar campsite looks like a config problem but is not: the
+mod has no placement setting, only the worldgen file, and its biome tag is a plain
+forest tag, so a Tectonic-drowned forest chunk sends it to the water line like the
+rest.
+
+`create_structures_arise:createmonsterroom` fails differently and is not a
+heightmap case at all: it has no `project_start_to_heightmap`, places at an absolute
+`uniform(-40, 70)` height on the `surface_structures` step, and its `biomes` was
+`#minecraft:is_overworld`, so it could generate inside the water column of an ocean
+or deep ocean. Its override keeps every field and narrows `biomes` to the mod's own
+`#structures_arise:landbiomes`. What is left after that is the same residual as the
+#228 batch: in a land chunk that Tectonic drowned, the absolute height band can
+still put the room above the local sea floor. Making that impossible needs a
+heightmap-relative start height, which a jigsaw structure cannot express for an
+underground room; the pack accepts the residual instead of lowering the band and
+losing every placement between y 56 and 70.
+
+`bettermineshafts:mineshaft_lush` is not fixed by placement and gets no override.
+Its structure file carries no `start_height` and no `project_start_to_heightmap`;
+the custom `bettermineshafts:mineshaft` type takes its depth from YUNG's own
+`minY`/`maxY` config and digs a `VerticalEntrance` up to `SurfaceHelper`'s surface
+height. Its biome tag is `minecraft:lush_caves` only, and lush caves also generate
+below the ocean floor, so the entrance breaches the seabed and the mine reads as a
+hole in the sea. No datapack field can restrict a biome to its dry occurrences, and
+shortening the entrance needs the Java mod. The honest options are excluding the
+lush variant by overriding `#bettermineshafts:has_structure/better_mineshaft_lush`
+(which also removes it from every dry cave) or reporting it to YUNG's; the pack
+keeps the variant and documents the flaw.
 
 ## Alex's Caves and Distant Horizons
 
