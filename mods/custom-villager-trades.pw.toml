@@ -1,0 +1,13 @@
+name = "Custom Villager Trades"
+filename = "customvillagertrades-neoforge-21.26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/nzF0Kr0W/versions/6uDU8j3w/customvillagertrades-neoforge-21.26.3.jar"
+hash-format = "sha512"
+hash = "0a8df5695fad89bdf44b542d889cedcb7cbd0c63ae6da482608c5585acb0a10a7bbd53af1cc9c418b60b0db349e4c0a066b9cd104900853344da6111b25a8b6d"
+
+[update]
+[update.modrinth]
+mod-id = "nzF0Kr0W"
+version = "6uDU8j3w"
