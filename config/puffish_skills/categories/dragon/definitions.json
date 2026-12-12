@@ -128,7 +128,7 @@
   },
   "dragon_melee_training": {
     "title": "Melee Training",
-    "description": "Unlock the second Melee discipline. The subclass path you skipped becomes available. Requires the class tree to be finished and one subclass chosen.",
+    "description": "Unlock the second Melee discipline once a Melee subclass is chosen. Costs 1 dragon point, needs 1 already spent on a class gate, and never takes your last point. A second training first buys nothing and still costs a point.",
     "icon": {
       "type": "item",
       "data": {
@@ -136,6 +136,8 @@
       }
     },
     "cost": 1,
+    "required_spent_points": 1,
+    "required_points": 2,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -148,7 +150,7 @@
   },
   "dragon_ranger_training": {
     "title": "Ranger Training",
-    "description": "Unlock the second Ranger discipline. The subclass path you skipped becomes available. Requires the class tree to be finished and one subclass chosen.",
+    "description": "Unlock the second Ranger discipline once a Ranger subclass is chosen. Costs 1 dragon point, needs 1 already spent on a class gate, and never takes your last point. A second training first buys nothing and still costs a point.",
     "icon": {
       "type": "item",
       "data": {
@@ -156,6 +158,8 @@
       }
     },
     "cost": 1,
+    "required_spent_points": 1,
+    "required_points": 2,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -168,7 +172,7 @@
   },
   "dragon_summoner_training": {
     "title": "Summoner Training",
-    "description": "Unlock the second Summoner discipline. The subclass path you skipped becomes available. Requires the class tree to be finished and one subclass chosen.",
+    "description": "Unlock the second Summoner discipline once a Summoner subclass is chosen. Costs 1 dragon point, needs 1 already spent on a class gate, and never takes your last point. A second training first buys nothing and still costs a point.",
     "icon": {
       "type": "item",
       "data": {
@@ -176,6 +180,8 @@
       }
     },
     "cost": 1,
+    "required_spent_points": 1,
+    "required_points": 2,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -188,7 +194,7 @@
   },
   "dragon_arcanist_training": {
     "title": "Arcanist Training",
-    "description": "Unlock the second Arcanist discipline. The subclass path you skipped becomes available. Requires the class tree to be finished and one subclass chosen.",
+    "description": "Unlock the second Arcanist discipline once an Arcanist subclass is chosen. Costs 1 dragon point, needs 1 already spent on a class gate, and never takes your last point. A second training first buys nothing and still costs a point.",
     "icon": {
       "type": "item",
       "data": {
@@ -196,6 +202,8 @@
       }
     },
     "cost": 1,
+    "required_spent_points": 1,
+    "required_points": 2,
     "rewards": [
       {
         "type": "puffish_skills:command",

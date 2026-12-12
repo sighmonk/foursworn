@@ -45,7 +45,7 @@
     "max_y": 320,
     "min_y": -64,
     "ultrasmooth": false,
-    "vertical_scale": 0.7
+    "vertical_scale": 0.75
   },
   "islands": {
     "enabled": true,
