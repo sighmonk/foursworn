@@ -315,9 +315,16 @@
           "value": 0.25,
           "operation": "addition"
         }
+      },
+      {
+        "type": "sighmonk:item_unlock",
+        "data": {
+          "item": "sighmonk_gear:spellslinger_grimoire",
+          "count": 1
+        }
       }
     ],
-    "description": "-10% Cooldown, -10% Cast Time, +10% Spell Power, +25% Mana Regen."
+    "description": "-10% Cooldown, -10% Cast Time, +10% Spell Power, +25% Mana Regen. Grants the Spellslinger's Grimoire."
   },
   "arcanist_spellslinger_13": {
     "title": "+5% Overheal",

@@ -315,9 +315,16 @@
           "value": -0.1,
           "operation": "addition"
         }
+      },
+      {
+        "type": "sighmonk:item_unlock",
+        "data": {
+          "item": "sighmonk_gear:gunner_grimoire",
+          "count": 1
+        }
       }
     ],
-    "description": "+10% Gun Damage, +10% Fire Rate, --10% Spread, --10% Ammo Use."
+    "description": "+10% Gun Damage, +10% Fire Rate, --10% Spread, --10% Ammo Use. Grants the Gunner's Grimoire."
   },
   "ranger_gunner_13": {
     "title": "+3% Dodge Chance",
