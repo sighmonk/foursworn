@@ -222,6 +222,28 @@ bedrock-topped too.
 
 Outside the End the block is only decorative and is not restricted.
 
+### How the anchors are derived
+
+The offsets above were read out of YUNG's Better End Island 3.1.2, not measured in
+game, and they cannot drift while the pin is exact:
+
+- `tower_initial.nbt` holds the four pedestals as `gray_concrete` columns at
+  `(+-8, 0..5, 0)` and `(0, 0..5, +-8)`; the tower's processor list replaces
+  `gray_concrete` with bedrock, so each pedestal is six blocks of bedrock.
+- The tower is placed at `portalLocation.below(5)` and the `end_portal` blocks come
+  from `tower_bottom_open.nbt` at template y=2, which puts the pedestal surface at
+  portal+3 and the crystal slot at portal+4.
+- The same columns carry one `obsidian` at portal+12, the arch above the pedestal.
+  It must never be read as the pedestal surface: the tower processor turns it into
+  crying obsidian as the dragon kill count rises.
+- `EndCrystalUtils` in the same jar looks for crystals at radius 7 because a
+  radius-8 crystal's hitbox still covers that block. Radius 7 is the scan radius,
+  not where the pedestal is built.
+
+The offsets are not part of this repository: they are constants in `sighmonk-bosses`
+(`dev.sighmonk.bosses.end.RitualAnchors`), so correcting one is a mod release, not a
+pack change.
+
 ### Placement and spawn
 
 `sighmonk-bosses` watches placement and breaking of the four crystal blocks. Every
