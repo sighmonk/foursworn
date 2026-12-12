@@ -56,8 +56,8 @@ that directory is the authoritative list. The pieces that matter:
   Eye Hunt, see [bosses.md](bosses.md).
 - **World generation**: Terralith, Tectonic, Regions Unexplored with Apollib,
   Ecologics, Twigs, Incendium, Structory,
-  Structory: Towers and Lithostitched; BetterEnd: New Dawn with BCLib, WunderLib
-  and WorldWeaver owns the End; the structure overhauls: YUNG's Better
+  Structory: Towers and Lithostitched; YUNG's Better End Island rebuilds the
+  central End island and its tower; the structure overhauls: YUNG's Better
   Dungeons, Desert Temples, Jungle Temples, Mineshafts, Nether Fortresses, Ocean
   Monuments and Witch Huts, YUNG's Bridges and Extras, Cataclysm x YUNG's Better
   Nether Fortresses, Luki's Strongholds, Tax' Tree Giant and Create: Structures
@@ -67,9 +67,15 @@ that directory is the authoritative list. The pieces that matter:
   its Incendium addon, Gateways to Eternity, Heracles, End Remastered with its
   Eye Config addon, Nyf's Spiders, Chested Companions, Critters and Companions,
   the cat and wolf
-  overhauls, Born in Chaos with Mutant Monsters and Illager Invasion, Horde
+  overhauls, Enderman Overhaul and Creeper Overhaul, Born in Chaos with Mutant
+  Monsters and Illager Invasion, Horde
   Nights with Eternal Hunts and Raids: Enhanced, the golem mods, SereneSeasons,
   Immersive Weathering and TreeChop.
+- **Awareness**: Zombie Awareness with CoroUtil gives hostile mobs sound, blood
+  and light senses, so a player who mines, fights or leaves a torch out gets
+  found. It only enhances the mobs listed in its own `MobLists` config (vanilla
+  zombies, husks, creepers, skeletons, strays, witches and zombie villagers by
+  default), so it adds no spawns of its own.
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration and Inventory Interactions, Quick Stack Inventory, Waystones with
@@ -116,7 +122,9 @@ The raid content is Illager Invasion 21.1.6 and Raids: Enhanced 1.0.2, both
 `side = "client"`, `NetherPortalFix` is `server`, everything else is `both`.
 CodxLib and Lithostitched report server-only upstream, but Alex's Mobs and
 Terralith declare them as `side=BOTH` dependencies, so they stay in the client
-pack.
+pack. Zombie Awareness is the same case: its awareness logic runs on the server,
+but it registers the `zombieawareness:scent` entity and ships a client renderer
+and a client config, so it stays `both` rather than `server`.
 
 ### Pins that must not drift
 
@@ -257,6 +265,5 @@ After any of these run `.\scripts\validate.ps1` and then sync. Removing a mod is
 not free: a skill reward that references an attribute the mod provided stays in
 the config and silently stops applying, so grep `config/puffish_skills` for the
 mod id first.
-
 
 
