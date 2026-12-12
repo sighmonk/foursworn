@@ -57,7 +57,7 @@ because the next sync overwrites them.
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
 | `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe |
 | `kubejs/data/create/recipe/crushing/mithril_ore.json` | lets crushing wheels process mithril ore at the usual Create rate, so a factory is an alternative to hand mining instead of a gate |
-| `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip |
+| `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip, relic name colour, the Astral Satchel name |
 
 ## Quests and the KubeJS bridge
 
@@ -450,6 +450,16 @@ that rebuilds line 0 as plain `LIGHT_PURPLE` text. Every Relics relic is
 `Rarity.EPIC`, so that is its vanilla rarity colour. The lines Relics adds stay as
 they are. The border, background and frame gradient are drawn from Java styles and
 cannot be changed by a config or resource file; removing those needs a mixin.
+
+Relics 0.12.13 registers 26 items and ships 25 `item.relics.*` entries: the Astral
+Satchel, added in 0.12.13, has no en_us name in any of the mod's seven language
+files, so the inventory, EMI and the research screen showed
+`item.relics.astral_satchel`. The script adds that one key through
+`ClientEvents.lang('en_us', ...)` instead of a resource pack, because the pack
+already ships this file. A key added here wins over the mod's own lang file, so the
+line can be dropped once the mod translates the item itself. `phantom_block` needs
+no entry of its own: it is a `BlockItem`, so it resolves through
+`block.relics.phantom_block`, which the mod does ship.
 
 ## Villager names
 

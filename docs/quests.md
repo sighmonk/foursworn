@@ -95,7 +95,7 @@ binding there and the text has to change with it.
 
 | id | Objective | Reward |
 | --- | --- | --- |
-| `hearth_village` | enter a village and talk to three named villagers | 2 skill tokens |
+| `hearth_village` | enter two villages in different lands and talk to three named villagers | 2 skill tokens |
 | `hearth_trade` | complete ten trades | 2 skill tokens, 8 emeralds |
 | `hearth_waystone` | activate a Waystone | 2 warp stones, 2 skill tokens |
 | `hearth_network` | activate three Waystones and link them | 3 warp scrolls, 2 skill tokens |
@@ -439,7 +439,7 @@ Smoke test in a fresh world:
 ### Chapter 2 status
 
 Chapter 2 ships in `config/heracles/quests/hearthandtrade/` as six quests:
-`hearth_village` (village structure plus three villager interactions),
+`hearth_village` (two disjoint village tags plus three villager interactions),
 `hearth_trade` (ten trades), `hearth_waystone` (one activation), `hearth_network`
 (three activations), `hearth_guard` (a pillager kill) and `hearth_cure` (the vanilla
 cure advancement). `hearth_village` depends on `awakening_spell`; `hearth_trade` →
@@ -460,20 +460,35 @@ Two outline rewards do not exist as items and are substituted:
 | Guard Villagers banner | the mod has spawn eggs and a `guards_made` stat, no banner item | `minecraft:white_banner` |
 
 `hearth_village` uses the vanilla `minecraft:talked_to_villager` stat, which counts
-interactions, not distinct villagers. Its structure task points at
-`#sighmonk:villages`, a tag in the `sighmonk-quest-data` datapack that unions
-`#minecraft:village` with `#ctov:village`; CTOV already injects its own villages
-into `#minecraft:village`, so the pack tag is the explicit safety net for any
-village mod that does not. `hearth_guard` counts a pillager kill anywhere
-as the raid proxy; the quest text asks for a raid. Both are the closest signals the
-engine can read without a new mod or script.
+interactions, not distinct villagers. It carries two structure tasks instead of one.
+`heracles:structure` in Heracles 2.0.3 is a record of `id`, `title`, `icon` and
+`structures` only, backed by `BooleanTaskStorage`, so one task can only mean "entered
+once" - there is no target or count field to make it mean "entered two different
+ones". The two tasks therefore read two disjoint tags in the `sighmonk-quest-data`
+datapack: `#sighmonk:villages_temperate` (plains, desert, savanna, badlands, beach,
+jungle, swamp, dark forest, mushroom and underground villages) and
+`#sighmonk:villages_cold` (snowy, taiga, mountain and festive villages). The older
+`#sighmonk:villages` stays next to them as the union of `#minecraft:village` and
+`#ctov:village` that other data reads; CTOV already injects its own villages into
+`#minecraft:village`, so that tag remains the safety net for any village mod that
+does not. Because no structure id sits in both new tags, one village satisfies at
+most one task, so a player who spawns inside a village still has to travel.
+Terralith's `fortified_village` and `fortified_desert_village` are in neither tag:
+Terralith does not add them to `#minecraft:village`, so they were already outside
+the old task and covering them is a separate change. `hearth_guard` counts a
+pillager kill anywhere as the raid proxy; the quest text asks for a raid. Both are
+the closest signals the engine can read without a new mod or script.
 
 Smoke test in a fresh world:
 
-1. Complete Awakening, then find a village and right-click three villagers.
-2. Trade ten times, activate a Waystone, then activate two more.
-3. Kill a pillager during a raid and cure a zombie villager.
-4. Confirm 12 skill tokens from the chapter and that `hearth_network` is complete;
+1. Complete Awakening, then enter a temperate village and right-click three
+   villagers. A village that only clears one structure task does not finish the
+   quest.
+2. Enter a second village from the other tag (snowy, taiga or mountain country) and
+   confirm the quest finishes only now.
+3. Trade ten times, activate a Waystone, then activate two more.
+4. Kill a pillager during a raid and cure a zombie villager.
+5. Confirm 12 skill tokens from the chapter and that `hearth_network` is complete;
    chapter 3 can then depend on it.
 
 ### Chapter 3 status
