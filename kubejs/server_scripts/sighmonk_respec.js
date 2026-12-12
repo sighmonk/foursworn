@@ -1,5 +1,22 @@
 // Resets every tree bottom-up and clears the unlock tags, so a re-pick starts from
 // the same quest-funded state.
+//
+// The whole behaviour is opt-in: config/sighmonk.json ships with respec.enabled
+// false. The item stays registered so its id never moves (quests and bosses name
+// it), but with the switch off a held or creative-given copy only answers with a
+// disabled message and changes nothing.
+const SIGHMONK_CONFIG = readSighmonkConfig()
+const RESPEC_ENABLED = !!(SIGHMONK_CONFIG.respec && SIGHMONK_CONFIG.respec.enabled === true)
+
+function readSighmonkConfig() {
+  try {
+    return JsonIO.read('config/sighmonk.json') || {}
+  } catch (error) {
+    console.warn(`[sighmonk] could not read config/sighmonk.json, keeping the respec item off: ${error}`)
+    return {}
+  }
+}
+
 const SKILL_RESET_ORDER = [
   'melee_skirmisher',
   'melee_juggernaut',
@@ -38,6 +55,12 @@ const RESET_UNLOCK_TAGS = [
 ItemEvents.rightClicked('sighmonk:skill_reset', event => {
   const player = event.player
   if (!player || !player.isServerPlayer()) return
+
+  if (!RESPEC_ENABLED) {
+    event.cancel()
+    player.tell(Text.red('The Echo of Rebirth is disabled in this pack; nothing was reset.'))
+    return
+  }
 
   if (!player.isShiftKeyDown()) {
     player.tell(Text.gold('Sneak + right-click to reset every skill tree.'))
