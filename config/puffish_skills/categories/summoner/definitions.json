@@ -19,26 +19,6 @@
       }
     ]
   },
-  "summoner_core_1": {
-    "title": "+2 Max Health",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:blood_upgrade_orb"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.max_health",
-          "value": 2,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
   "summoner_core_2": {
     "title": "+10% Summon Damage",
     "icon": {
@@ -80,22 +60,71 @@
       }
     ]
   },
-  "summoner_mana": {
-    "title": "Mana",
+  "summoner_focus": {
+    "title": "Focus",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:mana_upgrade_orb"
+        "item": "irons_spellbooks:fire_upgrade_orb"
       }
     },
     "cost": 1,
-    "description": "+25 Max Mana",
+    "description": "+5% Spell Power",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:max_mana",
-          "value": 25,
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_cap_legion": {
+    "title": "Warband",
+    "description": "Finish the Legion branch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_core_1": {
+    "title": "+2 Max Health",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:blood_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
           "operation": "addition"
         }
       }
@@ -122,48 +151,6 @@
       }
     ]
   },
-  "summoner_focus": {
-    "title": "Focus",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:fire_upgrade_orb"
-      }
-    },
-    "cost": 1,
-    "description": "+5% Spell Power",
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:spell_power",
-          "value": 0.05,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "summoner_agility": {
-    "title": "Agility",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:feather"
-      }
-    },
-    "cost": 1,
-    "description": "+3% Movement Speed",
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.003,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
   "summoner_ward": {
     "title": "Ward",
     "icon": {
@@ -180,6 +167,56 @@
         "data": {
           "attribute": "minecraft:generic.armor",
           "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_cap_vigor": {
+    "title": "Bound Vitality",
+    "description": "Finish the Vigor branch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "apotheosis:sigil_of_rebirth"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_mana": {
+    "title": "Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+25 Max Mana",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
           "operation": "addition"
         }
       }
@@ -206,9 +243,59 @@
       }
     ]
   },
+  "summoner_agility": {
+    "title": "Agility",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "cost": 1,
+    "description": "+3% Movement Speed",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.003,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_cap_arcanum": {
+    "title": "Deep Well",
+    "description": "Finish the Arcanum branch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 50,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
   "summoner_path_fighter": {
     "title": "Fighter",
-    "description": "Open the Fighter tree. Requires 6 points spent in the Summoner tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Fighter tree. Requires 15 points spent in the Summoner tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -216,7 +303,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 9,
+    "required_spent_points": 15,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -243,7 +330,7 @@
   },
   "summoner_path_artillery": {
     "title": "Artillery",
-    "description": "Open the Artillery tree. Requires 6 points spent in the Summoner tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Artillery tree. Requires 15 points spent in the Summoner tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -251,7 +338,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 9,
+    "required_spent_points": 15,
     "rewards": [
       {
         "type": "puffish_skills:command",

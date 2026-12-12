@@ -11,26 +11,6 @@
     "cost": 0,
     "required_spent_points": 0
   },
-  "arcanist_core_1": {
-    "title": "+25 Max Mana",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:mana_upgrade_orb"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:max_mana",
-          "value": 25,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
   "arcanist_core_2": {
     "title": "+10% Spell Power",
     "icon": {
@@ -51,12 +31,12 @@
       }
     ]
   },
-  "arcanist_cooldown": {
-    "title": "-10% Cooldown",
+  "arcanist_focus": {
+    "title": "+10% Spell Power",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:cooldown_ring"
+        "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
     "cost": 1,
@@ -64,7 +44,7 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:cooldown_reduction",
+          "attribute": "irons_spellbooks:spell_power",
           "value": 0.1,
           "operation": "addition"
         }
@@ -91,12 +71,41 @@
       }
     ]
   },
-  "arcanist_regen": {
-    "title": "+10% Mana Regen",
+  "arcanist_cap_destruction": {
+    "title": "Annihilation",
+    "description": "Finish the Destruction branch.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:mana_ring"
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_cooldown": {
+    "title": "-10% Cooldown",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:cooldown_ring"
       }
     },
     "cost": 1,
@@ -104,7 +113,7 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:mana_regen",
+          "attribute": "irons_spellbooks:cooldown_reduction",
           "value": 0.1,
           "operation": "addition"
         }
@@ -126,6 +135,83 @@
         "data": {
           "attribute": "irons_spellbooks:casting_movespeed",
           "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_regen": {
+    "title": "+10% Mana Regen",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_cap_tempo": {
+    "title": "Tempo",
+    "description": "Finish the Tempo branch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:cooldown_ring"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:casting_movespeed",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_core_1": {
+    "title": "+25 Max Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
           "operation": "addition"
         }
       }
@@ -171,21 +257,38 @@
       }
     ]
   },
-  "arcanist_focus": {
-    "title": "+10% Spell Power",
+  "arcanist_cap_ward": {
+    "title": "Ward",
+    "description": "Finish the Ward branch.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:evocation_upgrade_orb"
+        "item": "irons_spellbooks:mana_ring"
       }
     },
-    "cost": 1,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:spell_power",
+          "attribute": "irons_spellbooks:spell_resist",
           "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -193,7 +296,7 @@
   },
   "arcanist_path_spellslinger": {
     "title": "Spellslinger",
-    "description": "Open the Spellslinger tree. Requires 6 points spent in the Arcanist tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Spellslinger tree. Requires 15 points spent in the Arcanist tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -201,7 +304,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 9,
+    "required_spent_points": 15,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -228,7 +331,7 @@
   },
   "arcanist_path_archmage": {
     "title": "Archmage",
-    "description": "Open the Archmage tree. Requires 6 points spent in the Arcanist tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Archmage tree. Requires 15 points spent in the Arcanist tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -236,7 +339,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 9,
+    "required_spent_points": 15,
     "rewards": [
       {
         "type": "puffish_skills:command",

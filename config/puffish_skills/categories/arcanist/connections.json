@@ -3,46 +3,74 @@
     "bidirectional": [
       [
         "root_arcanist",
-        "arcanist_core_1"
-      ],
-      [
-        "arcanist_core_1",
         "arcanist_core_2"
       ],
       [
         "arcanist_core_2",
-        "arcanist_cooldown"
-      ],
-      [
-        "arcanist_cooldown",
-        "arcanist_cast_speed"
-      ],
-      [
-        "arcanist_cast_speed",
-        "arcanist_regen"
-      ],
-      [
-        "arcanist_regen",
-        "arcanist_resist"
-      ],
-      [
-        "arcanist_resist",
-        "arcanist_mobility"
-      ],
-      [
-        "arcanist_mobility",
-        "arcanist_reserve"
-      ],
-      [
-        "arcanist_reserve",
         "arcanist_focus"
       ],
       [
         "arcanist_focus",
+        "arcanist_cast_speed"
+      ],
+      [
+        "arcanist_cast_speed",
+        "arcanist_cap_destruction"
+      ],
+      [
+        "root_arcanist",
+        "arcanist_cooldown"
+      ],
+      [
+        "arcanist_cooldown",
+        "arcanist_mobility"
+      ],
+      [
+        "arcanist_mobility",
+        "arcanist_regen"
+      ],
+      [
+        "arcanist_regen",
+        "arcanist_cap_tempo"
+      ],
+      [
+        "root_arcanist",
+        "arcanist_core_1"
+      ],
+      [
+        "arcanist_core_1",
+        "arcanist_reserve"
+      ],
+      [
+        "arcanist_reserve",
+        "arcanist_resist"
+      ],
+      [
+        "arcanist_resist",
+        "arcanist_cap_ward"
+      ],
+      [
+        "arcanist_cap_destruction",
         "arcanist_path_spellslinger"
       ],
       [
-        "arcanist_focus",
+        "arcanist_cap_tempo",
+        "arcanist_path_spellslinger"
+      ],
+      [
+        "arcanist_cap_ward",
+        "arcanist_path_spellslinger"
+      ],
+      [
+        "arcanist_cap_destruction",
+        "arcanist_path_archmage"
+      ],
+      [
+        "arcanist_cap_tempo",
+        "arcanist_path_archmage"
+      ],
+      [
+        "arcanist_cap_ward",
         "arcanist_path_archmage"
       ]
     ]

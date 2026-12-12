@@ -1,72 +1,92 @@
 {
   "summoner_fighter_root": {
-    "x": -384,
+    "x": -432,
     "y": 0,
     "definition": "summoner_fighter_root",
     "root": true
   },
   "summoner_fighter_1": {
-    "x": -288,
+    "x": -336,
     "y": 0,
     "definition": "summoner_fighter_1"
   },
   "summoner_fighter_2": {
-    "x": -192,
+    "x": -240,
     "y": 0,
     "definition": "summoner_fighter_2"
   },
   "summoner_fighter_3": {
-    "x": -96,
+    "x": -144,
     "y": 0,
     "definition": "summoner_fighter_3"
   },
   "summoner_fighter_4": {
-    "x": 0,
-    "y": -96,
+    "x": -48,
+    "y": -192,
     "definition": "summoner_fighter_4"
   },
-  "summoner_fighter_5": {
-    "x": 0,
-    "y": 96,
-    "definition": "summoner_fighter_5"
-  },
   "summoner_fighter_6": {
-    "x": 96,
-    "y": -96,
+    "x": 48,
+    "y": -192,
     "definition": "summoner_fighter_6"
   },
-  "summoner_fighter_7": {
-    "x": 96,
-    "y": 96,
-    "definition": "summoner_fighter_7"
-  },
   "summoner_fighter_8": {
-    "x": 192,
-    "y": -96,
+    "x": 144,
+    "y": -192,
     "definition": "summoner_fighter_8"
   },
-  "summoner_fighter_9": {
-    "x": 192,
-    "y": 96,
-    "definition": "summoner_fighter_9"
-  },
   "summoner_fighter_10": {
-    "x": 288,
-    "y": -96,
+    "x": 240,
+    "y": -192,
     "definition": "summoner_fighter_10"
   },
+  "summoner_fighter_5": {
+    "x": -48,
+    "y": 192,
+    "definition": "summoner_fighter_5"
+  },
+  "summoner_fighter_7": {
+    "x": 48,
+    "y": 192,
+    "definition": "summoner_fighter_7"
+  },
+  "summoner_fighter_9": {
+    "x": 144,
+    "y": 192,
+    "definition": "summoner_fighter_9"
+  },
   "summoner_fighter_11": {
-    "x": 288,
-    "y": 96,
+    "x": 240,
+    "y": 192,
     "definition": "summoner_fighter_11"
   },
+  "summoner_fighter_14": {
+    "x": -48,
+    "y": 0,
+    "definition": "summoner_fighter_14"
+  },
+  "summoner_fighter_15": {
+    "x": 48,
+    "y": 0,
+    "definition": "summoner_fighter_15"
+  },
+  "summoner_fighter_16": {
+    "x": 144,
+    "y": 0,
+    "definition": "summoner_fighter_16"
+  },
+  "summoner_fighter_17": {
+    "x": 240,
+    "y": 0,
+    "definition": "summoner_fighter_17"
+  },
   "summoner_fighter_12": {
-    "x": 384,
+    "x": 336,
     "y": 0,
     "definition": "summoner_fighter_12"
   },
   "summoner_fighter_13": {
-    "x": 480,
+    "x": 432,
     "y": 0,
     "definition": "summoner_fighter_13"
   }

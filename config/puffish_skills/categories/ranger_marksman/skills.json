@@ -1,72 +1,92 @@
 {
   "ranger_marksman_root": {
-    "x": -384,
+    "x": -432,
     "y": 0,
     "definition": "ranger_marksman_root",
     "root": true
   },
   "ranger_marksman_1": {
-    "x": -288,
+    "x": -336,
     "y": 0,
     "definition": "ranger_marksman_1"
   },
   "ranger_marksman_2": {
-    "x": -192,
+    "x": -240,
     "y": 0,
     "definition": "ranger_marksman_2"
   },
   "ranger_marksman_3": {
-    "x": -96,
+    "x": -144,
     "y": 0,
     "definition": "ranger_marksman_3"
   },
   "ranger_marksman_4": {
-    "x": 0,
-    "y": -96,
+    "x": -48,
+    "y": -192,
     "definition": "ranger_marksman_4"
   },
-  "ranger_marksman_5": {
-    "x": 0,
-    "y": 96,
-    "definition": "ranger_marksman_5"
-  },
   "ranger_marksman_6": {
-    "x": 96,
-    "y": -96,
+    "x": 48,
+    "y": -192,
     "definition": "ranger_marksman_6"
   },
-  "ranger_marksman_7": {
-    "x": 96,
-    "y": 96,
-    "definition": "ranger_marksman_7"
-  },
   "ranger_marksman_8": {
-    "x": 192,
-    "y": -96,
+    "x": 144,
+    "y": -192,
     "definition": "ranger_marksman_8"
   },
-  "ranger_marksman_9": {
-    "x": 192,
-    "y": 96,
-    "definition": "ranger_marksman_9"
-  },
   "ranger_marksman_10": {
-    "x": 288,
-    "y": -96,
+    "x": 240,
+    "y": -192,
     "definition": "ranger_marksman_10"
   },
+  "ranger_marksman_5": {
+    "x": -48,
+    "y": 192,
+    "definition": "ranger_marksman_5"
+  },
+  "ranger_marksman_7": {
+    "x": 48,
+    "y": 192,
+    "definition": "ranger_marksman_7"
+  },
+  "ranger_marksman_9": {
+    "x": 144,
+    "y": 192,
+    "definition": "ranger_marksman_9"
+  },
   "ranger_marksman_11": {
-    "x": 288,
-    "y": 96,
+    "x": 240,
+    "y": 192,
     "definition": "ranger_marksman_11"
   },
+  "ranger_marksman_14": {
+    "x": -48,
+    "y": 0,
+    "definition": "ranger_marksman_14"
+  },
+  "ranger_marksman_15": {
+    "x": 48,
+    "y": 0,
+    "definition": "ranger_marksman_15"
+  },
+  "ranger_marksman_16": {
+    "x": 144,
+    "y": 0,
+    "definition": "ranger_marksman_16"
+  },
+  "ranger_marksman_17": {
+    "x": 240,
+    "y": 0,
+    "definition": "ranger_marksman_17"
+  },
   "ranger_marksman_12": {
-    "x": 384,
+    "x": 336,
     "y": 0,
     "definition": "ranger_marksman_12"
   },
   "ranger_marksman_13": {
-    "x": 480,
+    "x": 432,
     "y": 0,
     "definition": "ranger_marksman_13"
   }

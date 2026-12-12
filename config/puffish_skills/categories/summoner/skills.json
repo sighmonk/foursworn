@@ -1,62 +1,77 @@
 {
   "root_summoner": {
-    "x": -528,
+    "x": -240,
     "y": 0,
     "definition": "root_summoner",
     "root": true
   },
-  "summoner_core_1": {
-    "x": -432,
-    "y": 0,
-    "definition": "summoner_core_1"
-  },
   "summoner_core_2": {
-    "x": -336,
-    "y": 0,
+    "x": -144,
+    "y": -192,
     "definition": "summoner_core_2"
   },
   "summoner_bond": {
-    "x": -240,
-    "y": 0,
+    "x": -48,
+    "y": -192,
     "definition": "summoner_bond"
   },
-  "summoner_mana": {
-    "x": 144,
-    "y": 0,
-    "definition": "summoner_mana"
-  },
-  "summoner_vigor": {
-    "x": -144,
-    "y": 0,
-    "definition": "summoner_vigor"
-  },
   "summoner_focus": {
-    "x": 240,
-    "y": 0,
+    "x": 48,
+    "y": -192,
     "definition": "summoner_focus"
   },
-  "summoner_agility": {
+  "summoner_cap_legion": {
+    "x": 144,
+    "y": -192,
+    "definition": "summoner_cap_legion"
+  },
+  "summoner_core_1": {
+    "x": -144,
+    "y": 0,
+    "definition": "summoner_core_1"
+  },
+  "summoner_vigor": {
     "x": -48,
     "y": 0,
-    "definition": "summoner_agility"
+    "definition": "summoner_vigor"
   },
   "summoner_ward": {
     "x": 48,
     "y": 0,
     "definition": "summoner_ward"
   },
-  "summoner_regen": {
-    "x": 336,
+  "summoner_cap_vigor": {
+    "x": 144,
     "y": 0,
+    "definition": "summoner_cap_vigor"
+  },
+  "summoner_mana": {
+    "x": -144,
+    "y": 192,
+    "definition": "summoner_mana"
+  },
+  "summoner_regen": {
+    "x": -48,
+    "y": 192,
     "definition": "summoner_regen"
   },
+  "summoner_agility": {
+    "x": 48,
+    "y": 192,
+    "definition": "summoner_agility"
+  },
+  "summoner_cap_arcanum": {
+    "x": 144,
+    "y": 192,
+    "definition": "summoner_cap_arcanum"
+  },
   "summoner_path_fighter": {
-    "x": 432,
+    "x": 240,
     "y": -96,
     "definition": "summoner_path_fighter"
   },
   "summoner_path_artillery": {
-    "x": 528,
+    "x": 240,
     "y": 96,
     "definition": "summoner_path_artillery"
   }

@@ -31,26 +31,6 @@
       }
     ]
   },
-  "ranger_core_2": {
-    "title": "+10% Spell Power",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:lightning_rune"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:spell_power",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
   "ranger_aim": {
     "title": "+5% Gun Damage",
     "icon": {
@@ -71,22 +51,58 @@
       }
     ]
   },
-  "ranger_mana": {
-    "title": "Mana",
+  "ranger_reserve": {
+    "title": "+10% Arrow Damage",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:mana_upgrade_orb"
+        "item": "minecraft:arrow"
       }
     },
     "cost": 1,
-    "description": "+25 Max Mana",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:max_mana",
-          "value": 25,
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_cap_ballistics": {
+    "title": "Ballistic Mastery",
+    "description": "Finish the Ballistics branch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:piercing",
+          "value": 1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:bullet_speed",
+          "value": 0.1,
           "operation": "addition"
         }
       }
@@ -112,23 +128,22 @@
       }
     ]
   },
-  "ranger_focus": {
-    "title": "Focus",
+  "ranger_reload": {
+    "title": "+5% Reload Speed",
     "icon": {
       "type": "item",
       "data": {
-        "item": "irons_spellbooks:lightning_rune"
+        "item": "irons_artifice:gun_oil_modifier"
       }
     },
     "cost": 1,
-    "description": "+5% Spell Power",
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_spellbooks:spell_power",
+          "attribute": "irons_artifice:reload_speed_multiplier",
           "value": 0.05,
-          "operation": "addition"
+          "operation": "multiply_base"
         }
       }
     ]
@@ -154,49 +169,145 @@
       }
     ]
   },
-  "ranger_reserve": {
-    "title": "+10% Arrow Damage",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:arrow"
-      }
-    },
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "apothic_attributes:arrow_damage",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ]
-  },
-  "ranger_reload": {
-    "title": "+5% Reload Speed",
+  "ranger_cap_handling": {
+    "title": "Quick Hands",
+    "description": "Finish the Handling branch.",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_artifice:gun_oil_modifier"
       }
     },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:spread",
+          "value": -0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_core_2": {
+    "title": "+10% Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_rune"
+      }
+    },
     "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "irons_artifice:reload_speed_multiplier",
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_focus": {
+    "title": "Focus",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_rune"
+      }
+    },
+    "cost": 1,
+    "description": "+5% Spell Power",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
           "value": 0.05,
-          "operation": "multiply_base"
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_mana": {
+    "title": "Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "description": "+25 Max Mana",
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_cap_arcanum": {
+    "title": "Arcane Aim",
+    "description": "Finish the Arcanum branch.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.05,
+          "operation": "addition"
         }
       }
     ]
   },
   "ranger_path_gunner": {
     "title": "Gunner",
-    "description": "Open the Gunner tree. Requires 6 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Gunner tree. Requires 15 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -204,7 +315,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 9,
+    "required_spent_points": 15,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -231,7 +342,7 @@
   },
   "ranger_path_marksman": {
     "title": "Marksman",
-    "description": "Open the Marksman tree. Requires 6 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Marksman tree. Requires 15 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -239,7 +350,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 9,
+    "required_spent_points": 15,
     "rewards": [
       {
         "type": "puffish_skills:command",

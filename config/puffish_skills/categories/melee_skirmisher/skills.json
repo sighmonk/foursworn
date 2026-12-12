@@ -1,68 +1,93 @@
 {
   "melee_skirmisher_root": {
-    "x": -384,
+    "x": -432,
     "y": 0,
     "definition": "melee_skirmisher_root",
     "root": true
   },
   "melee_skirmisher_1": {
-    "x": -288,
+    "x": -336,
     "y": 0,
     "definition": "melee_skirmisher_1"
   },
   "melee_skirmisher_2": {
-    "x": -192,
+    "x": -240,
     "y": 0,
     "definition": "melee_skirmisher_2"
   },
   "melee_skirmisher_3": {
-    "x": -96,
+    "x": -144,
     "y": 0,
     "definition": "melee_skirmisher_3"
   },
   "melee_skirmisher_4": {
-    "x": 0,
-    "y": -96,
+    "x": -48,
+    "y": -192,
     "definition": "melee_skirmisher_4"
   },
-  "melee_skirmisher_5": {
-    "x": 0,
-    "y": 96,
-    "definition": "melee_skirmisher_5"
-  },
   "melee_skirmisher_6": {
-    "x": 96,
-    "y": -96,
+    "x": 48,
+    "y": -192,
     "definition": "melee_skirmisher_6"
   },
-  "melee_skirmisher_7": {
-    "x": 96,
-    "y": 96,
-    "definition": "melee_skirmisher_7"
-  },
   "melee_skirmisher_8": {
-    "x": 192,
-    "y": -96,
+    "x": 144,
+    "y": -192,
     "definition": "melee_skirmisher_8"
   },
-  "melee_skirmisher_9": {
-    "x": 192,
-    "y": 96,
-    "definition": "melee_skirmisher_9"
-  },
   "melee_skirmisher_10": {
-    "x": 288,
-    "y": -96,
+    "x": 240,
+    "y": -192,
     "definition": "melee_skirmisher_10"
   },
+  "melee_skirmisher_5": {
+    "x": -48,
+    "y": 192,
+    "definition": "melee_skirmisher_5"
+  },
+  "melee_skirmisher_7": {
+    "x": 48,
+    "y": 192,
+    "definition": "melee_skirmisher_7"
+  },
+  "melee_skirmisher_9": {
+    "x": 144,
+    "y": 192,
+    "definition": "melee_skirmisher_9"
+  },
   "melee_skirmisher_11": {
-    "x": 288,
-    "y": 96,
+    "x": 240,
+    "y": 192,
     "definition": "melee_skirmisher_11"
   },
+  "melee_skirmisher_14": {
+    "x": -48,
+    "y": 0,
+    "definition": "melee_skirmisher_14"
+  },
+  "melee_skirmisher_15": {
+    "x": 48,
+    "y": 0,
+    "definition": "melee_skirmisher_15"
+  },
+  "melee_skirmisher_16": {
+    "x": 144,
+    "y": 0,
+    "definition": "melee_skirmisher_16"
+  },
+  "melee_skirmisher_17": {
+    "x": 240,
+    "y": 0,
+    "definition": "melee_skirmisher_17"
+  },
   "melee_skirmisher_12": {
-    "x": 384,
+    "x": 336,
     "y": 0,
     "definition": "melee_skirmisher_12"
+  },
+  "melee_skirmisher_13": {
+    "x": 432,
+    "y": 0,
+    "definition": "melee_skirmisher_13"
   }
 }

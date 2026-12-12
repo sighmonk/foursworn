@@ -7,42 +7,70 @@
       ],
       [
         "ranger_core_1",
-        "ranger_core_2"
-      ],
-      [
-        "ranger_core_2",
         "ranger_aim"
       ],
       [
         "ranger_aim",
-        "ranger_haste"
-      ],
-      [
-        "ranger_haste",
-        "ranger_agility"
-      ],
-      [
-        "ranger_agility",
         "ranger_reserve"
       ],
       [
         "ranger_reserve",
-        "ranger_mana"
+        "ranger_cap_ballistics"
       ],
       [
-        "ranger_mana",
-        "ranger_focus"
+        "root_ranger",
+        "ranger_haste"
       ],
       [
-        "ranger_focus",
+        "ranger_haste",
         "ranger_reload"
       ],
       [
         "ranger_reload",
+        "ranger_agility"
+      ],
+      [
+        "ranger_agility",
+        "ranger_cap_handling"
+      ],
+      [
+        "root_ranger",
+        "ranger_core_2"
+      ],
+      [
+        "ranger_core_2",
+        "ranger_focus"
+      ],
+      [
+        "ranger_focus",
+        "ranger_mana"
+      ],
+      [
+        "ranger_mana",
+        "ranger_cap_arcanum"
+      ],
+      [
+        "ranger_cap_ballistics",
         "ranger_path_gunner"
       ],
       [
-        "ranger_reload",
+        "ranger_cap_handling",
+        "ranger_path_gunner"
+      ],
+      [
+        "ranger_cap_arcanum",
+        "ranger_path_gunner"
+      ],
+      [
+        "ranger_cap_ballistics",
+        "ranger_path_marksman"
+      ],
+      [
+        "ranger_cap_handling",
+        "ranger_path_marksman"
+      ],
+      [
+        "ranger_cap_arcanum",
         "ranger_path_marksman"
       ]
     ]

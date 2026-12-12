@@ -18,10 +18,6 @@
         "summoner_fighter_4"
       ],
       [
-        "summoner_fighter_3",
-        "summoner_fighter_5"
-      ],
-      [
         "summoner_fighter_4",
         "summoner_fighter_6"
       ],
@@ -32,6 +28,14 @@
       [
         "summoner_fighter_8",
         "summoner_fighter_10"
+      ],
+      [
+        "summoner_fighter_10",
+        "summoner_fighter_12"
+      ],
+      [
+        "summoner_fighter_3",
+        "summoner_fighter_5"
       ],
       [
         "summoner_fighter_5",
@@ -46,11 +50,27 @@
         "summoner_fighter_11"
       ],
       [
-        "summoner_fighter_10",
+        "summoner_fighter_11",
         "summoner_fighter_12"
       ],
       [
-        "summoner_fighter_11",
+        "summoner_fighter_3",
+        "summoner_fighter_14"
+      ],
+      [
+        "summoner_fighter_14",
+        "summoner_fighter_15"
+      ],
+      [
+        "summoner_fighter_15",
+        "summoner_fighter_16"
+      ],
+      [
+        "summoner_fighter_16",
+        "summoner_fighter_17"
+      ],
+      [
+        "summoner_fighter_17",
         "summoner_fighter_12"
       ],
       [
