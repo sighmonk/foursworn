@@ -257,6 +257,181 @@ The quest `bosses_ritual` tracks the four boss kills through the
 `sighmonk_apocalypse_<color>` dummies, and `bosses_final_dragon` depends on
 `bosses_first_dragon` and `bosses_ritual`, so the book mirrors the gameplay gate.
 
+## The apocalypse encounters
+
+The four sigil bosses are one tuning pass in
+`config/fiw_bosses/bosses/sighmonk_apocalypse_<color>.json`, not four copies of the
+same fight. Each has a single identity, and its ability list, movement mode, arena
+size and protection multipliers all point at it.
+
+| Colour | Boss | Role | Movement | Fight shape |
+| --- | --- | --- | --- | --- |
+| red | Echo of Tyros, the Crimson Flame | sniper | `sniper` | Keeps its distance, one charged shot at a time, ground denial. Melee has to close; nobody gets to stand still. |
+| green | Lord Pumpkinhead, the Verdant Rot | summoner | `guard_point` | Holds a point and floods it with adds. The boss itself barely hits; the adds and the pull do the work. |
+| blue | Void Blossom, the Azure Bloom | caster | `side` | Strafes, throws hexes and fields, teleports out of melee, ends with a charged line cannon. |
+| purple | Ender Guardian, the Violet Warden | bruiser | `berserk` | Slow, heavily armoured, every hit telegraphed. Ignores knockback, closes the gap with the slam, punishes greed. |
+
+### Base stats
+
+| | red | green | blue | purple |
+| --- | --- | --- | --- | --- |
+| `health` | 1180 | 780 | 940 | 760 |
+| `armor` | 6 | 12 | 10 | 12 |
+| `attackDamage` | 12 | 14 | 12 | 22 |
+| `speed` | 0.33 | 0.28 | 0.3 | 0.27 |
+| `knockbackResistance` | 0.8 | 0.9 | 0.85 | 1.0 |
+| `arena.radius` | 40 | 32 | 44 | 36 |
+| `bossBar` | RED / `NOTCHED_10` | GREEN / `NOTCHED_20` | BLUE / `NOTCHED_12` | PURPLE / `NOTCHED_6` |
+
+Health and armour trade off against each other on purpose: the sniper has the most
+health and the least armour, the bruiser the least health and the most armour. Vanilla
+armour on a mob removes `armor / 25` of incoming damage (armour 12 removes 48%), so
+`health / (1 - armor/25)` is the number to compare, not the raw health field.
+
+### Phases
+
+Every boss has three phases at 100%, 60% and 30% health. Phase 2 and 3 change what
+the player has to do, not only how hard the boss hits: a new attack type, a new
+minion, or a protection swing that closes the damage type the player was leaning on.
+Phase 1 runs on the base protection map; phases 2 and 3 override single keys and
+fall back to the base map for the rest.
+
+| | red | green | blue | purple |
+| --- | --- | --- | --- | --- |
+| Base `melee` / `projectile` / `magic` | 0.95 / 0.85 / 1.0 | 1.0 / 0.95 / 0.9 | 0.9 / 1.0 / 0.95 | 0.85 / 0.95 / 0.9 |
+| Base `fire` / `explosion` / `minecraft:mace` | 1.0 / 0.9 / 0.5 | 0.9 / 1.0 / 0.5 | 0.95 / 0.95 / 0.5 | 0.9 / 0.9 / 0.4 |
+| Phase 2 (60%) `melee` / `projectile` / `magic` / `fire` | 0.85 / 1.0 / 0.95 / 0.95 | 0.85 / 0.95 / 1.0 / 1.0 | 1.0 / 0.9 / 1.0 / 1.0 | 1.0 / 0.9 / 1.0 / 1.0 |
+| Phase 3 (30%) `melee` / `projectile` / `magic` / `fire` | 0.9 / 0.9 / 1.0 / 1.0 | 1.0 / 0.9 / 0.85 / 0.85 | 0.85 / 1.0 / 0.9 / 0.9 | 0.9 / 1.0 / 0.85 / 0.85 |
+| Phase 2 speed / damage multiplier | 1.1 / 1.1 | 1.0 / 1.05 | 1.1 / 1.1 | 1.05 / 1.1 |
+| Phase 3 speed / damage multiplier | 1.15 / 1.2 | 1.05 / 1.15 | 1.2 / 1.25 | 1.15 / 1.2 |
+
+`protection` is a multiplier on the damage the boss takes, so `0.85` means "takes 15%
+less". `fire` is set to the same value as `magic` on every boss and phase: the mod
+classifies fire damage before projectiles and magic, so leaving `fire` unset would
+let fire spells skip the boss's protection entirely. The world item key
+(`minecraft:mace`) is checked before the damage type and caps the mace's burst on
+all four.
+
+### Attack orders
+
+`phases[].abilities` is not a set: the mod registers the list in order, and the first
+four entries become goal priorities 1-4 (the rest share priority 5). A higher-priority
+ability preempts a lower one whenever both are off cooldown, so the longest cooldown
+is listed first and the short filler last. Reordering a list changes the fight even if
+every number stays the same.
+
+### Red: Echo of Tyros
+
+| Phase | Ability | `cooldownTicks` | Telegraph | Numbers |
+| --- | --- | --- | --- | --- |
+| 1 | `arrow_rain` | 240 | `warnTicks` 36 | 8 arrows, damage 5, radius 7, height 16, `rainTicks` 40 |
+| 1 | `fire_arrow` | 110 | `chargeTime` 30 | damage 12, range 26, speed 2.2, `explosionRadius` 3 |
+| 2 | `slash_wave` | 165 | `chargeTime` 22 | damage 12, range 24, width 2.4, speed 1.4 |
+| 2 | `fire_arrow` | 95 | `chargeTime` 26 | damage 12, range 24, speed 2.4, `explosionRadius` 2.5 |
+| 2 | `summon_minions` | 460 | taunt | 2 blaze, `maxAlive` 4, radius 7 |
+| 3 | `meteor` | 260 | fall from height 28 | 4 fireballs |
+| 3 | `fire_arrow` | 85 | `chargeTime` 24 | damage 15, range 28, speed 2.6, `explosionRadius` 3 |
+| 3 | `summon_minions` | 520 | taunt | 3 blaze, `maxAlive` 6, radius 8 |
+
+Phase 2 stops the retreat and adds a wave that punishes standing in the open;
+phase 3 turns the arena into a barrage. Adds only appear after 60%, so the first
+phase is a clean duel.
+
+### Green: Lord Pumpkinhead
+
+| Phase | Ability | `cooldownTicks` | Telegraph | Numbers |
+| --- | --- | --- | --- | --- |
+| 1 | `summon_minions` | 200 | taunt | 3 pumpkin spirit `maxAlive` 6, 1 bone imp `maxAlive` 2 |
+| 1 | `gravity_well` | 340 | lift + `duration` 36 | radius 10, `pullStrength` 0.6, levitation 1, impact damage 6 |
+| 2 | `sacrifice_minion` | 320 | taunt, add count | 2 adds, damage 8, `explosionRadius` 3, heal 24, `searchRadius` 14 |
+| 2 | `summon_minions` | 170 | taunt | 4 pumpkin spirit `maxAlive` 8, 2 bone imp `maxAlive` 4 |
+| 2 | `pull` | 300 | `duration` 30 | radius 12, strength 0.9 |
+| 3 | `summon_minions` | 150 | taunt | 5 pumpkin spirit `maxAlive` 9, 2 bone imp `maxAlive` 4 |
+| 3 | `fear_burst` | 280 | `windupTicks` 26 | damage 8, radius 9, knockback 1.4, darkness 80, slowness 100, weakness 80 |
+| 3 | `sacrifice_minion` | 300 | taunt, add count | 2 adds, damage 10, `explosionRadius` 3.5, heal 20, `searchRadius` 16 |
+
+Phase 2 is the mechanical change: the boss eats its own adds for 24 health each, so
+leaving them alive heals it, and leaving none alive wastes the ability. Its arena is
+the smallest (32) because the pull only matters if the player cannot leave.
+
+### Blue: Void Blossom
+
+| Phase | Ability | `cooldownTicks` | Telegraph | Numbers |
+| --- | --- | --- | --- | --- |
+| 1 | `potion_field` | 300 | thrown, `throwSpeed` 0.9 | weakness 0, `fieldRadius` 6, `fieldDuration` 120, `applyInterval` 40, damage 3 |
+| 1 | `tracking_orb` | 260 | slow orbs, `fireRate` 40 | damage 6, `duration` 160, speed 1.2, range 22 |
+| 2 | `curse_bomb` | 300 | `markTicks` 55 | damage 12, `blastRadius` 4, `targetRadius` 22, 2 targets |
+| 2 | `teleport` | 200 | taunt | 8-14 blocks |
+| 2 | `tracking_orb` | 220 | `fireRate` 34 | damage 7, speed 1.3, range 24 |
+| 2 | `summon_minions` | 480 | taunt | 2 cave spider, `maxAlive` 4 |
+| 3 | `singularity_cannon` | 340 | `chargeTime` 44 | damage 18, range 36, `beamWidth` 2, `beamSpeed` 2.2 |
+| 3 | `curse_bomb` | 280 | `markTicks` 45 | damage 14, `blastRadius` 4.5, `targetRadius` 24 |
+| 3 | `tracking_orb` | 190 | `fireRate` 30 | damage 8, speed 1.4, range 26 |
+
+Its only homing attack is the orb, and it is the lowest damage in the pack's four
+fights; the real cost of the phase 1 field is the weakness, not the chip damage.
+Phase 3 adds a 44-tick charged line cannon, which is the longest cast window
+available and the reason nothing here is a surprise hit.
+
+### Purple: Ender Guardian
+
+| Phase | Ability | `cooldownTicks` | Telegraph | Numbers |
+| --- | --- | --- | --- | --- |
+| 1 | `slam` | 200 | `windupTicks` 26 | damage 14, radius 5.5, knockback 1.6, `teleportRange` 8 |
+| 1 | `shockwave` | 280 | `windupTicks` 30 | damage 9, 2 waves, `waveSpeed` 0.4, `maxRadius` 12 |
+| 2 | `shield` | 360 | taunt | `durationTicks` 100, `damageReduction` 0.45 |
+| 2 | `sonic_boom` | 260 | `chargeTime` 34 | damage 15, radius 18, cone 80, knockback 1.4 |
+| 2 | `slam` | 180 | `windupTicks` 24 | damage 15, radius 6, knockback 1.7 |
+| 2 | `summon_minions` | 480 | taunt | 2 endermaptera `maxAlive` 4, 1 shulker `maxAlive` 1 |
+| 3 | `rift_cleave` | 300 | `windupTicks` 28 | damage 18, range 9, width 2.6, `lingerTicks` 10 |
+| 3 | `sonic_boom` | 220 | `chargeTime` 28 | damage 18, radius 20, cone 90, knockback 1.6, darkness |
+| 3 | `slam` | 160 | `windupTicks` 20 | damage 16, radius 6.5, knockback 1.8 |
+| 3 | `summon_minions` | 440 | taunt | 3 endermaptera `maxAlive` 8, 2 shulker `maxAlive` 4 |
+
+The shield is the phase 2 problem: 45% reduction for 100 ticks is a window to
+reposition, not to trade. Phase 3 swaps the shockwave for the cleave and drops every
+windup by 4-8 ticks, which is the only place the fight gets faster rather than louder.
+
+### The balance target
+
+All four bosses are tuned to the same effective health per build, so no class is
+locked out of the ritual. Effective health is
+`health / (1 - armor/25) / protection`, with `protection` averaged across the three
+phases by health share (40% / 30% / 30%).
+
+| Boss | Melee build | Ranged build | Caster build |
+| --- | --- | --- | --- |
+| red | 1716 eHP, ~156 s | 1706 eHP, ~162 s | 1576 eHP, ~155 s |
+| green | 1571 eHP, ~143 s | 1604 eHP, ~153 s | 1639 eHP, ~161 s |
+| blue | 1712 eHP, ~156 s | 1615 eHP, ~154 s | 1649 eHP, ~162 s |
+| purple | 1606 eHP, ~146 s | 1538 eHP, ~147 s | 1597 eHP, ~157 s |
+
+Time to kill assumes a mid-game build of that class sustains 11.0 (melee), 10.5
+(ranged) and 10.2 (caster) effective damage per second on a boss after dodge uptime.
+That assumption is the weak link in the table: it is an estimate, not a measurement.
+The numbers are a first pass and have **not** been playtested. Every figure above
+matches its JSON; the TTK column is the one to correct after the first real fights.
+
+### What the schema cannot express here
+
+- **No per-phase movement.** `movement` is per boss only, so the sniper cannot become
+  a bruiser at 30% health and the caster cannot stop strafing. The phase change has to
+  come from the ability list and protection instead.
+- **No charge time on `meteor`.** The tell is the fall from `height`; it has no
+  `chargeTime` key, so the red phase 3 barrage is telegraphed by distance only.
+- **No cast window on `sacrifice_minion`.** The tell is the minion being consumed, not
+  a windup; its damage is deliberately low (8-10) and the explosion radius small so a
+  missed read is survivable.
+- **`spawnLimits.maxAlive` is the boss cap, not the add cap.** Add caps live in
+  `phases[].minions[].maxAlive`; both are 1 at boss level here.
+- **`phases[].shield` pylons are not used.** The pylon form needs a custom minion
+  definition in `config/fiw_bosses/minions/`, which the pack does not ship. The
+  `shield` ability (flat damage reduction) is used instead.
+- **No per-phase boss bar.** The bar colour and overlay are per boss; phase changes
+  are announced by `transitionMessage` only.
+- **`minionsOnReset`, `rages` and `antiCheese`** exist in the mod but are not set in
+  these four files.
+
 ## The End island
 
 The central island is rebuilt by **YUNG's Better End Island**
@@ -280,7 +455,7 @@ keeps the island as its arena.
 | Iron's Spells | `config/irons_spellbooks-server.toml` | `["Boss Config".*]` `additionalHealth`, `additionalAttackDamage`, `additionalSpellPower` |
 | Ender Dragon | `config/endfight` scoreboards | `DragonHealth`, `DivisionConstant`, Mad threshold |
 | Final dragon | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | health, armor, damage, phases, abilities, minions, loot, `tier_2`-`tier_12` multipliers |
-| Apocalypse bosses | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses and their guaranteed cores |
+| Apocalypse bosses | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses, their guaranteed cores and the tuning in [The apocalypse encounters](#the-apocalypse-encounters) |
 | Co-op | ScalingMobs, Multiplayer Bosses | nearby-player health scaling and per-player boss loot |
 
 No extra difficulty mod is required for the shipped bosses. Alex's Caves'
@@ -312,7 +487,10 @@ attribute mod rather than adding a second boss framework.
 4. Open the End portal with twelve different eyes.
 5. Kill the first dragon: EDF health bar, Mad phase and miniboss.
 6. Craft one sigil from an eye and use it: the matching apocalypse boss spawns,
-   and its core drops on death.
+   and its core drops on death. Fight all four and check the phase transitions and
+   telegraphs against [The apocalypse encounters](#the-apocalypse-encounters); that
+   table is the first pass, and the fight lengths it predicts are the first thing to
+   re-measure.
 7. Craft the four Dragon Crystals and place one colour on each of the four
    radius-7 anchors inside the Better End Island tower: the portal closes, the
    tower crystals return one by one, Ender Dragon Reborn spawns with its own boss

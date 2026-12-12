@@ -1,29 +1,32 @@
 {
   "id": "sighmonk_apocalypse_green",
   "displayName": "&a&lLord Pumpkinhead, the Verdant Rot",
-  "health": 1000.0,
+  "health": 780.0,
   "baseEntity": "custom",
   "renderEntity": "born_in_chaos_v1:lord_pumpkinhead",
   "scale": 1.0,
-  "armor": 16.0,
-  "speed": 0.3,
-  "movement": "berserk",
-  "knockbackResistance": 1.0,
-  "attackDamage": 20.0,
+  "armor": 12.0,
+  "speed": 0.28,
+  "movement": "guard_point",
+  "knockbackResistance": 0.9,
+  "attackDamage": 14.0,
   "bossBar": {
     "color": "GREEN",
-    "overlay": "NOTCHED_10",
+    "overlay": "NOTCHED_20",
     "showHealth": true
   },
   "protection": {
-    "minecraft:mace": 0.6,
-    "projectile": 0.75,
-    "magic": 0.8
+    "melee": 1.0,
+    "projectile": 0.95,
+    "magic": 0.9,
+    "fire": 0.9,
+    "explosion": 1.0,
+    "minecraft:mace": 0.5
   },
   "idleTimeout": 6000,
   "idleAction": "despawn",
   "arena": {
-    "radius": 48.0,
+    "radius": 32.0,
     "resetMessage": "&a&lThe rot sinks back into the soil."
   },
   "fluid": {
@@ -46,19 +49,22 @@
       "hpThresholdPercent": 1.0,
       "abilities": [
         {
-          "type": "pull",
+          "type": "summon_minions",
           "cooldownTicks": 200,
           "params": {
-            "radius": 14.0,
-            "strength": 1.1,
-            "duration": 30
+            "taunt": "&a&lThe harvest begins."
           }
         },
         {
-          "type": "summon_minions",
-          "cooldownTicks": 220,
+          "type": "gravity_well",
+          "cooldownTicks": 340,
           "params": {
-            "taunt": "&a&lThe harvest begins."
+            "radius": 10.0,
+            "pullStrength": 0.6,
+            "levitationAmplifier": 1,
+            "duration": 36,
+            "impactDamage": 6.0,
+            "taunt": "&a&lThe soil remembers you."
           }
         }
       ],
@@ -68,29 +74,54 @@
           "count": 3,
           "maxAlive": 6,
           "spawnRadius": 6.0
+        },
+        {
+          "entityType": "born_in_chaos_v1:bone_imp",
+          "count": 1,
+          "maxAlive": 2,
+          "spawnRadius": 6.0
         }
       ]
     },
     {
       "hpThresholdPercent": 0.6,
-      "speedMultiplier": 1.1,
-      "damageMultiplier": 1.2,
+      "speedMultiplier": 1.0,
+      "damageMultiplier": 1.05,
+      "protection": {
+        "melee": 0.85,
+        "projectile": 0.95,
+        "magic": 1.0,
+        "fire": 1.0
+      },
       "abilities": [
         {
-          "type": "lightning_radial",
-          "cooldownTicks": 210,
+          "type": "sacrifice_minion",
+          "cooldownTicks": 320,
           "params": {
-            "bladeCount": 22,
-            "bladeRange": 12.0,
-            "damage": 15.0,
-            "channelTime": 18
+            "belowPercent": 1.0,
+            "count": 2,
+            "damage": 8.0,
+            "explosionRadius": 3.0,
+            "healAmount": 24.0,
+            "searchRadius": 14.0,
+            "taunt": "&a&lThe field pays its tithe."
           }
         },
         {
           "type": "summon_minions",
-          "cooldownTicks": 200,
+          "cooldownTicks": 170,
           "params": {
             "taunt": "&a&lRise, little terrors."
+          }
+        },
+        {
+          "type": "pull",
+          "cooldownTicks": 300,
+          "params": {
+            "radius": 12.0,
+            "strength": 0.9,
+            "duration": 30,
+            "taunt": "&a&lStay for the harvest."
           }
         }
       ],
@@ -98,7 +129,7 @@
         {
           "entityType": "born_in_chaos_v1:pumpkin_spirit",
           "count": 4,
-          "maxAlive": 10,
+          "maxAlive": 8,
           "spawnRadius": 7.0
         },
         {
@@ -108,38 +139,51 @@
           "spawnRadius": 7.0
         }
       ],
-      "transitionMessage": "&a&lThe field answers its lord."
+      "transitionMessage": "&a&lThe harvest feeds its lord."
     },
     {
       "hpThresholdPercent": 0.3,
-      "speedMultiplier": 1.2,
-      "damageMultiplier": 1.4,
+      "speedMultiplier": 1.05,
+      "damageMultiplier": 1.15,
+      "protection": {
+        "melee": 1.0,
+        "projectile": 0.9,
+        "magic": 0.85,
+        "fire": 0.85
+      },
       "abilities": [
         {
-          "type": "gravity_well",
-          "cooldownTicks": 190,
-          "params": {
-            "radius": 13.0,
-            "pullStrength": 0.9,
-            "levitationAmplifier": 2,
-            "duration": 45,
-            "impactDamage": 9.0
-          }
-        },
-        {
-          "type": "pull",
-          "cooldownTicks": 160,
-          "params": {
-            "radius": 16.0,
-            "strength": 1.4,
-            "duration": 25
-          }
-        },
-        {
           "type": "summon_minions",
-          "cooldownTicks": 180,
+          "cooldownTicks": 150,
           "params": {
-            "taunt": "&a&lNothing grows without me."
+            "taunt": "&a&lThe field answers its lord."
+          }
+        },
+        {
+          "type": "fear_burst",
+          "cooldownTicks": 280,
+          "params": {
+            "windupTicks": 26,
+            "damage": 8.0,
+            "radius": 9.0,
+            "knockback": 1.4,
+            "darknessDuration": 80,
+            "slownessDuration": 100,
+            "weaknessDuration": 80,
+            "taunt": "&a&lKneel to the rot."
+          }
+        },
+        {
+          "type": "sacrifice_minion",
+          "cooldownTicks": 300,
+          "params": {
+            "belowPercent": 1.0,
+            "count": 2,
+            "damage": 10.0,
+            "explosionRadius": 3.5,
+            "healAmount": 20.0,
+            "searchRadius": 16.0,
+            "taunt": "&a&lEverything returns to the soil."
           }
         }
       ],
@@ -147,17 +191,17 @@
         {
           "entityType": "born_in_chaos_v1:pumpkin_spirit",
           "count": 5,
-          "maxAlive": 12,
+          "maxAlive": 9,
           "spawnRadius": 8.0
         },
         {
           "entityType": "born_in_chaos_v1:bone_imp",
-          "count": 3,
-          "maxAlive": 6,
+          "count": 2,
+          "maxAlive": 4,
           "spawnRadius": 8.0
         }
       ],
-      "transitionMessage": "&a&lThe rot takes root."
+      "transitionMessage": "&a&lNothing grows without me."
     }
   ],
   "loot": [
