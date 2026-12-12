@@ -601,6 +601,10 @@ file = "config/paxi/datapacks/sighmonk-quiet-load/data/endfight/function/load.mc
 hash = "3f32a736836d56fbff90627be074f4c0366ad49db1707f37a475eed53328c521"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-quiet-load/data/h-nigh/function/ref/tellraw/init.mcfunction"
+hash = "c88754cc2f161c0a0901ad864b24f5883df14d4dc4acd6635a536dfca182493b"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-quiet-load/data/h-nigh/function/ref/tellraw/load.mcfunction"
 hash = "18072d0404fbe683662778ed3b08b7f6d65f9f34a7f2b01ecffa292553ae9358"
 
