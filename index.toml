@@ -1026,7 +1026,7 @@ hash = "968c5dafa23eca5a0fc6f76b1ef6f1bf3fc6b786c0a0d0bd4411ffd7319c3928"
 
 [[files]]
 file = "config/regions_unexplored/common.json"
-hash = "9e0fbe62d7163bc62920f356bfc4e47c6fa25b3f67090365a30251f7aa8196d1"
+hash = "526b2a71bb6d1c94bd4ddd292af1fce3fb4c0e036b061c5771e3ad1489a7c12c"
 
 [[files]]
 file = "config/reliable_requiem.json"

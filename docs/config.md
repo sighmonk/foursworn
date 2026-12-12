@@ -756,6 +756,13 @@ because it is also read as JSON5, and because `validate.ps1` parses every `.json
 The mod fills in its defaults for every key the file omits, so the file lists only the
 overrides:
 
+`config_version` must match the mod's `CURRENT_VERSION`, which is 2 for Regions
+Unexplored 0.6.3. A lower value sends the file through the mod's own migration, and
+that migration writes into the immutable map the JSON decoder produced, so the mod
+throws `UnsupportedOperationException` during construction and the whole game fails to
+load. A file the mod generates itself always carries the current version, so the bug
+only shows up for a shipped config.
+
 | Biome | Why it is off |
 | --- | --- |
 | `regions_unexplored:steppe` | same name as `terralith:steppe` |
