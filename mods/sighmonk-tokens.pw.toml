@@ -1,8 +1,8 @@
 name = "Sighmonk Tokens"
-filename = "sighmonk_tokens-0.1.4.jar"
+filename = "sighmonk_tokens-0.2.0.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.15.4/sighmonk_tokens-0.1.4.jar"
+url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.16.0/sighmonk_tokens-0.2.0.jar"
 hash-format = "sha256"
-hash = "a3f3b2d59ff750d716f004278a64497a4a07748af30aff09e230a930215aff6c"
+hash = "a1eebc7b002350725fcdc7e3c1232eac975956517ec47a537e3a04d7ebe17ee2"

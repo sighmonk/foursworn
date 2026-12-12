@@ -57,6 +57,20 @@
         "id": "sighmonk_tokens:skill_token",
         "count": 4
       }
+    },
+    "dragon": {
+      "type": "heracles:item",
+      "title": "1 Dragon Token",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "sighmonk_tokens:dragon_token"
+        }
+      },
+      "item": {
+        "id": "sighmonk_tokens:dragon_token",
+        "count": 1
+      }
     }
   }
 }

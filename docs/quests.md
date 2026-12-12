@@ -336,8 +336,9 @@ The item comes from the `sighmonk-tokens` mod. Right-clicking it opens a menu th
 lists `base` and every class and subclass tree the player has unlocked, with a slider
 capped at `min(held tokens, Category.getPointsLeft)`. The server re-checks the amount,
 consumes the tokens and calls `Category.addPoints`, so a token never lands in a full
-tree and a forged packet changes nothing. Draconic Legacy points stay dragon-only: the
-menu never lists `dragon` and the token cannot buy a class gate.
+tree and a forged packet changes nothing. Draconic Legacy points stay dragon-only: this
+token never lists `dragon` and cannot buy a class gate, while the
+`sighmonk_tokens:dragon_token` lists only `dragon` and is refused everywhere else.
 `autoClaimRewards: false` on every quest: a completed quest lists its rewards in
 the Rewards tab as Available, and the player clicks each one to claim it. Odyssey
 Quests 2.0.3 has no claim-all button, so this is one click per reward.
@@ -551,7 +552,8 @@ Every boss quest pays the default 2 skill tokens on top of its XP: 1 level per b
 dragon head. `bosses_final_dragon_repeat` is the repeatable bounty for the custom
 Reborn dragon: its `heracles:dummy` task uses the same `sighmonk_final_dragon` value
 as the one-time quest, and `repeatable: true` resets it after every claim, so each
-later kill pays 4 more tokens.
+later kill pays 4 more skill tokens plus the one
+`sighmonk_tokens:dragon_token` that buys a Draconic Legacy gate.
 
 ### Chapter 4 status
 
@@ -686,8 +688,8 @@ Smoke test in a fresh world:
 7. Place the four Dragon Crystals on bedrock or obsidian in the End; confirm the
    custom boss spawns and `bosses_final_dragon` completes after the kill.
 8. Claim the reward, confirm `bosses_final_dragon_repeat` also completed, claim its
-   4 tokens, then kill the Reborn dragon again and confirm the quest resets and
-   completes a second time.
+   4 skill tokens and 1 dragon token, then kill the Reborn dragon again and confirm the
+   quest resets and completes a second time.
 
 
 

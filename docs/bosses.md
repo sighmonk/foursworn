@@ -141,9 +141,8 @@ Legacy point within 128 blocks, and every Reborn kill used to pay 1 Draconic Leg
 1 Adventurer point per participant through `rewards.participantCommands`, plus
 `sighmonk:tree_points` into every unlocked class and subclass tree. All of that is
 gone. A kill is worth exactly the quest tokens it completes, and
-`bosses_final_dragon_repeat` is the repeatable source. A separate
-`sighmonk_tokens:dragon_token`, which can only be spent in Draconic Legacy, is tracked
-in [sighmonk-mods#139](https://github.com/sighmonk/sighmonk-mods/issues/139).
+`bosses_final_dragon_repeat` is the repeatable source: four skill tokens and one
+`sighmonk_tokens:dragon_token`, which can only be spent in Draconic Legacy.
 
 `kubejs/server_scripts/sighmonk_bosses.js` counts reborn kills in world data and
 picks the spawn tier: `tier = min(kills + 1, 12)`. Tier 1 is the base definition;
