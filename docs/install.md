@@ -1,12 +1,12 @@
 # Installing Foursworn
 
-The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 249 mods.
+The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 253 mods.
 
 ## What you need
 
 - Minecraft: Java Edition with a Microsoft account
 - Java 21, 64-bit (Temurin is the safe pick)
-- 6 GB of RAM assigned to the instance - Distant Horizons and 249 mods do not fit
+- 6 GB of RAM assigned to the instance - Distant Horizons and 253 mods do not fit
   comfortably in the default 2 GB
 - Roughly 3 GB of free disk after the first launch
 
@@ -23,7 +23,7 @@ The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 249 mods.
 **Modrinth App** works the same way: Add instance -> From file -> select the
 `.mrpack`. MultiMC and ATLauncher can import the format too.
 
-The import needs internet: 240 mods are downloaded from `cdn.modrinth.com`, six
+The import needs internet: 244 mods are downloaded from `cdn.modrinth.com`, six
 from the `sighmonk-mods` GitHub release, and the three CurseForge-only mods are
 bundled inside the `.mrpack`.
 
@@ -36,7 +36,7 @@ Every release ships two files:
 | `foursworn-vX.Y.Z-client.mrpack` | players, singleplayer |
 | `foursworn-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
 
-The server file drops the 39 client-only mods (Sodium, EntityCulling,
+The server file drops the 40 client-only mods (Sodium, EntityCulling,
 ImmediatelyFast, Xaero's maps, AppleSkin, ...); the client file drops
 `NetherPortalFix`, which only does something on the logical server. Everything
 else is in both.
