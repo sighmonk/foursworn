@@ -91,8 +91,11 @@ dependency and is safe on a dedicated server.
 
 `kubejs/server_scripts/sighmonk_advancements.js` is the third bridge. It counts
 displayed advancements in `persistentData`, ignores recipe advancements, seeds the
-counter from the player's existing advancements on first join, and fires the
-`sighmonk_adv_<threshold>` dummies for the `Advancements` chapter.
+counter from the player's existing advancements on first join, and publishes the total
+to the `sighmonk:advancements` custom stat registered in
+`kubejs/startup_scripts/sighmonk_stats.js`. The `Advancements` chapter reads that stat
+through `heracles:stat`, which is why every hunter card shows real `current / target`
+progress instead of flipping from `0/1`; `persistentData` stays the only counter.
 
 `kubejs/server_scripts/sighmonk_migration.js` performs a one-time progression
 migration per player: it erases the class and subclass pools bottom-up, resets

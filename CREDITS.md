@@ -56,7 +56,7 @@ files it carries itself are the CurseForge-only jars listed under
 | CERBON's API | CerbonXD | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cerbons-api) |
 | CERBON's Better Beacons | CerbonXD | CC BY NC SA 3.0 | [Modrinth](https://modrinth.com/mod/cerbons-better-beacons) |
 | Charm of Undying | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/charm-of-undying) |
-| Chat Heads | dzwdz, Fourmisain | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/chat-heads) |
+| Chat Heads | dzwdz | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/chat-heads) |
 | Chef's Delight - Farmer's Delight Villagers | redstonegamesb | MIT License | [Modrinth](https://modrinth.com/mod/chefs-delight) |
 | Chested Companions | Khajiitos | MIT License | [Modrinth](https://modrinth.com/mod/chested-companions) |
 | ChoiceTheorem's Overhauled Village | ChoiceTheorem | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/ct-overhaul-village) |
