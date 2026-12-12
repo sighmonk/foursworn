@@ -2,6 +2,7 @@
   "loadOrder": [
     "sighmonk-boss-arenas",
     "sighmonk-quest-data",
-    "sighmonk-quiet-load"
+    "sighmonk-quiet-load",
+    "sighmonk-structure-placement"
   ]
 }

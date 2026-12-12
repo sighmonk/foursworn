@@ -33,6 +33,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
+| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps four third-party surface structures on solid ground instead of the water surface |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
@@ -177,6 +178,38 @@ Terrain height is world generation, not a runtime toggle: chunks generated befor
 change keep their old height. Raising `vertical_scale` from `0.6` to `0.7` therefore
 only shapes newly generated chunks, and an existing world gets a visible cliff at
 the border of the new ones. The pack assumes a new world.
+
+## Structures that used to float on water
+
+Born in Chaos' three dark towers (`born_in_chaos_v1:dark_tower_plain`,
+`dark_tower_forest`, `dark_tower_taiga`) and Create: Structures Arise's
+`create_structures_arise:createpickaxestatue` projected their start piece onto
+`WORLD_SURFACE`/`WORLD_SURFACE_WG`. With Tectonic's low coastline (see above) a lot
+of `plains`/`forest` terrain ends up below sea level while the chunk keeps its land
+biome, so the heightmap reported the *water* surface and the building appeared to
+stand on open sea.
+
+The pack ships `config/paxi/datapacks/sighmonk-structure-placement/`, listed in
+`config/paxi/datapack_load_order.json`. It holds a full copy of each of the four
+structure files, identical to the mod's except for
+`"project_start_to_heightmap": "OCEAN_FLOOR_WG"`. `OCEAN_FLOOR_WG` is the topmost
+solid block and ignores water, so the start piece lands on the seabed where the
+chunk is flooded and on the ordinary surface where it is not. `start_pool`, `size`,
+`step`, `spawn_overrides` and `terrain_adaptation: beard_thin` are copied unchanged,
+so the mod's own template pools and the terrain blending still load.
+
+A stricter `biomes` tag was not an option: the chunk is still `plains` or `forest`
+when Tectonic drowns it, so no biome predicate separates a dry coast from a flooded
+one. The override fixes floating, not the coastline - a structure in standing water
+now sits on the seabed with `beard_thin` blending terrain around it, which reads as
+an island or a half-submerged ruin rather than a building on the beach. Structures
+that already stood on dry land keep their height.
+
+Verify a new world with `/locate structure
+born_in_chaos_v1:dark_tower_plain` (and the other three ids): the coordinates must
+not land on open water with nothing underneath. `/execute if biome` at the site
+confirms the biome is the expected land one. Chunks generated before the change
+keep the old placement.
 
 ## Alex's Caves and Distant Horizons
 
