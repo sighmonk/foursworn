@@ -126,3 +126,7 @@ not whether the game stopped.
 5. Report a stutter with a profile: `/spark profiler start`, wait 30 s, `/spark profiler
    stop`. A stack from `latest.log` and the chunk counts alone do not show what a frame
    spends its time on.
+6. Cap `maxFps` at the panel's refresh rate. `config/defaultoptions/options.txt` ships
+   160 and a running instance keeps whatever its own `options.txt` says (the reviewed
+   session had drifted to 120 with vsync off), so frames past the refresh rate are
+   rendered for nothing but GPU time and heat.
