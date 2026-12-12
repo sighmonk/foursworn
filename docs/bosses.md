@@ -200,17 +200,25 @@ Replacing them with bespoke encounters is tracked separately.
 ### Where the crystals hold
 
 A Dragon Crystal can be placed on bedrock or obsidian anywhere in the End, but
-only the four Better End Island ritual anchors count for the summon. The anchors
-are the four blocks one level above the exit portal, at radius 7 along the four
-horizontal directions (`portalCenter.above().relative(horizontalDirection, 7)`).
+only the four Better End Island ritual pedestals count for the summon. Each
+pedestal is a six-block **bedrock** column standing eight blocks out from the exit
+portal along the four horizontal directions, with its surface three blocks above
+the portal block and the crystal slot one above that. The checks below use that
+geometry, so a crystal on the pedestal, on the block the pedestal supports, or one
+block either side still counts.
 
 Placement is checked as it happens:
 
 - a crystal on dirt, stone or any other support breaks with a chat hint;
-- a crystal on bedrock/obsidian but not on an anchor stays in place and gets a
-  hint that it is not on a ritual anchor and will not count;
-- four different colours placed off-anchor all stay in place and produce a single
+- a crystal on bedrock/obsidian but not on a pedestal stays in place and gets a
+  hint that names the ritual pedestals and their radius, and will not count;
+- four different colours placed off-pedestal all stay in place and produce a single
   "probably in the wrong place" message instead of being consumed.
+
+The hint text lives in `sighmonk-bosses`
+(`message.sighmonk_bosses.crystal_not_pedestal`); it must name bedrock as well as
+obsidian, because the pedestals are bedrock and vanilla's respawn pillars are
+bedrock-topped too.
 
 Outside the End the block is only decorative and is not restricted.
 
@@ -492,12 +500,13 @@ attribute mod rather than adding a second boss framework.
    table is the first pass, and the fight lengths it predicts are the first thing to
    re-measure.
 7. Craft the four Dragon Crystals and place one colour on each of the four
-   radius-7 anchors inside the Better End Island tower: the portal closes, the
+   bedrock pedestals inside the Better End Island tower (eight blocks out from the
+   exit portal, surface three blocks above the portal block): the portal closes, the
    tower crystals return one by one, Ender Dragon Reborn spawns with its own boss
    bar, `The End... Again...` is granted to nearby players and the four custom
-   crystals disappear. `logs/latest.log` shows the ritual and tier messages.
+   crystals disappear. `logs/latest.log` shows the ritual, pedestal and tier lines.
 8. Try placing a crystal on dirt in the End: it breaks with a hint. Place one on
-   bedrock/obsidian away from an anchor: it stays and warns that it will not count.
+   bedrock/obsidian away from a pedestal: it stays and warns that it will not count.
    Place four different colours off-anchor: all four stay and the "probably in the
    wrong place" message appears.
 9. Place four vanilla end crystals on the four bedrock anchors inside the Better
