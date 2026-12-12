@@ -126,83 +126,83 @@ hash = "7865daf512ae208adf4d40113a4737d9a1e8f6716dfe45381c9ff3e09e3fdc20"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_01.json"
-hash = "59376461640904763a8f6577c95bb4c33a1e670ddc99500686b017479af07a8c"
+hash = "99549bb35efab03cfd8d0908c6043222048aa0f94350eebecf727147a60e914c"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_02.json"
-hash = "0998ff1a0c93981972e5106b269cfea13d804739b8b0ca10ac1954cba12c6acc"
+hash = "61d4a90f25943395c30d56eb992f8835c654d02a89cadbe1b0b244b95db79779"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_03.json"
-hash = "8abf36f148353ad2388ac38a64c32210ef9d8734a29ffc1c5ccfed1f421b15b2"
+hash = "6bfa3bee27e28f5ac145bda25e5a701845da2110caf92b5bc615cd387e759df3"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_04.json"
-hash = "a10fbf9fd881a60f29c0b8f4412bc62b367f4891f43efd549e34081813175300"
+hash = "1d7500036f8af0543f0c9b0930b9974da18536dccd68218a856a75f5918e89df"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_05.json"
-hash = "f7b4fb20eeda962ece138238f5509c8621cb493eec00b119850212b08b76bb48"
+hash = "5425d9606b538891b628f90befe1bb0078ac5a8ef55d1cf253a94fc64a390c22"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_06.json"
-hash = "738c960733c8c86ebff99d67b372abf5729625917aa6179a97dde8cde53c254d"
+hash = "40438de6a3c233b5040247a260a8be3644802c4ac48910687c3276d69318cf6b"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_07.json"
-hash = "27fa3058f43f19997c9966b43913a78be31e57bfc438b3937161cf0e42182645"
+hash = "1b5ab483b72ade168ae30643d1ce301ea2c6ee2817d79e5a34e59ded1291c098"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_08.json"
-hash = "4f2b21264b8088e78339492e44a5904d0ac9c0ac89b883b78430938f9f945e05"
+hash = "49dfef6cc84958e2a665fc6e84ca3775d38726ca410950820b13133a9d1f582e"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_09.json"
-hash = "279f9f4cace3bf1f5efe11da389696f917be5b370641099aaf7e552ad6f7d637"
+hash = "4095df2455cecae9f537b393a33ca82d59b375f50a7859d2d78355ba872b9ccb"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_10.json"
-hash = "1842d875d02d23836095246caea591a20b9a90fa66d5b8869373b6e673d59f7f"
+hash = "c08c32b413f087bf438c22aab3259a62210d91483b55c4310f2b3e42fa00fdda"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_11.json"
-hash = "985b45d543dbebf7f6b551216d129202595c238bfcb91b8c0aa056296baac0db"
+hash = "19007ca7802c39cdf05fce8800b2c7b27b040822911fbc45b21e9250deec62f6"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_12.json"
-hash = "e9f0c2de89edbc536567b1a0b2fb4e09cdc946587c5be940d2dfc82786f59805"
+hash = "fa753a082b9887fa46249f6d605ad76df7514d339d4780c836f62424d88bdf6a"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_13.json"
-hash = "7639dc31c90cc07e6f01e608c22f46ea38a868c1863cecb0d79e2eec5ff311f3"
+hash = "3fe0a7ab38d03d04fab12f0e0ce93b7be5cdfc69d6d8c362ff6d252f8f97fc1d"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_14.json"
-hash = "dd3aaf98e060fb82e4611f9b6504b1f273fe4442d24694c6e835217803ba1cb9"
+hash = "53cba466577b2c1117c3bc67906504f4f9343ffc606f7fcd9c780ab83188be32"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_15.json"
-hash = "42bc8e69a9ea6b239b587db7f88931ab6902bc175c9d26c2ad63b0df796f4644"
+hash = "1cfb16dcb8574a413bf55366e909c31e418888098572a26864ffe17315cadf55"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_16.json"
-hash = "d8d8db4f3e033f19ae77c0db0a3c6b4729e8a1c48b243f9ac52543bd367b6125"
+hash = "7d27b3deafa401d7dca3bc964e3fe4865a7105aeb76500aab1224562a8ae1e06"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_17.json"
-hash = "00b8ec86a80f29a86d5ca93230e6730ef43e4120734a3db03f739cb9193a2bc1"
+hash = "151cefadf27cda9954a3b0b6f1cf8239f1db2c0ef48d60634576b770fefac9e9"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_18.json"
-hash = "57d86e98477c432675a491a4c19190b6e7555a0b7c79de324abfa5cb4a8eb338"
+hash = "65876f0430afdc08413e270e201dbce6d4f6003a8ebf8693d77a23082c48c260"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_19.json"
-hash = "de7d8c7a0778259b29801c64113706fad300149b88a22d0a7def0c926b0f2410"
+hash = "0e5ec36013484f1f5af7ed35879313fe437b073571f7ff5dea8c02679970b869"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_20.json"
-hash = "8fd452f305edb5e4b36af809f75a297017d6e32c52d370c3933eed327d0f1f09"
+hash = "580817a9e8eb881157f0f5f501d0dfb12c07caa7bbe79286439cea3bda9eb65b"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
@@ -1214,7 +1214,7 @@ hash = "8aa82cdf01d39472d56e31c3d543122c49319d62f983839f8e10a2dcf31af164"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_advancements.js"
-hash = "38263052a98df9427d2cff53bc639f809a065d2fe9ccfbd2c60faee70bb57f34"
+hash = "2d9ed741b36da2b00ab8db6f9f37117da3e168e34a4ceb82009497053ca03784"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_apocalypse.js"
@@ -1263,6 +1263,10 @@ hash = "e942e1ac56e1a349b15f15e5af22f5af2c7c34c1f185b6dd64c7642d9d553e93"
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_items.js"
 hash = "12ef57b203cdbc12bb9aeb12d936eddd9debcb7f7f4e52ad3596ecd5509af935"
+
+[[files]]
+file = "kubejs/startup_scripts/sighmonk_stats.js"
+hash = "741a0058dc0757d18d3b08b1522ba53ef8702e4b9302b018066f0e9193e77bbd"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"

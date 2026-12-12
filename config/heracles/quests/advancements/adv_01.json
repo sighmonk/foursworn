@@ -34,7 +34,7 @@
   "dependencies": [],
   "tasks": {
     "threshold": {
-      "type": "heracles:dummy",
+      "type": "heracles:stat",
       "title": "Reach 5 advancements",
       "icon": {
         "type": "heracles:item",
@@ -42,8 +42,8 @@
           "id": "minecraft:knowledge_book"
         }
       },
-      "value": "sighmonk_adv_5",
-      "description": "Earn 5 displayed advancements. Recipes do not count."
+      "stat": "sighmonk:advancements",
+      "target": 5
     }
   },
   "rewards": {
