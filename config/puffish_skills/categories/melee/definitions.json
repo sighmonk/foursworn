@@ -54,7 +54,7 @@
     ]
   },
   "melee_core_2": {
-    "title": "+10% Spell Power",
+    "title": "Blade I",
     "icon": {
       "type": "item",
       "data": {
@@ -71,7 +71,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Power."
   },
   "melee_cap_blade": {
     "title": "Warlord's Edge",
@@ -82,7 +83,7 @@
         "item": "cataclysm:soul_render"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -111,7 +112,7 @@
     ]
   },
   "melee_core_1": {
-    "title": "+2 Armor",
+    "title": "Bulwark I",
     "icon": {
       "type": "item",
       "data": {
@@ -128,7 +129,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Armor."
   },
   "melee_guard": {
     "title": "Guard",
@@ -181,7 +183,7 @@
         "item": "cataclysm:gauntlet_of_bulwark"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -281,7 +283,7 @@
         "item": "minecraft:feather"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -311,7 +313,7 @@
   },
   "melee_path_skirmisher": {
     "title": "Skirmisher",
-    "description": "Open the Skirmisher tree. Requires 15 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Skirmisher tree. Requires 22 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -319,7 +321,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 15,
+    "required_spent_points": 22,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -346,7 +348,7 @@
   },
   "melee_path_juggernaut": {
     "title": "Juggernaut",
-    "description": "Open the Juggernaut tree. Requires 15 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Juggernaut tree. Requires 22 points spent in the Melee tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -354,7 +356,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 15,
+    "required_spent_points": 22,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -375,6 +377,240 @@
         "data": {
           "unlock_command": "tag @s add sighmonk_tree_melee_juggernaut",
           "lock_command": "tag @s remove sighmonk_tree_melee_juggernaut"
+        }
+      }
+    ]
+  },
+  "melee_14": {
+    "title": "Bulwark II",
+    "description": "+1 Armor Toughness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_15": {
+    "title": "Bulwark III",
+    "description": "+2 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_16": {
+    "title": "Stride I",
+    "description": "+2% Life Steal.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evasion_elixir"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.02,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_17": {
+    "title": "Blade II",
+    "description": "+3 Attack Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 3,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_18": {
+    "title": "Bulwark V",
+    "description": "+2 Armor Toughness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_19": {
+    "title": "Stride II",
+    "description": "+15% Knockback Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evasion_elixir"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_20": {
+    "title": "Bulwark IV",
+    "description": "+2 Armor Toughness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_21": {
+    "title": "Bulwark VI",
+    "description": "+4 Max Health, +2 Armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_22": {
+    "title": "Stride III",
+    "description": "+10% Movement Speed, +3% Life Steal.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evasion_elixir"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.01,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_23": {
+    "title": "Blade III",
+    "description": "+15% Attack Speed, +15% Crit Chance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.15,
+          "operation": "addition"
         }
       }
     ]

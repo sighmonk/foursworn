@@ -29,7 +29,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Power."
   },
   "summoner_artillery_2": {
     "title": "+50 Max Mana",
@@ -49,7 +50,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+50 Max Mana."
   },
   "summoner_artillery_3": {
     "title": "+50% Mana Regeneration",
@@ -69,7 +71,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+50% Mana Regen."
   },
   "summoner_artillery_4": {
     "title": "5% Faster Casts",
@@ -89,10 +92,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-5% Cast Time."
   },
   "summoner_artillery_5": {
-    "title": "+10% Summon Damage",
+    "title": "Summoner II",
     "icon": {
       "type": "item",
       "data": {
@@ -109,10 +113,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Summon Damage."
   },
   "summoner_artillery_6": {
-    "title": "+10% Spell Power",
+    "title": "Spellcasting I",
     "icon": {
       "type": "item",
       "data": {
@@ -129,10 +134,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Power."
   },
   "summoner_artillery_7": {
-    "title": "+50 Max Mana",
+    "title": "Summoner III",
     "icon": {
       "type": "item",
       "data": {
@@ -149,17 +155,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+50 Max Mana."
   },
   "summoner_artillery_8": {
-    "title": "+50 Max Mana",
+    "title": "Spellcasting II",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:mana_upgrade_orb"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -169,17 +176,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+50 Max Mana."
   },
   "summoner_artillery_9": {
-    "title": "+15% Summon Damage",
+    "title": "Summoner V",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -189,7 +197,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Summon Damage."
   },
   "summoner_artillery_10": {
     "title": "Arcane Mastery",
@@ -199,7 +208,7 @@
         "item": "irons_spellbooks:mana_ring"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -217,7 +226,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Spell Power, +25% Mana Regen."
   },
   "summoner_artillery_11": {
     "title": "Legion",
@@ -227,7 +237,7 @@
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -245,7 +255,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+20% Summon Damage, +25% Mana Regen."
   },
   "summoner_artillery_12": {
     "title": "Artillery's Barrage",
@@ -255,7 +266,7 @@
         "item": "irons_spellbooks:fire_upgrade_orb"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -273,7 +284,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Power, +50 Max Mana."
   },
   "summoner_artillery_13": {
     "title": "+10% Healing Received",
@@ -283,7 +295,7 @@
         "item": "minecraft:golden_apple"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -293,7 +305,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Healing Received."
   },
   "summoner_artillery_14": {
     "title": "Reserve",
@@ -317,7 +330,7 @@
     ]
   },
   "summoner_artillery_15": {
-    "title": "-5% Cast Time",
+    "title": "Reserve I",
     "icon": {
       "type": "item",
       "data": {
@@ -334,17 +347,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-5% Cast Time."
   },
   "summoner_artillery_16": {
-    "title": "-10% Cooldown",
+    "title": "Reserve II",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:cooldown_ring"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -354,7 +368,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-10% Cooldown."
   },
   "summoner_artillery_17": {
     "title": "Overcharge",
@@ -365,7 +380,7 @@
         "item": "irons_spellbooks:mana_ring"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -380,6 +395,277 @@
         "data": {
           "attribute": "irons_spellbooks:cooldown_reduction",
           "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_18": {
+    "title": "Summoner I",
+    "description": "+10% Mana Regen.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_19": {
+    "title": "Summoner IV",
+    "description": "+10% Summon Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_20": {
+    "title": "Reserve III",
+    "description": "-10% Cooldown.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_21": {
+    "title": "Spellcasting III",
+    "description": "-10% Cast Time.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:fire_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_22": {
+    "title": "Summoner VI",
+    "description": "+15% Summon Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_23": {
+    "title": "Reserve IV",
+    "description": "+50 Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 50,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_24": {
+    "title": "Spellcasting IV",
+    "description": "-15% Cast Time, +15% Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:fire_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_25": {
+    "title": "Summoner VII",
+    "description": "+50% Mana Regen, +20% Summon Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_26": {
+    "title": "Reserve VI",
+    "description": "-15% Cooldown, +75 Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 75,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_27": {
+    "title": "Spellcasting V",
+    "description": "-15% Cast Time, +15% Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:fire_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_artillery_28": {
+    "title": "Reserve V",
+    "description": "-15% Cooldown, +75 Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 75,
           "operation": "addition"
         }
       }

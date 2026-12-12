@@ -12,7 +12,7 @@
     "required_spent_points": 0
   },
   "ranger_core_1": {
-    "title": "+5% Gun Damage",
+    "title": "Ballistics I",
     "icon": {
       "type": "item",
       "data": {
@@ -29,10 +29,11 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+5% Gun Damage."
   },
   "ranger_aim": {
-    "title": "+5% Gun Damage",
+    "title": "Ballistics II",
     "icon": {
       "type": "item",
       "data": {
@@ -49,10 +50,11 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+5% Gun Damage."
   },
   "ranger_reserve": {
-    "title": "+10% Arrow Damage",
+    "title": "Ballistics III",
     "icon": {
       "type": "item",
       "data": {
@@ -69,7 +71,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Arrow Damage."
   },
   "ranger_cap_ballistics": {
     "title": "Ballistic Mastery",
@@ -80,7 +83,7 @@
         "item": "irons_artifice:musket"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -109,7 +112,7 @@
     ]
   },
   "ranger_haste": {
-    "title": "+5% Fire Rate",
+    "title": "Handling I",
     "icon": {
       "type": "item",
       "data": {
@@ -126,10 +129,11 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+5% Fire Rate."
   },
   "ranger_reload": {
-    "title": "+5% Reload Speed",
+    "title": "Handling III",
     "icon": {
       "type": "item",
       "data": {
@@ -146,7 +150,8 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+5% Reload Speed."
   },
   "ranger_agility": {
     "title": "Agility",
@@ -178,7 +183,7 @@
         "item": "irons_artifice:gun_oil_modifier"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -207,7 +212,7 @@
     ]
   },
   "ranger_core_2": {
-    "title": "+10% Spell Power",
+    "title": "Arcanum I",
     "icon": {
       "type": "item",
       "data": {
@@ -224,7 +229,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Power."
   },
   "ranger_focus": {
     "title": "Focus",
@@ -277,7 +283,7 @@
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -307,7 +313,7 @@
   },
   "ranger_path_gunner": {
     "title": "Gunner",
-    "description": "Open the Gunner tree. Requires 15 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Gunner tree. Requires 22 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -315,7 +321,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 15,
+    "required_spent_points": 22,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -342,7 +348,7 @@
   },
   "ranger_path_marksman": {
     "title": "Marksman",
-    "description": "Open the Marksman tree. Requires 15 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
+    "description": "Open the Marksman tree. Requires 22 points spent in the Ranger tree. Its points come from quests and dragon kills. The other discipline unlocks with the class training in Draconic Legacy.",
     "icon": {
       "type": "item",
       "data": {
@@ -350,7 +356,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 15,
+    "required_spent_points": 22,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -371,6 +377,240 @@
         "data": {
           "unlock_command": "tag @s add sighmonk_tree_ranger_marksman",
           "lock_command": "tag @s remove sighmonk_tree_ranger_marksman"
+        }
+      }
+    ]
+  },
+  "ranger_14": {
+    "title": "Handling II",
+    "description": "+5% Fire Rate.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_15": {
+    "title": "Handling IV",
+    "description": "+10% Reload Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_16": {
+    "title": "Arcanum II",
+    "description": "-10% Cooldown.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_17": {
+    "title": "Ballistics IV",
+    "description": "+20% Gun Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_18": {
+    "title": "Handling VI",
+    "description": "+15% Fire Rate.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_19": {
+    "title": "Arcanum III",
+    "description": "+75 Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 75,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_20": {
+    "title": "Handling V",
+    "description": "+15% Fire Rate.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_21": {
+    "title": "Handling VII",
+    "description": "+20% Reload Speed, --15% Ammo Use.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:ammo_consume_chance",
+          "value": -0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_22": {
+    "title": "Arcanum IV",
+    "description": "+15% Spell Power, -15% Cooldown.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_23": {
+    "title": "Ballistics V",
+    "description": "+2 Piercing, +15% Bullet Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:piercing",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:bullet_speed",
+          "value": 0.15,
+          "operation": "addition"
         }
       }
     ]

@@ -6,71 +6,199 @@
         "summoner_core_2"
       ],
       [
-        "summoner_core_2",
-        "summoner_bond"
-      ],
-      [
-        "summoner_bond",
-        "summoner_focus"
-      ],
-      [
-        "summoner_focus",
-        "summoner_cap_legion"
-      ],
-      [
         "root_summoner",
         "summoner_core_1"
-      ],
-      [
-        "summoner_core_1",
-        "summoner_vigor"
-      ],
-      [
-        "summoner_vigor",
-        "summoner_ward"
-      ],
-      [
-        "summoner_ward",
-        "summoner_cap_vigor"
       ],
       [
         "root_summoner",
         "summoner_mana"
       ],
       [
+        "summoner_core_2",
+        "summoner_bond"
+      ],
+      [
+        "summoner_core_2",
+        "summoner_14"
+      ],
+      [
+        "summoner_core_1",
+        "summoner_vigor"
+      ],
+      [
+        "summoner_core_1",
+        "summoner_regen"
+      ],
+      [
         "summoner_mana",
         "summoner_regen"
+      ],
+      [
+        "summoner_bond",
+        "summoner_focus"
+      ],
+      [
+        "summoner_bond",
+        "summoner_ward"
+      ],
+      [
+        "summoner_14",
+        "summoner_ward"
+      ],
+      [
+        "summoner_14",
+        "summoner_15"
+      ],
+      [
+        "summoner_vigor",
+        "summoner_15"
+      ],
+      [
+        "summoner_vigor",
+        "summoner_agility"
       ],
       [
         "summoner_regen",
         "summoner_agility"
       ],
       [
-        "summoner_agility",
+        "summoner_focus",
+        "summoner_cap_legion"
+      ],
+      [
+        "summoner_focus",
+        "summoner_cap_vigor"
+      ],
+      [
+        "summoner_ward",
+        "summoner_cap_vigor"
+      ],
+      [
+        "summoner_ward",
         "summoner_cap_arcanum"
       ],
       [
+        "summoner_15",
+        "summoner_cap_arcanum"
+      ],
+      [
+        "summoner_15",
+        "summoner_16"
+      ],
+      [
+        "summoner_agility",
+        "summoner_16"
+      ],
+      [
         "summoner_cap_legion",
-        "summoner_path_fighter"
+        "summoner_17"
+      ],
+      [
+        "summoner_cap_legion",
+        "summoner_20"
       ],
       [
         "summoner_cap_vigor",
-        "summoner_path_fighter"
-      ],
-      [
-        "summoner_cap_arcanum",
-        "summoner_path_fighter"
-      ],
-      [
-        "summoner_cap_legion",
-        "summoner_path_artillery"
+        "summoner_20"
       ],
       [
         "summoner_cap_vigor",
-        "summoner_path_artillery"
+        "summoner_18"
       ],
       [
         "summoner_cap_arcanum",
+        "summoner_18"
+      ],
+      [
+        "summoner_cap_arcanum",
+        "summoner_19"
+      ],
+      [
+        "summoner_16",
+        "summoner_19"
+      ],
+      [
+        "summoner_17",
+        "summoner_23"
+      ],
+      [
+        "summoner_17",
+        "summoner_21"
+      ],
+      [
+        "summoner_20",
+        "summoner_21"
+      ],
+      [
+        "summoner_20",
+        "summoner_22"
+      ],
+      [
+        "summoner_18",
+        "summoner_21"
+      ],
+      [
+        "summoner_18",
+        "summoner_22"
+      ],
+      [
+        "summoner_19",
+        "summoner_22"
+      ],
+      [
+        "summoner_core_2",
+        "summoner_focus"
+      ],
+      [
+        "summoner_mana",
+        "summoner_agility"
+      ],
+      [
+        "summoner_bond",
+        "summoner_cap_legion"
+      ],
+      [
+        "summoner_regen",
+        "summoner_16"
+      ],
+      [
+        "summoner_focus",
+        "summoner_17"
+      ],
+      [
+        "summoner_agility",
+        "summoner_19"
+      ],
+      [
+        "summoner_cap_legion",
+        "summoner_23"
+      ],
+      [
+        "summoner_16",
+        "summoner_22"
+      ],
+      [
+        "summoner_23",
+        "summoner_path_fighter"
+      ],
+      [
+        "summoner_21",
+        "summoner_path_fighter"
+      ],
+      [
+        "summoner_22",
+        "summoner_path_fighter"
+      ],
+      [
+        "summoner_23",
+        "summoner_path_artillery"
+      ],
+      [
+        "summoner_21",
+        "summoner_path_artillery"
+      ],
+      [
+        "summoner_22",
         "summoner_path_artillery"
       ]
     ]

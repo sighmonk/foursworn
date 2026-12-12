@@ -1,92 +1,147 @@
 {
   "melee_skirmisher_root": {
-    "x": -432,
+    "x": 0,
     "y": 0,
     "definition": "melee_skirmisher_root",
     "root": true
   },
   "melee_skirmisher_1": {
-    "x": -336,
+    "x": 180,
     "y": 0,
     "definition": "melee_skirmisher_1"
   },
   "melee_skirmisher_2": {
-    "x": -240,
+    "x": 360,
     "y": 0,
     "definition": "melee_skirmisher_2"
   },
   "melee_skirmisher_3": {
-    "x": -144,
+    "x": 540,
     "y": 0,
     "definition": "melee_skirmisher_3"
   },
   "melee_skirmisher_4": {
-    "x": -48,
-    "y": -192,
+    "x": 720,
+    "y": -180.0,
     "definition": "melee_skirmisher_4"
   },
-  "melee_skirmisher_6": {
-    "x": 48,
-    "y": -192,
-    "definition": "melee_skirmisher_6"
-  },
-  "melee_skirmisher_8": {
-    "x": 144,
-    "y": -192,
-    "definition": "melee_skirmisher_8"
-  },
-  "melee_skirmisher_10": {
-    "x": 240,
-    "y": -192,
-    "definition": "melee_skirmisher_10"
+  "melee_skirmisher_18": {
+    "x": 720,
+    "y": -60.0,
+    "definition": "melee_skirmisher_18"
   },
   "melee_skirmisher_5": {
-    "x": -48,
-    "y": 192,
+    "x": 720,
+    "y": 60.0,
     "definition": "melee_skirmisher_5"
   },
-  "melee_skirmisher_7": {
-    "x": 48,
-    "y": 192,
-    "definition": "melee_skirmisher_7"
-  },
-  "melee_skirmisher_9": {
-    "x": 144,
-    "y": 192,
-    "definition": "melee_skirmisher_9"
-  },
-  "melee_skirmisher_11": {
-    "x": 240,
-    "y": 192,
-    "definition": "melee_skirmisher_11"
-  },
   "melee_skirmisher_14": {
-    "x": -48,
-    "y": 0,
+    "x": 720,
+    "y": 180.0,
     "definition": "melee_skirmisher_14"
   },
+  "melee_skirmisher_6": {
+    "x": 900,
+    "y": -180.0,
+    "definition": "melee_skirmisher_6"
+  },
+  "melee_skirmisher_7": {
+    "x": 900,
+    "y": -60.0,
+    "definition": "melee_skirmisher_7"
+  },
+  "melee_skirmisher_19": {
+    "x": 900,
+    "y": 60.0,
+    "definition": "melee_skirmisher_19"
+  },
   "melee_skirmisher_15": {
-    "x": 48,
-    "y": 0,
+    "x": 900,
+    "y": 180.0,
     "definition": "melee_skirmisher_15"
   },
+  "melee_skirmisher_8": {
+    "x": 1080,
+    "y": -240.0,
+    "definition": "melee_skirmisher_8"
+  },
+  "melee_skirmisher_21": {
+    "x": 1080,
+    "y": -120.0,
+    "definition": "melee_skirmisher_21"
+  },
+  "melee_skirmisher_9": {
+    "x": 1080,
+    "y": 0.0,
+    "definition": "melee_skirmisher_9"
+  },
   "melee_skirmisher_16": {
-    "x": 144,
-    "y": 0,
+    "x": 1080,
+    "y": 120.0,
     "definition": "melee_skirmisher_16"
   },
+  "melee_skirmisher_20": {
+    "x": 1080,
+    "y": 240.0,
+    "definition": "melee_skirmisher_20"
+  },
+  "melee_skirmisher_10": {
+    "x": 1260,
+    "y": -240.0,
+    "definition": "melee_skirmisher_10"
+  },
+  "melee_skirmisher_11": {
+    "x": 1260,
+    "y": -120.0,
+    "definition": "melee_skirmisher_11"
+  },
+  "melee_skirmisher_22": {
+    "x": 1260,
+    "y": 0.0,
+    "definition": "melee_skirmisher_22"
+  },
   "melee_skirmisher_17": {
-    "x": 240,
-    "y": 0,
+    "x": 1260,
+    "y": 120.0,
     "definition": "melee_skirmisher_17"
   },
+  "melee_skirmisher_23": {
+    "x": 1260,
+    "y": 240.0,
+    "definition": "melee_skirmisher_23"
+  },
+  "melee_skirmisher_24": {
+    "x": 1440,
+    "y": -240.0,
+    "definition": "melee_skirmisher_24"
+  },
+  "melee_skirmisher_27": {
+    "x": 1440,
+    "y": -120.0,
+    "definition": "melee_skirmisher_27"
+  },
+  "melee_skirmisher_25": {
+    "x": 1440,
+    "y": 0.0,
+    "definition": "melee_skirmisher_25"
+  },
+  "melee_skirmisher_28": {
+    "x": 1440,
+    "y": 120.0,
+    "definition": "melee_skirmisher_28"
+  },
+  "melee_skirmisher_26": {
+    "x": 1440,
+    "y": 240.0,
+    "definition": "melee_skirmisher_26"
+  },
   "melee_skirmisher_12": {
-    "x": 336,
+    "x": 1620,
     "y": 0,
     "definition": "melee_skirmisher_12"
   },
   "melee_skirmisher_13": {
-    "x": 432,
+    "x": 1800,
     "y": 0,
     "definition": "melee_skirmisher_13"
   }

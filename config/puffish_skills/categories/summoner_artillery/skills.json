@@ -1,92 +1,147 @@
 {
   "summoner_artillery_root": {
-    "x": -432,
+    "x": 0,
     "y": 0,
     "definition": "summoner_artillery_root",
     "root": true
   },
   "summoner_artillery_1": {
-    "x": -336,
+    "x": 180,
     "y": 0,
     "definition": "summoner_artillery_1"
   },
   "summoner_artillery_2": {
-    "x": -240,
+    "x": 360,
     "y": 0,
     "definition": "summoner_artillery_2"
   },
   "summoner_artillery_3": {
-    "x": -144,
+    "x": 540,
     "y": 0,
     "definition": "summoner_artillery_3"
   },
   "summoner_artillery_4": {
-    "x": -48,
-    "y": -192,
+    "x": 720,
+    "y": -180.0,
     "definition": "summoner_artillery_4"
   },
-  "summoner_artillery_6": {
-    "x": 48,
-    "y": -192,
-    "definition": "summoner_artillery_6"
-  },
-  "summoner_artillery_8": {
-    "x": 144,
-    "y": -192,
-    "definition": "summoner_artillery_8"
-  },
-  "summoner_artillery_10": {
-    "x": 240,
-    "y": -192,
-    "definition": "summoner_artillery_10"
+  "summoner_artillery_18": {
+    "x": 720,
+    "y": -60.0,
+    "definition": "summoner_artillery_18"
   },
   "summoner_artillery_5": {
-    "x": -48,
-    "y": 192,
+    "x": 720,
+    "y": 60.0,
     "definition": "summoner_artillery_5"
   },
-  "summoner_artillery_7": {
-    "x": 48,
-    "y": 192,
-    "definition": "summoner_artillery_7"
-  },
-  "summoner_artillery_9": {
-    "x": 144,
-    "y": 192,
-    "definition": "summoner_artillery_9"
-  },
-  "summoner_artillery_11": {
-    "x": 240,
-    "y": 192,
-    "definition": "summoner_artillery_11"
-  },
   "summoner_artillery_14": {
-    "x": -48,
-    "y": 0,
+    "x": 720,
+    "y": 180.0,
     "definition": "summoner_artillery_14"
   },
+  "summoner_artillery_6": {
+    "x": 900,
+    "y": -180.0,
+    "definition": "summoner_artillery_6"
+  },
+  "summoner_artillery_7": {
+    "x": 900,
+    "y": -60.0,
+    "definition": "summoner_artillery_7"
+  },
+  "summoner_artillery_19": {
+    "x": 900,
+    "y": 60.0,
+    "definition": "summoner_artillery_19"
+  },
   "summoner_artillery_15": {
-    "x": 48,
-    "y": 0,
+    "x": 900,
+    "y": 180.0,
     "definition": "summoner_artillery_15"
   },
+  "summoner_artillery_8": {
+    "x": 1080,
+    "y": -240.0,
+    "definition": "summoner_artillery_8"
+  },
+  "summoner_artillery_21": {
+    "x": 1080,
+    "y": -120.0,
+    "definition": "summoner_artillery_21"
+  },
+  "summoner_artillery_9": {
+    "x": 1080,
+    "y": 0.0,
+    "definition": "summoner_artillery_9"
+  },
   "summoner_artillery_16": {
-    "x": 144,
-    "y": 0,
+    "x": 1080,
+    "y": 120.0,
     "definition": "summoner_artillery_16"
   },
+  "summoner_artillery_20": {
+    "x": 1080,
+    "y": 240.0,
+    "definition": "summoner_artillery_20"
+  },
+  "summoner_artillery_10": {
+    "x": 1260,
+    "y": -240.0,
+    "definition": "summoner_artillery_10"
+  },
+  "summoner_artillery_11": {
+    "x": 1260,
+    "y": -120.0,
+    "definition": "summoner_artillery_11"
+  },
+  "summoner_artillery_22": {
+    "x": 1260,
+    "y": 0.0,
+    "definition": "summoner_artillery_22"
+  },
   "summoner_artillery_17": {
-    "x": 240,
-    "y": 0,
+    "x": 1260,
+    "y": 120.0,
     "definition": "summoner_artillery_17"
   },
+  "summoner_artillery_23": {
+    "x": 1260,
+    "y": 240.0,
+    "definition": "summoner_artillery_23"
+  },
+  "summoner_artillery_24": {
+    "x": 1440,
+    "y": -240.0,
+    "definition": "summoner_artillery_24"
+  },
+  "summoner_artillery_27": {
+    "x": 1440,
+    "y": -120.0,
+    "definition": "summoner_artillery_27"
+  },
+  "summoner_artillery_25": {
+    "x": 1440,
+    "y": 0.0,
+    "definition": "summoner_artillery_25"
+  },
+  "summoner_artillery_28": {
+    "x": 1440,
+    "y": 120.0,
+    "definition": "summoner_artillery_28"
+  },
+  "summoner_artillery_26": {
+    "x": 1440,
+    "y": 240.0,
+    "definition": "summoner_artillery_26"
+  },
   "summoner_artillery_12": {
-    "x": 336,
+    "x": 1620,
     "y": 0,
     "definition": "summoner_artillery_12"
   },
   "summoner_artillery_13": {
-    "x": 432,
+    "x": 1800,
     "y": 0,
     "definition": "summoner_artillery_13"
   }

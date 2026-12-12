@@ -658,67 +658,67 @@ hash = "6376dab2e2b60754bec6ced5edc905affffd3dcf98c0ab6f3156009ac317cbec"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/category.json"
-hash = "23426270cb84e43da1c7c0ae039ff3986eea1f232838d848b165a940514c95c1"
+hash = "046f8bb63667251beb4e757102fcf1ec7f4e1acfaa75e71306d8352c3b36f395"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/connections.json"
-hash = "61aa82f659b2ffeda96ee41e47af82fddd17c52f5c00bedbee401d71280527af"
+hash = "fa9645dc04e93b4b7ea357a695e56b485340a756770bfa723a1ba3dd531c3234"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/definitions.json"
-hash = "ab9875f0df56b40163e05f24d7dc2b4065b2b8eddbd7c51af2eb5e6c3e4d3684"
+hash = "4dde5bec9d382ec3962405571778d0a74863486a45e88a6ae4d8c7268735ec52"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/skills.json"
-hash = "52e8325bfe1bae3461667b9ce708cf14c2fa54d5e50056999507912fc5123d1e"
+hash = "2a7c633f143d44730eac165a1295feca5d157c7e0e09865862f1303a3bcfbb44"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/category.json"
-hash = "92830c09230523f9e44981e23a7b05277622518654cff011e9093db51892aff3"
+hash = "15c500ee70edd3e6516f6c9bb3f34bd7fdec6f80af7ebe5b0a8178c28f574e08"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/connections.json"
-hash = "2c680b40881d22b5c953d823382e2ed9ae27fc422cb4ed714b99e8510669a180"
+hash = "462032a9e3b01b3a6c15291fec6b61e7133022dfa545e7c5657cc3e73ec5d371"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/definitions.json"
-hash = "8fb48a61654dbf281962fa07828dc85555bdfcd88fbb06f53c9be8a5565778df"
+hash = "bfbf620d2e61473dc68fea1e8ba82d0fcaa3ac362dd9d729416113b47ff3062e"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/skills.json"
-hash = "8b99b2b0fde93e1ae710454721eb590a30860969047c0c4d90f83a21e23d92c3"
+hash = "b05b7825c7e75584da8d8796c24a7676fcfed98b63154915414bd1d1c22dddd4"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/category.json"
-hash = "f35f5f6bde8fff51f124af2e78f411cf1c8ca475b5947d56dcec5fcab3f95500"
+hash = "652d4fdf2c393364038d4c9f9d7b7fc0ea9939505bc4c3a71986d16d1eca46c5"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/connections.json"
-hash = "3645975fc379ba8a7c94c6346822e78cb5e6c4a8f42e64fe9f8773facb37d5f8"
+hash = "5ec14767b78cbe9e74242677210eda26648ecd3e203d428d5535d7aa1434b0ea"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/definitions.json"
-hash = "66c8b2fad4426954e8daf96fb8e81bf07eaeb7736342a1e448376618562632f3"
+hash = "4a807361f17b2f84ccb593abb1f099dd4344fb746dcb3676c6c8067b7faa34a4"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/skills.json"
-hash = "6eb48f51690ec58a6db0fb4b90f0ebc15224f7548d7a12004b91eb5762fe3746"
+hash = "ada39309d17ad0b1e0d1cda8543bb70c754b0be9f06d7a4c861af810ca63e571"
 
 [[files]]
 file = "config/puffish_skills/categories/base/category.json"
-hash = "4b523544e3ae46f65311ab2963a2545f9481b707f9f231a8d593cac833430abb"
+hash = "70b87201e55834986d8ba80a46b540e9f333b2c30ac5a4ea986fee33497247f5"
 
 [[files]]
 file = "config/puffish_skills/categories/base/connections.json"
-hash = "00f2fd2b26112409c98aff96bab21d78e5c3dd927e2bec90d94e64843da92a57"
+hash = "f4f9a239660a45d94ce12a6c18b5c205bdd199cf2ffe32c1368b543cae49de28"
 
 [[files]]
 file = "config/puffish_skills/categories/base/definitions.json"
-hash = "ddcccd18d8964fe75cdcfabbe9c70b15b2f40e02837a700ab8f869706e4bf03b"
+hash = "405982abc3fb7951a1871bce2ab5c32b590953cc69ecf4fef4f067f7012600ae"
 
 [[files]]
 file = "config/puffish_skills/categories/base/skills.json"
-hash = "701b4be00223785e847232b4987721c2b821694cdcc6fd70bdf4320701ec8fad"
+hash = "1b3225811f792793d7b0ddbd2670c8b79bbbb8a9c53fdf5f68718dc7812e53dd"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/category.json"
@@ -726,7 +726,7 @@ hash = "449919461c416c4acc34a698ce688ad24333f73b20ac02ea47106875afc5bac2"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/connections.json"
-hash = "ed23abd4acba9743ae38c19d8472b68ea370346bc3728c70ce3340612cd78b3a"
+hash = "467529bf99fd71663a6f408925de0798751d2eb282f252cd068202ca909730f1"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/definitions.json"
@@ -734,151 +734,151 @@ hash = "b6a4111f6e619f3a7e4a9363cf8eeff85db40830b4d492a09bb8af77f14ed9c0"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/skills.json"
-hash = "149e5b6a4af4611e0f6ebc7ee1fbcd9568cde8af9fcb0fba2c0866e07fa9a341"
+hash = "74a41e03d267593907591899b3779bc5a8d098f56e71577234b5694ed98cb4ab"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/category.json"
-hash = "d7c13e53b4a57fbd01d80524976dd91ffcce3673c11bf911a044a5b26b9f5a53"
+hash = "dfa523fc98a839b779f5e4bb9c1cacb61eb46c66e9f2a9975aacd824693f601d"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/connections.json"
-hash = "7121108e9e6bc300fd7ae19bf9b01aec887411ffc4c0941f3052dc86eca7bdc7"
+hash = "5e538bd56ddd38192b380de892251348f10f5a54a0c0cb80e42f2af543a98c02"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/definitions.json"
-hash = "1d54585447fa6a8c1a09f6232b640d67925375dc45996e55f5cc0166202980db"
+hash = "7bc6bee22d6fcf421e4386b587ee0dfdfb6fabc2cf984a03a65b451a3930e885"
 
 [[files]]
 file = "config/puffish_skills/categories/melee/skills.json"
-hash = "b298c0bef1f4f26b2cffa5872c810ea63cab570042d07200eb2e23830e2e7aa7"
+hash = "644fa516ae02b99ac04c5bdae3c0eb0ddf6852007739c08bf64b887e99da96d7"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/category.json"
-hash = "cad80e29f93c173d9ae9671bd8637eda4a20a42e34dce474bb28bc5f761ee7b1"
+hash = "cb827e0675af2736f3b2068b9d8423eb65537a86c34326221b72089fef2aa8a2"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/connections.json"
-hash = "3d2f82fcb3dcc07600f8edb521aad121597544d89832e49df1d11bce01af7109"
+hash = "95365b6e45d23647625ea6560ae7d767f104c5166fcbeec2e710209ef7e4b544"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/definitions.json"
-hash = "a2e281fe1caa3e3aa208e5ebff9579f07e5e50b3804c0d3d50b4ae572a8bc089"
+hash = "c0383543cf26005afe53cddabd59e786262bc1dc750a0992b7152da03aa72fa1"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/skills.json"
-hash = "2db6cc69d450d79140bedefd68fee1f423bde78ffe4f8b8af10cb6f481be1ce3"
+hash = "1162fe72ec46e4613b087611c04152312322bbc82232c6b472eb2de4266de474"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/category.json"
-hash = "afdf587b11a2048a3e507b5084a939622a740b870ef4444dd312b3bc207adbbb"
+hash = "d1ebfd14a5f471630740585e7b0db125426b55188371b7e1d342df3c1d951ec5"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/connections.json"
-hash = "2cd9411991b573c4afaf4dd9897b4866c5d1586a01076ba4fd2779ff5b0fcef8"
+hash = "89b7d610c07fad7d9a449b86d4e699717531e7bf7b8968d7e3aaae3d15e2794b"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/definitions.json"
-hash = "1a1494dd5b7394005fb1acb767020e2a8219b18c5473616da47b32e6b777335a"
+hash = "d8d4200924b4717ff78c3064fec52e2bc822ea247148ccef099fe28f502da1f5"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/skills.json"
-hash = "98fb31dcbc161b7eda8b16a4086152e4872c8bc21d7cddaeb8e67565bdc2dd03"
+hash = "75783711fc3e58048c7b1d1f203df3f1d62568edb4a23b754c3f36ee8020c280"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/category.json"
-hash = "e7a768d078fa1ad734ea7e4453669908e3e4a19a4bfb900a6e25386f726830bf"
+hash = "785266d7e56194647e1d98e90ae850ee50f1f3e361dca7387b17c1b71d143c5b"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/connections.json"
-hash = "abe23e00c7c9555b03d50cfd80f10b1deb3bf4b8db6d5e662c458b3a41dea0a6"
+hash = "ca1d00f4b6b2ac02468215e84caae6a79dd07be3eb55046039ff3e32a187a570"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/definitions.json"
-hash = "9626f1c2cc65cf2a2b577402d3fffe2d2680981e20c81fa302322fb2ab205946"
+hash = "622acdced1a7f6a62048080c4518a31f29343b38fe1402a5187f26638a0e1c69"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger/skills.json"
-hash = "b203561e0b5fd7988b3c8f0090a1ea09fb8b933faa7ccd72cb91170eb26b16d6"
+hash = "01c2894e0d1345f2d0aa5ee1123ab243a3f6984d78137dc92e3c249e1660a1b9"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/category.json"
-hash = "a93c28f4db6f7b2af64ffb20c98e5162cb4c25678554d18e39e9928e5b8bc22c"
+hash = "67bfdcfe96d48b12703ce2d38b44105584237d4f2cc05330ebbee3781921e10e"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/connections.json"
-hash = "cb4c09dace8c808f7f88febd42feddac39d5469bcc23ba3915d38e3dd95ac264"
+hash = "1c7fb6afd6a8125d2c89d2bdda2029c89f436307db8c143375369f9b2640d2d7"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/definitions.json"
-hash = "0cc8a26a3f44fc42d773cf577f5fb7d7b392e4920a77871eed1b554d1912f10d"
+hash = "b45fe93652d0f9f72fbcc41153c8cf591119251f268eca003e1044fc759168cf"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/skills.json"
-hash = "d629dd3f6dff33cb3dd374b93374ed074a8e559087e095eb9a7b5a481e8bf187"
+hash = "18619566b1933872d165eacc8f6f598d8e444fb8a8c3bc12f683c2a6e0253660"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/category.json"
-hash = "dad2e63e84dc3185d7f594eb84a41e62daa4566246a9e39e660bbc012eb9bd4a"
+hash = "fa1da8fc316e39ac2b5c6f823173762f322c9986de77611795b8375b42835c10"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/connections.json"
-hash = "900ca7b7511e9862587402a4a5505cd338fad79c9d7a861bc92d3b28f252b3ea"
+hash = "1a82b4e5f6b27e6de170efce5a3f695b6cc803ea080ab31ecc82725393e2cc12"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/definitions.json"
-hash = "13fba8cc74c029d8e17f879cd67bd8fa9a88817cea3d3f23b5cfc9bf15c31440"
+hash = "ebcab697ca7677a12ef93afeaf934652a9141b0bbb8d49af7c5f45f7b015d326"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/skills.json"
-hash = "79aef71b29d83b4cd3169ddd2e9992f070c552dad956fe581998663fafdf4c68"
+hash = "e43b529f45425abf3cc15e165e7ab87a9e87dfa581fd8ea499f965ba89434546"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/category.json"
-hash = "2a25b7c7ddd19bd3a6fc34a76e061f3a61ca97b8768189fd9aaf596b2f1449d8"
+hash = "fdea8677cf7b527a44d456c5b460e85b08853f3aa42222f36e62877a8c518fae"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/connections.json"
-hash = "b65c306fa4c13f6882a079298050d3b531f61480a082eaf25fed930c7cca0bcf"
+hash = "1d9a3cd6ded442edc52f3c5b0f26dde89b3c5e0b60a037d2b4e642d983489d27"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/definitions.json"
-hash = "78771efa3c6afbec6f599b8750cf6890794468297f5ffc13cada0843e1622338"
+hash = "9892ecddb9aec66788621fa8e5d4d195ac4492d31a9b10d6afe87f388550e92d"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner/skills.json"
-hash = "1c4468b8e04c69e0d07c4f08fc6be9ec43a57551e7faf3b2d97188831181b29d"
+hash = "bc5942a142f461dd4f32d9e8139f96301c272c84c8c8bd688be81cd389a68942"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/category.json"
-hash = "045285965c139e03a882b5eb41507181ff39dab81388fe20e1c540ff0814c645"
+hash = "21377c25787e605b755094cc37f00e822043f61d5f82db976567d5cbcf62b833"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/connections.json"
-hash = "2fe3770e5ea683fa0a2cc9bfe7504feb9929441ec7f525e42f9f241498881fd2"
+hash = "ad4eb551a555128bb2c0c7f1cfccade077eaaab38ba47360a35ec1b3e80c185e"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/definitions.json"
-hash = "e4e8fd411af7c9fa2f61c78ee930645f315a0ab7e61116603beaa9f0fb2445af"
+hash = "34354ee79cc18f026620e3869f4919a57fc5cac3dec626fd4495e9bf49a76ac3"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/skills.json"
-hash = "469f73df7e938dd3a2775d142b81268ecfb53f2c2eb22dd682145c38662ab424"
+hash = "4e0629b15c54a3aa42f4e1a060a8936d296ae5266cdc9401237fca7b6ce8044a"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/category.json"
-hash = "b3bac6d9cf52d602348b54f8ff34c04b67aa7bbf261e519d4772e35856e147ef"
+hash = "91293f06420a9c7d7f28f74a61c0c023c72a7bd1b30a05c3f21ec17c410789c7"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/connections.json"
-hash = "9fb501f36880b66446be9895d9c5fd2799f68ef4b2c18edeb4c975d2b6e7b87f"
+hash = "619bd68eb76243949bf6faaa473bc3569cc1d369315b8c7c56f4a7688947366b"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/definitions.json"
-hash = "11cd2217252b8790eb04064d9208506f96662a98b801116113cdf0c62758f96a"
+hash = "6a83c5619e943b7cc7aedf1c35878e35cb00e6f05f2e2d03df76a785f4974943"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/skills.json"
-hash = "127f6d4a7fdd138b8530bb8743d591b5adbefa951624fe1e1dbc7e011881dde9"
+hash = "5c56d16f55fc919a1bd1d965911f83679d22ae49ee0e856de1c1e841bd623908"
 
 [[files]]
 file = "config/puffish_skills/config.json"

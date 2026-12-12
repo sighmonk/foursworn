@@ -1,92 +1,147 @@
 {
   "arcanist_archmage_root": {
-    "x": -432,
+    "x": 0,
     "y": 0,
     "definition": "arcanist_archmage_root",
     "root": true
   },
   "arcanist_archmage_1": {
-    "x": -336,
+    "x": 180,
     "y": 0,
     "definition": "arcanist_archmage_1"
   },
   "arcanist_archmage_2": {
-    "x": -240,
+    "x": 360,
     "y": 0,
     "definition": "arcanist_archmage_2"
   },
   "arcanist_archmage_3": {
-    "x": -144,
+    "x": 540,
     "y": 0,
     "definition": "arcanist_archmage_3"
   },
   "arcanist_archmage_4": {
-    "x": -48,
-    "y": -192,
+    "x": 720,
+    "y": -180.0,
     "definition": "arcanist_archmage_4"
   },
-  "arcanist_archmage_6": {
-    "x": 48,
-    "y": -192,
-    "definition": "arcanist_archmage_6"
-  },
-  "arcanist_archmage_8": {
-    "x": 144,
-    "y": -192,
-    "definition": "arcanist_archmage_8"
-  },
-  "arcanist_archmage_10": {
-    "x": 240,
-    "y": -192,
-    "definition": "arcanist_archmage_10"
+  "arcanist_archmage_18": {
+    "x": 720,
+    "y": -60.0,
+    "definition": "arcanist_archmage_18"
   },
   "arcanist_archmage_5": {
-    "x": -48,
-    "y": 192,
+    "x": 720,
+    "y": 60.0,
     "definition": "arcanist_archmage_5"
   },
-  "arcanist_archmage_7": {
-    "x": 48,
-    "y": 192,
-    "definition": "arcanist_archmage_7"
-  },
-  "arcanist_archmage_9": {
-    "x": 144,
-    "y": 192,
-    "definition": "arcanist_archmage_9"
-  },
-  "arcanist_archmage_11": {
-    "x": 240,
-    "y": 192,
-    "definition": "arcanist_archmage_11"
-  },
   "arcanist_archmage_14": {
-    "x": -48,
-    "y": 0,
+    "x": 720,
+    "y": 180.0,
     "definition": "arcanist_archmage_14"
   },
+  "arcanist_archmage_6": {
+    "x": 900,
+    "y": -180.0,
+    "definition": "arcanist_archmage_6"
+  },
+  "arcanist_archmage_7": {
+    "x": 900,
+    "y": -60.0,
+    "definition": "arcanist_archmage_7"
+  },
+  "arcanist_archmage_19": {
+    "x": 900,
+    "y": 60.0,
+    "definition": "arcanist_archmage_19"
+  },
   "arcanist_archmage_15": {
-    "x": 48,
-    "y": 0,
+    "x": 900,
+    "y": 180.0,
     "definition": "arcanist_archmage_15"
   },
+  "arcanist_archmage_8": {
+    "x": 1080,
+    "y": -240.0,
+    "definition": "arcanist_archmage_8"
+  },
+  "arcanist_archmage_21": {
+    "x": 1080,
+    "y": -120.0,
+    "definition": "arcanist_archmage_21"
+  },
+  "arcanist_archmage_9": {
+    "x": 1080,
+    "y": 0.0,
+    "definition": "arcanist_archmage_9"
+  },
   "arcanist_archmage_16": {
-    "x": 144,
-    "y": 0,
+    "x": 1080,
+    "y": 120.0,
     "definition": "arcanist_archmage_16"
   },
+  "arcanist_archmage_20": {
+    "x": 1080,
+    "y": 240.0,
+    "definition": "arcanist_archmage_20"
+  },
+  "arcanist_archmage_10": {
+    "x": 1260,
+    "y": -240.0,
+    "definition": "arcanist_archmage_10"
+  },
+  "arcanist_archmage_11": {
+    "x": 1260,
+    "y": -120.0,
+    "definition": "arcanist_archmage_11"
+  },
+  "arcanist_archmage_22": {
+    "x": 1260,
+    "y": 0.0,
+    "definition": "arcanist_archmage_22"
+  },
   "arcanist_archmage_17": {
-    "x": 240,
-    "y": 0,
+    "x": 1260,
+    "y": 120.0,
     "definition": "arcanist_archmage_17"
   },
+  "arcanist_archmage_23": {
+    "x": 1260,
+    "y": 240.0,
+    "definition": "arcanist_archmage_23"
+  },
+  "arcanist_archmage_24": {
+    "x": 1440,
+    "y": -240.0,
+    "definition": "arcanist_archmage_24"
+  },
+  "arcanist_archmage_27": {
+    "x": 1440,
+    "y": -120.0,
+    "definition": "arcanist_archmage_27"
+  },
+  "arcanist_archmage_25": {
+    "x": 1440,
+    "y": 0.0,
+    "definition": "arcanist_archmage_25"
+  },
+  "arcanist_archmage_28": {
+    "x": 1440,
+    "y": 120.0,
+    "definition": "arcanist_archmage_28"
+  },
+  "arcanist_archmage_26": {
+    "x": 1440,
+    "y": 240.0,
+    "definition": "arcanist_archmage_26"
+  },
   "arcanist_archmage_12": {
-    "x": 336,
+    "x": 1620,
     "y": 0,
     "definition": "arcanist_archmage_12"
   },
   "arcanist_archmage_13": {
-    "x": 432,
+    "x": 1800,
     "y": 0,
     "definition": "arcanist_archmage_13"
   }

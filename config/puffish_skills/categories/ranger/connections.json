@@ -6,71 +6,199 @@
         "ranger_core_1"
       ],
       [
-        "ranger_core_1",
-        "ranger_aim"
-      ],
-      [
-        "ranger_aim",
-        "ranger_reserve"
-      ],
-      [
-        "ranger_reserve",
-        "ranger_cap_ballistics"
-      ],
-      [
         "root_ranger",
         "ranger_haste"
-      ],
-      [
-        "ranger_haste",
-        "ranger_reload"
-      ],
-      [
-        "ranger_reload",
-        "ranger_agility"
-      ],
-      [
-        "ranger_agility",
-        "ranger_cap_handling"
       ],
       [
         "root_ranger",
         "ranger_core_2"
       ],
       [
+        "ranger_core_1",
+        "ranger_aim"
+      ],
+      [
+        "ranger_core_1",
+        "ranger_14"
+      ],
+      [
+        "ranger_haste",
+        "ranger_reload"
+      ],
+      [
+        "ranger_haste",
+        "ranger_focus"
+      ],
+      [
         "ranger_core_2",
         "ranger_focus"
+      ],
+      [
+        "ranger_aim",
+        "ranger_reserve"
+      ],
+      [
+        "ranger_aim",
+        "ranger_agility"
+      ],
+      [
+        "ranger_14",
+        "ranger_agility"
+      ],
+      [
+        "ranger_14",
+        "ranger_15"
+      ],
+      [
+        "ranger_reload",
+        "ranger_15"
+      ],
+      [
+        "ranger_reload",
+        "ranger_mana"
       ],
       [
         "ranger_focus",
         "ranger_mana"
       ],
       [
-        "ranger_mana",
+        "ranger_reserve",
+        "ranger_cap_ballistics"
+      ],
+      [
+        "ranger_reserve",
+        "ranger_cap_handling"
+      ],
+      [
+        "ranger_agility",
+        "ranger_cap_handling"
+      ],
+      [
+        "ranger_agility",
         "ranger_cap_arcanum"
       ],
       [
+        "ranger_15",
+        "ranger_cap_arcanum"
+      ],
+      [
+        "ranger_15",
+        "ranger_16"
+      ],
+      [
+        "ranger_mana",
+        "ranger_16"
+      ],
+      [
         "ranger_cap_ballistics",
-        "ranger_path_gunner"
+        "ranger_17"
+      ],
+      [
+        "ranger_cap_ballistics",
+        "ranger_20"
       ],
       [
         "ranger_cap_handling",
-        "ranger_path_gunner"
-      ],
-      [
-        "ranger_cap_arcanum",
-        "ranger_path_gunner"
-      ],
-      [
-        "ranger_cap_ballistics",
-        "ranger_path_marksman"
+        "ranger_20"
       ],
       [
         "ranger_cap_handling",
-        "ranger_path_marksman"
+        "ranger_18"
       ],
       [
         "ranger_cap_arcanum",
+        "ranger_18"
+      ],
+      [
+        "ranger_cap_arcanum",
+        "ranger_19"
+      ],
+      [
+        "ranger_16",
+        "ranger_19"
+      ],
+      [
+        "ranger_17",
+        "ranger_23"
+      ],
+      [
+        "ranger_17",
+        "ranger_21"
+      ],
+      [
+        "ranger_20",
+        "ranger_21"
+      ],
+      [
+        "ranger_20",
+        "ranger_22"
+      ],
+      [
+        "ranger_18",
+        "ranger_21"
+      ],
+      [
+        "ranger_18",
+        "ranger_22"
+      ],
+      [
+        "ranger_19",
+        "ranger_22"
+      ],
+      [
+        "ranger_core_1",
+        "ranger_reserve"
+      ],
+      [
+        "ranger_core_2",
+        "ranger_mana"
+      ],
+      [
+        "ranger_aim",
+        "ranger_cap_ballistics"
+      ],
+      [
+        "ranger_focus",
+        "ranger_16"
+      ],
+      [
+        "ranger_reserve",
+        "ranger_17"
+      ],
+      [
+        "ranger_mana",
+        "ranger_19"
+      ],
+      [
+        "ranger_cap_ballistics",
+        "ranger_23"
+      ],
+      [
+        "ranger_16",
+        "ranger_22"
+      ],
+      [
+        "ranger_23",
+        "ranger_path_gunner"
+      ],
+      [
+        "ranger_21",
+        "ranger_path_gunner"
+      ],
+      [
+        "ranger_22",
+        "ranger_path_gunner"
+      ],
+      [
+        "ranger_23",
+        "ranger_path_marksman"
+      ],
+      [
+        "ranger_21",
+        "ranger_path_marksman"
+      ],
+      [
+        "ranger_22",
         "ranger_path_marksman"
       ]
     ]

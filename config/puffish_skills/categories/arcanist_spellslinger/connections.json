@@ -18,59 +18,187 @@
         "arcanist_spellslinger_4"
       ],
       [
-        "arcanist_spellslinger_4",
-        "arcanist_spellslinger_6"
-      ],
-      [
-        "arcanist_spellslinger_6",
-        "arcanist_spellslinger_8"
-      ],
-      [
-        "arcanist_spellslinger_8",
-        "arcanist_spellslinger_10"
-      ],
-      [
-        "arcanist_spellslinger_10",
-        "arcanist_spellslinger_12"
+        "arcanist_spellslinger_3",
+        "arcanist_spellslinger_18"
       ],
       [
         "arcanist_spellslinger_3",
         "arcanist_spellslinger_5"
       ],
       [
-        "arcanist_spellslinger_5",
+        "arcanist_spellslinger_3",
+        "arcanist_spellslinger_14"
+      ],
+      [
+        "arcanist_spellslinger_4",
+        "arcanist_spellslinger_6"
+      ],
+      [
+        "arcanist_spellslinger_4",
         "arcanist_spellslinger_7"
       ],
       [
-        "arcanist_spellslinger_7",
-        "arcanist_spellslinger_9"
+        "arcanist_spellslinger_18",
+        "arcanist_spellslinger_7"
       ],
       [
-        "arcanist_spellslinger_9",
-        "arcanist_spellslinger_11"
+        "arcanist_spellslinger_18",
+        "arcanist_spellslinger_19"
       ],
       [
-        "arcanist_spellslinger_11",
-        "arcanist_spellslinger_12"
+        "arcanist_spellslinger_5",
+        "arcanist_spellslinger_19"
       ],
       [
-        "arcanist_spellslinger_3",
-        "arcanist_spellslinger_14"
+        "arcanist_spellslinger_5",
+        "arcanist_spellslinger_15"
       ],
       [
         "arcanist_spellslinger_14",
         "arcanist_spellslinger_15"
       ],
       [
-        "arcanist_spellslinger_15",
+        "arcanist_spellslinger_6",
+        "arcanist_spellslinger_8"
+      ],
+      [
+        "arcanist_spellslinger_6",
+        "arcanist_spellslinger_21"
+      ],
+      [
+        "arcanist_spellslinger_7",
+        "arcanist_spellslinger_21"
+      ],
+      [
+        "arcanist_spellslinger_7",
+        "arcanist_spellslinger_9"
+      ],
+      [
+        "arcanist_spellslinger_19",
         "arcanist_spellslinger_16"
+      ],
+      [
+        "arcanist_spellslinger_19",
+        "arcanist_spellslinger_20"
+      ],
+      [
+        "arcanist_spellslinger_15",
+        "arcanist_spellslinger_20"
+      ],
+      [
+        "arcanist_spellslinger_8",
+        "arcanist_spellslinger_10"
+      ],
+      [
+        "arcanist_spellslinger_8",
+        "arcanist_spellslinger_11"
+      ],
+      [
+        "arcanist_spellslinger_21",
+        "arcanist_spellslinger_11"
+      ],
+      [
+        "arcanist_spellslinger_21",
+        "arcanist_spellslinger_22"
+      ],
+      [
+        "arcanist_spellslinger_9",
+        "arcanist_spellslinger_22"
+      ],
+      [
+        "arcanist_spellslinger_9",
+        "arcanist_spellslinger_17"
       ],
       [
         "arcanist_spellslinger_16",
         "arcanist_spellslinger_17"
       ],
       [
+        "arcanist_spellslinger_16",
+        "arcanist_spellslinger_23"
+      ],
+      [
+        "arcanist_spellslinger_20",
+        "arcanist_spellslinger_23"
+      ],
+      [
+        "arcanist_spellslinger_10",
+        "arcanist_spellslinger_24"
+      ],
+      [
+        "arcanist_spellslinger_10",
+        "arcanist_spellslinger_27"
+      ],
+      [
+        "arcanist_spellslinger_11",
+        "arcanist_spellslinger_27"
+      ],
+      [
+        "arcanist_spellslinger_11",
+        "arcanist_spellslinger_25"
+      ],
+      [
+        "arcanist_spellslinger_22",
+        "arcanist_spellslinger_25"
+      ],
+      [
+        "arcanist_spellslinger_22",
+        "arcanist_spellslinger_28"
+      ],
+      [
         "arcanist_spellslinger_17",
+        "arcanist_spellslinger_28"
+      ],
+      [
+        "arcanist_spellslinger_17",
+        "arcanist_spellslinger_26"
+      ],
+      [
+        "arcanist_spellslinger_23",
+        "arcanist_spellslinger_26"
+      ],
+      [
+        "arcanist_spellslinger_4",
+        "arcanist_spellslinger_8"
+      ],
+      [
+        "arcanist_spellslinger_14",
+        "arcanist_spellslinger_20"
+      ],
+      [
+        "arcanist_spellslinger_6",
+        "arcanist_spellslinger_10"
+      ],
+      [
+        "arcanist_spellslinger_15",
+        "arcanist_spellslinger_23"
+      ],
+      [
+        "arcanist_spellslinger_8",
+        "arcanist_spellslinger_24"
+      ],
+      [
+        "arcanist_spellslinger_20",
+        "arcanist_spellslinger_26"
+      ],
+      [
+        "arcanist_spellslinger_24",
+        "arcanist_spellslinger_12"
+      ],
+      [
+        "arcanist_spellslinger_27",
+        "arcanist_spellslinger_12"
+      ],
+      [
+        "arcanist_spellslinger_25",
+        "arcanist_spellslinger_12"
+      ],
+      [
+        "arcanist_spellslinger_28",
+        "arcanist_spellslinger_12"
+      ],
+      [
+        "arcanist_spellslinger_26",
         "arcanist_spellslinger_12"
       ],
       [

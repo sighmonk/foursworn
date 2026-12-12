@@ -29,7 +29,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Arrow Damage."
   },
   "ranger_marksman_2": {
     "title": "+10% Arrow Velocity",
@@ -49,7 +50,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Arrow Velocity."
   },
   "ranger_marksman_3": {
     "title": "+5% Draw Speed",
@@ -69,10 +71,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Draw Speed."
   },
   "ranger_marksman_4": {
-    "title": "+15% Arrow Damage",
+    "title": "Marksmanship I",
     "icon": {
       "type": "item",
       "data": {
@@ -89,10 +92,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Arrow Damage."
   },
   "ranger_marksman_5": {
-    "title": "+10% Crit Chance",
+    "title": "Precision II",
     "icon": {
       "type": "item",
       "data": {
@@ -109,10 +113,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Crit Chance."
   },
   "ranger_marksman_6": {
-    "title": "+10% Projectile Damage",
+    "title": "Marksmanship II",
     "icon": {
       "type": "item",
       "data": {
@@ -129,10 +134,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Projectile Damage."
   },
   "ranger_marksman_7": {
-    "title": "+15% Crit Damage",
+    "title": "Precision III",
     "icon": {
       "type": "item",
       "data": {
@@ -149,17 +155,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Crit Damage."
   },
   "ranger_marksman_8": {
-    "title": "+10% Draw Speed",
+    "title": "Marksmanship III",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:crossbow"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -169,17 +176,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Draw Speed."
   },
   "ranger_marksman_9": {
-    "title": "+15% Projectile Damage",
+    "title": "Precision V",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:spectral_arrow"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -189,7 +197,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Projectile Damage."
   },
   "ranger_marksman_10": {
     "title": "Deadeye",
@@ -199,7 +208,7 @@
         "item": "minecraft:bow"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -225,7 +234,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+20% Arrow Damage, +15% Arrow Velocity, +10% Draw Speed."
   },
   "ranger_marksman_11": {
     "title": "True Shot",
@@ -235,7 +245,7 @@
         "item": "minecraft:spectral_arrow"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -261,7 +271,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Crit Chance, +20% Crit Damage, +10% Arrow Velocity."
   },
   "ranger_marksman_12": {
     "title": "Marksman's Focus",
@@ -271,7 +282,7 @@
         "item": "irons_spellbooks:lightning_rune"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -305,7 +316,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Arrow Damage, +5% Crit Chance, +20% Crit Damage, +10% Spell Power."
   },
   "ranger_marksman_13": {
     "title": "+10% Healing Received",
@@ -315,7 +327,7 @@
         "item": "minecraft:golden_apple"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -325,7 +337,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Healing Received."
   },
   "ranger_marksman_14": {
     "title": "Survival",
@@ -349,7 +362,7 @@
     ]
   },
   "ranger_marksman_15": {
-    "title": "+5% Movement Speed",
+    "title": "Survival I",
     "icon": {
       "type": "item",
       "data": {
@@ -366,17 +379,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Movement Speed."
   },
   "ranger_marksman_16": {
-    "title": "+10% Healing Received",
+    "title": "Survival II",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:golden_apple"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -386,7 +400,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Healing Received."
   },
   "ranger_marksman_17": {
     "title": "Steady Aim",
@@ -397,7 +412,7 @@
         "item": "irons_spellbooks:lightning_rune"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -420,6 +435,277 @@
         "data": {
           "attribute": "apothic_attributes:draw_speed",
           "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_18": {
+    "title": "Precision I",
+    "description": "+5% Crit Chance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_19": {
+    "title": "Precision IV",
+    "description": "+15% Crit Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_20": {
+    "title": "Survival III",
+    "description": "+10% Healing Received.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_21": {
+    "title": "Marksmanship IV",
+    "description": "+15% Arrow Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bow"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_22": {
+    "title": "Precision VI",
+    "description": "+20% Crit Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_23": {
+    "title": "Survival IV",
+    "description": "+4 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_24": {
+    "title": "Marksmanship V",
+    "description": "+20% Arrow Damage, +20% Arrow Velocity.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bow"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_velocity",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_25": {
+    "title": "Precision VII",
+    "description": "+15% Crit Chance, +25% Crit Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_26": {
+    "title": "Survival VI",
+    "description": "+15% Healing Received, +4 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_27": {
+    "title": "Marksmanship VI",
+    "description": "+20% Arrow Damage, +20% Arrow Velocity.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bow"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_velocity",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_28": {
+    "title": "Survival V",
+    "description": "+15% Healing Received, +4 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
           "operation": "addition"
         }
       }
