@@ -870,3 +870,34 @@ count.
 
 This is a first pass aimed at narrowing the gap between an epic drop and a fully
 invested build; it has not been playtested against a finished character.
+
+## Apotheosis towers removed from worldgen
+
+Apotheosis' four surface towers (`apotheosis:tower_main`, `tower_leaf`, `tower_sand`
+and `tower_spruce`) hand out Apotheosis-tier loot from their own chests, away from the
+pack's boss progression. The mod stays installed - affixes, gems, spawners and its
+rarity balance (above) are untouched; only the four structure files are overridden, in
+`sighmonk-structure-placement`, each a full copy with one line changed:
+
+```json
+"start_pool": "minecraft:empty"
+```
+
+`minecraft:empty` is vanilla's element-less pool, so `JigsawPlacement` returns no start
+and nothing is placed - no tower, no `beard_thin` platform. The structures stay
+registered under their ids, so the mod's own data (`#apotheosis:tower_*` biome tags,
+template pools, loot tables, the mod's own advancement files) still loads
+and `/place structure apotheosis:tower_main` still works for an admin who wants one.
+The four files differ from the mod only in `start_pool`; `biomes`, `step`,
+`terrain_adaptation`, `start_height`, `project_start_to_heightmap` and `size` are
+copied verbatim.
+
+The alternative was one override of the structure set `apotheosis:towers` with an
+empty `structures` list. That set holds exactly these four towers and nothing else, so
+it would have been equivalent in scope, but the empty start pool is the mechanism the
+pack already uses for `createminiskyvillage` and `towerofochrum`, and a per-structure
+file cannot silence anything the author did not intend to silence.
+
+Verify in a fresh world with `/locate structure apotheosis:tower_main` (and the other
+three ids): no result. Chunks generated before the change keep any tower they already
+hold.
