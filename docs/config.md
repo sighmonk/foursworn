@@ -103,6 +103,14 @@ and `sighmonk/server_scripts/sighmonk_respec.js` resets the trees bottom-up.
 consumed on use and does not touch quest point sources, so earned points stay
 earned.
 
+The pack-registered items carry a real rarity set on the KubeJS `ItemBuilder`:
+`.rarity('rare')` on the four sigils and the Echo of Rebirth, `.rarity('epic')`
+on the four cores. The 2101 KubeJS build takes a `Rarity` enum there, so the
+name colour is the item's actual rarity in the tooltip and in EMI. A styled
+`displayName` was rejected because it changes only the pixels and leaves the
+item common for tooltips and recipe viewers. No item id, texture or model
+changed.
+
 The `sighmonk-quest-data` datapack also carries the signals Heracles cannot read:
 `#sighmonk:incendium` for the Incendium structures, `sighmonk:finish_gateway` for
 the Gateways trigger, and `sighmonk:mythic_affix` for the Apotheosis mythic rarity.
