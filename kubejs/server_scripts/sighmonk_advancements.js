@@ -1,11 +1,13 @@
-// Counts every displayed advancement and feeds the Heracles threshold chain.
+// Counts every displayed advancement and publishes the total to Heracles.
 // Recipe advancements are ignored so the counter follows the advancement screen.
 // The advancement event is instant; the periodic recount self-heals if the event
 // never fires.
-const THRESHOLDS = [
-  5, 15, 30, 50, 75, 105, 140, 180, 225, 275,
-  330, 390, 450, 510, 570, 630, 690, 750, 805, 855
-]
+//
+// persistentData is the only counter. It is mirrored into the `sighmonk:advancements`
+// custom stat (registered in startup_scripts/sighmonk_stats.js) because Heracles has no
+// task that can read persistentData: `heracles:stat` reads Stats.CUSTOM, and Heracles
+// re-reads that stat when a player's stat is awarded, which is what updates the quests.
+const STAT_ID = 'sighmonk:advancements'
 const KEY = 'sighmonk_advancements'
 const INIT = 'sighmonk_adv_init'
 const QUEST_INTERVAL = 200
@@ -13,6 +15,8 @@ const RECOUNT_INTERVAL = 1200
 
 let warnedEvent = false
 let warnedRecount = false
+let warnedStat = false
+let advancementStat = null
 
 function isCounted(holder) {
   let id
@@ -54,15 +58,30 @@ function countExisting(player) {
   return count
 }
 
+function resolveStat() {
+  if (advancementStat) return advancementStat
+  // let, not const: KubeJS' Rhino rejects a const declared directly in a try block.
+  let stats = Java.loadClass('net.minecraft.stats.Stats')
+  let resourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  advancementStat = stats.CUSTOM.get(resourceLocation.parse(STAT_ID))
+  return advancementStat
+}
+
 function progressQuests(player) {
   const count = player.persistentData.getInt(KEY) || 0
-  THRESHOLDS.forEach(threshold => {
-    if (count >= threshold) {
-      player.server.runCommandSilent(
-        `execute as ${player.username} run heracles dummy sighmonk_adv_${threshold}`
-      )
+  try {
+    let stat = resolveStat()
+    if (player.stats.get(stat) !== count) player.stats.set(stat, count)
+    // Writing the stat does not tell Heracles. Awarding it at zero runs the stat award
+    // hook that re-reads the value, and it is also what feeds the next quest once the
+    // previous reward is claimed.
+    player.awardStat(stat, 0)
+  } catch (error) {
+    if (!warnedStat) {
+      console.warn(`[sighmonk] Could not publish the advancement stat: ${error}`)
+      warnedStat = true
     }
-  })
+  }
 }
 
 function seed(player, currentAdvancement) {
