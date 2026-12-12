@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 248 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 256 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -21,6 +21,7 @@ files it carries itself are the CurseForge-only jars listed under
 | AllTheLeaks (Memory Leak Fix) | Uncandango | MIT | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/alltheleaks) |
 | Almost Unified | Relentless | All Rights Reserved | [Modrinth](https://modrinth.com/mod/almostunified) |
 | Alshanex's Familiars | Alshanex | All Rights Reserved | [Modrinth](https://modrinth.com/mod/alshanexs-familiars) |
+| Apollib | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/apollib) |
 | Apotheosis | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apotheosis) |
 | Apothic Attributes | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apothic-attributes) |
 | Apothic-Enchanting | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apothic-enchanting) |
@@ -32,6 +33,7 @@ files it carries itself are the CurseForge-only jars listed under
 | AzureLib | AzureDoom, DerToaster98, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/azurelib) |
 | Bad Wither No Cookie - Reloaded | kreezxil, Mrbysco | MIT License | [Modrinth](https://modrinth.com/mod/bad-wither-no-cookie) |
 | Balm | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/balm) |
+| BCLib: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/bclib-neoforge) |
 | Beautiful Enchanted Books [MOD EDITION] | Lupin, Arkadyaaa, CerbonXD | All Rights Reserved | [Modrinth](https://modrinth.com/mod/beautiful-enchanted-books-mod-edition) |
 | Better Advanced Tooltips | Lat | MIT License | [Modrinth](https://modrinth.com/mod/better-advanced-tooltips) |
 | Better Combat | ZsoltMolnarrr | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-combat) |
@@ -40,6 +42,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Better Enchantment Bookshelf Placement Mod | codenamemeleon | All Rights Reserved | [Modrinth](https://modrinth.com/mod/bebpm) |
 | Better Mods Button | Fuzs, LunaPixelStudios, SHXRKIE | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/better-mods-button) |
 | Better Third Person | Socolio | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-third-person) |
+| BetterEnd: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/betterend-neoforge) |
 | Boat Item View | 50ap5ud5 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/boat-item-view) |
 | Bookshelf | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/bookshelf-lib) |
 | Born in Chaos | Mongoose_artist | All Rights Reserved | [Modrinth](https://modrinth.com/mod/borninchaos) |
@@ -88,6 +91,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Distant Horizons | jeseibel, cola98765, coolGi, jckf, Karnatour, larvey, Morippi, Ran, s809, TomTheFurry, yeshi__ | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/distanthorizons) |
 | Easy Anvils | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-anvils) |
 | Easy Magic | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-magic) |
+| Ecologics | samedifferent, Kitteh6660 | Multiple | [Modrinth](https://modrinth.com/mod/ecologics) |
 | Elytra Slot | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/elytra-slot) |
 | EMI | Emi, exaptations | MIT License | [Modrinth](https://modrinth.com/mod/emi) |
 | EMI Addon: Extra Mod Integrations | Kneelawk, abbie, KirboSoftware | MIT License | [Modrinth](https://modrinth.com/mod/extra-mod-integrations) |
@@ -149,7 +153,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Luki's Strongholds | lukidonu | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lukis-strongholds) |
 | MezzConfig | mezz | MIT License | [Modrinth](https://modrinth.com/mod/mezzconfig) |
 | Mindful Darkness | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/mindful-darkness) |
-| MmmMmmMmmMmm | MehVahdJukaar, Plantkillable | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
+| MmmMmmMmmMmm | MehVahdJukaar | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
 | ModernFix | embeddedt | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/modernfix) |
 | Modonomicon | klikli-dev | MIT License, Creative Commons Attribution 4.0 International | [Modrinth](https://modrinth.com/mod/modonomicon) |
 | Moonlight Lib | MehVahdJukaar, xelbayria | LGPL with additional dependency clause | [Modrinth](https://modrinth.com/mod/moonlight) |
@@ -166,7 +170,6 @@ files it carries itself are the CurseForge-only jars listed under
 | No Chat Reports | Aizistral, robotkoer | Do What The F*ck You Want To Public License | [Modrinth](https://modrinth.com/mod/no-chat-reports) |
 | Not Enough Animations | tr7zw | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/not-enough-animations) |
 | Not Enough Crashes | natanfudge | MIT License | [Modrinth](https://modrinth.com/mod/notenoughcrashes) |
-| Nullscape | catter1, runcows, Starmute, TeraBuildsStuff | Stardust Labs License | [Modrinth](https://modrinth.com/mod/nullscape) |
 | Nyf's Spiders | Nyfaria | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/nyfs-spiders) |
 | Odyssey Quests | AlexNijjar, MsRandom, ThatGravyBoat | MIT License | [Modrinth](https://modrinth.com/mod/odyssey-quests) |
 | Optimized Block Entities [OBE] | maDU59_ | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/obe) |
@@ -187,6 +190,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Quick Stack Inventory | TickingClockWork | MIT License | [Modrinth](https://modrinth.com/mod/quick-stack-inventory) |
 | Raids:Enhanced | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/raidsenhanced) |
 | Reconnectible Chains | evanbones | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/reconnectible-chains) |
+| Regions Unexplored | Apollo, KirboSoftware, MianReplicate, UHQ-GAMES | MIT License | [Modrinth](https://modrinth.com/mod/regions-unexplored) |
 | Reliable Requiem | evanbones | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/reliable-requiem) |
 | Relics | SSKirillSS, Jiffar, JuleWernVVP | All Rights Reserved | [Modrinth](https://modrinth.com/mod/relics-mod) |
 | Reliquified Iron's Spells 'n Spellbooks | SSKirillSS | All Rights Reserved | [Modrinth](https://modrinth.com/mod/reliquified-irons-spells-n-spellbooks) |
@@ -201,6 +205,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Second Chance (Forge) | HellionGames, Astrazoey, InfernalStudios, SwanX1 | MIT License | [Modrinth](https://modrinth.com/mod/second-chance-forge) |
 | Serene Seasons | Adubbz, Forstride | All Rights Reserved | [Modrinth](https://modrinth.com/mod/serene-seasons) |
 | ShatterLib \| OctoLib | SSKirillSS, catboybinary | All Rights Reserved | [Modrinth](https://modrinth.com/mod/shatterbyte-lib) |
+| Sighmonk Advancements | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk Bosses | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk Core | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk End | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
@@ -226,13 +231,14 @@ files it carries itself are the CurseForge-only jars listed under
 | Spells Gone Wrong (Iron's Spells N Spellbooks) | KekeCreations | All Rights Reserved | [Modrinth](https://modrinth.com/mod/spells-gone-wrong) |
 | Spyglass Improvements | juancarloscp52 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/spyglass-improvements) |
 | Streams Reflowing | nice.john | All Rights Reserved | [Modrinth](https://modrinth.com/mod/streams-reflowing) |
-| Structory | Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory) |
+| Structory | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory) |
 | Structory: Towers | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory-towers) |
 | Stylish Effects | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/stylish-effects) |
 | Tax' Tree Giant | Taknax, Leonxkingx | All Rights Reserved, modpacks allowed | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tax-tree-giant) |
 | Tectonic | Apollo, DawnKiro | MIT License | [Modrinth](https://modrinth.com/mod/tectonic) |
 | Terralith | Apollo, catter1, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/terralith) |
 | The Roads More Travelled [TRMT] | milkucha | Creative Commons Attribution Non Commercial 4.0 International | [Modrinth](https://modrinth.com/mod/the-roads-more-travelled) |
+| Twigs | Ninni, Orcinus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/twigs) |
 | Universal Bone Meal | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/universal-bone-meal) |
 | Village Spawn Point | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/village-spawn-point) |
 | Villager Heal Golem | Nat_68 | Creative Commons Attribution 4.0 International | [Modrinth](https://modrinth.com/mod/villager-heal-golem) |
@@ -242,6 +248,8 @@ files it carries itself are the CurseForge-only jars listed under
 | Waystones Teleport Pets | arcanealloy | All Rights Reserved | [Modrinth](https://modrinth.com/mod/waystones-teleport-pets) |
 | Weaker Spiderwebs | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/weaker-spiderwebs) |
 | WITS (What Is This Structure?) | TelepathicGrunt | MIT License | [Modrinth](https://modrinth.com/mod/wits) |
+| WorldWeaver: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/worldweaver-neoforge) |
+| WunderLib: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/wunderlib-neoforge) |
 | Xaero's Minimap | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-minimap) |
 | Xaero's Minimap & World Map - Waystones Compatibility | arcanealloy | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-minimap-world-map-waystones-compatibility-forge) |
 | Xaero's World Map | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-world-map) |
