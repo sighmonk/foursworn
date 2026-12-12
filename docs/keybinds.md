@@ -13,7 +13,7 @@ generated from that file, so it cannot drift: change a binding there, run
 every binding that combines with it. It is generated as well and needs JavaScript;
 the picture above stays the static view for GitHub.
 
-63 bindings, 13 of them with a modifier, 7 colliding combinations.
+64 bindings, 13 of them with a modifier, 7 colliding combinations.
 The picture labels single-key bindings and outlines a key in red when two
 bindings share the same combination; modifier bindings are listed under
 [Combinations](#combinations) because one key cap cannot show them. Untouched vanilla
@@ -150,6 +150,7 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 | --- | --- | --- |
 | Toggle trails | `Numpad 9` | Placebo |
 | Toggle wings | `Numpad 8` | Placebo |
+| Weapon display settings | `F6` | YDM's Weapon Master |
 
 ## Combinations
 
