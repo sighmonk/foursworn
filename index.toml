@@ -902,7 +902,7 @@ hash = "1856fd455365c1a0f5a70638e10eb1e1c7270048907c01d34d60aa91500c5b13"
 
 [[files]]
 file = "config/sighmonk_tokens.json"
-hash = "d2e35ac98cf85fe49f469b1ce4b1b7a200a9c9b7f339de1d8b430370c77a7101"
+hash = "8d5276aff02f56817dc5788d71dbfa3882abe39010042faa487f23c44381e14e"
 
 [[files]]
 file = "config/sparsestructures.json5"
