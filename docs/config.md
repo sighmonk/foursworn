@@ -556,12 +556,15 @@ interesting ones:
 | Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
 | Create toolbelt / schematic focus | `V` / `;` |
 | Quick stack to nearby containers / dump remainder | `Z` / `Shift+Z` |
+| Weapon display settings (YDM's Weapon Master) | `F6` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
 transfer keys on `[` and `]`) are left at their mod defaults. Create's toolbelt and
 schematic-overlay keys are the exception: both defaulted to `Left Alt`, which the pack
 already uses for Relics abilities, the Iron's spell bar modifier and the horse cart
-menu, so they move to `V` and `;`. The generated keyboard
+menu, so they move to `V` and `;`. YDM's Weapon Master opens its item-visibility
+window on `F6` for a separate reason: its own default is `V`, which Create's toolbelt
+already owns. The generated keyboard
 map is in [keybinds.md](keybinds.md); regenerate it with
 `.\scripts\generate-keybind-map.ps1` after changing a binding.
 
