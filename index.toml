@@ -242,7 +242,7 @@ hash = "0966356fe8687693fe038f00894f65321bbc28021da5a7fbd6c42e44b22ed0e2"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_final_dragon_repeat.json"
-hash = "f5ee5722fe89b6a50c5bb2331b70be81e41f0f92da9c64a0e66f2481c6397a00"
+hash = "d6a520cb7aeba3daaa819a6b8078af7a7081a7e4b4a0460231cdac8214827d6f"
 
 [[files]]
 file = "config/heracles/quests/bosses/bosses_first_dragon.json"
@@ -902,7 +902,7 @@ hash = "1856fd455365c1a0f5a70638e10eb1e1c7270048907c01d34d60aa91500c5b13"
 
 [[files]]
 file = "config/sighmonk_tokens.json"
-hash = "7aefafe63317f055a06ce774290fecbe80bafcffd81165d83f6f025be5cc2887"
+hash = "d2e35ac98cf85fe49f469b1ce4b1b7a200a9c9b7f339de1d8b430370c77a7101"
 
 [[files]]
 file = "config/sparsestructures.json5"
@@ -2038,7 +2038,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-tokens.pw.toml"
-hash = "2f2f9cfee44f7cfc3c75b8ae75534503678c936b44697261338b66bcec25faca"
+hash = "87df205d8b9a1af67f007c10bd46a36ced015575bdb2ceaaf777e34f1c4d3bf1"
 metafile = true
 
 [[files]]

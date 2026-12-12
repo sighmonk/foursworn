@@ -37,13 +37,13 @@ because the next sync overwrites them.
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree, see [progression.md](progression.md) |
-| `config/sighmonk_tokens.json` | which trees the skill token menu lists and which tags unlock the rest, see [progression.md](progression.md) |
+| `config/sighmonk_tokens.json` | which trees each token menu lists (`always_listed`, `hidden`, `dragon_token_listed`) and which tags unlock the rest, see [progression.md](progression.md) |
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
 | `config/eyeconfig.json` | strips every default End Remastered eye source so only bosses drop eyes |
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
 | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phases, attacks, loot and quest hook |
 | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses: summon item, phases, guaranteed core loot and quest dummies |
-| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, enforces the bedrock/obsidian rule for Dragon Crystals, pays dragon points, scales the reborn dragon tiers and leaves the normal vanilla dragon respawn to Better End Island |
+| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, enforces the bedrock/obsidian rule for Dragon Crystals, scales the reborn dragon tiers and leaves the normal vanilla dragon respawn to Better End Island |
 | `kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag |
 | `kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores |
 | `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
@@ -424,7 +424,8 @@ and eight subclass trees) are documented in [progression.md](progression.md). Qu
 rewards grant `sighmonk_tokens:skill_token` items from the `sighmonk-tokens` mod; the
 token menu writes the chosen amount into one tree and never into another. Tokens are the
 only repeatable point source: dragons pay quest tokens rather than points, and the
-Draconic Legacy tree waits for the `sighmonk_tokens:dragon_token` item. The respec item
+Draconic Legacy gates are bought with `sighmonk_tokens:dragon_token`, which no other
+tree accepts. The respec item
 and the advancement tracker live in `kubejs/`. The part that is
 behavioural config here is the summon setup that makes the Summoner class readable:
 

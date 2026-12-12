@@ -2,7 +2,8 @@
   "always_listed": [
     "puffish_skills:base"
   ],
-  "hidden": [
+  "hidden": [],
+  "dragon_token_listed": [
     "puffish_skills:dragon"
   ],
   "tag_templates": [
