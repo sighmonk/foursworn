@@ -1,6 +1,7 @@
 {
   "loadOrder": [
     "sighmonk-advancement-backgrounds",
-    "sighmonk-skill-backgrounds"
+    "sighmonk-skill-backgrounds",
+    "sighmonk-language-names"
   ]
 }
