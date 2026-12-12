@@ -609,12 +609,20 @@ file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structure
 hash = "e6deefbdddffa1ca07735845c1fb2ff18cf614583d46b2969dc838e0d3fb4e2a"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createminiskyvillage.json"
+hash = "95886c8a9829a1efe7f489a281b82c785cc6d97efa95037aa23daf4d5fa1cfa8"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createmonsterroom.json"
 hash = "a7044f5d584afc48a91335623245a0873e7a82d537c52a19ae6585f03226a742"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createpickaxestatue.json"
 hash = "3ee2a73f5ce07734217826ee219a6276c20d4787ec48135d81acfc0a7099cca4"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/towerofochrum.json"
+hash = "b0951a3753b76a5118d50027f4d0910b61304d9d79e0aba3a2563181d62c78da"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/illagerinvasion/worldgen/structure/sorcerer_hut.json"
