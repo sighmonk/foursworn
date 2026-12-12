@@ -710,7 +710,7 @@ hash = "099f9195accce4aaa9f53a67c06262bfa29236f0e77a371cd99339c09d30e9ce"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "b1b1f5acac0fc1f65b19055bfe935ab33bb204093ed1f9845b89aeafb657148b"
+hash = "77746e1aa41a904ee6c9349166124251c4e0c6b0ea2c7659c54056c55c53ace4"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/assets/minecraft/gui/advancements/backgrounds/adventure"
@@ -719,6 +719,34 @@ hash = "8991f15896d9baf5fc31a8c9aac5b1975920bf1dd8f4a2f043678231e5d91464"
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/pack.mcmeta"
 hash = "e5c97999df8ff90b5d170eda703b5259531694287f22591fe6960e94cd59dea4"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/assets/minecraft/textures/entity/enderdragon/dragon.png"
+hash = "9fc2ae17cf5dc465a9af80b0ac4d6e5d955427e572da439bc05094f0254906a5"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/assets/minecraft/textures/entity/enderdragon/dragon_exploding.png"
+hash = "1672b2abbbc5c0df01ada5cba3422e56ccefcf1bc5d6f964a141d5f6170b23e2"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/assets/minecraft/textures/entity/enderdragon/dragon_eyes.png"
+hash = "707c5a0e902ee660de9a4e604c5b04244c2ba989e166253e622b2b02a3b0ac92"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/assets/minecraft/textures/entity/enderdragon/dragon_fireball.png"
+hash = "9cb56adced0931fd3eeddf9d359cc036fd494179176644809fb16bd5f76cdaf1"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/info.txt"
+hash = "60e6415bed3a3634c781b827d9f1b8c536ad7b7adbfff1af9c5b213283810b2d"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/pack.mcmeta"
+hash = "88029a41f363c3abc3d0f61631dccda3607c2f42431c3a57f1e1aaaffeb79e61"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/pack.png"
+hash = "42854dc82593f4bde4e74b7c31a74f1683dcca2e8a071b4534df886225bbb8f6"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-language-names/assets/regions_unexplored/lang/en_us.json"
@@ -1691,8 +1719,18 @@ hash = "e3aebda516ca37c98717d9edb0abdd9c190434d0ac7d61301147ae344029be19"
 metafile = true
 
 [[files]]
+file = "mods/entity-model-features.pw.toml"
+hash = "a2102d055abf9d16de0aac321ff9aada39c76d91007c846552aca16f6c3d05c0"
+metafile = true
+
+[[files]]
 file = "mods/entityculling.pw.toml"
 hash = "2245e143a7f25789d22a1807aeb0b240aba3bf542fe280d5759de9c49c48c564"
+metafile = true
+
+[[files]]
+file = "mods/entitytexturefeatures.pw.toml"
+hash = "779e9bfc1649d279c4982068ee4d56c518a835eec4db140b8cb486799b182d3c"
 metafile = true
 
 [[files]]

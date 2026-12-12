@@ -17,6 +17,13 @@ $curseforge = @{
     '1038018' = @{ name = "Tax' Tree Giant"; author = 'Taknax, Leonxkingx'; license = 'All Rights Reserved, modpacks allowed'; slug = 'tax-tree-giant'; bundled = $true }
 }
 
+# Resource packs carried under config/paxi/resourcepacks. Like $curseforge this is a
+# hand-kept table, because the licence that matters is "may this be bundled", not
+# the SPDX id: the path and the grant are recorded next to each entry.
+$resourcepacks = @(
+    @{ name = 'Glowing Ender Dragon'; author = 'Eianex'; license = 'MIT'; path = 'config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/'; link = '[Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon)' }
+)
+
 $root = Split-Path -Parent $PSScriptRoot
 $headers = @{ 'User-Agent' = 'foursworn-credits/1.0 (https://github.com/sighmonk/foursworn)' }
 
@@ -127,9 +134,10 @@ $lines = [System.Collections.Generic.List[string]]::new()
 $lines.Add('# Credits')
 $lines.Add('')
 $lines.Add("Foursworn ships $($rows.Count) mods. Every one of them is the work of its authors and keeps")
-$lines.Add('its own licence; the pack pins versions and links to the official download. The only')
-$lines.Add('files it carries itself are the CurseForge-only jars listed under')
-$lines.Add('[Bundled files](#bundled-files), because a `.mrpack` cannot link to them.')
+$lines.Add('its own licence; the pack pins versions and links to the official download. The files it')
+$lines.Add('carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),')
+$lines.Add('because a `.mrpack` cannot link to them, and the resource packs listed under')
+$lines.Add('[Bundled resource packs](#bundled-resource-packs), which Paxi loads from `config/`.')
 $lines.Add('')
 $lines.Add('[LICENSE](LICENSE) covers the files authored for this pack, not the mods below.')
 $lines.Add('')
@@ -149,6 +157,18 @@ foreach ($meta in $bundled) {
     $lines.Add("- $($meta.name) by $($meta.author) - $($meta.license)")
 }
 $lines.Add('')
+$lines.Add('## Bundled resource packs')
+$lines.Add('')
+$lines.Add('These packs are copied unmodified into `config/paxi/resourcepacks/` and loaded by Paxi:')
+$lines.Add('')
+if ($resourcepacks.Count -eq 0) {
+    $lines.Add('- none')
+} else {
+    foreach ($meta in ($resourcepacks | Sort-Object name)) {
+        $lines.Add("- $($meta.name) by $($meta.author) - $($meta.license) - $($meta.link) - shipped as ``$($meta.path)``")
+    }
+}
+$lines.Add('')
 
 Set-Content -LiteralPath (Join-Path $root $Output) -Value ($lines -join "`n") -Encoding utf8
-Write-Output "wrote $Output ($($rows.Count) mods, $($bundled.Count) bundled)"
+Write-Output "wrote $Output ($($rows.Count) mods, $($bundled.Count) bundled, $($resourcepacks.Count) resource packs)"
