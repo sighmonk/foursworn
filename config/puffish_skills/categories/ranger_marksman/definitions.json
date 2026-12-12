@@ -315,9 +315,16 @@
           "value": 0.1,
           "operation": "addition"
         }
+      },
+      {
+        "type": "sighmonk:item_unlock",
+        "data": {
+          "item": "sighmonk_gear:marksman_grimoire",
+          "count": 1
+        }
       }
     ],
-    "description": "+15% Arrow Damage, +5% Crit Chance, +20% Crit Damage, +10% Spell Power."
+    "description": "+15% Arrow Damage, +5% Crit Chance, +20% Crit Damage, +10% Spell Power. Grants the Marksman's Grimoire."
   },
   "ranger_marksman_13": {
     "title": "+10% Healing Received",

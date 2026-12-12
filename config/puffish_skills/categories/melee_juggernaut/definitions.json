@@ -315,9 +315,16 @@
           "value": 1,
           "operation": "addition"
         }
+      },
+      {
+        "type": "sighmonk:item_unlock",
+        "data": {
+          "item": "sighmonk_gear:juggernaut_grimoire",
+          "count": 1
+        }
       }
     ],
-    "description": "+2 Armor, +2 Max Health, +1 Armor Toughness, +1 Armor Pierce."
+    "description": "+2 Armor, +2 Max Health, +1 Armor Toughness, +1 Armor Pierce. Grants the Juggernaut's Grimoire."
   },
   "melee_juggernaut_13": {
     "title": "+5% Overheal",
