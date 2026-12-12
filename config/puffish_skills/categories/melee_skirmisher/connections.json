@@ -18,10 +18,6 @@
         "melee_skirmisher_4"
       ],
       [
-        "melee_skirmisher_3",
-        "melee_skirmisher_5"
-      ],
-      [
         "melee_skirmisher_4",
         "melee_skirmisher_6"
       ],
@@ -32,6 +28,14 @@
       [
         "melee_skirmisher_8",
         "melee_skirmisher_10"
+      ],
+      [
+        "melee_skirmisher_10",
+        "melee_skirmisher_12"
+      ],
+      [
+        "melee_skirmisher_3",
+        "melee_skirmisher_5"
       ],
       [
         "melee_skirmisher_5",
@@ -46,12 +50,32 @@
         "melee_skirmisher_11"
       ],
       [
-        "melee_skirmisher_10",
+        "melee_skirmisher_11",
         "melee_skirmisher_12"
       ],
       [
-        "melee_skirmisher_11",
+        "melee_skirmisher_3",
+        "melee_skirmisher_14"
+      ],
+      [
+        "melee_skirmisher_14",
+        "melee_skirmisher_15"
+      ],
+      [
+        "melee_skirmisher_15",
+        "melee_skirmisher_16"
+      ],
+      [
+        "melee_skirmisher_16",
+        "melee_skirmisher_17"
+      ],
+      [
+        "melee_skirmisher_17",
         "melee_skirmisher_12"
+      ],
+      [
+        "melee_skirmisher_12",
+        "melee_skirmisher_13"
       ]
     ]
   }

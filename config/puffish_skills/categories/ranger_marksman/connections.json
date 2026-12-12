@@ -18,10 +18,6 @@
         "ranger_marksman_4"
       ],
       [
-        "ranger_marksman_3",
-        "ranger_marksman_5"
-      ],
-      [
         "ranger_marksman_4",
         "ranger_marksman_6"
       ],
@@ -32,6 +28,14 @@
       [
         "ranger_marksman_8",
         "ranger_marksman_10"
+      ],
+      [
+        "ranger_marksman_10",
+        "ranger_marksman_12"
+      ],
+      [
+        "ranger_marksman_3",
+        "ranger_marksman_5"
       ],
       [
         "ranger_marksman_5",
@@ -46,11 +50,27 @@
         "ranger_marksman_11"
       ],
       [
-        "ranger_marksman_10",
+        "ranger_marksman_11",
         "ranger_marksman_12"
       ],
       [
-        "ranger_marksman_11",
+        "ranger_marksman_3",
+        "ranger_marksman_14"
+      ],
+      [
+        "ranger_marksman_14",
+        "ranger_marksman_15"
+      ],
+      [
+        "ranger_marksman_15",
+        "ranger_marksman_16"
+      ],
+      [
+        "ranger_marksman_16",
+        "ranger_marksman_17"
+      ],
+      [
+        "ranger_marksman_17",
         "ranger_marksman_12"
       ],
       [

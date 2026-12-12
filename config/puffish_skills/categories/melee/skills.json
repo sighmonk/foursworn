@@ -1,62 +1,77 @@
 {
   "root_melee": {
-    "x": -528,
+    "x": -240,
     "y": 0,
     "definition": "root_melee",
     "root": true
   },
+  "melee_power": {
+    "x": -144,
+    "y": -192,
+    "definition": "melee_power"
+  },
+  "melee_precision": {
+    "x": -48,
+    "y": -192,
+    "definition": "melee_precision"
+  },
+  "melee_core_2": {
+    "x": 48,
+    "y": -192,
+    "definition": "melee_core_2"
+  },
+  "melee_cap_blade": {
+    "x": 144,
+    "y": -192,
+    "definition": "melee_cap_blade"
+  },
   "melee_core_1": {
-    "x": -432,
+    "x": -144,
     "y": 0,
     "definition": "melee_core_1"
   },
-  "melee_core_2": {
-    "x": -336,
-    "y": 0,
-    "definition": "melee_core_2"
-  },
   "melee_guard": {
-    "x": -240,
+    "x": -48,
     "y": 0,
     "definition": "melee_guard"
   },
-  "melee_power": {
-    "x": 144,
-    "y": 0,
-    "definition": "melee_power"
-  },
-  "melee_momentum": {
-    "x": -144,
-    "y": 0,
-    "definition": "melee_momentum"
-  },
-  "melee_precision": {
-    "x": 240,
-    "y": 0,
-    "definition": "melee_precision"
-  },
   "melee_toughness": {
-    "x": -48,
+    "x": 48,
     "y": 0,
     "definition": "melee_toughness"
   },
-  "melee_endurance": {
-    "x": 48,
+  "melee_cap_bulwark": {
+    "x": 144,
     "y": 0,
+    "definition": "melee_cap_bulwark"
+  },
+  "melee_momentum": {
+    "x": -144,
+    "y": 192,
+    "definition": "melee_momentum"
+  },
+  "melee_endurance": {
+    "x": -48,
+    "y": 192,
     "definition": "melee_endurance"
   },
   "melee_stability": {
-    "x": 336,
-    "y": 0,
+    "x": 48,
+    "y": 192,
     "definition": "melee_stability"
   },
+  "melee_cap_stride": {
+    "x": 144,
+    "y": 192,
+    "definition": "melee_cap_stride"
+  },
   "melee_path_skirmisher": {
-    "x": 432,
+    "x": 240,
     "y": -96,
     "definition": "melee_path_skirmisher"
   },
   "melee_path_juggernaut": {
-    "x": 528,
+    "x": 240,
     "y": 96,
     "definition": "melee_path_juggernaut"
   }

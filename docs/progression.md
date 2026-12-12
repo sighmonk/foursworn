@@ -17,7 +17,7 @@ follows. `validate.ps1` fails when it is stale.
 Adventurer -> quests -> Choose Your Path -> first Draconic Legacy point
   -> pick a class in Draconic Legacy (1 dragon point)
     -> class tree grows from quest points
-      -> finish the 9-node path -> buy one subclass choice
+      -> finish the three branches -> buy one subclass choice
         -> subclass tree grows from quest points
           -> kill a dragon -> one more Draconic Legacy point
             -> open another class, or training for the second subclass
@@ -25,11 +25,11 @@ Adventurer -> quests -> Choose Your Path -> first Draconic Legacy point
 
 Before the first dragon a player has one class and one subclass. A class tree starts
 empty: its points arrive from quest rewards, and the two subclass choice nodes sit behind
-a nine-node path with a 10-point spend limit, so exactly one can be bought. Every dragon
-kill adds one Draconic Legacy point; a point opens another class or buys that class's
-training gate, which unlocks the discipline you skipped. There are no exclusive edges,
-so the reborn dragon eventually opens every class, both subclasses of every class and
-every node in every tree.
+three complete branches (15 spent points) with a 16-point spend limit, so exactly one can
+be bought. Every dragon kill adds one Draconic Legacy point; a point opens another class
+or buys that class's training gate, which unlocks the discipline you skipped. There are no
+exclusive edges, so the reborn dragon eventually opens every class, both subclasses of
+every class and every node in every tree.
 
 ## Tree layout
 
@@ -89,10 +89,11 @@ with zero spendable points except `base`, which starts with one.
   player spends them on one tree from the token menu, which caps the amount at that
   tree's remaining spendable points. The class and subclass trees are therefore earned
   by playing, not handed over on unlock.
-- A class tree is a nine-node path followed by two subclass choice nodes. Each choice
-  costs 1 point and requires 9 spent class points, and the class limit is 10, so only one
-  choice can be bought. A choice tags the player with
-  `sighmonk_tree_<class>_<subclass>` and opens that subclass tree at 0 points.
+- A class tree is a root, three parallel branches of three nodes each plus a branch
+  capstone, and then the two subclass choice nodes. Each choice costs 1 point and
+  requires 15 spent class points, and the class limit is 16, so only one choice can be
+  bought. A choice tags the player with `sighmonk_tree_<class>_<subclass>` and opens that
+  subclass tree at 0 points.
 - A training gate sets `sighmonk_pending_training_<class>`. The tick function
   `sighmonk:training_tick` waits until the player has one subclass tag, then force-unlocks
   both choice nodes with `puffish_skills skills unlock`. That is how the skipped
@@ -124,13 +125,13 @@ a config edit.
 | `unlocked_by_default` | `true` for every category; gating is done with points |
 | `exclusive_root` | `true` for class and subclass trees; `base` and `dragon` have one root |
 | `starting_points` | `base` 1, every other category 0 |
-| `spent_points_limit` | `base` 21, `dragon` 8, class 10, subclass 23 (Skirmisher 21) |
+| `spent_points_limit` | `base` 21, `dragon` 8, class 16, subclass 30 |
 
 The base, dragon and subclass limits equal the sum of their node costs. A class tree
-costs 11 but has a limit of 10: the nine-node path plus one choice fill the limit, so the
-second choice can only be unlocked by the class training gate. There are no exclusive
-edges in any tree, and force-unlocking the second choice makes the class tree complete
-(11/10 spent; Pufferfish clamps the displayed points left at 0).
+costs 17 but has a limit of 16: the three branches (15 points) plus one choice fill the
+limit, so the second choice can only be unlocked by the class training gate. There are no
+exclusive edges in any tree, and force-unlocking the second choice makes the class tree
+complete (17/16 spent; Pufferfish clamps the displayed points left at 0).
 
 ## definitions.json
 
@@ -190,10 +191,13 @@ Coordinates are pixels in the tree canvas and every tree reads left to right: `x
 by 96 per tier, `y` describes the branch, and every tree is centred on the canvas
 origin so the screen opens on the middle of the graph. The base tree runs from `x = 0`
 to the Awakening node at `x = 672`. The dragon tree keeps its root, the four class gates
-and their training nodes on a left-to-right grid. A class tree runs a nine-node path and
-then forks into two choice nodes; the path carries the three stat nodes that used to sit
-after the fork. A subclass tree keeps its trunk on `y = 0`, forks to `y = -96` and `96`
-at `x = 384`, and converges on a capstone at `x = 768, y = 0`.
+and their training nodes on a left-to-right grid. A class tree runs `x = -240` (root)
+to `x = 240` (the two choices): three branches at `y = -192 / 0 / 192` step through
+`x = -144 / -48 / 48`, each ending in a capstone at `x = 144`, and both choices at
+`x = 240` connect from all three capstones. A subclass tree keeps its trunk on `y = 0`
+through `x = -432 / -336 / -240 / -144`, forks into three branches at
+`y = -192 / 0 / 192` over `x = -48 / 48 / 144 / 240`, and converges on a capstone at
+`x = 336, y = 0` followed by the sustain node at `x = 432`.
 
 `connections.json` uses the v3 object form. `normal` edges make a node available;
 `exclusive` edges make two nodes mutually exclusive, and every pair in the group must
@@ -206,9 +210,10 @@ be listed:
 ```
 
 The dragon tree uses only `normal` edges: its root connects to the four class gates, and
-each class gate connects to its training gate. Class trees chain their nine path nodes and
-connect the last one to both subclass choices. A node that is not connected to the root
-is unreachable and can never be bought, even if it is valid JSON.
+each class gate connects to its training gate. Class trees fan out from the root into
+three branch chains and connect all three capstones to both subclass choices. A node that
+is not connected to the root is unreachable and can never be bought, even if it is valid
+JSON.
 
 ## Point sources
 
@@ -258,11 +263,36 @@ Sizing snapshot, taken when the token landed; recompute it as content grows:
 | Quest rewards that pay points | 54 |
 | Tokens per quest | 2 |
 | Tokens from quests | 108 |
-| Points to fill every tree | 255 |
+| Points to fill every tree | 333 |
 
 The gap is paid by dragons, the repeatable source. Recount the quests with
 `Select-String -Path config/heracles/quests -Pattern '"title": "2 Skill Tokens"'`, and
 add the `cost` value of every node for the last row.
+
+### Point budget by chapter
+
+A single played path costs `21` (Adventurer) `+ 16` (class) `+ 30` (subclass) `= 67`
+points; a player who opens every class and subclass needs 333. Tokens arrive in chapter
+order (`config/heracles/groups.txt`), two per point quest:
+
+| Chapter | Point quests | Tokens | Cumulative tokens | Cumulative points (with the starting point) |
+| --- | --- | --- | --- | --- |
+| Tutorials | 0 | 0 | 0 | 1 |
+| Advancements | 20 | 40 | 40 | 41 |
+| Awakening | 5 | 10 | 50 | 51 (+1 dragon point) |
+| Hearth and Trade | 6 | 12 | 62 | 63 |
+| Beneath the Stone | 5 | 10 | 72 | 73 |
+| Bosses | 1 | 2 | 74 | 75 |
+| The Burning Gate | 5 | 10 | 84 | 85 |
+| The Long Night | 4 | 8 | 92 | 93 |
+| Mastery | 5 | 10 | 102 | 103 |
+| Collector | 3 | 6 | 108 | 109 |
+
+The first complete path (Adventurer, class and subclass finished) lands inside **Beneath
+the Stone**; everything after that feeds a second class or second subclass, and dragon
+kills top up whichever trees are open. Token counts are the payout, not a requirement:
+the tables above only prove that a tree never needs more points than the campaign hands
+out. Node costs are provisional and get rebalanced as quests are added.
 
 ### Debug commands
 
@@ -334,46 +364,65 @@ Marksman +5% Arrow Damage, Fighter +1 Attack Damage, Artillery +25 Max Mana,
 Spellslinger +5% Cooldown Reduction, Archmage +10% Spell Power.
 
 ```text
-Melee (quest-funded, limit 10, total 11)
+Melee (quest-funded, limit 16, total 17)
 root_melee
-`-- nine-node path: core_1 (+2 Armor) -> core_2 (+10% Spell Power) -> guard ->
-    momentum -> toughness -> endurance -> power -> precision -> stability
-    |-- path_skirmisher (1, requires 9 spent) -> opens Skirmisher, 0 points
-    `-- path_juggernaut (1, requires 9 spent) -> opens Juggernaut, 0 points
+|-- Blade: power (+1 Attack Damage) -> precision (+5% Attack Speed) ->
+|   core_2 (+10% Spell Power) -> cap_blade (2, Warlord's Edge)
+|-- Bulwark: core_1 (+2 Armor) -> guard (+1 Armor) -> toughness
+|   (+1 Armor Toughness) -> cap_bulwark (2, Ironclad)
+`-- Stride: momentum (+3% Movement Speed) -> endurance (+2 Max Health) ->
+    stability (+5% Knockback Resistance) -> cap_stride (2, Unbroken Stride)
+        |-- path_skirmisher (1, requires 15 spent) -> opens Skirmisher, 0 points
+        `-- path_juggernaut (1, requires 15 spent) -> opens Juggernaut, 0 points
 
-Ranger (limit 10)
+Ranger (limit 16, total 17)
 root_ranger
-`-- nine-node path: core_1 (+5% Gun Damage) -> core_2 (+10% Spell Power) -> aim ->
-    haste -> agility -> reserve -> mana -> focus -> reload
-    |-- path_gunner -> opens Gunner
-    `-- path_marksman -> opens Marksman
+|-- Ballistics: core_1 (+5% Gun Damage) -> aim (+5% Gun Damage) ->
+|   reserve (+10% Arrow Damage) -> cap_ballistics (2, Ballistic Mastery)
+|-- Handling: haste (+5% Fire Rate) -> reload (+5% Reload Speed) ->
+|   agility -> cap_handling (2, Quick Hands)
+`-- Arcanum: core_2 (+10% Spell Power) -> focus (+5% Spell Power) ->
+    mana (+25 Max Mana) -> cap_arcanum (2, Arcane Aim)
+        |-- path_gunner -> opens Gunner
+        `-- path_marksman -> opens Marksman
 
-Summoner (limit 10)
+Summoner (limit 16, total 17)
 root_summoner
-`-- nine-node path: core_1 -> core_2 -> bond -> vigor -> agility -> ward ->
-    mana -> focus -> regen
-    |-- path_fighter -> opens Fighter
-    `-- path_artillery -> opens Artillery
+|-- Legion: core_2 (+10% Summon Damage) -> bond (+5% Summon Damage) ->
+|   focus (+5% Spell Power) -> cap_legion (2, Warband)
+|-- Vigor: core_1 (+2 Max Health) -> vigor (+2 Max Health) -> ward (+1 Armor) ->
+|   cap_vigor (2, Bound Vitality)
+`-- Arcanum: mana (+25 Max Mana) -> regen (+25% Mana Regen) -> agility ->
+    cap_arcanum (2, Deep Well)
+        |-- path_fighter -> opens Fighter
+        `-- path_artillery -> opens Artillery
 
-Arcanist (limit 10)
+Arcanist (limit 16, total 17)
 root_arcanist
-`-- nine-node path: core_1 (+25 Max Mana) -> core_2 (+10% Spell Power) ->
-    cooldown -> cast_speed -> regen -> resist -> mobility -> reserve -> focus
-    |-- path_spellslinger -> opens Spellslinger
-    `-- path_archmage -> opens Archmage
+|-- Destruction: core_2 (+10% Spell Power) -> focus (+10% Spell Power) ->
+|   cast_speed (-10% Cast Time) -> cap_destruction (2, Annihilation)
+|-- Tempo: cooldown (-10% Cooldown) -> mobility (+10% Casting Movespeed) ->
+|   regen (+10% Mana Regen) -> cap_tempo (2, Tempo)
+`-- Ward: core_1 (+25 Max Mana) -> reserve (+25 Max Mana) -> resist
+    (+10% Spell Resist) -> cap_ward (2, Ward)
+        |-- path_spellslinger -> opens Spellslinger
+        `-- path_archmage -> opens Archmage
 ```
 
-A class tree starts at 0 points. Quests pay it 1 point each; the nine-node path fills the
-10-point limit, and one subclass choice costs the last point. The second choice cannot be
-bought normally. Before the first dragon a player has exactly one class and one subclass;
-the class training gate later force-unlocks the other choice, and further classes need
-dragon points.
+A class tree starts at 0 points. Quests pay it 1 point each; the three branches take 15
+points, the 16th buys one subclass choice, and the limit stops there. The second choice
+cannot be bought normally. Before the first dragon a player has exactly one class and one
+subclass; the class training gate later force-unlocks the other choice, and further
+classes need dragon points.
+
+Every branch ends in a capstone that costs 2 and pays the strongest reward of that
+branch, so a branch reads as a promise: offence, defence or sustain/mobility.
 
 ### Subclass tree shape
 
 Every subclass tree has the same shape and no exclusivity: a root, three shared trunk
-nodes, two independent branches and a convergence capstone. The choice opens the tree at
-0 points; the choice tags it and the 21 points arrive from quest rewards and dragon kills.
+nodes, three independent branches and a convergence capstone. The choice opens the tree at
+0 points; the choice tags it and the 30 points arrive from quest rewards and dragon kills.
 
 ```text
 <subclass>_root (1)
@@ -384,26 +433,31 @@ nodes, two independent branches and a convergence capstone. The choice opens the
             |   `-- <subclass>_6 (1)
             |       `-- <subclass>_8 (2)
             |           `-- <subclass>_10 (3)  branch A commit
-            `-- <subclass>_5 (1)              branch B entry
-                `-- <subclass>_7 (1)
-                    `-- <subclass>_9 (2)
-                        `-- <subclass>_11 (3)  branch B commit
+            |-- <subclass>_5 (1)              branch B entry
+            |   `-- <subclass>_7 (1)
+            |       `-- <subclass>_9 (2)
+            |           `-- <subclass>_11 (3)  branch B commit
+            `-- <subclass>_14 (1)             branch C entry
+                `-- <subclass>_15 (1)
+                    `-- <subclass>_16 (2)
+                        `-- <subclass>_17 (3)  branch C commit
 
-<subclass>_10 and <subclass>_11 both connect to <subclass>_12 (3), the shared capstone.
-The capstone connects to <subclass>_13 (2), the tree's sustain node.
+<subclass>_10, <subclass>_11 and <subclass>_17 all connect to <subclass>_12 (3),
+the shared capstone. The capstone connects to <subclass>_13 (2), the tree's sustain node.
 ```
 
-The total node cost is 23 (21 for Skirmisher), exactly `spent_points_limit`, so a fully
-funded subclass buys both branches, the capstone and the sustain node. The tree starts
-empty and fills one quest at a time.
+The total node cost is 30, exactly `spent_points_limit`, so a fully funded subclass buys
+all three branches, the capstone and the sustain node. The tree starts empty and fills one
+quest at a time.
 
-Every subclass except Skirmisher pays one more node after its capstone,
-`<subclass>_13` (cost 2), for its sustain attribute. Skirmisher already sustains
-through `melee_skirmisher_10` (`+5%` dodge chance) and `melee_skirmisher_11`
-(`+1%` life steal), so it has no `_13`.
+Every subclass pays one node after its capstone, `<subclass>_13` (cost 2), for its sustain
+attribute. `melee_skirmisher_13` was added with the three-branch rework: Skirmisher used
+to sustain only through `melee_skirmisher_10` (`+5%` dodge chance) and
+`melee_skirmisher_11` (`+1%` life steal), which left it a node smaller than its siblings.
 
 | Subclass | Sustain node | Reward |
 | --- | --- | --- |
+| Skirmisher | `melee_skirmisher_13` | `+5%` healing received |
 | Juggernaut | `melee_juggernaut_13` | `+5%` overheal |
 | Gunner | `ranger_gunner_13` | `+3%` dodge chance |
 | Marksman | `ranger_marksman_13` | `+10%` healing received |
@@ -412,16 +466,16 @@ through `melee_skirmisher_10` (`+5%` dodge chance) and `melee_skirmisher_11`
 | Spellslinger | `arcanist_spellslinger_13` | `+5%` overheal |
 | Archmage | `arcanist_archmage_13` | `+2%` life steal |
 
-| Subclass | Branch A | Branch B | Shared capstone |
-| --- | --- | --- | --- |
-| Skirmisher | Precision: `+10%` crit chance, `+15%` crit damage, `+10%` dodge chance, Perfect Timing | Flurry: `+10%` attack speed, `+1` attack damage, `+15%` attack speed, Blade Dance | Skirmisher's Cadence |
-| Juggernaut | Arms: `+2` attack damage, `+10%` attack speed, `+2` attack damage, Executioner | Bulwark: `+2` armor, `+1` armor toughness, `+10%` knockback resistance, Unbreakable | Juggernaut's Resolve |
-| Gunner | Ballistics: `+10%` gun damage, `+1` piercing, `+15%` gun damage, Deadeye | Handling: `+5%` fire rate, `-10%` spread, `-15%` ammo use, Gunslinger | Gunner's Discipline |
-| Marksman | Marksmanship: `+15%` arrow damage, `+10%` projectile damage, `+10%` draw speed, Deadeye | Precision: `+10%` crit chance, `+15%` crit damage, `+15%` projectile damage, True Shot | Marksman's Focus |
-| Fighter | Arms: `+10%` attack speed, `+1` attack damage, `+15%` attack speed, Warmonger | Vanguard: `+2` armor, `+1` armor toughness, `+10%` knockback resistance, Unbreakable Bond | Fighter's Oath |
-| Artillery | Spellcasting: `5%` faster casts, `+10%` spell power, `+50` max mana, Arcane Mastery | Summoner: `+10%` summon damage, `+50` max mana, `+15%` summon damage, Legion | Artillery's Barrage |
-| Spellslinger | Tempo: `-10%` cooldown, `-10%` cast time, `-15%` cooldown, Overclock | Wellspring: `+25` max mana, `+10%` casting movement, `+50` max mana, Endless Well | Arcane Barrage |
-| Archmage | Pyromancy: `+15%` fire power, `+10%` spell power, `+20%` fire power, Pyre | Storm: `+15%` lightning power, `+10%` spell power, `+20%` lightning power, Tempest | Archmage's Wrath |
+| Subclass | Branch A | Branch B | Branch C | Shared capstone |
+| --- | --- | --- | --- | --- |
+| Skirmisher | Precision: `+10%` crit chance, `+15%` crit damage, `+10%` dodge chance, Perfect Timing | Flurry: `+10%` attack speed, `+1` attack damage, `+15%` attack speed, Blade Dance | Evasion: `+5%` dodge chance, `+5%` movement speed, `+10%` dodge chance, Ghost Step | Skirmisher's Cadence |
+| Juggernaut | Arms: `+2` attack damage, `+10%` attack speed, `+2` attack damage, Executioner | Bulwark: `+2` armor, `+1` armor toughness, `+10%` knockback resistance, Unbreakable | Impact: `+1` armor pierce, `+1` attack damage, `+2` armor pierce, Earthbreaker | Juggernaut's Resolve |
+| Gunner | Ballistics: `+10%` gun damage, `+1` piercing, `+15%` gun damage, Deadeye | Handling: `+5%` fire rate, `-10%` spread, `-15%` ammo use, Gunslinger | Mobility: `+3%` movement speed, `+5%` dodge chance, `+15%` bullet speed, Hit and Run | Gunner's Discipline |
+| Marksman | Marksmanship: `+15%` arrow damage, `+10%` projectile damage, `+10%` draw speed, Deadeye | Precision: `+10%` crit chance, `+15%` crit damage, `+15%` projectile damage, True Shot | Survival: `+2` max health, `+5%` movement speed, `+10%` healing received, Steady Aim | Marksman's Focus |
+| Fighter | Arms: `+10%` attack speed, `+1` attack damage, `+15%` attack speed, Warmonger | Vanguard: `+2` armor, `+1` armor toughness, `+10%` knockback resistance, Unbreakable Bond | Command: `+10%` summon damage, `+1` attack damage, `+15%` summon damage, Pack Leader | Fighter's Oath |
+| Artillery | Spellcasting: `5%` faster casts, `+10%` spell power, `+50` max mana, Arcane Mastery | Summoner: `+10%` summon damage, `+50` max mana, `+15%` summon damage, Legion | Reserve: `+25` max mana, `-5%` cast time, `-10%` cooldown, Overcharge | Artillery's Barrage |
+| Spellslinger | Tempo: `-10%` cooldown, `-10%` cast time, `-15%` cooldown, Overclock | Wellspring: `+25` max mana, `+10%` casting movement, `+50` max mana, Endless Well | Power: `+5%` spell power, `+5%` spell power, `+10%` spell power, Glass Cannon | Arcane Barrage |
+| Archmage | Pyromancy: `+15%` fire power, `+10%` spell power, `+20%` fire power, Pyre | Storm: `+15%` lightning power, `+10%` spell power, `+20%` lightning power, Tempest | Focus: `+5%` spell resist, `-5%` cast time, `+10%` spell resist, Unbroken Focus | Archmage's Wrath |
 
 Rewards are cumulative: a branch with several damage nodes gives its final value on
 top of the trunk and the previous tiers. The branch commit nodes and the shared

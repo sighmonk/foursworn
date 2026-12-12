@@ -18,10 +18,6 @@
         "melee_juggernaut_4"
       ],
       [
-        "melee_juggernaut_3",
-        "melee_juggernaut_5"
-      ],
-      [
         "melee_juggernaut_4",
         "melee_juggernaut_6"
       ],
@@ -32,6 +28,14 @@
       [
         "melee_juggernaut_8",
         "melee_juggernaut_10"
+      ],
+      [
+        "melee_juggernaut_10",
+        "melee_juggernaut_12"
+      ],
+      [
+        "melee_juggernaut_3",
+        "melee_juggernaut_5"
       ],
       [
         "melee_juggernaut_5",
@@ -46,11 +50,27 @@
         "melee_juggernaut_11"
       ],
       [
-        "melee_juggernaut_10",
+        "melee_juggernaut_11",
         "melee_juggernaut_12"
       ],
       [
-        "melee_juggernaut_11",
+        "melee_juggernaut_3",
+        "melee_juggernaut_14"
+      ],
+      [
+        "melee_juggernaut_14",
+        "melee_juggernaut_15"
+      ],
+      [
+        "melee_juggernaut_15",
+        "melee_juggernaut_16"
+      ],
+      [
+        "melee_juggernaut_16",
+        "melee_juggernaut_17"
+      ],
+      [
+        "melee_juggernaut_17",
         "melee_juggernaut_12"
       ],
       [
