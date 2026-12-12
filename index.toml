@@ -514,7 +514,7 @@ hash = "f1e4349dbdb404ad09ea08343a0cf4240ad3f6673ae138ea6f47f6a4dbf636b4"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "0718872bc544c2310616768252d7a3cd4812516091b2035890b8769db1f7423c"
+hash = "cb385fe0087d3db975f9575a249c329da3f3286c7e24b7aa6e4f160255e3c975"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-apotheosis-balance/data/apotheosis/rarities/common.json"
@@ -655,6 +655,26 @@ hash = "6317b3a28f870f84963b02be355be2c6b31569e7cbdadb38700f9b33c3ccf21d"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quiet-load/pack.mcmeta"
 hash = "d5b5ae680ea7c3c38785aa0ad5e1aba9dedfa4eb1dc9013e8f9cdd0cf8cc28b2"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-ru-nether-regions/data/regions_unexplored/lithostitched/region/blackstone_basin.json"
+hash = "b6e5c141991323dbf7b4bdc7000a55a5f17e2879b3b376360da4f7a5e80a3358"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-ru-nether-regions/data/regions_unexplored/lithostitched/region/glistering_meadow.json"
+hash = "8796f3674d68a0c39ecd5ecbf51bad6057c03dc2ad403cc612470bd5422eb45a"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-ru-nether-regions/data/regions_unexplored/lithostitched/region/infernal_holt.json"
+hash = "e1f47f2ff16e39272f3d8f2d52f0e13bde9bcde0ab8a2a40e153e01c049e4786"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-ru-nether-regions/data/regions_unexplored/lithostitched/region/mycotoxic_undergrowth.json"
+hash = "66932726371355af63b9bac16454623d3931499b0cab23f8e37e131d03d42a29"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-ru-nether-regions/pack.mcmeta"
+hash = "6b4b4598c88e53a6c6ad32c5aa1d4c1d924d8e9a5240c64b8872df0dbadf971d"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/alshanex_familiars/worldgen/structure/hunter_campsite.json"
