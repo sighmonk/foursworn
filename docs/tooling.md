@@ -95,13 +95,18 @@ Turns the Pufferfish Skills data into one self-contained page,
 ```
 
 The page has a tab per category plus an **All trees** tab. All trees puts the base
-tree and the Draconic Legacy tree in the top row, then lays every class tree below
-the dragon gates and every subclass tree below its class choices. The layout is
+tree and the Draconic Legacy tree in the top row, then packs every class tree in the
+second row and every subclass tree in the rows below, four trees per row. Rows are
+packed left to right as a whole, and the bounds include the node cards (168x76), so two
+trees can never overlap. The layout is
 computed from the JSON bounds, not hardcoded: cross-tree links come from the
 `puffish_skills:command` reward whose `unlock_command` adds a
-`sighmonk_class_*` or `sighmonk_tree_*` tag for another category. A node's tooltip shows its cost,
-`required_spent_points`, humanised attribute rewards, the class flag it sets, and
-its exclusive neighbours; hovering also dims everything that is not directly
+`sighmonk_class_*` or `sighmonk_tree_*` tag for another category. Each node card shows
+its title, its generated description and its point cost, with `required_spent_points`
+as a coloured pill; the tooltip adds the humanised attribute rewards, the class flag it
+sets and its exclusive neighbours. The Draconic Legacy and class views also carry
+coloured callout notes that explain the class pick and the subclass lock. Hovering dims
+everything that is not directly
 connected. Tabs are deep-linkable (`#summoner`), and every view zooms and pans.
 
 The script is read-only: it writes `docs/skills.html` and nothing else. Missing

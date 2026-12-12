@@ -1,48 +1,48 @@
 {
   "dragon_root": {
-    "x": -120,
+    "x": -180,
     "y": 0,
     "definition": "dragon_root",
     "root": true
   },
   "dragon_melee": {
-    "x": -24,
-    "y": -144,
+    "x": 0,
+    "y": -288,
     "definition": "dragon_melee"
   },
-  "dragon_ranger": {
-    "x": -24,
-    "y": -48,
-    "definition": "dragon_ranger"
-  },
-  "dragon_summoner": {
-    "x": -24,
-    "y": 48,
-    "definition": "dragon_summoner"
-  },
-  "dragon_arcanist": {
-    "x": -24,
-    "y": 144,
-    "definition": "dragon_arcanist"
-  },
   "dragon_melee_training": {
-    "x": 120,
-    "y": -144,
+    "x": 180,
+    "y": -288,
     "definition": "dragon_melee_training"
   },
+  "dragon_ranger": {
+    "x": 0,
+    "y": -96,
+    "definition": "dragon_ranger"
+  },
   "dragon_ranger_training": {
-    "x": 120,
-    "y": -48,
+    "x": 180,
+    "y": -96,
     "definition": "dragon_ranger_training"
   },
+  "dragon_summoner": {
+    "x": 0,
+    "y": 96,
+    "definition": "dragon_summoner"
+  },
   "dragon_summoner_training": {
-    "x": 120,
-    "y": 48,
+    "x": 180,
+    "y": 96,
     "definition": "dragon_summoner_training"
   },
+  "dragon_arcanist": {
+    "x": 0,
+    "y": 288,
+    "definition": "dragon_arcanist"
+  },
   "dragon_arcanist_training": {
-    "x": 120,
-    "y": 144,
+    "x": 180,
+    "y": 288,
     "definition": "dragon_arcanist_training"
   }
 }

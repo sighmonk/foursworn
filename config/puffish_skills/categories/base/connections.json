@@ -23,15 +23,11 @@
       ],
       [
         "base_armor",
-        "base_haste"
+        "base_mana"
       ],
       [
         "base_armor",
-        "base_mana"
-      ],
-      [
-        "base_agility",
-        "base_mana"
+        "base_toughness"
       ],
       [
         "base_agility",
@@ -98,47 +94,139 @@
         "base_recovery"
       ],
       [
-        "base_quickness",
-        "base_recovery"
+        "base_force",
+        "base_warding"
       ],
       [
         "base_quickness",
         "base_warding"
       ],
       [
-        "base_reserve",
-        "base_warding"
+        "base_quickness",
+        "base_lethality"
       ],
       [
         "base_reserve",
         "base_lethality"
+      ],
+      [
+        "base_reserve",
+        "base_boon_1"
       ],
       [
         "base_stability",
-        "base_lethality"
+        "base_boon_1"
       ],
       [
         "base_recovery",
         "base_tenacity"
       ],
       [
-        "base_warding",
-        "base_tenacity"
+        "base_recovery",
+        "base_fortune"
       ],
       [
         "base_warding",
         "base_fortune"
+      ],
+      [
+        "base_warding",
+        "base_boon_2"
       ],
       [
         "base_lethality",
-        "base_fortune"
+        "base_boon_2"
+      ],
+      [
+        "base_lethality",
+        "base_boon_3"
+      ],
+      [
+        "base_boon_1",
+        "base_boon_3"
       ],
       [
         "base_tenacity",
-        "base_awakening"
+        "base_boon_4"
+      ],
+      [
+        "base_tenacity",
+        "base_boon_5"
       ],
       [
         "base_fortune",
+        "base_boon_5"
+      ],
+      [
+        "base_fortune",
+        "base_boon_6"
+      ],
+      [
+        "base_boon_2",
+        "base_boon_6"
+      ],
+      [
+        "base_boon_2",
+        "base_boon_7"
+      ],
+      [
+        "base_boon_3",
+        "base_boon_7"
+      ],
+      [
+        "base_vitality",
+        "base_endurance"
+      ],
+      [
+        "base_agility",
+        "base_focus"
+      ],
+      [
+        "base_power",
+        "base_force"
+      ],
+      [
+        "base_toughness",
+        "base_stability"
+      ],
+      [
+        "base_endurance",
+        "base_recovery"
+      ],
+      [
+        "base_focus",
+        "base_boon_1"
+      ],
+      [
+        "base_force",
+        "base_tenacity"
+      ],
+      [
+        "base_stability",
+        "base_boon_3"
+      ],
+      [
+        "base_recovery",
+        "base_boon_4"
+      ],
+      [
+        "base_boon_1",
+        "base_boon_7"
+      ],
+      [
+        "base_boon_4",
+        "base_awakening"
+      ],
+      [
+        "base_boon_5",
+        "base_awakening"
+      ],
+      [
+        "base_boon_6",
+        "base_awakening"
+      ],
+      [
+        "base_boon_7",
         "base_awakening"
       ]
     ]

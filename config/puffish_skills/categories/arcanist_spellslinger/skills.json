@@ -1,92 +1,147 @@
 {
   "arcanist_spellslinger_root": {
-    "x": -432,
+    "x": 0,
     "y": 0,
     "definition": "arcanist_spellslinger_root",
     "root": true
   },
   "arcanist_spellslinger_1": {
-    "x": -336,
+    "x": 180,
     "y": 0,
     "definition": "arcanist_spellslinger_1"
   },
   "arcanist_spellslinger_2": {
-    "x": -240,
+    "x": 360,
     "y": 0,
     "definition": "arcanist_spellslinger_2"
   },
   "arcanist_spellslinger_3": {
-    "x": -144,
+    "x": 540,
     "y": 0,
     "definition": "arcanist_spellslinger_3"
   },
   "arcanist_spellslinger_4": {
-    "x": -48,
-    "y": -192,
+    "x": 720,
+    "y": -180.0,
     "definition": "arcanist_spellslinger_4"
   },
-  "arcanist_spellslinger_6": {
-    "x": 48,
-    "y": -192,
-    "definition": "arcanist_spellslinger_6"
-  },
-  "arcanist_spellslinger_8": {
-    "x": 144,
-    "y": -192,
-    "definition": "arcanist_spellslinger_8"
-  },
-  "arcanist_spellslinger_10": {
-    "x": 240,
-    "y": -192,
-    "definition": "arcanist_spellslinger_10"
+  "arcanist_spellslinger_18": {
+    "x": 720,
+    "y": -60.0,
+    "definition": "arcanist_spellslinger_18"
   },
   "arcanist_spellslinger_5": {
-    "x": -48,
-    "y": 192,
+    "x": 720,
+    "y": 60.0,
     "definition": "arcanist_spellslinger_5"
   },
-  "arcanist_spellslinger_7": {
-    "x": 48,
-    "y": 192,
-    "definition": "arcanist_spellslinger_7"
-  },
-  "arcanist_spellslinger_9": {
-    "x": 144,
-    "y": 192,
-    "definition": "arcanist_spellslinger_9"
-  },
-  "arcanist_spellslinger_11": {
-    "x": 240,
-    "y": 192,
-    "definition": "arcanist_spellslinger_11"
-  },
   "arcanist_spellslinger_14": {
-    "x": -48,
-    "y": 0,
+    "x": 720,
+    "y": 180.0,
     "definition": "arcanist_spellslinger_14"
   },
+  "arcanist_spellslinger_6": {
+    "x": 900,
+    "y": -180.0,
+    "definition": "arcanist_spellslinger_6"
+  },
+  "arcanist_spellslinger_7": {
+    "x": 900,
+    "y": -60.0,
+    "definition": "arcanist_spellslinger_7"
+  },
+  "arcanist_spellslinger_19": {
+    "x": 900,
+    "y": 60.0,
+    "definition": "arcanist_spellslinger_19"
+  },
   "arcanist_spellslinger_15": {
-    "x": 48,
-    "y": 0,
+    "x": 900,
+    "y": 180.0,
     "definition": "arcanist_spellslinger_15"
   },
+  "arcanist_spellslinger_8": {
+    "x": 1080,
+    "y": -240.0,
+    "definition": "arcanist_spellslinger_8"
+  },
+  "arcanist_spellslinger_21": {
+    "x": 1080,
+    "y": -120.0,
+    "definition": "arcanist_spellslinger_21"
+  },
+  "arcanist_spellslinger_9": {
+    "x": 1080,
+    "y": 0.0,
+    "definition": "arcanist_spellslinger_9"
+  },
   "arcanist_spellslinger_16": {
-    "x": 144,
-    "y": 0,
+    "x": 1080,
+    "y": 120.0,
     "definition": "arcanist_spellslinger_16"
   },
+  "arcanist_spellslinger_20": {
+    "x": 1080,
+    "y": 240.0,
+    "definition": "arcanist_spellslinger_20"
+  },
+  "arcanist_spellslinger_10": {
+    "x": 1260,
+    "y": -240.0,
+    "definition": "arcanist_spellslinger_10"
+  },
+  "arcanist_spellslinger_11": {
+    "x": 1260,
+    "y": -120.0,
+    "definition": "arcanist_spellslinger_11"
+  },
+  "arcanist_spellslinger_22": {
+    "x": 1260,
+    "y": 0.0,
+    "definition": "arcanist_spellslinger_22"
+  },
   "arcanist_spellslinger_17": {
-    "x": 240,
-    "y": 0,
+    "x": 1260,
+    "y": 120.0,
     "definition": "arcanist_spellslinger_17"
   },
+  "arcanist_spellslinger_23": {
+    "x": 1260,
+    "y": 240.0,
+    "definition": "arcanist_spellslinger_23"
+  },
+  "arcanist_spellslinger_24": {
+    "x": 1440,
+    "y": -240.0,
+    "definition": "arcanist_spellslinger_24"
+  },
+  "arcanist_spellslinger_27": {
+    "x": 1440,
+    "y": -120.0,
+    "definition": "arcanist_spellslinger_27"
+  },
+  "arcanist_spellslinger_25": {
+    "x": 1440,
+    "y": 0.0,
+    "definition": "arcanist_spellslinger_25"
+  },
+  "arcanist_spellslinger_28": {
+    "x": 1440,
+    "y": 120.0,
+    "definition": "arcanist_spellslinger_28"
+  },
+  "arcanist_spellslinger_26": {
+    "x": 1440,
+    "y": 240.0,
+    "definition": "arcanist_spellslinger_26"
+  },
   "arcanist_spellslinger_12": {
-    "x": 336,
+    "x": 1620,
     "y": 0,
     "definition": "arcanist_spellslinger_12"
   },
   "arcanist_spellslinger_13": {
-    "x": 432,
+    "x": 1800,
     "y": 0,
     "definition": "arcanist_spellslinger_13"
   }

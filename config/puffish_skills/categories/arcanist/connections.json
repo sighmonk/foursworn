@@ -6,71 +6,199 @@
         "arcanist_core_2"
       ],
       [
-        "arcanist_core_2",
-        "arcanist_focus"
-      ],
-      [
-        "arcanist_focus",
-        "arcanist_cast_speed"
-      ],
-      [
-        "arcanist_cast_speed",
-        "arcanist_cap_destruction"
-      ],
-      [
         "root_arcanist",
         "arcanist_cooldown"
-      ],
-      [
-        "arcanist_cooldown",
-        "arcanist_mobility"
-      ],
-      [
-        "arcanist_mobility",
-        "arcanist_regen"
-      ],
-      [
-        "arcanist_regen",
-        "arcanist_cap_tempo"
       ],
       [
         "root_arcanist",
         "arcanist_core_1"
       ],
       [
+        "arcanist_core_2",
+        "arcanist_focus"
+      ],
+      [
+        "arcanist_core_2",
+        "arcanist_14"
+      ],
+      [
+        "arcanist_cooldown",
+        "arcanist_mobility"
+      ],
+      [
+        "arcanist_cooldown",
+        "arcanist_reserve"
+      ],
+      [
         "arcanist_core_1",
         "arcanist_reserve"
+      ],
+      [
+        "arcanist_focus",
+        "arcanist_cast_speed"
+      ],
+      [
+        "arcanist_focus",
+        "arcanist_regen"
+      ],
+      [
+        "arcanist_14",
+        "arcanist_regen"
+      ],
+      [
+        "arcanist_14",
+        "arcanist_15"
+      ],
+      [
+        "arcanist_mobility",
+        "arcanist_15"
+      ],
+      [
+        "arcanist_mobility",
+        "arcanist_resist"
       ],
       [
         "arcanist_reserve",
         "arcanist_resist"
       ],
       [
-        "arcanist_resist",
+        "arcanist_cast_speed",
+        "arcanist_cap_destruction"
+      ],
+      [
+        "arcanist_cast_speed",
+        "arcanist_cap_tempo"
+      ],
+      [
+        "arcanist_regen",
+        "arcanist_cap_tempo"
+      ],
+      [
+        "arcanist_regen",
         "arcanist_cap_ward"
       ],
       [
+        "arcanist_15",
+        "arcanist_cap_ward"
+      ],
+      [
+        "arcanist_15",
+        "arcanist_16"
+      ],
+      [
+        "arcanist_resist",
+        "arcanist_16"
+      ],
+      [
         "arcanist_cap_destruction",
-        "arcanist_path_spellslinger"
+        "arcanist_17"
+      ],
+      [
+        "arcanist_cap_destruction",
+        "arcanist_20"
       ],
       [
         "arcanist_cap_tempo",
-        "arcanist_path_spellslinger"
-      ],
-      [
-        "arcanist_cap_ward",
-        "arcanist_path_spellslinger"
-      ],
-      [
-        "arcanist_cap_destruction",
-        "arcanist_path_archmage"
+        "arcanist_20"
       ],
       [
         "arcanist_cap_tempo",
-        "arcanist_path_archmage"
+        "arcanist_18"
       ],
       [
         "arcanist_cap_ward",
+        "arcanist_18"
+      ],
+      [
+        "arcanist_cap_ward",
+        "arcanist_19"
+      ],
+      [
+        "arcanist_16",
+        "arcanist_19"
+      ],
+      [
+        "arcanist_17",
+        "arcanist_23"
+      ],
+      [
+        "arcanist_17",
+        "arcanist_21"
+      ],
+      [
+        "arcanist_20",
+        "arcanist_21"
+      ],
+      [
+        "arcanist_20",
+        "arcanist_22"
+      ],
+      [
+        "arcanist_18",
+        "arcanist_21"
+      ],
+      [
+        "arcanist_18",
+        "arcanist_22"
+      ],
+      [
+        "arcanist_19",
+        "arcanist_22"
+      ],
+      [
+        "arcanist_core_2",
+        "arcanist_cast_speed"
+      ],
+      [
+        "arcanist_core_1",
+        "arcanist_resist"
+      ],
+      [
+        "arcanist_focus",
+        "arcanist_cap_destruction"
+      ],
+      [
+        "arcanist_reserve",
+        "arcanist_16"
+      ],
+      [
+        "arcanist_cast_speed",
+        "arcanist_17"
+      ],
+      [
+        "arcanist_resist",
+        "arcanist_19"
+      ],
+      [
+        "arcanist_cap_destruction",
+        "arcanist_23"
+      ],
+      [
+        "arcanist_16",
+        "arcanist_22"
+      ],
+      [
+        "arcanist_23",
+        "arcanist_path_spellslinger"
+      ],
+      [
+        "arcanist_21",
+        "arcanist_path_spellslinger"
+      ],
+      [
+        "arcanist_22",
+        "arcanist_path_spellslinger"
+      ],
+      [
+        "arcanist_23",
+        "arcanist_path_archmage"
+      ],
+      [
+        "arcanist_21",
+        "arcanist_path_archmage"
+      ],
+      [
+        "arcanist_22",
         "arcanist_path_archmage"
       ]
     ]

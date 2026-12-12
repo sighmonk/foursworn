@@ -29,7 +29,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+1 Attack Damage."
   },
   "summoner_fighter_2": {
     "title": "+2 Max Health",
@@ -49,7 +50,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Max Health."
   },
   "summoner_fighter_3": {
     "title": "+10% Summon Damage",
@@ -69,10 +71,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Summon Damage."
   },
   "summoner_fighter_4": {
-    "title": "+10% Attack Speed",
+    "title": "Arms I",
     "icon": {
       "type": "item",
       "data": {
@@ -89,10 +92,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Attack Speed."
   },
   "summoner_fighter_5": {
-    "title": "+2 Armor",
+    "title": "Vanguard II",
     "icon": {
       "type": "item",
       "data": {
@@ -109,10 +113,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Armor."
   },
   "summoner_fighter_6": {
-    "title": "+1 Attack Damage",
+    "title": "Arms II",
     "icon": {
       "type": "item",
       "data": {
@@ -129,10 +134,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+1 Attack Damage."
   },
   "summoner_fighter_7": {
-    "title": "+1 Armor Toughness",
+    "title": "Vanguard III",
     "icon": {
       "type": "item",
       "data": {
@@ -149,17 +155,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+1 Armor Toughness."
   },
   "summoner_fighter_8": {
-    "title": "+15% Attack Speed",
+    "title": "Arms III",
     "icon": {
       "type": "item",
       "data": {
         "item": "cataclysm:ring_of_grudged"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -169,17 +176,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Attack Speed."
   },
   "summoner_fighter_9": {
-    "title": "+10% Knockback Resistance",
+    "title": "Vanguard V",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:shield"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -189,7 +197,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Knockback Resistance."
   },
   "summoner_fighter_10": {
     "title": "Warmonger",
@@ -199,7 +208,7 @@
         "item": "cataclysm:soul_render"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -217,7 +226,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+3 Attack Damage, +10% Attack Speed."
   },
   "summoner_fighter_11": {
     "title": "Unbreakable Bond",
@@ -227,7 +237,7 @@
         "item": "apotheosis:sigil_of_rebirth"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -245,7 +255,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+4 Max Health, +2 Armor."
   },
   "summoner_fighter_12": {
     "title": "Fighter's Oath",
@@ -255,7 +266,7 @@
         "item": "cataclysm:gauntlet_of_maelstrom"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -273,7 +284,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Attack Damage, +10% Summon Damage."
   },
   "summoner_fighter_13": {
     "title": "+3% Dodge Chance",
@@ -283,7 +295,7 @@
         "item": "minecraft:rabbit_foot"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -293,7 +305,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+3% Dodge Chance."
   },
   "summoner_fighter_14": {
     "title": "Command",
@@ -317,7 +330,7 @@
     ]
   },
   "summoner_fighter_15": {
-    "title": "+1 Attack Damage",
+    "title": "Command I",
     "icon": {
       "type": "item",
       "data": {
@@ -334,17 +347,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+1 Attack Damage."
   },
   "summoner_fighter_16": {
-    "title": "+15% Summon Damage",
+    "title": "Command II",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -354,7 +368,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Summon Damage."
   },
   "summoner_fighter_17": {
     "title": "Pack Leader",
@@ -365,7 +380,7 @@
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -380,6 +395,277 @@
         "data": {
           "attribute": "minecraft:generic.attack_speed",
           "value": 0.4,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_18": {
+    "title": "Vanguard I",
+    "description": "+1 Armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_19": {
+    "title": "Vanguard IV",
+    "description": "+1 Armor Toughness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_20": {
+    "title": "Command III",
+    "description": "+10% Summon Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_21": {
+    "title": "Arms IV",
+    "description": "+2 Attack Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_22": {
+    "title": "Vanguard VI",
+    "description": "+2 Armor Toughness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_23": {
+    "title": "Command IV",
+    "description": "+4 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_24": {
+    "title": "Arms V",
+    "description": "+3 Attack Damage, +15% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_25": {
+    "title": "Vanguard VII",
+    "description": "+2 Armor, +2 Armor Toughness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_26": {
+    "title": "Command VI",
+    "description": "+20% Summon Damage, +4 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_27": {
+    "title": "Arms VI",
+    "description": "+3 Attack Damage, +15% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "summoner_fighter_28": {
+    "title": "Command V",
+    "description": "+20% Summon Damage, +4 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
           "operation": "addition"
         }
       }

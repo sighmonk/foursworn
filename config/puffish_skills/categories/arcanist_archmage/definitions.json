@@ -29,7 +29,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Power."
   },
   "arcanist_archmage_2": {
     "title": "+25 Max Mana",
@@ -49,7 +50,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+25 Max Mana."
   },
   "arcanist_archmage_3": {
     "title": "-5% Cast Time",
@@ -69,10 +71,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-5% Cast Time."
   },
   "arcanist_archmage_4": {
-    "title": "+15% Fire Spell Power",
+    "title": "Pyromancy I",
     "icon": {
       "type": "item",
       "data": {
@@ -89,10 +92,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Fire Spell Power."
   },
   "arcanist_archmage_5": {
-    "title": "+15% Lightning Spell Power",
+    "title": "Storm II",
     "icon": {
       "type": "item",
       "data": {
@@ -109,10 +113,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Lightning Spell Power."
   },
   "arcanist_archmage_6": {
-    "title": "+10% Spell Power",
+    "title": "Pyromancy II",
     "icon": {
       "type": "item",
       "data": {
@@ -129,10 +134,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Power."
   },
   "arcanist_archmage_7": {
-    "title": "+10% Spell Power",
+    "title": "Storm III",
     "icon": {
       "type": "item",
       "data": {
@@ -149,17 +155,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Power."
   },
   "arcanist_archmage_8": {
-    "title": "+20% Fire Spell Power",
+    "title": "Pyromancy III",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:fire_upgrade_orb"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -169,17 +176,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+20% Fire Spell Power."
   },
   "arcanist_archmage_9": {
-    "title": "+20% Lightning Spell Power",
+    "title": "Storm V",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:lightning_upgrade_orb"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -189,7 +197,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+20% Lightning Spell Power."
   },
   "arcanist_archmage_10": {
     "title": "Pyre",
@@ -199,7 +208,7 @@
         "item": "irons_spellbooks:fire_upgrade_orb"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -217,7 +226,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+20% Fire Spell Power, +10% Spell Power."
   },
   "arcanist_archmage_11": {
     "title": "Tempest",
@@ -227,7 +237,7 @@
         "item": "irons_spellbooks:lightning_upgrade_orb"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -245,7 +255,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+20% Lightning Spell Power, +10% Spell Power."
   },
   "arcanist_archmage_12": {
     "title": "Archmage's Wrath",
@@ -255,7 +266,7 @@
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -297,7 +308,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Spell Power, +50 Max Mana, +10% Fire Spell Power, +10% Lightning Spell Power, +10% Spell Resist."
   },
   "arcanist_archmage_13": {
     "title": "+2% Life Steal",
@@ -307,7 +319,7 @@
         "item": "irons_spellbooks:blood_upgrade_orb"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -317,7 +329,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2% Life Steal."
   },
   "arcanist_archmage_14": {
     "title": "Focus",
@@ -341,7 +354,7 @@
     ]
   },
   "arcanist_archmage_15": {
-    "title": "-5% Cast Time",
+    "title": "Focus I",
     "icon": {
       "type": "item",
       "data": {
@@ -358,17 +371,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-5% Cast Time."
   },
   "arcanist_archmage_16": {
-    "title": "+10% Spell Resist",
+    "title": "Focus II",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:mana_ring"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -378,7 +392,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Resist."
   },
   "arcanist_archmage_17": {
     "title": "Unbroken Focus",
@@ -389,7 +404,7 @@
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -403,6 +418,277 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_18": {
+    "title": "Storm I",
+    "description": "+5% Lightning Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_19": {
+    "title": "Storm IV",
+    "description": "+5% Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_20": {
+    "title": "Focus III",
+    "description": "-10% Cast Time.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_21": {
+    "title": "Pyromancy IV",
+    "description": "+10% Fire Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:fire_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:fire_spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_22": {
+    "title": "Storm VI",
+    "description": "+10% Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_23": {
+    "title": "Focus IV",
+    "description": "+10% Spell Resist.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_24": {
+    "title": "Pyromancy V",
+    "description": "+20% Fire Spell Power, +15% Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:fire_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:fire_spell_power",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_25": {
+    "title": "Storm VII",
+    "description": "+20% Lightning Spell Power, +15% Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:lightning_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_26": {
+    "title": "Focus VI",
+    "description": "-15% Cast Time, +15% Spell Resist.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_27": {
+    "title": "Pyromancy VI",
+    "description": "+20% Fire Spell Power, +15% Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:fire_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:fire_spell_power",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_archmage_28": {
+    "title": "Focus V",
+    "description": "-15% Cast Time, +15% Spell Resist.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
           "value": 0.15,
           "operation": "addition"
         }

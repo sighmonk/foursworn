@@ -15,6 +15,13 @@ $skillsRoot = Join-Path $root 'config\puffish_skills'
 $configPath = Join-Path $skillsRoot 'config.json'
 $htmlPath = Join-Path $root 'docs\skills.html'
 
+# Node cards are 168x76 and centred on their point, so layout bounds must budget for
+# half a card on each side.
+$nodeHalfWidth = 84.0
+$nodeHalfHeight = 38.0
+$rowGap = 220.0
+$rowStep = 300.0
+
 if (-not (Test-Path -LiteralPath (Split-Path -Parent $htmlPath))) {
     throw "missing $(Split-Path -Parent $htmlPath)"
 }
@@ -319,7 +326,18 @@ function Get-CategoryBounds([string]$categoryId) {
     if ($minX -eq [double]::PositiveInfinity) {
         $minX = 0; $maxX = 0; $minY = 0; $maxY = 0
     }
-    return @{ minX = $minX; maxX = $maxX; minY = $minY; maxY = $maxY; width = $maxX - $minX; height = $maxY - $minY }
+    $minX -= $nodeHalfWidth
+    $maxX += $nodeHalfWidth
+    $minY -= $nodeHalfHeight
+    $maxY += $nodeHalfHeight
+    return @{
+        minX   = $minX
+        maxX   = $maxX
+        minY   = $minY
+        maxY   = $maxY
+        width  = $maxX - $minX
+        height = $maxY - $minY
+    }
 }
 
 $baseCategory = 'base'
@@ -328,21 +346,9 @@ if (-not $categories.ContainsKey($baseCategory)) {
 }
 
 $placed = @{}
-$rootBounds = Get-CategoryBounds $baseCategory
-$placed[$baseCategory] = @{
-    offsetX  = 0
-    offsetY  = 0
-    width    = $rootBounds.width
-    minX     = $rootBounds.minX
-    maxX     = $rootBounds.maxX
-    minY     = $rootBounds.minY
-    maxY     = $rootBounds.maxY
-    centerX  = ($rootBounds.minX + $rootBounds.maxX) / 2
-    centerY  = ($rootBounds.minY + $rootBounds.maxY) / 2
-}
 
-# Top-level trees that no gate opens. The dragon currency tree sits next to the
-# base tree; everything it opens is placed below it by Place-Children.
+# Top-level trees that no gate opens. The dragon currency tree shares row 0 with the
+# base tree; Place-Row packs both and everything below them.
 $extraRoots = @()
 foreach ($candidate in @('dragon')) {
     if ($categories.ContainsKey($candidate) -and $candidate -ne $baseCategory) {
@@ -350,54 +356,20 @@ foreach ($candidate in @('dragon')) {
     }
 }
 
-$rootCursor = $placed[$baseCategory].maxX + 200.0
-foreach ($extra in $extraRoots) {
-    $bounds = Get-CategoryBounds $extra
-    $offsetX = $rootCursor - $bounds.minX
-    $offsetY = -$bounds.minY
-    $placed[$extra] = @{
-        offsetX = $offsetX
-        offsetY = $offsetY
-        width   = $bounds.width
-        minX    = $bounds.minX + $offsetX
-        maxX    = $bounds.maxX + $offsetX
-        minY    = $bounds.minY + $offsetY
-        maxY    = $bounds.maxY + $offsetY
-        centerX = (($bounds.minX + $offsetX) + ($bounds.maxX + $offsetX)) / 2
-        centerY = (($bounds.minY + $offsetY) + ($bounds.maxY + $offsetY)) / 2
-    }
-    $rootCursor += $bounds.width + 200.0
-}
 
-function Place-Children([string]$parentCategory) {
-    $children = @()
-    foreach ($target in $gateTargets[$parentCategory]) {
-        if ($placed.ContainsKey($target)) { continue }
-        if (-not $categories.ContainsKey($target)) { continue }
-        $children += $target
-    }
-    $children = @($children | Sort-Object { $categories[$_].order })
-    if ($children.Count -eq 0) { return }
-
-    $childBounds = @{}
-    $widest = 0.0
-    foreach ($child in $children) {
-        $bounds = Get-CategoryBounds $child
-        $childBounds[$child] = $bounds
-        if ($bounds.width -gt $widest) { $widest = $bounds.width }
-    }
-    $gap = 80.0
-    if ($widest -gt 300) { $gap = 160.0 }
-
+function Place-Row([string[]]$rowIds, [double]$rowY) {
+    if ($rowIds.Count -eq 0) { return }
+    $boundsById = @{}
     $blockWidth = 0.0
-    foreach ($child in $children) { $blockWidth += $childBounds[$child].width }
-    $blockWidth += $gap * ($children.Count - 1)
+    foreach ($child in $rowIds) {
+        $boundsById[$child] = Get-CategoryBounds $child
+        $blockWidth += $boundsById[$child].width
+    }
+    $blockWidth += $rowGap * ($rowIds.Count - 1)
 
-    $rowY = $placed[$parentCategory].maxY + 240.0
-    $cursor = $placed[$parentCategory].centerX - ($blockWidth / 2)
-
-    foreach ($child in $children) {
-        $bounds = $childBounds[$child]
+    $cursor = -($blockWidth / 2)
+    foreach ($child in $rowIds) {
+        $bounds = $boundsById[$child]
         $offsetX = $cursor - $bounds.minX
         $offsetY = $rowY - $bounds.minY
         $placed[$child] = @{
@@ -411,18 +383,54 @@ function Place-Children([string]$parentCategory) {
             centerX = (($bounds.minX + $offsetX) + ($bounds.maxX + $offsetX)) / 2
             centerY = (($bounds.minY + $offsetY) + ($bounds.maxY + $offsetY)) / 2
         }
-        $categories[$child].parent = $parentCategory
-        $cursor += $bounds.width + $gap
-    }
-
-    foreach ($child in $children) {
-        Place-Children $child
+        $cursor += $bounds.width + $rowGap
     }
 }
 
-Place-Children $baseCategory
-foreach ($extra in $extraRoots) {
-    Place-Children $extra
+# Depth in the gate hierarchy: base and the standalone dragon tree share row 0, a class
+# is one row below the dragon gates, a subclass one row below its class. Rows are packed
+# left to right as a whole, so a wide subclass tree can never overlap its neighbour.
+$depthOf = @{}
+$depthOf[$baseCategory] = 0
+foreach ($extra in $extraRoots) { $depthOf[$extra] = 0 }
+$queue = New-Object System.Collections.Generic.Queue[string]
+$queue.Enqueue($baseCategory)
+foreach ($extra in $extraRoots) { $queue.Enqueue($extra) }
+while ($queue.Count -gt 0) {
+    $current = $queue.Dequeue()
+    foreach ($target in $gateTargets[$current]) {
+        if ($depthOf.ContainsKey($target)) { continue }
+        if (-not $categories.ContainsKey($target)) { continue }
+        $depthOf[$target] = $depthOf[$current] + 1
+        $categories[$target].parent = $current
+        $queue.Enqueue($target)
+    }
+}
+
+$rowsByDepth = @{}
+foreach ($categoryId in $categoryIds) {
+    if (-not $depthOf.ContainsKey($categoryId)) { continue }
+    $depth = $depthOf[$categoryId]
+    if (-not $rowsByDepth.ContainsKey($depth)) { $rowsByDepth[$depth] = @() }
+    $rowsByDepth[$depth] += $categoryId
+}
+
+$rowY = 0.0
+$maxPerRow = 4
+foreach ($depth in @($rowsByDepth.Keys | Sort-Object)) {
+    $rowIds = @($rowsByDepth[$depth] | Sort-Object { $categories[$_].order })
+    for ($start = 0; $start -lt $rowIds.Count; $start += $maxPerRow) {
+        $last = [Math]::Min($start + $maxPerRow - 1, $rowIds.Count - 1)
+        $chunk = @($rowIds[$start..$last])
+        Place-Row $chunk $rowY
+        $rowHeight = 0.0
+        foreach ($categoryId in $chunk) {
+            if ($placed[$categoryId].maxY - $rowY -gt $rowHeight) {
+                $rowHeight = $placed[$categoryId].maxY - $rowY
+            }
+        }
+        $rowY += $rowHeight + $rowStep
+    }
 }
 
 $orphans = @()
@@ -503,6 +511,9 @@ foreach ($edge in $gateEdgeList) {
     $allEdges += $edge
 }
 
+$noteHalfWidth = 170.0
+$noteHalfHeight = 62.0
+
 $views = @()
 $views += [ordered]@{
     id          = 'all'
@@ -512,34 +523,116 @@ $views += [ordered]@{
     height      = [int][math]::Round(($allMaxY - $allMinY) + 2 * $allPadding, 0)
     nodes       = $allNodes
     edges       = $allEdges
+    notes       = @()
 }
 
 foreach ($categoryId in $categoryIds) {
-    $bounds = Get-CategoryBounds $categoryId
     $padding = 90.0
-    $shiftX = -$bounds.minX + $padding
-    $shiftY = -$bounds.minY + $padding
     $nodes = @()
     foreach ($position in $positions[$categoryId]) {
         $nodes += [ordered]@{
             key  = $position.key
             cat  = $categoryId
-            x    = [int][math]::Round($position.x + $shiftX, 0)
-            y    = [int][math]::Round($position.y + $shiftY, 0)
+            x    = [double]$position.x
+            y    = [double]$position.y
             root = [bool]$position.root
             cost = [int]$skills[$position.key].cost
         }
     }
+
+    # Mechanic callouts. They are placed in the empty space around the tree and the
+    # canvas grows to include them.
+    $notes = @()
+    $choiceNodes = @($nodes | Where-Object { $skills[$_.key].required -gt 0 })
+    if ($categoryId -eq 'dragon') {
+        $classGates = @($nodes | Where-Object {
+                $skills[$_.key].rewards | Where-Object {
+                    $_.kind -eq 'command' -and $_.unlockCategory -in @('melee', 'ranger', 'summoner', 'arcanist')
+                }
+            })
+        $trainingGates = @($nodes | Where-Object {
+                $skills[$_.key].rewards | Where-Object {
+                    $_.kind -eq 'command' -and $_.lockCommand -match 'sighmonk_pending_training_'
+                }
+            })
+        if ($classGates.Count -gt 0) {
+            $rootNode = $nodes | Where-Object { $_.root } | Select-Object -First 1
+            $topY = ($classGates | ForEach-Object { $_.y } | Measure-Object -Minimum).Minimum
+            $notes += [ordered]@{
+                x     = [double]$rootNode.x
+                y     = [double]($topY - 180)
+                tone  = 'amber'
+                title = 'Pick one class'
+                text  = 'Your first Dragon point opens one class. Every dragon kill pays another point, so the other classes open later - nothing is lost by choosing.'
+            }
+        }
+        if ($trainingGates.Count -gt 0) {
+            $notes += [ordered]@{
+                x     = [double](($trainingGates | ForEach-Object { $_.x } | Measure-Object -Maximum).Maximum + 260)
+                y     = [double](($trainingGates | ForEach-Object { $_.y } | Measure-Object -Average).Average)
+                tone  = 'violet'
+                title = 'Training gates'
+                text  = 'A training gate opens the second subclass of a class you already finished. It does not open a new class.'
+            }
+        }
+    } elseif ($choiceNodes.Count -eq 2) {
+        $notes += [ordered]@{
+            x     = [double](($choiceNodes | ForEach-Object { $_.x } | Measure-Object -Average).Average + 400)
+            y     = 0
+            tone  = 'amber'
+            title = 'One subclass, for now'
+            text  = 'Picking a subclass spends the last point of this tree and locks the other choice. Buy this class''s training gate in Draconic Legacy to open it later.'
+        }
+    } elseif ($categoryId -eq 'base') {
+        $root = $nodes | Where-Object { $_.root } | Select-Object -First 1
+        $notes += [ordered]@{
+            x     = [double]$root.x
+            y     = [double]($root.y - 220)
+            tone  = 'blue'
+            title = 'Adventurer points'
+            text  = 'Quest tokens pay for these stats. The capstone costs 1 point, needs 5 spent, and hands over your first Dragon point.'
+        }
+    }
+
+    $minX = [double]::PositiveInfinity
+    $maxX = [double]::NegativeInfinity
+    $minY = [double]::PositiveInfinity
+    $maxY = [double]::NegativeInfinity
+    foreach ($node in $nodes) {
+        if ($node.x - $nodeHalfWidth -lt $minX) { $minX = $node.x - $nodeHalfWidth }
+        if ($node.x + $nodeHalfWidth -gt $maxX) { $maxX = $node.x + $nodeHalfWidth }
+        if ($node.y - $nodeHalfHeight -lt $minY) { $minY = $node.y - $nodeHalfHeight }
+        if ($node.y + $nodeHalfHeight -gt $maxY) { $maxY = $node.y + $nodeHalfHeight }
+    }
+    foreach ($note in $notes) {
+        if ($note.x - $noteHalfWidth -lt $minX) { $minX = $note.x - $noteHalfWidth }
+        if ($note.x + $noteHalfWidth -gt $maxX) { $maxX = $note.x + $noteHalfWidth }
+        if ($note.y - $noteHalfHeight -lt $minY) { $minY = $note.y - $noteHalfHeight }
+        if ($note.y + $noteHalfHeight -gt $maxY) { $maxY = $note.y + $noteHalfHeight }
+    }
+
+    $shiftX = -$minX + $padding
+    $shiftY = -$minY + $padding
+    foreach ($node in $nodes) {
+        $node.x = [int][math]::Round($node.x + $shiftX, 0)
+        $node.y = [int][math]::Round($node.y + $shiftY, 0)
+    }
+    foreach ($note in $notes) {
+        $note.x = [int][math]::Round($note.x + $shiftX, 0)
+        $note.y = [int][math]::Round($note.y + $shiftY, 0)
+    }
+
     $edges = @()
     foreach ($edge in $localEdges[$categoryId]) { $edges += $edge }
     $views += [ordered]@{
         id          = $categoryId
         title       = $categories[$categoryId].title
         description = $categories[$categoryId].description
-        width       = [int][math]::Round($bounds.width + 2 * $padding, 0)
-        height      = [int][math]::Round($bounds.height + 2 * $padding, 0)
+        width       = [int][math]::Round(($maxX - $minX) + 2 * $padding, 0)
+        height      = [int][math]::Round(($maxY - $minY) + 2 * $padding, 0)
         nodes       = $nodes
         edges       = $edges
+        notes       = $notes
     }
 }
 
@@ -613,18 +706,31 @@ $template = @'
   .edge.exclusive { stroke: #ef4444; stroke-dasharray: 7 6; opacity: .8; }
   .edge.gate { stroke: #f59e0b; stroke-dasharray: 3 7; stroke-width: 2.4; opacity: .85; }
   .edge.is-active { stroke: #e2e8f0; opacity: 1; stroke-width: 3; }
-  .node { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; display: flex; align-items: center; justify-content: center; background: #111c2e; border: 2px solid var(--c, #475569); border-radius: 11px; color: var(--c, #e2e8f0); cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); transition: transform .08s ease, box-shadow .08s ease, opacity .12s ease, border-color .12s ease; }
-  .node:hover, .node:focus-visible { transform: scale(1.12); z-index: 3; box-shadow: 0 0 0 3px rgba(226, 232, 240, .25); outline: none; }
+  .node { position: absolute; width: 168px; height: 76px; margin: -38px 0 0 -84px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 10px 16px; background: #111c2e; border: 2px solid var(--c, #475569); border-radius: 11px; color: var(--c, #e2e8f0); cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); text-align: left; transition: transform .08s ease, box-shadow .08s ease, opacity .12s ease, border-color .12s ease; }
+  .node:hover, .node:focus-visible { transform: scale(1.05); z-index: 3; box-shadow: 0 0 0 3px rgba(226, 232, 240, .25); outline: none; }
   .node.root { border-width: 3px; box-shadow: 0 0 0 4px rgba(226, 232, 240, .14), 0 2px 10px rgba(0, 0, 0, .35); }
-  .node .glyph { font-size: 15px; font-weight: 700; letter-spacing: .5px; }
-  .node .cost { position: absolute; top: -7px; right: -7px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: #0f172a; border: 1px solid var(--c, #475569); color: #f8fafc; font-size: 11px; line-height: 17px; text-align: center; }
-  .node .gate-mark { position: absolute; bottom: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; background: #f59e0b; color: #0f172a; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }
+  .node .node-title { font-size: 12.5px; font-weight: 650; line-height: 1.15; color: #f8fafc; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .node .node-desc { font-size: 10.5px; line-height: 1.2; color: #94a3b8; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .node .cost { position: absolute; right: 9px; bottom: 5px; font-size: 12px; font-weight: 800; font-style: italic; color: var(--cost-color, #5eead4); letter-spacing: .2px; }
+  .node .req { position: absolute; left: 9px; bottom: 5px; font-size: 10.5px; font-weight: 600; font-style: italic; color: #c4b5fd; }
+  .node .gate-mark { position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%; background: #f59e0b; color: #0f172a; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }
+  .note { position: absolute; width: 320px; padding: 11px 13px 12px; border-radius: 11px; border: 1px solid; transform: translate(-50%, -50%); font-size: 12px; line-height: 1.4; pointer-events: none; box-shadow: 0 8px 22px rgba(0, 0, 0, .4); z-index: 2; }
+  .note h4 { margin: 0 0 4px; font-size: 12.5px; letter-spacing: .2px; }
+  .note.amber { background: rgba(120, 53, 15, .55); border-color: #f59e0b; color: #fde68a; }
+  .note.amber h4 { color: #fbbf24; }
+  .note.violet { background: rgba(76, 29, 149, .5); border-color: #a78bfa; color: #ddd6fe; }
+  .note.violet h4 { color: #c4b5fd; }
+  .note.blue { background: rgba(12, 74, 110, .55); border-color: #38bdf8; color: #bae6fd; }
+  .note.blue h4 { color: #7dd3fc; }
   .canvas.hovering .node:not(.is-active):not(.is-neighbour) { opacity: .3; }
   .canvas.hovering .edge:not(.is-active) { opacity: .12; }
   #tooltip { position: fixed; z-index: 20; max-width: 340px; padding: 12px 14px; background: #111827; border: 1px solid #334155; border-radius: 9px; box-shadow: 0 12px 32px rgba(0, 0, 0, .55); font-size: 13px; line-height: 1.45; pointer-events: none; }
   #tooltip[hidden] { display: none; }
   #tooltip h3 { margin: 0 0 2px; font-size: 15px; }
   #tooltip .tt-cat { margin: 0 0 8px; color: #94a3b8; font-size: 12px; }
+  #tooltip .tt-badge { display: inline-block; margin: 0 6px 6px 0; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-style: italic; font-weight: 700; }
+  #tooltip .tt-badge.cost { background: rgba(94, 234, 212, .14); border: 1px solid #5eead4; color: #5eead4; }
+  #tooltip .tt-badge.req { background: rgba(196, 181, 253, .14); border: 1px solid #c4b5fd; color: #c4b5fd; }
   #tooltip p { margin: 0 0 8px; color: #e2e8f0; }
   #tooltip ul { margin: 0 0 8px; padding-left: 18px; }
   #tooltip li { margin: 2px 0; }
@@ -638,7 +744,7 @@ $template = @'
 <body>
 <header>
 <h1>Foursworn skill trees</h1>
-<p>Generated from <code>config/puffish_skills</code> by <code>scripts/generate-skill-trees.ps1</code>. Hover or focus a node for its cost, rewards and exclusions. The <b>All trees</b> tab puts the Adventurer tree at the root, the classes below the dragon gates and each subclass under its class; dashed amber lines are gate skills that open another tree, and a &#8599; badge marks a gate node. Solid lines are normal connections, dashed red lines are exclusive pairs.</p>
+<p>Generated from <code>config/puffish_skills</code> by <code>scripts/generate-skill-trees.ps1</code>. Every node shows its title, what it gives and its point cost; hover or focus one for the full reward list. The <b>All trees</b> tab puts the Adventurer tree at the root, the classes below the dragon gates and each subclass under its class; dashed amber lines are gate skills that open another tree, and a &#8599; badge marks a gate node. Solid lines are normal connections, dashed red lines are exclusive pairs. Coloured notes explain the class and subclass rules.</p>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Skill tree views"></nav>
 <ul class="legend">
   <li><i></i>normal connection</li>
@@ -646,7 +752,8 @@ $template = @'
   <li><i class="gate"></i>opens another tree</li>
   <li><i class="root"></i>root node</li>
   <li>&#8599; gate node</li>
-  <li>corner number = point cost</li>
+  <li><i style="border-top:none;color:#5eead4;font-style:italic;font-weight:700">1</i>point cost</li>
+  <li style="color:#c4b5fd;font-style:italic">requires N spent points</li>
 </ul>
 </header>
 <main id="views"></main>
@@ -695,6 +802,12 @@ const TREE_DATA = __DATA__;
     return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
   }
 
+  function costColor(cost) {
+    if (cost >= 3) { return '#f87171'; }
+    if (cost === 2) { return '#fbbf24'; }
+    return '#5eead4';
+  }
+
   function operationLabel(operation) {
     if (operation === 'multiply_base') { return 'multiplier on base'; }
     if (operation === 'multiply_total') { return 'multiplier on total'; }
@@ -718,9 +831,13 @@ const TREE_DATA = __DATA__;
     const fragment = document.createDocumentFragment();
     fragment.appendChild(el('h3', null, skill.title));
 
-    const facts = [category ? breadcrumb(category) : '', skill.cost > 0 ? 'cost ' + skill.cost : 'free'];
-    if (skill.required > 0) { facts.push('requires ' + skill.required + ' spent points'); }
-    fragment.appendChild(el('div', 'tt-cat', facts.join(' \u00b7 ')));
+    fragment.appendChild(el('div', 'tt-cat', category ? breadcrumb(category) : ''));
+    const badges = el('div');
+    badges.appendChild(el('span', 'tt-badge cost', skill.cost > 0 ? 'cost ' + skill.cost : 'free'));
+    if (skill.required > 0) {
+      badges.appendChild(el('span', 'tt-badge req', 'requires ' + skill.required + ' spent points'));
+    }
+    fragment.appendChild(badges);
 
     if (skill.description) {
       fragment.appendChild(el('p', null, skill.description));
@@ -930,12 +1047,26 @@ const TREE_DATA = __DATA__;
       element.style.left = node.x + 'px';
       element.style.top = node.y + 'px';
       element.style.setProperty('--c', categoryInfo ? categoryInfo.color : '#475569');
-      element.appendChild(el('span', 'glyph', glyph(skill ? skill.icon : '')));
+      element.style.setProperty('--cost-color', costColor(node.cost));
+      element.appendChild(el('span', 'node-title', skill && skill.title ? skill.title : node.key));
+      if (skill && skill.description) {
+        element.appendChild(el('span', 'node-desc', skill.description));
+      }
       if (node.cost > 0) { element.appendChild(el('span', 'cost', String(node.cost))); }
+      if (skill && skill.required > 0) { element.appendChild(el('span', 'req', 'requires ' + skill.required)); }
       const unlocks = skill && skill.rewards && skill.rewards.some(function (reward) { return reward.unlockCategory; });
       if (unlocks) { element.appendChild(el('span', 'gate-mark', '\u2197')); }
       canvas.appendChild(element);
       nodeElements[node.key] = element;
+    });
+
+    (view.notes || []).forEach(function (note) {
+      const element = el('div', 'note ' + note.tone);
+      element.style.left = note.x + 'px';
+      element.style.top = note.y + 'px';
+      element.appendChild(el('h4', null, note.title));
+      element.appendChild(el('div', null, note.text));
+      canvas.appendChild(element);
     });
 
     section.appendChild(viewport);
@@ -1090,3 +1221,6 @@ if ($Check) {
 
 [System.IO.File]::WriteAllText($htmlPath, $htmlText, [System.Text.UTF8Encoding]::new($false))
 Write-Output "updated $name ($($skills.Count) skills, $($allEdges.Count) edges, $($views.Count) views)"
+
+
+

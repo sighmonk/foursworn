@@ -29,7 +29,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Armor."
   },
   "melee_juggernaut_2": {
     "title": "+2 Max Health",
@@ -49,7 +50,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Max Health."
   },
   "melee_juggernaut_3": {
     "title": "+1 Armor Toughness",
@@ -69,10 +71,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+1 Armor Toughness."
   },
   "melee_juggernaut_4": {
-    "title": "+2 Attack Damage",
+    "title": "Arms I",
     "icon": {
       "type": "item",
       "data": {
@@ -89,10 +92,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Attack Damage."
   },
   "melee_juggernaut_5": {
-    "title": "+2 Armor",
+    "title": "Bulwark II",
     "icon": {
       "type": "item",
       "data": {
@@ -109,10 +113,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Armor."
   },
   "melee_juggernaut_6": {
-    "title": "+10% Attack Speed",
+    "title": "Arms II",
     "icon": {
       "type": "item",
       "data": {
@@ -129,10 +134,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Attack Speed."
   },
   "melee_juggernaut_7": {
-    "title": "+1 Armor Toughness",
+    "title": "Bulwark III",
     "icon": {
       "type": "item",
       "data": {
@@ -149,17 +155,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+1 Armor Toughness."
   },
   "melee_juggernaut_8": {
-    "title": "+2 Attack Damage",
+    "title": "Arms III",
     "icon": {
       "type": "item",
       "data": {
         "item": "cataclysm:soul_render"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -169,17 +176,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Attack Damage."
   },
   "melee_juggernaut_9": {
-    "title": "+10% Knockback Resistance",
+    "title": "Bulwark V",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:shield"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -189,7 +197,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Knockback Resistance."
   },
   "melee_juggernaut_10": {
     "title": "Executioner",
@@ -199,7 +208,7 @@
         "item": "cataclysm:gauntlet_of_maelstrom"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -225,7 +234,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+3 Attack Damage, +2 Armor Pierce, +2% Life Steal."
   },
   "melee_juggernaut_11": {
     "title": "Unbreakable",
@@ -235,7 +245,7 @@
         "item": "apotheosis:sigil_of_rebirth"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -261,7 +271,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+4 Max Health, +2 Armor, +1% Life Steal."
   },
   "melee_juggernaut_12": {
     "title": "Juggernaut's Resolve",
@@ -271,7 +282,7 @@
         "item": "cataclysm:gauntlet_of_bulwark"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -305,7 +316,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Armor, +2 Max Health, +1 Armor Toughness, +1 Armor Pierce."
   },
   "melee_juggernaut_13": {
     "title": "+5% Overheal",
@@ -315,7 +327,7 @@
         "item": "apotheosis:sigil_of_rebirth"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -325,7 +337,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Overheal."
   },
   "melee_juggernaut_14": {
     "title": "Impact",
@@ -349,7 +362,7 @@
     ]
   },
   "melee_juggernaut_15": {
-    "title": "+1 Attack Damage",
+    "title": "Impact I",
     "icon": {
       "type": "item",
       "data": {
@@ -366,17 +379,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+1 Attack Damage."
   },
   "melee_juggernaut_16": {
-    "title": "+2 Armor Pierce",
+    "title": "Impact II",
     "icon": {
       "type": "item",
       "data": {
         "item": "cataclysm:gauntlet_of_maelstrom"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -386,7 +400,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Armor Pierce."
   },
   "melee_juggernaut_17": {
     "title": "Earthbreaker",
@@ -397,7 +412,7 @@
         "item": "cataclysm:gauntlet_of_maelstrom"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -420,6 +435,277 @@
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
           "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_18": {
+    "title": "Bulwark I",
+    "description": "+1 Armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_19": {
+    "title": "Bulwark IV",
+    "description": "+1 Armor Toughness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_20": {
+    "title": "Impact III",
+    "description": "+2 Armor Pierce.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_maelstrom"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_21": {
+    "title": "Arms IV",
+    "description": "+2 Attack Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_22": {
+    "title": "Bulwark VI",
+    "description": "+2 Armor Toughness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_23": {
+    "title": "Impact IV",
+    "description": "+10% Knockback Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_maelstrom"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_24": {
+    "title": "Arms V",
+    "description": "+3 Attack Damage, +15% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_25": {
+    "title": "Bulwark VII",
+    "description": "+2 Armor, +2 Armor Toughness.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_26": {
+    "title": "Impact VI",
+    "description": "+3 Armor Pierce, +15% Knockback Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_maelstrom"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_27": {
+    "title": "Arms VI",
+    "description": "+3 Attack Damage, +15% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:soul_render"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_juggernaut_28": {
+    "title": "Impact V",
+    "description": "+3 Armor Pierce, +15% Knockback Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:gauntlet_of_maelstrom"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.15,
           "operation": "addition"
         }
       }

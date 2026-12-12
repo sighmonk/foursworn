@@ -423,10 +423,10 @@ Smoke test in a fresh world:
 2. Place and use a bed, a chest and a crafting table.
 3. Open the skills screen with `K`, buy a class gate.
 4. Cast `summon_vex` (or another summon spell), then any spell.
-5. Confirm the chapter rewards give skill tokens. Spend 10 in the Adventurer tree,
+5. Confirm the chapter rewards give skill tokens. Spend 5 in the Adventurer tree,
    buy **Choose Your Path** and confirm Draconic Legacy gets 1 point. Buy a class gate
    and confirm the `sighmonk_class_*` tag is set and the token menu lists that class.
-   Claim quests and allocate their tokens into the class tree; after 15 class points pick
+   Claim quests and allocate their tokens into the class tree; after 22 class points pick
    one subclass choice and confirm the `sighmonk_tree_*` tag is set. Confirm the other
    choice is unaffordable. Buy the class training gate in Draconic Legacy and confirm the
    other choice turns unlocked.
@@ -686,5 +686,6 @@ Smoke test in a fresh world:
 8. Claim the reward, confirm `bosses_final_dragon_repeat` also completed, claim its
    4 tokens, then kill the Reborn dragon again and confirm the quest resets and
    completes a second time.
+
 
 

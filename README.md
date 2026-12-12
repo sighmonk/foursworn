@@ -96,7 +96,7 @@ view, and a hover card with cost, rewards and exclusions for every node.
 - **Adventurer** starts with one point and grows from quest tokens, two per point quest.
   Its capstone, *Choose Your Path*, hands over the first Dragon point.
 - **Classes** (Melee, Ranger, Summoner, Arcanist) cost one dragon point to open and are
-  then funded by the same tokens. Each is three branches - offence, defence and
+  then funded by the same tokens. Each is a branch network - offence, defence and
   sustain or mobility - ending in a branch capstone.
 - **Subclasses** are picked at the end of a class tree, cost nothing to open, and add a
   third identity on top of the class. The second subclass of a class unlocks through the

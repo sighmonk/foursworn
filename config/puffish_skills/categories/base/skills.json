@@ -1,112 +1,147 @@
 {
   "base_root": {
-    "x": -336,
+    "x": 0,
     "y": 0,
     "definition": "base_root",
     "root": true
   },
   "base_vitality": {
-    "x": -240,
-    "y": -192,
+    "x": 180,
+    "y": -120.0,
     "definition": "base_vitality"
   },
   "base_armor": {
-    "x": -240,
-    "y": 0,
+    "x": 180,
+    "y": 0.0,
     "definition": "base_armor"
   },
   "base_agility": {
-    "x": -240,
-    "y": 192,
+    "x": 180,
+    "y": 120.0,
     "definition": "base_agility"
   },
   "base_power": {
-    "x": -144,
-    "y": -288,
+    "x": 360,
+    "y": -180.0,
     "definition": "base_power"
   },
   "base_haste": {
-    "x": -144,
-    "y": -96,
+    "x": 360,
+    "y": -60.0,
     "definition": "base_haste"
   },
   "base_mana": {
-    "x": -144,
-    "y": 96,
+    "x": 360,
+    "y": 60.0,
     "definition": "base_mana"
   },
   "base_toughness": {
-    "x": -144,
-    "y": 288,
+    "x": 360,
+    "y": 180.0,
     "definition": "base_toughness"
   },
   "base_endurance": {
-    "x": -48,
-    "y": -288,
+    "x": 540,
+    "y": -180.0,
     "definition": "base_endurance"
   },
   "base_luck": {
-    "x": -48,
-    "y": -96,
+    "x": 540,
+    "y": -60.0,
     "definition": "base_luck"
   },
   "base_sprint": {
-    "x": -48,
-    "y": 96,
+    "x": 540,
+    "y": 60.0,
     "definition": "base_sprint"
   },
   "base_focus": {
-    "x": -48,
-    "y": 288,
+    "x": 540,
+    "y": 180.0,
     "definition": "base_focus"
   },
   "base_force": {
-    "x": 48,
-    "y": -288,
+    "x": 720,
+    "y": -180.0,
     "definition": "base_force"
   },
   "base_quickness": {
-    "x": 48,
-    "y": -96,
+    "x": 720,
+    "y": -60.0,
     "definition": "base_quickness"
   },
   "base_reserve": {
-    "x": 48,
-    "y": 96,
+    "x": 720,
+    "y": 60.0,
     "definition": "base_reserve"
   },
   "base_stability": {
-    "x": 48,
-    "y": 288,
+    "x": 720,
+    "y": 180.0,
     "definition": "base_stability"
   },
   "base_recovery": {
-    "x": 144,
-    "y": -192,
+    "x": 900,
+    "y": -180.0,
     "definition": "base_recovery"
   },
   "base_warding": {
-    "x": 144,
-    "y": 0,
+    "x": 900,
+    "y": -60.0,
     "definition": "base_warding"
   },
   "base_lethality": {
-    "x": 144,
-    "y": 192,
+    "x": 900,
+    "y": 60.0,
     "definition": "base_lethality"
   },
+  "base_boon_1": {
+    "x": 900,
+    "y": 180.0,
+    "definition": "base_boon_1"
+  },
   "base_tenacity": {
-    "x": 240,
-    "y": -96,
+    "x": 1080,
+    "y": -180.0,
     "definition": "base_tenacity"
   },
   "base_fortune": {
-    "x": 240,
-    "y": 96,
+    "x": 1080,
+    "y": -60.0,
     "definition": "base_fortune"
   },
+  "base_boon_2": {
+    "x": 1080,
+    "y": 60.0,
+    "definition": "base_boon_2"
+  },
+  "base_boon_3": {
+    "x": 1080,
+    "y": 180.0,
+    "definition": "base_boon_3"
+  },
+  "base_boon_4": {
+    "x": 1260,
+    "y": -180.0,
+    "definition": "base_boon_4"
+  },
+  "base_boon_5": {
+    "x": 1260,
+    "y": -60.0,
+    "definition": "base_boon_5"
+  },
+  "base_boon_6": {
+    "x": 1260,
+    "y": 60.0,
+    "definition": "base_boon_6"
+  },
+  "base_boon_7": {
+    "x": 1260,
+    "y": 180.0,
+    "definition": "base_boon_7"
+  },
   "base_awakening": {
-    "x": 336,
+    "x": 1440,
     "y": 0,
     "definition": "base_awakening"
   }
