@@ -921,6 +921,10 @@ file = "config/serilum/villagernames/customnames.txt"
 hash = "1856fd455365c1a0f5a70638e10eb1e1c7270048907c01d34d60aa91500c5b13"
 
 [[files]]
+file = "config/sighmonk.json"
+hash = "5536dafd9544522561231792a559955f2c3df66a650c7b309c9a4527ce38b685"
+
+[[files]]
 file = "config/sighmonk_tokens.json"
 hash = "8d5276aff02f56817dc5788d71dbfa3882abe39010042faa487f23c44381e14e"
 
@@ -1078,11 +1082,11 @@ hash = "8acf9dd25fa96e417a56faca96e6fc681311b3ae9b1471ccd00ec92b49c58a3d"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_recipes.js"
-hash = "a598caba4d23558cd5e75490479466e6260952bad8923c01977664dc6351bb49"
+hash = "79c3c21d48296ecd168057744645fe252c8a17b23763eb7b0ce742b7d4c8d3f8"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_respec.js"
-hash = "be834e1cb18fbf53ed09ac4c94f2e7da3782978fe719c8133056537e308e910f"
+hash = "dee2fe97065c11a3cc66744da3c2716d69967eb203cd6d85b50d422f05e07c36"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_unification.js"
@@ -1094,7 +1098,7 @@ hash = "e942e1ac56e1a349b15f15e5af22f5af2c7c34c1f185b6dd64c7642d9d553e93"
 
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_items.js"
-hash = "e292dc44ee3190d4d5d351c5fe205296798690a0d9b5451acb5a075b650cf5a5"
+hash = "12ef57b203cdbc12bb9aeb12d936eddd9debcb7f7f4e52ad3596ecd5509af935"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"

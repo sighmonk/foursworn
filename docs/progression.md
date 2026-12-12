@@ -349,7 +349,8 @@ The respec item resets from the bottom up: subclasses first, then classes, then
 `dragon`, then `base`, then removes every unlock tag and pending training tag. The order
 keeps a tree's refund inside its own pool before the tag that feeds it is cleared.
 Resetting `dragon` only clears the gates; the kill points stay in the pool, so the player
-can re-pick which classes and training gates to open.
+can re-pick which classes and training gates to open. The item is off by default and
+gated by `config/sighmonk.json`, see [Respec item](#respec-item).
 
 `sighmonk_migration.js` erases the class and subclass pools bottom-up, resets `dragon`
 and `base`, then clears the legacy point sources and unlock tags from earlier layouts.
@@ -513,17 +514,30 @@ does not carry over, and the old nodes are gone.
 
 ## Respec item
 
-`sighmonk:skill_reset` (Echo of Rebirth) is registered in
-`kubejs/startup_scripts/sighmonk_items.js`. The recipe in
+`sighmonk:skill_reset` (Echo of Rebirth) is a **consumable**: it sits in the
+inventory until the player uses it, it is consumed on use, and it never hands out
+skill points. The player has to craft it and spend it. The recipe in
 `kubejs/server_scripts/sighmonk_recipes.js` is four echo shards, four netherite
-ingots and a nether star.
+ingots and a nether star; the item is registered in
+`kubejs/startup_scripts/sighmonk_items.js`. It is rare and unstackable, and uses the
+vanilla echo shard texture.
+
+It is **off by default**. `config/sighmonk.json` ships `{"respec": {"enabled": false}}`;
+while it stays off the recipe is not registered (so no recipe viewer offers it) and
+right-clicking a held or creative-given copy only prints "disabled in this pack" and
+changes nothing. Turning it on registers the recipe and enables the reset. The switch
+itself is documented in [config.md](config.md).
 
 Sneak + right-click resets the eight subclass trees, then the four class trees, then
 `dragon`, then `base`, removes every `sighmonk_class_*`, `sighmonk_tree_*` and
-`sighmonk_pending_training_*` tag, and consumes the item. The order is required:
-`skills reset` refunds the points spent in a pool before the unlock tag is cleared. Quest
-points already added to a pool stay there, so a re-picked tree keeps the points it earned.
-The dragon points earned from kills stay in the pool. The handler is `kubejs/server_scripts/sighmonk_respec.js`; the tooltip is in
+`sighmonk_pending_training_*` tag, plays the beacon deactivate sound, and consumes the
+item. Without sneak it only prints the hint and keeps the item. The order is required:
+`skills reset` refunds the points spent in a pool before the unlock tag is cleared.
+Quest points already added to a pool stay there, so a re-picked tree keeps the points it
+earned, and the dragon points earned from kills stay in the pool. Nothing is refunded
+into the inventory and no token is returned: the player re-picks a class and the
+points it keeps are the ones quests already paid in. The handler is
+`kubejs/server_scripts/sighmonk_respec.js`; the tooltip is in
 `kubejs/client_scripts/sighmonk_tooltips.js`. The one-time migration in
 `sighmonk_migration.js` uses the same order.
 
