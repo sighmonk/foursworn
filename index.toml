@@ -2036,6 +2036,11 @@ hash = "3a181c58191972f82c8d5b4f364d206da330acccc0fc4d3a4706d791e3cff7b1"
 metafile = true
 
 [[files]]
+file = "mods/sighmonk-advancements.pw.toml"
+hash = "00d3f73f5a4b4f4c1c896b38b4f97258aaeaa6a9ca97d30cdbe90695725e1475"
+metafile = true
+
+[[files]]
 file = "mods/sighmonk-bosses.pw.toml"
 hash = "2d4d9eea7b57d8c51e56c75729e4deebe394970c85a5eb47c6778edf7e51b679"
 metafile = true
