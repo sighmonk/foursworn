@@ -236,8 +236,9 @@ Points come from these places:
    starts a tree late can still finish it.
 
 The Adventurer limit is 21, the twenty stat nodes plus Awakening, and Awakening only
-needs 10 of them spent. The 54 point quests award 108 tokens, one point each. The dragon
-limit is 8: four class gates and four training gates. A player needs the Awakening point
+needs 10 of them spent. The 88 one-time quests award 176 tokens, one point each, and
+the repeatable Reborn dragon bounty adds four more per clear. The dragon limit is 8:
+four class gates and four training gates. A player needs the Awakening point
 plus 7 dragon kills to unlock every class and both disciplines of every class; further
 dragons only feed the tree catch-up. Repeatable Reborn kills also pay Adventurer points,
 so the base tree can be finished without every quest; once all 21 base points are spent
@@ -260,35 +261,41 @@ Sizing snapshot, taken when the token landed; recompute it as content grows:
 
 | Measure | Value |
 | --- | --- |
-| Quest rewards that pay points | 54 |
-| Tokens per quest | 2 |
-| Tokens from quests | 108 |
+| One-time quest rewards that pay points | 88 |
+| Tokens per one-time quest | 2 |
+| Tokens from one clear of every quest | 180 |
+| Tokens per repeatable Reborn dragon clear | 4 |
 | Points to fill every tree | 333 |
 
-The gap is paid by dragons, the repeatable source. Recount the quests with
-`Select-String -Path config/heracles/quests -Pattern '"title": "2 Skill Tokens"'`, and
+The 180 is 176 from the one-time quests plus one clear of
+`bosses_final_dragon_repeat`. After that, dragons and the repeatable bounty pay the
+rest. Recount the quests with
+`Select-String -Path config/heracles/quests -Pattern '"title": "[24] Skill Tokens"'`, and
 add the `cost` value of every node for the last row.
 
 ### Point budget by chapter
 
 A single played path costs `21` (Adventurer) `+ 16` (class) `+ 30` (subclass) `= 67`
 points; a player who opens every class and subclass needs 333. Tokens arrive in chapter
-order (`config/heracles/groups.txt`), two per point quest:
+order (`config/heracles/groups.txt`), two per one-time quest and four per repeatable
+Reborn dragon clear:
 
 | Chapter | Point quests | Tokens | Cumulative tokens | Cumulative points (with the starting point) |
 | --- | --- | --- | --- | --- |
-| Tutorials | 0 | 0 | 0 | 1 |
-| Advancements | 20 | 40 | 40 | 41 |
-| Awakening | 5 | 10 | 50 | 51 (+1 dragon point) |
-| Hearth and Trade | 6 | 12 | 62 | 63 |
-| Beneath the Stone | 5 | 10 | 72 | 73 |
-| Bosses | 1 | 2 | 74 | 75 |
-| The Burning Gate | 5 | 10 | 84 | 85 |
-| The Long Night | 4 | 8 | 92 | 93 |
-| Mastery | 5 | 10 | 102 | 103 |
-| Collector | 3 | 6 | 108 | 109 |
+| Tutorials | 7 | 14 | 14 | 15 |
+| Advancements | 20 | 40 | 54 | 55 |
+| Awakening | 6 | 12 | 66 | 67 (+1 dragon point) |
+| Hearth and Trade | 6 | 12 | 78 | 79 |
+| Beneath the Stone | 5 | 10 | 88 | 89 |
+| Bosses | 24 | 50 | 138 | 139 |
+| The Burning Gate | 5 | 10 | 148 | 149 |
+| The Long Night | 4 | 8 | 156 | 157 |
+| Mastery | 9 | 18 | 174 | 175 |
+| Collector | 3 | 6 | 180 | 181 |
 
-The first complete path (Adventurer, class and subclass finished) lands inside **Beneath
+The Bosses row counts 23 one-time quests (46 tokens) plus the repeatable
+`bosses_final_dragon_repeat` (4 tokens); later Reborn kills keep paying 4 each. The
+first complete path (Adventurer, class and subclass finished) lands inside **Beneath
 the Stone**; everything after that feeds a second class or second subclass, and dragon
 kills top up whichever trees are open. Token counts are the payout, not a requirement:
 the tables above only prove that a tree never needs more points than the campaign hands
