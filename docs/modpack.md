@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-249 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+248 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -77,7 +77,7 @@ that directory is the authoritative list. The pieces that matter:
   Create is optional content: no chapter, class tree or progression recipe asks
   for a machine. It earns its place through the Mastery quest chain and a
   mithril crushing recipe, so a factory saves work without ever being required.
-- **Combat and RPG**: Better Combat, Simply Bows and Tooltips, Artifacts, Relics,
+- **Combat and RPG**: Better Combat, Simply Tooltips, Artifacts, Relics,
   Charm of Undying, Elytra Slot, Caelus, AttributeFix, Apothic Attributes,
   Enchanting and Spawners, Scaling Mobs, Multiplayer Bosses, Fiw Bosses for the
   custom final dragon, Wither Reincarnated, Second Chance and MmmMmmMmmMmm
