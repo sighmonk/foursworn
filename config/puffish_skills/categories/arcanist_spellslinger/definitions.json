@@ -29,7 +29,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-5% Cooldown."
   },
   "arcanist_spellslinger_2": {
     "title": "-5% Cast Time",
@@ -49,7 +50,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-5% Cast Time."
   },
   "arcanist_spellslinger_3": {
     "title": "+10% Mana Regen",
@@ -69,10 +71,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Mana Regen."
   },
   "arcanist_spellslinger_4": {
-    "title": "-10% Cooldown",
+    "title": "Tempo I",
     "icon": {
       "type": "item",
       "data": {
@@ -89,10 +92,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-10% Cooldown."
   },
   "arcanist_spellslinger_5": {
-    "title": "+25 Max Mana",
+    "title": "Wellspring II",
     "icon": {
       "type": "item",
       "data": {
@@ -109,10 +113,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+25 Max Mana."
   },
   "arcanist_spellslinger_6": {
-    "title": "-10% Cast Time",
+    "title": "Tempo II",
     "icon": {
       "type": "item",
       "data": {
@@ -129,10 +134,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-10% Cast Time."
   },
   "arcanist_spellslinger_7": {
-    "title": "+10% Casting Movespeed",
+    "title": "Wellspring III",
     "icon": {
       "type": "item",
       "data": {
@@ -149,17 +155,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Casting Movespeed."
   },
   "arcanist_spellslinger_8": {
-    "title": "-15% Cooldown",
+    "title": "Tempo III",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:cooldown_ring"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -169,17 +176,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-15% Cooldown."
   },
   "arcanist_spellslinger_9": {
-    "title": "+50 Max Mana",
+    "title": "Wellspring V",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:mana_upgrade_orb"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -189,7 +197,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+50 Max Mana."
   },
   "arcanist_spellslinger_10": {
     "title": "Overclock",
@@ -199,7 +208,7 @@
         "item": "irons_spellbooks:cooldown_ring"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -225,7 +234,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-15% Cooldown, -10% Cast Time, +25% Mana Regen."
   },
   "arcanist_spellslinger_11": {
     "title": "Endless Well",
@@ -235,7 +245,7 @@
         "item": "irons_spellbooks:mana_ring"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -261,7 +271,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+50 Max Mana, +50% Mana Regen, +10% Casting Movespeed."
   },
   "arcanist_spellslinger_12": {
     "title": "Arcane Barrage",
@@ -271,7 +282,7 @@
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -305,7 +316,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "-10% Cooldown, -10% Cast Time, +10% Spell Power, +25% Mana Regen."
   },
   "arcanist_spellslinger_13": {
     "title": "+5% Overheal",
@@ -315,7 +327,7 @@
         "item": "minecraft:enchanted_golden_apple"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -325,7 +337,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Overheal."
   },
   "arcanist_spellslinger_14": {
     "title": "Power",
@@ -349,7 +362,7 @@
     ]
   },
   "arcanist_spellslinger_15": {
-    "title": "+5% Spell Power",
+    "title": "Power I",
     "icon": {
       "type": "item",
       "data": {
@@ -366,17 +379,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Spell Power."
   },
   "arcanist_spellslinger_16": {
-    "title": "+10% Spell Power",
+    "title": "Power II",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -386,7 +400,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Spell Power."
   },
   "arcanist_spellslinger_17": {
     "title": "Glass Cannon",
@@ -397,7 +412,7 @@
         "item": "irons_spellbooks:evocation_upgrade_orb"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -412,6 +427,277 @@
         "data": {
           "attribute": "irons_spellbooks:max_mana",
           "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_18": {
+    "title": "Wellspring I",
+    "description": "+10% Mana Regen.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_19": {
+    "title": "Wellspring IV",
+    "description": "+25 Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_20": {
+    "title": "Power III",
+    "description": "+10% Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_21": {
+    "title": "Tempo IV",
+    "description": "-10% Cast Time.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:cooldown_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_22": {
+    "title": "Wellspring VI",
+    "description": "+50 Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 50,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_23": {
+    "title": "Power IV",
+    "description": "+10% Spell Resist.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_24": {
+    "title": "Tempo V",
+    "description": "-15% Cast Time, -15% Cooldown.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:cooldown_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_25": {
+    "title": "Wellspring VII",
+    "description": "+50% Mana Regen, +75 Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:mana_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 75,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_26": {
+    "title": "Power VI",
+    "description": "+15% Spell Power, +15% Spell Resist.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_27": {
+    "title": "Tempo VI",
+    "description": "-15% Cast Time, -15% Cooldown.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:cooldown_ring"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcanist_spellslinger_28": {
+    "title": "Power V",
+    "description": "+15% Spell Power, +15% Spell Resist.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:evocation_upgrade_orb"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
+          "value": 0.15,
           "operation": "addition"
         }
       }

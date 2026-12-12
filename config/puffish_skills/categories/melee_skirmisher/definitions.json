@@ -29,7 +29,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Movement Speed."
   },
   "melee_skirmisher_2": {
     "title": "+5% Attack Speed",
@@ -49,7 +50,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Attack Speed."
   },
   "melee_skirmisher_3": {
     "title": "+5% Crit Chance",
@@ -69,10 +71,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Crit Chance."
   },
   "melee_skirmisher_4": {
-    "title": "+10% Crit Chance",
+    "title": "Precision I",
     "icon": {
       "type": "item",
       "data": {
@@ -89,10 +92,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Crit Chance."
   },
   "melee_skirmisher_5": {
-    "title": "+10% Attack Speed",
+    "title": "Flurry II",
     "icon": {
       "type": "item",
       "data": {
@@ -109,10 +113,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Attack Speed."
   },
   "melee_skirmisher_6": {
-    "title": "+15% Crit Damage",
+    "title": "Precision II",
     "icon": {
       "type": "item",
       "data": {
@@ -129,10 +134,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Crit Damage."
   },
   "melee_skirmisher_7": {
-    "title": "+1 Attack Damage",
+    "title": "Flurry III",
     "icon": {
       "type": "item",
       "data": {
@@ -149,17 +155,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+1 Attack Damage."
   },
   "melee_skirmisher_8": {
-    "title": "+10% Dodge Chance",
+    "title": "Precision III",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:phantom_membrane"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -169,17 +176,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Dodge Chance."
   },
   "melee_skirmisher_9": {
-    "title": "+15% Attack Speed",
+    "title": "Flurry V",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:diamond_sword"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -189,7 +197,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Attack Speed."
   },
   "melee_skirmisher_10": {
     "title": "Perfect Timing",
@@ -199,7 +208,7 @@
         "item": "minecraft:clock"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -225,7 +234,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Crit Chance, +20% Crit Damage, +5% Dodge Chance."
   },
   "melee_skirmisher_11": {
     "title": "Blade Dance",
@@ -235,7 +245,7 @@
         "item": "cataclysm:gauntlet_of_maelstrom"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -261,7 +271,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+2 Attack Damage, +5% Movement Speed, +1% Life Steal."
   },
   "melee_skirmisher_12": {
     "title": "Skirmisher's Cadence",
@@ -271,7 +282,7 @@
         "item": "irons_spellbooks:greater_evasion_elixir"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -297,7 +308,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Movement Speed, +10% Attack Speed, +5% Crit Chance."
   },
   "melee_skirmisher_14": {
     "title": "Evasion",
@@ -321,7 +333,7 @@
     ]
   },
   "melee_skirmisher_15": {
-    "title": "+5% Movement Speed",
+    "title": "Evasion I",
     "icon": {
       "type": "item",
       "data": {
@@ -338,17 +350,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Movement Speed."
   },
   "melee_skirmisher_16": {
-    "title": "+10% Dodge Chance",
+    "title": "Evasion II",
     "icon": {
       "type": "item",
       "data": {
         "item": "minecraft:phantom_membrane"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -358,7 +371,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Dodge Chance."
   },
   "melee_skirmisher_17": {
     "title": "Ghost Step",
@@ -369,7 +383,7 @@
         "item": "minecraft:rabbit_foot"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -405,13 +419,285 @@
         "item": "minecraft:golden_apple"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:healing_received",
           "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "description": "+10% Healing Received."
+  },
+  "melee_skirmisher_18": {
+    "title": "Flurry I",
+    "description": "+1 Attack Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:ring_of_grudged"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_19": {
+    "title": "Flurry IV",
+    "description": "+5% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:ring_of_grudged"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_20": {
+    "title": "Evasion III",
+    "description": "+5% Dodge Chance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:phantom_membrane"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_21": {
+    "title": "Precision IV",
+    "description": "+10% Crit Chance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_22": {
+    "title": "Flurry VI",
+    "description": "+10% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:ring_of_grudged"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_23": {
+    "title": "Evasion IV",
+    "description": "+5% Movement Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:phantom_membrane"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.005,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_24": {
+    "title": "Precision V",
+    "description": "+15% Crit Chance, +25% Crit Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_25": {
+    "title": "Flurry VII",
+    "description": "+3 Attack Damage, +15% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cataclysm:ring_of_grudged"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_26": {
+    "title": "Evasion VI",
+    "description": "+10% Dodge Chance, +10% Movement Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:phantom_membrane"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.01,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_27": {
+    "title": "Precision VI",
+    "description": "+15% Crit Chance, +25% Crit Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_skirmisher_28": {
+    "title": "Evasion V",
+    "description": "+10% Dodge Chance, +10% Movement Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:phantom_membrane"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.01,
           "operation": "addition"
         }
       }

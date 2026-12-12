@@ -437,7 +437,7 @@
       "text": "Your Adventurer training is complete. This grants the first Draconic Legacy point; spend it in the Draconic Legacy tab to open a class.",
       "extra": [
         {
-          "text": "\nRequires 10 points spent in the Adventurer tree.",
+          "text": "\nRequires 5 points spent in the Adventurer tree.",
           "color": "gold"
         }
       ]
@@ -449,7 +449,7 @@
       }
     },
     "cost": 1,
-    "required_spent_points": 10,
+    "required_spent_points": 5,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -462,6 +462,153 @@
         "type": "puffish_skills:command",
         "data": {
           "command": "heracles dummy sighmonk_awakened"
+        }
+      }
+    ]
+  },
+  "base_boon_1": {
+    "title": "Adventurer's Boon I",
+    "description": "+25 Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_boon_2": {
+    "title": "Adventurer's Boon II",
+    "description": "+5% Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_boon_3": {
+    "title": "Adventurer's Boon III",
+    "description": "+1 Armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_boon_4": {
+    "title": "Adventurer's Boon IV",
+    "description": "+1 Attack Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_boon_5": {
+    "title": "Adventurer's Boon V",
+    "description": "+1 Luck.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_boon_6": {
+    "title": "Adventurer's Boon VI",
+    "description": "+2 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "base_boon_7": {
+    "title": "Adventurer's Boon VII",
+    "description": "+5% Movement Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.005,
+          "operation": "addition"
         }
       }
     ]

@@ -6,28 +6,28 @@
         "dragon_melee"
       ],
       [
-        "dragon_root",
-        "dragon_ranger"
-      ],
-      [
-        "dragon_root",
-        "dragon_summoner"
-      ],
-      [
-        "dragon_root",
-        "dragon_arcanist"
-      ],
-      [
         "dragon_melee",
         "dragon_melee_training"
+      ],
+      [
+        "dragon_root",
+        "dragon_ranger"
       ],
       [
         "dragon_ranger",
         "dragon_ranger_training"
       ],
       [
+        "dragon_root",
+        "dragon_summoner"
+      ],
+      [
         "dragon_summoner",
         "dragon_summoner_training"
+      ],
+      [
+        "dragon_root",
+        "dragon_arcanist"
       ],
       [
         "dragon_arcanist",

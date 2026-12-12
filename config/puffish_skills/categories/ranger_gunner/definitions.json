@@ -29,7 +29,8 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+5% Gun Damage."
   },
   "ranger_gunner_2": {
     "title": "+5% Fire Rate",
@@ -49,7 +50,8 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+5% Fire Rate."
   },
   "ranger_gunner_3": {
     "title": "+10% Reload Speed",
@@ -69,10 +71,11 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+10% Reload Speed."
   },
   "ranger_gunner_4": {
-    "title": "+10% Gun Damage",
+    "title": "Ballistics I",
     "icon": {
       "type": "item",
       "data": {
@@ -89,10 +92,11 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+10% Gun Damage."
   },
   "ranger_gunner_5": {
-    "title": "+5% Fire Rate",
+    "title": "Handling II",
     "icon": {
       "type": "item",
       "data": {
@@ -109,10 +113,11 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+5% Fire Rate."
   },
   "ranger_gunner_6": {
-    "title": "+1 Piercing",
+    "title": "Ballistics II",
     "icon": {
       "type": "item",
       "data": {
@@ -129,10 +134,11 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+1 Piercing."
   },
   "ranger_gunner_7": {
-    "title": "-10% Spread",
+    "title": "Handling III",
     "icon": {
       "type": "item",
       "data": {
@@ -149,17 +155,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "--10% Spread."
   },
   "ranger_gunner_8": {
-    "title": "+15% Gun Damage",
+    "title": "Ballistics III",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_artifice:scattershot_modifier"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -169,17 +176,18 @@
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "description": "+15% Gun Damage."
   },
   "ranger_gunner_9": {
-    "title": "-15% Ammo Use",
+    "title": "Handling V",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_artifice:bullet_box"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -189,7 +197,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "--15% Ammo Use."
   },
   "ranger_gunner_10": {
     "title": "Deadeye",
@@ -199,7 +208,7 @@
         "item": "irons_artifice:musket"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -225,7 +234,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+20% Gun Damage, +1 Piercing, +10% Bullet Speed."
   },
   "ranger_gunner_11": {
     "title": "Gunslinger",
@@ -235,7 +245,7 @@
         "item": "irons_artifice:musket"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -261,7 +271,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+20% Fire Rate, +20% Reload Speed, +1 Ricochet."
   },
   "ranger_gunner_12": {
     "title": "Gunner's Discipline",
@@ -271,7 +282,7 @@
         "item": "irons_artifice:musket"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -305,7 +316,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+10% Gun Damage, +10% Fire Rate, --10% Spread, --10% Ammo Use."
   },
   "ranger_gunner_13": {
     "title": "+3% Dodge Chance",
@@ -315,7 +327,7 @@
         "item": "minecraft:rabbit_foot"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -325,7 +337,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+3% Dodge Chance."
   },
   "ranger_gunner_14": {
     "title": "Mobility",
@@ -349,7 +362,7 @@
     ]
   },
   "ranger_gunner_15": {
-    "title": "+5% Dodge Chance",
+    "title": "Mobility I",
     "icon": {
       "type": "item",
       "data": {
@@ -366,17 +379,18 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+5% Dodge Chance."
   },
   "ranger_gunner_16": {
-    "title": "+15% Bullet Speed",
+    "title": "Mobility II",
     "icon": {
       "type": "item",
       "data": {
         "item": "irons_artifice:musket"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -386,7 +400,8 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "description": "+15% Bullet Speed."
   },
   "ranger_gunner_17": {
     "title": "Hit and Run",
@@ -397,7 +412,7 @@
         "item": "irons_artifice:six_shooter"
       }
     },
-    "cost": 3,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -420,6 +435,277 @@
         "data": {
           "attribute": "irons_artifice:bullet_speed",
           "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_18": {
+    "title": "Handling I",
+    "description": "+5% Fire Rate.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_19": {
+    "title": "Handling IV",
+    "description": "+10% Reload Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_20": {
+    "title": "Mobility III",
+    "description": "+5% Dodge Chance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:six_shooter"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_21": {
+    "title": "Ballistics IV",
+    "description": "+10% Gun Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_22": {
+    "title": "Handling VI",
+    "description": "+15% Reload Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_23": {
+    "title": "Mobility IV",
+    "description": "+5% Movement Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:six_shooter"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.005,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_24": {
+    "title": "Ballistics V",
+    "description": "+20% Gun Damage, +2 Piercing.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:piercing",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_25": {
+    "title": "Handling VII",
+    "description": "+15% Fire Rate, +20% Reload Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:gun_oil_modifier"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:fire_rate",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:reload_speed_multiplier",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_26": {
+    "title": "Mobility VI",
+    "description": "+10% Dodge Chance, +10% Movement Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:six_shooter"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.01,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_27": {
+    "title": "Ballistics VI",
+    "description": "+20% Gun Damage, +2 Piercing.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:musket"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:damage",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_artifice:piercing",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_gunner_28": {
+    "title": "Mobility V",
+    "description": "+10% Dodge Chance, +10% Movement Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_artifice:six_shooter"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.01,
           "operation": "addition"
         }
       }
