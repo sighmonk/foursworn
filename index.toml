@@ -85,6 +85,10 @@ file = "config/defaultoptions/options.txt"
 hash = "a6ace96246a05ae0b378e814e0e3561fa99f961e305d0d45cd6d6899ad9d2945"
 
 [[files]]
+file = "config/emi.css"
+hash = "cff1087083e118ee449df98a8a207aa87aa10ff7a8215d349299ff09ec977a5e"
+
+[[files]]
 file = "config/eyeconfig.json"
 hash = "9a8c853952434abb7d84f30abf89b3e91203379aa0ab26df17369c173f6a2c01"
 
