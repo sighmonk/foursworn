@@ -1,9 +1,10 @@
 # Credits
 
-Foursworn ships 259 mods. Every one of them is the work of its authors and keeps
-its own licence; the pack pins versions and links to the official download. The only
-files it carries itself are the CurseForge-only jars listed under
-[Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
+Foursworn ships 261 mods. Every one of them is the work of its authors and keeps
+its own licence; the pack pins versions and links to the official download. The files it
+carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
+because a `.mrpack` cannot link to them, and the resource packs listed under
+[Bundled resource packs](#bundled-resource-packs), which Paxi loads from `config/`.
 
 [LICENSE](LICENSE) covers the files authored for this pack, not the mods below.
 
@@ -11,6 +12,8 @@ files it carries itself are the CurseForge-only jars listed under
 
 | Mod | Authors | Licence | Source |
 | --- | --- | --- | --- |
+| [EMF] Entity Model Features | Traben | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/entity-model-features) |
+| [ETF] Entity Texture Features | Traben | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/entitytexturefeatures) |
 | Ace's Spell Utils | AceTheEldritchKing | MIT License | [Modrinth](https://modrinth.com/mod/aces-spell-utils) |
 | Advancements Reloaded (AdvancementInfo) | 42atomys | MIT License | [Modrinth](https://modrinth.com/mod/advancements-reloaded) |
 | Ageing Spawners | Mrbysco | MIT License | [Modrinth](https://modrinth.com/mod/ageing-spawners) |
@@ -150,7 +153,7 @@ files it carries itself are the CurseForge-only jars listed under
 | LambDynamicLights - Dynamic Lights | LambdAurora | Lambda License | [Modrinth](https://modrinth.com/mod/lambdynamiclights) |
 | Leaf Me Alone | Nord_Act | MIT License | [Modrinth](https://modrinth.com/mod/leaf-me-alone) |
 | Lionfish-API | mcl_ender | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lionfish-api) |
-| Lithium | jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
+| Lithium | 2No2Name, jellysquid3 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/lithium) |
 | Lithostitched | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/lithostitched) |
 | Loot Journal: Pickup Notifier | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/loot-journal) |
 | Lootr | noobanidus, embeddedt, ZestyBlaze | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lootr) |
@@ -160,8 +163,8 @@ files it carries itself are the CurseForge-only jars listed under
 | MmmMmmMmmMmm | MehVahdJukaar, Plantkillable | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
 | ModernFix | embeddedt | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/modernfix) |
 | Modonomicon | klikli-dev | MIT License, Creative Commons Attribution 4.0 International | [Modrinth](https://modrinth.com/mod/modonomicon) |
-| Moonlight Lib | MehVahdJukaar, xelbayria | LGPL with additional dependency clause | [Modrinth](https://modrinth.com/mod/moonlight) |
-| More Culling | FX | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/moreculling) |
+| Moonlight Lib | MehVahdJukaar | LGPL with additional dependency clause | [Modrinth](https://modrinth.com/mod/moonlight) |
+| More Culling | FX, 1Foxy2 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/moreculling) |
 | More Wolf Armors | lcy0x1 | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/more-wolf-armors) |
 | Mouse Tweaks | YaLTeR | BSD 3-Clause "New" or "Revised" License | [Modrinth](https://modrinth.com/mod/mouse-tweaks) |
 | Mowzie's Cataclysm | CyberRat2 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/mowzies-cataclysm) |
@@ -238,7 +241,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Structory: Towers | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory-towers) |
 | Stylish Effects | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/stylish-effects) |
 | Tax' Tree Giant | Taknax, Leonxkingx | All Rights Reserved, modpacks allowed | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tax-tree-giant) |
-| Tectonic | Apollo, DawnKiro | MIT License | [Modrinth](https://modrinth.com/mod/tectonic) |
+| Tectonic | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/tectonic) |
 | Terralith | Apollo, catter1, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/terralith) |
 | The Roads More Travelled [TRMT] | milkucha | Creative Commons Attribution Non Commercial 4.0 International | [Modrinth](https://modrinth.com/mod/the-roads-more-travelled) |
 | Twigs | Ninni, Orcinus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/twigs) |
@@ -278,4 +281,10 @@ These jars are copied unmodified into `overrides/mods/` of both `.mrpack` files:
 - AllTheLeaks (Memory Leak Fix) by Uncandango - MIT
 - EndRemastered Eye Config by od105 - MIT
 - Tax' Tree Giant by Taknax, Leonxkingx - All Rights Reserved, modpacks allowed
+
+## Bundled resource packs
+
+These packs are copied unmodified into `config/paxi/resourcepacks/` and loaded by Paxi:
+
+- Glowing Ender Dragon by Eianex - MIT - [Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon) - shipped as `config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/`
 
