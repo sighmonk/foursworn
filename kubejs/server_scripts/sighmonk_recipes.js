@@ -2,10 +2,11 @@
 // false, and with the switch off the recipe is never registered, so no recipe
 // viewer can show a way to craft it. JsonIO resolves the path against the game
 // directory, where the pack drops config/.
-const SIGHMONK_CONFIG = readSighmonkConfig()
-const RESPEC_ENABLED = !!(SIGHMONK_CONFIG.respec && SIGHMONK_CONFIG.respec.enabled === true)
-
-function readSighmonkConfig() {
+//
+// KubeJS server scripts share one scope, so every top-level name here must stay
+// unique across the folder: reusing the names from sighmonk_respec.js aborted
+// this whole file and none of its recipes were registered.
+function readRespecRecipeConfig() {
   try {
     return JsonIO.read('config/sighmonk.json') || {}
   } catch (error) {
@@ -14,8 +15,11 @@ function readSighmonkConfig() {
   }
 }
 
+const RESPEC_RECIPE_CONFIG = readRespecRecipeConfig()
+const RESPEC_RECIPE_ENABLED = !!(RESPEC_RECIPE_CONFIG.respec && RESPEC_RECIPE_CONFIG.respec.enabled === true)
+
 ServerEvents.recipes(event => {
-  if (!RESPEC_ENABLED) {
+  if (!RESPEC_RECIPE_ENABLED) {
     console.info('[sighmonk] respec item disabled by config/sighmonk.json, skipping its recipe')
     return
   }
