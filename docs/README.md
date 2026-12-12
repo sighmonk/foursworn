@@ -37,8 +37,9 @@ reaches a player.
   four apocalypse bosses and the Dragon Crystal ritual that brings back the dragon.
 - [boss-arenas.md](boss-arenas.md) - the structure or arena for every eye boss,
   the Wither Mausoleum, the range tuning and the locator.
-- [performance.md](performance.md) - memory budget, Distant Horizons and
-  Chunksmith chunk counts, how to read AllTheLeaks, known third-party exceptions.
+- [performance.md](performance.md) - memory budget, what a fresh world costs,
+  Distant Horizons and Chunksmith chunk counts, how to read AllTheLeaks, and the
+  third-party log lines that are safe to ignore.
 - [tooling.md](tooling.md) - what each script does, packwiz commands for adding
   and bumping mods, and troubleshooting.
 

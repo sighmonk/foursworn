@@ -63,6 +63,38 @@ Gameplay screenshots are still being collected - tracked in
 Modrinth App, MultiMC and ATLauncher import the same file. The whole walkthrough,
 including the dedicated server, is in [docs/install.md](docs/install.md).
 
+## If the game runs badly
+
+The pack is CPU-bound, not GPU-bound: world generation and chunk storage cost more
+than the frames do, and the first minutes of a new world are the expensive ones.
+[docs/performance.md](docs/performance.md) explains the memory budget and which log
+lines are noise. These are the settings a player can change without touching the mod
+list.
+
+1. **Give the instance 8 GB of heap and stop there.** Prism Launcher: *Edit instance
+   -> Settings -> Memory*. 8 GB is the size this page and the instance are tuned for;
+   6 GB is the floor from the requirements table, and more than 10 GB does not speed up
+   chunk generation, it only makes each collection longer. The instance deliberately
+   runs the JVM default G1 collector with no extra flags - see the
+   [budget notes](docs/performance.md#budget).
+2. **Lower the render distance before a long flight.** Distant Horizons keeps drawing
+   the terrain past the vanilla distance, so dropping to 8 chunks while flying costs
+   less than it looks; 12 on foot is a sensible split.
+3. **Give a new world ten minutes.** Terralith, Tectonic and Chunksmith generate and
+   cache terrain once, and the first LOD passes are the slow part. That is not a leak -
+   see [what a fresh world costs](docs/performance.md#what-a-fresh-world-costs).
+4. **Do not add a second LOD or pregeneration mod.** Distant Horizons and Chunksmith
+   each keep their own chunk store and both are already installed - see
+   [what they hold](docs/performance.md#what-distant-horizons-and-chunksmith-hold).
+5. **Shaders are optional.** Iris is installed and `F7` toggles a shader pack off; the
+   pack is tuned to run without one. The remaining
+   [practical steps](docs/performance.md#practical-steps) stack on top of this list.
+6. **Report it with data.** Send `logs/latest.log` from the affected session and, for a
+   stutter, `/spark profiler start`, wait 30 s, `/spark profiler stop`. A report without
+   a log cannot be triaged, and the most common warnings in that log are already
+   explained under [known third-party
+   noise](docs/performance.md#known-third-party-noise).
+
 ## Controls
 
 The pack ships its own keybind layout through Default Options, so a fresh instance
