@@ -1,127 +1,127 @@
 {
   "root_summoner": {
-    "x": 0,
+    "x": -630,
     "y": 0,
     "definition": "root_summoner",
     "root": true
   },
   "summoner_core_2": {
-    "x": 180,
-    "y": -120.0,
+    "x": -450,
+    "y": -120,
     "definition": "summoner_core_2"
   },
   "summoner_core_1": {
-    "x": 180,
-    "y": 0.0,
+    "x": -450,
+    "y": 0,
     "definition": "summoner_core_1"
   },
   "summoner_mana": {
-    "x": 180,
-    "y": 120.0,
+    "x": -450,
+    "y": 120,
     "definition": "summoner_mana"
   },
   "summoner_bond": {
-    "x": 360,
-    "y": -180.0,
+    "x": -270,
+    "y": -180,
     "definition": "summoner_bond"
   },
   "summoner_14": {
-    "x": 360,
-    "y": -60.0,
+    "x": -270,
+    "y": -60,
     "definition": "summoner_14"
   },
   "summoner_vigor": {
-    "x": 360,
-    "y": 60.0,
+    "x": -270,
+    "y": 60,
     "definition": "summoner_vigor"
   },
   "summoner_regen": {
-    "x": 360,
-    "y": 180.0,
+    "x": -270,
+    "y": 180,
     "definition": "summoner_regen"
   },
   "summoner_focus": {
-    "x": 540,
-    "y": -180.0,
+    "x": -90,
+    "y": -180,
     "definition": "summoner_focus"
   },
   "summoner_ward": {
-    "x": 540,
-    "y": -60.0,
+    "x": -90,
+    "y": -60,
     "definition": "summoner_ward"
   },
   "summoner_15": {
-    "x": 540,
-    "y": 60.0,
+    "x": -90,
+    "y": 60,
     "definition": "summoner_15"
   },
   "summoner_agility": {
-    "x": 540,
-    "y": 180.0,
+    "x": -90,
+    "y": 180,
     "definition": "summoner_agility"
   },
   "summoner_cap_legion": {
-    "x": 720,
-    "y": -180.0,
+    "x": 90,
+    "y": -180,
     "definition": "summoner_cap_legion"
   },
   "summoner_cap_vigor": {
-    "x": 720,
-    "y": -60.0,
+    "x": 90,
+    "y": -60,
     "definition": "summoner_cap_vigor"
   },
   "summoner_cap_arcanum": {
-    "x": 720,
-    "y": 60.0,
+    "x": 90,
+    "y": 60,
     "definition": "summoner_cap_arcanum"
   },
   "summoner_16": {
-    "x": 720,
-    "y": 180.0,
+    "x": 90,
+    "y": 180,
     "definition": "summoner_16"
   },
   "summoner_17": {
-    "x": 900,
-    "y": -180.0,
+    "x": 270,
+    "y": -180,
     "definition": "summoner_17"
   },
   "summoner_20": {
-    "x": 900,
-    "y": -60.0,
+    "x": 270,
+    "y": -60,
     "definition": "summoner_20"
   },
   "summoner_18": {
-    "x": 900,
-    "y": 60.0,
+    "x": 270,
+    "y": 60,
     "definition": "summoner_18"
   },
   "summoner_19": {
-    "x": 900,
-    "y": 180.0,
+    "x": 270,
+    "y": 180,
     "definition": "summoner_19"
   },
   "summoner_23": {
-    "x": 1080,
-    "y": -120.0,
+    "x": 450,
+    "y": -120,
     "definition": "summoner_23"
   },
   "summoner_21": {
-    "x": 1080,
-    "y": 0.0,
+    "x": 450,
+    "y": 0,
     "definition": "summoner_21"
   },
   "summoner_22": {
-    "x": 1080,
-    "y": 120.0,
+    "x": 450,
+    "y": 120,
     "definition": "summoner_22"
   },
   "summoner_path_fighter": {
-    "x": 1260,
+    "x": 630,
     "y": -60,
     "definition": "summoner_path_fighter"
   },
   "summoner_path_artillery": {
-    "x": 1260,
+    "x": 630,
     "y": 60,
     "definition": "summoner_path_artillery"
   }
