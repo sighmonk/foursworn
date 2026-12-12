@@ -43,7 +43,7 @@ because the next sync overwrites them.
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
 | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phases, attacks, loot and quest hook |
 | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses: summon item, phases, guaranteed core loot and quest dummies |
-| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, enforces the bedrock/obsidian rule for Dragon Crystals, scales the reborn dragon tiers and leaves the normal vanilla dragon respawn to Better End Island |
+| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, sets the first-dragon flag and leaves the Dragon Crystal ritual, portal and tier handling to the `sighmonk-end` mod |
 | `kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag |
 | `kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores |
 | `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
@@ -376,11 +376,10 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   `IS_EVIL_EYE_OBTAINABLE` are off, vanilla Eye of Ender insertion/throwing is
   disabled, and `EYE_BREAK_PROBABILITY` is `100` so eyes always survive a throw.
 - `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
-  spawns the boss eye item on the boss death, sets the first-dragon flag, counts
-  reborn kills to pick the next difficulty tier, watches the Dragon Crystal positions
-  in the End, spawns `sighmonk_ender_dragon_reborn` above the island when the four
-  colours are in place, and leaves vanilla end crystals to Better End Island's normal
-  respawn. It grants no skill points.
+  spawns the boss eye item on the boss death, sets the first-dragon flag and clears
+  leftover arena crystals after a vanilla dragon death. The Dragon Crystal ritual,
+  anchor checks, portal seal, advancement and tier progression live in the
+  `sighmonk-end` mod. It grants no skill points.
 - `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
   dragon. Fiw Bosses validates it at load time; `/boss validate` reports problems.
   It also carries the `tier_2`-`tier_12` difficulty variants. Its reward hook only

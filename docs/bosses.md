@@ -144,25 +144,26 @@ gone. A kill is worth exactly the quest tokens it completes, and
 `bosses_final_dragon_repeat` is the repeatable source: four skill tokens and one
 `sighmonk_tokens:dragon_token`, which can only be spent in Draconic Legacy.
 
-`kubejs/server_scripts/sighmonk_bosses.js` counts reborn kills in world data and
-picks the spawn tier: `tier = min(kills + 1, 12)`. Tier 1 is the base definition;
-`tier_2` to `tier_12` are Fiw Bosses difficulty variants with
+The `sighmonk-end` mod stores the next spawn tier in its saved ritual data and
+reads the live boss variant when the boss dies: `tier = min(currentTier + 1, 12)`.
+Tier 1 is the base definition; `tier_2` to `tier_12` are Fiw Bosses difficulty
+variants with
 `healthMultiplier = 1 + 0.35*(tier-1)` and
-`damageMultiplier = 1 + 0.15*(tier-1)`. The ritual runs
+`damageMultiplier = 1 + 0.15*(tier-1)`. The mod runs
 `/boss spawn sighmonk_ender_dragon_reborn variant tier_<n> 0 <y> 0` and logs the
 tier. After tier 12 the last variant repeats; the fight, phases, abilities and loot
 never change, only the numbers. Loot is not scaled, so the rewards stay predictable.
 
 The spawn is defensive:
 
-- the KubeJS script clamps the spawn to `y >= 80` so the boss cannot appear below
-  the island and fall into the void,
+- the mod clamps the spawn to `y = max(portalY + 25, 100)` so the boss cannot
+  appear below the island and fall into the void,
 - the definition carries `arena.radius: 72`, so the fight is pulled back to the
   island instead of drifting off,
 - `fluid.fireImmune` and `drownImmune` are on, and `floats` is off,
 - `sighmonk_first_dragon_defeated` is set by a dragon death in the End **and** by
   the `minecraft:end/kill_dragon` advancement, so a world that killed the dragon
-  before this script existed still gets the reborn fight.
+  before this update still gets the reborn fight.
 
 ## The reborn ritual
 
@@ -198,39 +199,56 @@ Replacing them with bespoke encounters is tracked separately.
 
 ### Where the crystals hold
 
-In the End a Dragon Crystal only holds when the block underneath it is **bedrock
-or obsidian**. Everything else is refused: the block is removed and the item is
-returned with a chat hint. The island is bedrock, and every kill turns the spike
-tops into obsidian, so the island itself provides plenty of legal spots; the four
-crystals do not have to sit on fixed coordinates.
+A Dragon Crystal can be placed on bedrock or obsidian anywhere in the End, but
+only the four Better End Island ritual anchors count for the summon. The anchors
+are the four blocks one level above the exit portal, at radius 7 along the four
+horizontal directions (`portalCenter.above().relative(horizontalDirection, 7)`).
+
+Placement is checked as it happens:
+
+- a crystal on dirt, stone or any other support breaks with a chat hint;
+- a crystal on bedrock/obsidian but not on an anchor stays in place and gets a
+  hint that it is not on a ritual anchor and will not count;
+- four different colours placed off-anchor all stay in place and produce a single
+  "probably in the wrong place" message instead of being consumed.
 
 Outside the End the block is only decorative and is not restricted.
 
 ### Placement and spawn
 
-`kubejs/server_scripts/sighmonk_bosses.js` watches placement and breaking of the
-four crystal blocks. Each accepted placement is recorded in world data, and every
-check re-reads the recorded position, so a broken, exploded or displaced crystal
-stops counting instead of leaving a phantom fourth.
+`sighmonk-end` watches placement and breaking of the four crystal blocks. Every
+placement on an anchor reports `x/4` and the colours still missing; a broken or
+displaced crystal stops counting. Nothing is stored per colour in KubeJS any more.
 
-On a placement in the End the script reports `x/4` and the colours still missing.
-When the fourth distinct colour stands on a valid support the script removes all
-four, sweeps any stray crystal left around the portal, announces the ritual and runs
-`execute in minecraft:the_end run boss spawn sighmonk_ender_dragon_reborn
-variant tier_<n> 0 <max(portalY + 25, 100)> 0`, where `<n>` comes from the kill
-counter and is capped at 12. The spawn is above the Better End Island roof,
-because a dragon-sized hitbox does not fit inside the tower; the boss then hovers
-down. If the boss is already alive the crystals stay in place instead of being
-wasted, and if the spawn is refused the four crystals are returned above the
-portal.
+When the fourth distinct colour stands on the fourth anchor, the first dragon has
+been defeated and no reborn boss is alive, the mod starts the vanilla-like ritual:
 
-Every command is scoped with `execute in minecraft:the_end run`. Server console
-commands otherwise run in the overworld, which is what used to leave the crystals
-standing in the End and spawn the boss in the wrong world.
+1. the exit portal is closed by replacing its `minecraft:end_portal` blocks with
+   air (the positions are saved for the reopen);
+2. four ritual beam crystals appear one block above the custom crystals and their
+   beams point at the portal centre, then at each tower top in turn;
+3. the tower crystals are restored one by one at the vanilla 40-tick cadence;
+4. after the last tower the beams point at the boss spawn point, the mod runs
+   `execute in minecraft:the_end run boss spawn sighmonk_ender_dragon_reborn
+   variant tier_<n> 0 <max(portalY + 25, 100)> 0`, grants `minecraft:end/respawn_dragon`
+   to every player within 64 blocks and removes the four custom crystals.
 
-Older builds can still have Dragon Crystals standing in the End whose positions
-were cleared. The first ritual check after the update scans the area around the
-exit portal once, adopts those crystals and consumes them with the rest.
+The spawn is above the Better End Island roof, because a dragon-sized hitbox does
+not fit inside the tower; the boss then hovers down. The portal stays closed until
+the boss dies, then it is restored. If the ritual is interrupted, the spawn is
+refused or the server restarts without a live boss, the portal reopens and the
+placed crystals stay where they are. There are no refunds: a player who wants the
+crystals back mines them normally.
+
+The crystal block and the item are both explosion- and fire-resistant, so a nearby
+creeper, an end crystal blast or lava cannot destroy the ritual materials.
+
+The mod loads without Fiw Bosses: the boss is spawned through the existing
+`/boss spawn` command and its id and variant are read through a defensive
+reflection bridge.
+
+Older builds can still have Dragon Crystals standing in the End. They are ordinary
+blocks now; place them on the four anchors to use them.
 
 The ritual no longer depends on items the player carries, and a normal vanilla
 dragon is a separate summon, so a reborn fight can never be confused with one.
@@ -249,7 +267,7 @@ needed.
 
 EDF Remastered still owns the first dragon: the Better End Island layout changes
 the terrain, not the dragon entity, so the scoreboards and the Mad phase keep
-working. The KubeJS replacement runs on top of both, and the Ender Dragon Reborn
+working. The `sighmonk-end` ritual runs on top of both, and the Ender Dragon Reborn
 keeps the island as its arena.
 
 ## Tuning
@@ -295,16 +313,21 @@ attribute mod rather than adding a second boss framework.
 5. Kill the first dragon: EDF health bar, Mad phase and miniboss.
 6. Craft one sigil from an eye and use it: the matching apocalypse boss spawns,
    and its core drops on death.
-7. Craft the four Dragon Crystals and place each colour on bedrock or obsidian
-   in the End: the crystals are consumed and Ender Dragon Reborn spawns with its
-   own boss bar. `logs/latest.log` shows
-   `[sighmonk] spawning sighmonk_ender_dragon_reborn at ... (tier n)`.
-8. Try placing a crystal on dirt in the End: it is refunded and removed.
+7. Craft the four Dragon Crystals and place one colour on each of the four
+   radius-7 anchors inside the Better End Island tower: the portal closes, the
+   tower crystals return one by one, Ender Dragon Reborn spawns with its own boss
+   bar, `The End... Again...` is granted to nearby players and the four custom
+   crystals disappear. `logs/latest.log` shows the ritual and tier messages.
+8. Try placing a crystal on dirt in the End: it breaks with a hint. Place one on
+   bedrock/obsidian away from an anchor: it stays and warns that it will not count.
+   Place four different colours off-anchor: all four stay and the "probably in the
+   wrong place" message appears.
 9. Place four vanilla end crystals on the four bedrock anchors inside the Better
    End Island tower: a normal Ender Dragon respawns and no reborn boss appears.
-10. Kill the final boss: `bosses_final_dragon` and `bosses_final_dragon_repeat`
-    complete in the Bosses chapter and every nearby player can claim their tokens.
-    No skill points are granted. Respawn it and confirm the next spawn logs `tier 2`.
+10. Kill the final boss: the portal reopens, `bosses_final_dragon` and
+    `bosses_final_dragon_repeat` complete in the Bosses chapter and every nearby
+    player can claim their tokens. No skill points are granted. Respawn it and
+    confirm the next spawn uses `tier 2`.
 11. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
 12. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
    two skulls and the empty third neck; details in [boss-arenas.md](boss-arenas.md).
