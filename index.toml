@@ -82,7 +82,7 @@ hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "a6ace96246a05ae0b378e814e0e3561fa99f961e305d0d45cd6d6899ad9d2945"
+hash = "950f5df163a20ec3731e3e1841f4c1c5e0d8219bc833bbcfc1d840d456478197"
 
 [[files]]
 file = "config/eyeconfig.json"
@@ -1341,6 +1341,11 @@ hash = "acebd1b64e0dd1a2dbd112629cc6df124d11ea902a1bf9bfa7ee4a7f864428f2"
 metafile = true
 
 [[files]]
+file = "mods/axes-are-weapons.pw.toml"
+hash = "a64f4667220f39cef98e182b6926188ed6a29b5b3a17888e16ed77af736e9470"
+metafile = true
+
+[[files]]
 file = "mods/azurelib.pw.toml"
 hash = "657a6084cf1182147733898726828d28583ca4362abd3bdce5b679444a66d17a"
 metafile = true
@@ -1608,6 +1613,11 @@ metafile = true
 [[files]]
 file = "mods/curios.pw.toml"
 hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
+metafile = true
+
+[[files]]
+file = "mods/custom-villager-trades.pw.toml"
+hash = "00e3d4fe49418e0d3e50d91a3a91388416facf8b7d8ce91a8988379eddd9411c"
 metafile = true
 
 [[files]]
@@ -1908,6 +1918,11 @@ metafile = true
 [[files]]
 file = "mods/lambdynamiclights.pw.toml"
 hash = "ebf0dae777cc19c354a662dc8144009dff7269b2d05624b4591fcb7de56fc14e"
+metafile = true
+
+[[files]]
+file = "mods/leaf-me-alone.pw.toml"
+hash = "c6fdcaa3992278d5edcab405da4a4bdef7a18c76fa57e7f9b4357ebe26842d3e"
 metafile = true
 
 [[files]]
@@ -2408,6 +2423,11 @@ metafile = true
 [[files]]
 file = "mods/weaker-spiderwebs.pw.toml"
 hash = "dd1c16cefb9a8f5f3f529c370702dbd86184e571aa89e75da77a9fbb03416e5c"
+metafile = true
+
+[[files]]
+file = "mods/weaponmaster.pw.toml"
+hash = "bdb59a2dd484d41b477a8f3eb28a05cd9aad77e6073fda7d44420f0b510fd35b"
 metafile = true
 
 [[files]]
