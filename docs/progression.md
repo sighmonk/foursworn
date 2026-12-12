@@ -19,7 +19,7 @@ Adventurer -> quests -> Choose Your Path -> first Draconic Legacy point
     -> class tree grows from quest tokens
       -> finish the branch network -> buy one subclass choice
         -> subclass tree grows from quest tokens
-          -> clear the repeatable Reborn bounty -> 4 more tokens
+          -> clear the repeatable Reborn bounty -> 4 skill tokens, 1 dragon token
             -> open another class, or training for the second subclass
 ```
 
@@ -27,7 +27,8 @@ Before the first Reborn clear a player has one class and one subclass. A class t
 empty: its points arrive from quest reward tokens, and the two subclass choice nodes sit behind
 three complete branches (22 spent points) with a 23-point spend limit, so exactly one can
 be bought. Only the repeatable Reborn quest keeps paying, so its tokens are what open another
-class or buy that class's training gate, which unlocks the discipline you skipped. There are no
+class or buy that class's training gate, which unlocks the discipline you skipped; the dragon
+token it pays is the only way to buy the remaining Draconic Legacy gates. There are no
 exclusive edges, so repeat clears eventually open every class, both subclasses of
 every class and every node in every tree.
 
@@ -82,10 +83,10 @@ with zero spendable points except `base`, which starts with one.
   Draconic Legacy point (`sighmonk:adventurer_awakening`).
 - `dragon` (Draconic Legacy) starts with 0 points. It has four class gates and four
   training gates, each costing 1 point. The first point comes from the Adventurer
-  capstone. Later points have no automatic source: dragons no longer grant them, and the
-  token menu hides `dragon`, so they wait for the `sighmonk_tokens:dragon_token` item
-  tracked in [sighmonk-mods#139](https://github.com/sighmonk/sighmonk-mods/issues/139).
-  Until that jar ships, a player can open exactly one class and one discipline.
+  capstone; every later point costs one `sighmonk_tokens:dragon_token`, paid by the
+  repeatable `bosses_final_dragon_repeat` quest. The token cannot be spent anywhere
+  else, and a `skill_token` is refused for this tree, so a surplus dragon token is worth
+  one skill token through the shapeless conversion recipe.
 - A class gate grants **no tree points**. It tags the player with
   `sighmonk_class_<class>` and opens that class tree, which starts at 0 points.
 - Quest and advancement rewards grant two `sighmonk_tokens:skill_token` items. The
@@ -243,8 +244,8 @@ The Adventurer limit is 28, the 27 stat nodes plus Awakening, and Awakening only
 needs 5 of them spent. The 88 one-time quests award 176 tokens, one point each, and
 the repeatable Reborn dragon bounty adds four more per clear. The dragon limit is 8:
 four class gates and four training gates. A player needs the Awakening point plus
-seven more dragon points, which now arrive as quest tokens: the repeatable
-`bosses_final_dragon_repeat` card is the intended repeatable source.
+seven more dragon points, each bought with a `sighmonk_tokens:dragon_token` from the
+repeatable `bosses_final_dragon_repeat` card.
 
 There is no XP-to-point conversion. `experience.json` is absent from every category,
 so killing mobs or mining blocks does not feed a tree.
@@ -257,9 +258,10 @@ more classes; a token is worth the same at any progress. Right-clicking the item
 a menu that lists `base` plus every class and subclass the player has tagged, with a
 slider capped at `min(held tokens, Category.getPointsLeft)`. The server re-checks the
 amount, consumes the tokens and calls `Category.addPoints`, so no point lands in a full
-tree. Draconic Legacy points stay dragon-only and never come from this token: the token
-menu hides `dragon`, and a second item, `sighmonk_tokens:dragon_token`, is being added
-for that tree; see [sighmonk-mods#139](https://github.com/sighmonk/sighmonk-mods/issues/139).
+tree. Draconic Legacy points stay dragon-only: `config/sighmonk_tokens.json` lists
+`dragon` under `dragon_token_listed`, so only a `sighmonk_tokens:dragon_token` can spend
+into it and a skill token is refused there. A shapeless recipe turns one surplus dragon
+token into one skill token; nothing turns a skill token into a dragon token.
 
 Sizing snapshot, taken when the token landed; recompute it as content grows:
 
@@ -268,7 +270,7 @@ Sizing snapshot, taken when the token landed; recompute it as content grows:
 | One-time quest rewards that pay points | 88 |
 | Tokens per one-time quest | 2 |
 | Tokens from one clear of every quest | 180 |
-| Tokens per repeatable Reborn dragon clear | 4 |
+| Tokens per repeatable Reborn dragon clear | 4 skill tokens + 1 dragon token |
 | Points to fill every tree | 352 |
 
 The 180 is 176 from the one-time quests plus one clear of
@@ -298,7 +300,8 @@ Reborn dragon clear:
 | Collector | 3 | 6 | 180 | 181 |
 
 The Bosses row counts 23 one-time quests (46 tokens) plus the repeatable
-`bosses_final_dragon_repeat` (4 tokens); later Reborn kills keep paying 4 each. The
+`bosses_final_dragon_repeat` (4 skill tokens and 1 dragon token); later Reborn kills keep
+paying the same 4 and 1. The
 first complete path (Adventurer, class and subclass finished) lands at the end of
 **Hearth and Trade** (79 cumulative points); everything after that feeds a second class
 or second subclass, and repeatable Reborn clears top up whichever trees are open. Token
@@ -313,7 +316,7 @@ out. Node costs are provisional and get rebalanced as quests are added.
 /puffish_skills points add @s base 5
 /puffish_skills points set @s base 21
 
-# dragon points (1 from the Awakening node, the rest from the dragon token once it ships)
+# dragon points (1 from the Awakening node, the rest bought with dragon tokens)
 /puffish_skills points set @s dragon 8 sighmonk:debug
 
 # buy a class, pick a subclass, then unlock the other discipline
@@ -334,6 +337,7 @@ out. Node costs are provisional and get rebalanced as quests are added.
 
 # grant a token stack without playing
 /give @s sighmonk_tokens:skill_token 5
+/give @s sighmonk_tokens:dragon_token 1
 ```
 
 The respec item resets from the bottom up: subclasses first, then classes, then
