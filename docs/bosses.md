@@ -58,7 +58,7 @@ also the spare source if an eye is lost.
 
 Fifteen of the sixteen bosses already have a mod structure. The Wither is the
 exception: the pack adds the **Wither Mausoleum**, an underground obsidian
-capsule with a two-skull statue, a missing third skull and a soul sand altar.
+capsule with a one-skull statue, two snapped-off necks and a soul sand altar.
 The full structure table, range tuning and locator are in
 [boss-arenas.md](boss-arenas.md).
 
@@ -508,7 +508,8 @@ attribute mod rather than adding a second boss framework.
     confirm the next spawn uses `tier 2`.
 11. Run `/boss validate`; it reports any Fiw Bosses JSON problem.
 12. Run `/place structure sighmonk:wither_mausoleum` and check the capsule, the
-   two skulls and the empty third neck; details in [boss-arenas.md](boss-arenas.md).
+   single skull and the two snapped-off necks; details in
+   [boss-arenas.md](boss-arenas.md).
 13. Run `/sighmonk locate` and confirm all sixteen structures are found.
 
 
