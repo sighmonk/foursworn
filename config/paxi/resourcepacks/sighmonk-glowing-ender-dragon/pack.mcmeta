@@ -1,0 +1,12 @@
+{
+    "pack": {
+	"name": "Glowing Ender Dragon",
+	"version": "1.0",
+	"pack_format": 9,
+	"supported_formats": {
+		"min_inclusive": 9,
+		"max_inclusive": 999
+		},
+        "description": "Created by Eianex"
+    }
+}
