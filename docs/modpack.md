@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-253 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+255 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -168,6 +168,63 @@ pack.
   screen) and Fancy Toasts (toast styling) take over from Better Advancements.
   Re-add any of them only after the author agrees in writing, and add the project
   back to the `$curseforge` table in `scripts/generate-credits.ps1`.
+
+## Resource packs
+
+Visual packs are not mods. The packs the pack authors itself, and the third-party
+packs whose licence allows redistribution, live under
+`config/paxi/resourcepacks/` and are loaded by Paxi in the order listed in
+`config/paxi/resourcepack_load_order.json`. Paxi loads both folders and `.zip`
+files, so a pack ships as a zip when extracting it would add thousands of files to
+the repository for no benefit. Only packs whose licence permits bundling or whose
+author grants modpack use are shipped; everything else is a manual install
+documented below.
+
+### Shipped
+
+| Pack | Ships as | Licence | What it changes |
+| --- | --- | --- | --- |
+| Glowing Ender Dragon (Eianex) | `sighmonk-glowing-ender-dragon/` | MIT, author allows modpack use | dragon, eyes, fireball and death textures |
+
+The files are the author's, byte for byte: `pack_format` 9 with `supported_formats`
+up to 999 is accepted by 1.21.1 as is. The reborn dragon renders as
+`minecraft:ender_dragon`, so the vanilla dragon textures apply to it.
+
+### Entity models need EMF and ETF
+
+The reborn dragon and every other vanilla mob can only take a custom model or an
+emissive texture through mods, so the pack pins both:
+
+- **Entity Model Features 3.3.16** (`entity_model_features`) - OptiFine `.jem` models.
+- **Entity Texture Features 7.2.9** (`entity_texture_features`) - emissive, blinking
+  and random textures. EMF requires it, so they are bumped together.
+
+Both are `side = "client"`, hold no world data and are inert until a pack supplies
+`.jem` or `_e` textures. They do not touch Sodium 0.6.13 or Iris 1.8.12; Continuity
+is not shipped.
+
+### Player-optional, not bundled
+
+The following packs were requested, are available for 1.21.1, and stay out of the
+repository because their licence does not allow redistribution. A `.mrpack` ships
+the file itself, so an All Rights Reserved pack cannot travel with the pack even
+though the player can download it for free.
+
+| Pack | Licence | Why it stays manual | Needs |
+| --- | --- | --- | --- |
+| Magex's Better Ender Dragon 1.21X | All Rights Reserved | no grant to redistribute | EMF (`.jem` dragon model) and ETF (emissive `dragon_e.png`) |
+| Low On Fire 1.4 | All Rights Reserved | no grant to redistribute | nothing |
+| Enhanced Boss Bars 1.6 | All Rights Reserved | no grant to redistribute | nothing |
+
+To install one, drop it into the instance `resourcepacks/` folder and enable it in
+**Options -> Resource Packs**; do not copy it into `config/paxi/resourcepacks/`,
+because that folder is replaced on every sync. Magex's pack replaces the same
+`dragon.png` as the shipped Glowing Ender Dragon, so keep the model pack above it
+in the list, or delete `sighmonk-glowing-ender-dragon` from
+`config/paxi/resourcepacks/` if the glowing eyes win instead. Enhanced Boss Bars
+covers the boss bar textures that [bosses.md](bosses.md) and issue #262 ask for,
+at the cost of overriding every modded bar back to the vanilla frame; install it
+when that uniform look is wanted.
 
 ## Adding, bumping, removing
 
