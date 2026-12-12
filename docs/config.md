@@ -342,6 +342,24 @@ health bar, so the overlay does not repeat it:
 `entity_health` is untouched, so every other mob keeps the readout. The list also
 accepts `/regex/` entries, which is the cheap way to add a family of bosses later.
 
+## Relic tooltips
+
+Relics 0.12.13 builds the relic name itself: `RelicStyle#getItemNameColors` in
+`relics-1.21.1-0.12.13.jar` turns every character into a colour of an animated
+gradient, and the same per-item styles own the tooltip border, background and frame
+texture. None of that is configurable - the only file the mod generates is
+`config/relics.yaml`, which holds `enabledAutoScale`, `enabledExtendedConfigs` and the
+two entity/attribute blacklists. The rest of the tooltip is already plain: the mod
+appends a blank line, a `GRAY` "Hold [key] to research..." hint and another blank
+line, and the description itself lives in the research screen, not in the tooltip.
+
+`kubejs/client_scripts/sighmonk_tooltips.js` flattens the name line back to the
+item's rarity colour: a `#relics:relic` entry registers a dynamic tooltip handler
+that rebuilds line 0 as plain `LIGHT_PURPLE` text. Every Relics relic is
+`Rarity.EPIC`, so that is its vanilla rarity colour. The lines Relics adds stay as
+they are. The border, background and frame gradient are drawn from Java styles and
+cannot be changed by a config or resource file; removing those needs a mixin.
+
 ## Villager names
 
 `config/serilum/villagernames/customnames.txt` holds 100 fantasy names; the mod
