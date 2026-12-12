@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:village_taiga",
+    "minecraft:village_snowy",
+    "#ctov:village_taiga",
+    "#ctov:village_taiga_fortified",
+    "#ctov:village_snowy",
+    "#ctov:village_christmas",
+    "#ctov:village_mountain",
+    "#ctov:village_mountain_alpine"
+  ]
+}
