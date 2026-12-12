@@ -1082,7 +1082,7 @@ hash = "8acf9dd25fa96e417a56faca96e6fc681311b3ae9b1471ccd00ec92b49c58a3d"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_recipes.js"
-hash = "79c3c21d48296ecd168057744645fe252c8a17b23763eb7b0ce742b7d4c8d3f8"
+hash = "41e25219ffab0b57adec82a8a4e13614ca6f06df79ebd0e0b8b85a3dfa721f9a"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_respec.js"
