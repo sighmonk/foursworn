@@ -16,10 +16,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "config" / "paxi" / "datapacks" / "sighmonk-boss-arenas" / "data" / "sighmonk" / "structure" / "wither_mausoleum.nbt"
 
-WIDTH = 45
-HEIGHT = 40
-DEPTH = 45
+WIDTH = 56
+HEIGHT = 46
+DEPTH = 56
 DATA_VERSION = 3955  # Minecraft 1.21.1
+
+# Vertical layout. Block y=0 is the shell floor, y=1 the walkable floor and
+# CEILING_Y the dome; SURFACE_Y carries the broken platform above ground, so the
+# structure origin has to sit SURFACE_Y blocks below the surface heightmap.
+CEILING_Y = 17
+SURFACE_Y = HEIGHT - 1
+
+# Ellipse ratios: INNER_RATIO marks the walkable edge of the shell, the rest of
+# the radius is the obsidian wall (about four blocks thick at the waist).
+INNER_RATIO = 0.80
+FLOOR_R = 21.7
 
 TAG_BYTE = 1
 TAG_SHORT = 2
@@ -119,159 +130,158 @@ class Blocks:
         return _named(TAG_LIST, "blocks", _list(TAG_COMPOUND, entries))
 
 
-def chest_nbt() -> bytes:
-    return _compound(
-        [
-            _string_tag("id", "minecraft:chest"),
-            _string_tag("LootTable", "sighmonk:chests/wither_mausoleum"),
-        ]
-    )
-
-
 def build() -> tuple[Palette, Blocks]:
     palette = Palette()
     blocks = Blocks(palette)
 
     # The capsule. A normalized ellipse gives a rounded obsidian shell instead
     # of a square box, while keeping a flat floor for the fight.
-    cx, cz = 22.0, 22.0
-    rx, rz = 18.0, 18.0
-    for x in range(3, 42):
-        for z in range(3, 42):
+    cx, cz = 27.5, 27.5
+    rx, rz = 23.0, 23.0
+    for x in range(3, 53):
+        for z in range(3, 53):
             dx = (x - cx) / rx
             dz = (z - cz) / rz
             distance = math.sqrt(dx * dx + dz * dz)
             if distance > 1.02:
                 continue
-            for y in range(0, 14):
-                if y == 0 or y == 13 or distance > 0.82:
+            for y in range(0, CEILING_Y + 1):
+                if y == 0 or y == CEILING_Y or distance > INNER_RATIO:
                     blocks.set(x, y, z, "minecraft:obsidian")
                 else:
                     blocks.set(x, y, z, "minecraft:air")
 
-    # Floor and inner accents.
-    for x in range(4, 41):
-        for z in range(4, 41):
-            dx = (x - cx) / 17.0
-            dz = (z - cz) / 17.0
-            if dx * dx + dz * dz <= 1.0:
-                blocks.set(x, 1, z, "minecraft:polished_blackstone_bricks")
-    for x in range(6, 39):
-        for z in range(6, 39):
-            if (x - 22) % 5 == 0 or (z - 22) % 5 == 0:
+    # Floor and inner accents, clipped to the floor disc so no brick floats in
+    # the wall or outside the shell.
+    for x in range(4, 52):
+        for z in range(4, 52):
+            dx = (x - cx) / FLOOR_R
+            dz = (z - cz) / FLOOR_R
+            if dx * dx + dz * dz > 1.0:
+                continue
+            if (x - 27) % 5 == 0 or (z - 27) % 5 == 0:
                 blocks.set(x, 1, z, "minecraft:cracked_polished_blackstone_bricks")
+            else:
+                blocks.set(x, 1, z, "minecraft:polished_blackstone_bricks")
 
-    # Crying obsidian veins in the shell.
-    for angle in range(0, 360, 30):
+    # Crying obsidian veins on the inner face of the shell.
+    def wall_cell(angle: float, y: int) -> tuple[int, int] | None:
+        """First solid shell cell walked outward from the room centre."""
         radians = math.radians(angle)
-        x = round(cx + math.cos(radians) * 17.4)
-        z = round(cz + math.sin(radians) * 17.4)
-        for y in range(2, 12):
+        for step in range(40):
+            radius = INNER_RATIO * rx + step * 0.25
+            x = round(cx + math.cos(radians) * radius)
+            z = round(cz + math.sin(radians) * radius)
+            if blocks.get(x, y, z) not in (None, "minecraft:air"):
+                return x, z
+        return None
+
+    for angle in range(0, 360, 30):
+        cell = wall_cell(angle, 10)
+        if cell is None:
+            continue
+        x, z = cell
+        for y in range(2, CEILING_Y):
             blocks.set(x, y, z, "minecraft:crying_obsidian")
 
-    # Eight wall pilasters and their soul lanterns.
+    # Eight wall pilasters and their soul lanterns, seated flush with the room.
     for angle in range(0, 360, 45):
-        radians = math.radians(angle)
-        x = round(cx + math.cos(radians) * 15.4)
-        z = round(cz + math.sin(radians) * 15.4)
-        for y in range(2, 13):
+        cell = wall_cell(angle, 10)
+        if cell is None:
+            continue
+        x, z = cell
+        for y in range(2, CEILING_Y):
             blocks.set(x, y, z, "minecraft:polished_blackstone_bricks")
-        blocks.set(x, 11, z, "minecraft:chiseled_polished_blackstone")
+        blocks.set(x, CEILING_Y - 2, z, "minecraft:chiseled_polished_blackstone")
         if angle % 90 == 0:
-            blocks.set(x, 10, z, "minecraft:soul_lantern", hanging="true")
+            blocks.set(x, CEILING_Y - 3, z, "minecraft:soul_lantern", hanging="true")
 
-    # Statue: two skulls and one deliberately empty neck.
-    for x in range(18, 27):
-        for z in range(10, 18):
+    # Statue on the north wall: one wither skeleton skull on the centre neck,
+    # the two flanking necks snapped off, so the arena holds a single skull.
+    for x in range(23, 32):
+        for z in range(12, 21):
             blocks.set(x, 2, z, "minecraft:polished_blackstone")
     for y in range(3, 5):
-        for x in range(19, 26):
-            for z in range(11, 17):
+        for x in range(24, 31):
+            for z in range(13, 20):
                 blocks.set(x, y, z, "minecraft:blackstone")
-    for x in range(19, 26):
-        blocks.set(x, 3, 11, "minecraft:gilded_blackstone")
-        blocks.set(x, 4, 16, "minecraft:gilded_blackstone")
-    for x in (18, 26):
+    for x in range(24, 31):
+        blocks.set(x, 3, 13, "minecraft:gilded_blackstone")
+        blocks.set(x, 4, 19, "minecraft:gilded_blackstone")
+    for x in (23, 31):
         for y in range(3, 5):
-            blocks.set(x, y, 14, "minecraft:blackstone")
-    for x in (19, 22, 25):
-        blocks.set(x, 5, 14, "minecraft:blackstone")
-    blocks.set(19, 6, 14, "minecraft:wither_skeleton_skull", rotation="0")
-    blocks.set(25, 6, 14, "minecraft:wither_skeleton_skull", rotation="0")
-    blocks.set(22, 6, 14, "minecraft:air")
-    for y in range(7, 12):
-        blocks.set(22, y, 14, "minecraft:chain", axis="y")
-    blocks.set(22, 7, 14, "minecraft:soul_lantern", hanging="true")
-    for x in (20, 21, 22, 23, 24):
-        blocks.set(x, 2, 17, "minecraft:polished_blackstone")
-        blocks.set(x, 2, 18, "minecraft:polished_blackstone")
-    for x in (18, 26):
-        blocks.set(x, 2, 17, "minecraft:soul_sand")
-        blocks.set(x, 3, 17, "minecraft:soul_fire")
+            blocks.set(x, y, 16, "minecraft:blackstone")
+    for x in (24, 27, 30):
+        blocks.set(x, 5, 16, "minecraft:blackstone")
+    blocks.set(27, 6, 16, "minecraft:wither_skeleton_skull", rotation="0")
+    for y in range(7, CEILING_Y):
+        blocks.set(27, y, 16, "minecraft:chain", axis="y")
+    blocks.set(27, 7, 16, "minecraft:soul_lantern", hanging="true")
+    for x in range(25, 30):
+        blocks.set(x, 2, 21, "minecraft:polished_blackstone")
+    for x in (22, 32):
+        blocks.set(x, 2, 21, "minecraft:soul_sand")
+        blocks.set(x, 3, 21, "minecraft:soul_fire")
 
-    # Soul sand altar. The player supplies the third skull.
-    for x in (21, 22, 23):
-        blocks.set(x, 2, 22, "minecraft:soul_sand")
-    for x in range(19, 26):
-        blocks.set(x, 1, 22, "minecraft:chiseled_polished_blackstone")
-    for x in (19, 25):
-        blocks.set(x, 2, 22, "minecraft:polished_blackstone_bricks")
-        blocks.set(x, 3, 22, "minecraft:soul_lantern", hanging="true")
-
-    # Chest and reading corner.
-    blocks.set(15, 2, 30, "minecraft:chest", chest_nbt(), facing="north")
-    blocks.set(15, 1, 30, "minecraft:polished_blackstone_bricks")
-    blocks.set(14, 2, 30, "minecraft:blackstone")
-    blocks.set(16, 2, 30, "minecraft:blackstone")
-    blocks.set(15, 3, 30, "minecraft:soul_lantern", hanging="true")
+    # Soul sand altar in the middle of the room. The player takes the single
+    # statue skull and brings two more to summon the Wither here.
+    for x in (26, 27, 28):
+        blocks.set(x, 2, 27, "minecraft:soul_sand")
+    for x in range(24, 31):
+        blocks.set(x, 1, 27, "minecraft:chiseled_polished_blackstone")
+    for x in (24, 30):
+        for y in range(2, 4):
+            blocks.set(x, y, 27, "minecraft:polished_blackstone_bricks")
+        blocks.set(x, 4, 27, "minecraft:soul_lantern")
 
     # Hanging chains and lanterns around the room.
-    for x, z in ((14, 14), (30, 14), (14, 30), (30, 30)):
-        for y in range(9, 13):
+    for x, z in ((19, 19), (36, 19), (19, 36), (36, 36)):
+        for y in range(CEILING_Y - 4, CEILING_Y):
             blocks.set(x, y, z, "minecraft:chain", axis="y")
-        blocks.set(x, 8, z, "minecraft:soul_lantern", hanging="true")
+        blocks.set(x, CEILING_Y - 5, z, "minecraft:soul_lantern", hanging="true")
 
     # Entrance shaft on the south side.
-    for y in range(13, 39):
-        for x in range(20, 25):
-            for z in range(34, 39):
+    for y in range(CEILING_Y, SURFACE_Y):
+        for x in range(25, 30):
+            for z in range(43, 48):
                 blocks.set(x, y, z, "minecraft:air")
-    for y in range(13, 39):
-        for x in range(19, 26):
-            for z in range(33, 40):
-                if x in (19, 25) or z in (33, 39):
+    for y in range(CEILING_Y, SURFACE_Y):
+        for x in range(24, 31):
+            for z in range(42, 49):
+                if x in (24, 30) or z in (42, 48):
                     blocks.set(x, y, z, "minecraft:polished_blackstone_bricks")
     # A full-height ladder lets the player leave the capsule without building.
-    for y in range(2, 39):
-        blocks.set(19, y, 36, "minecraft:polished_blackstone_bricks")
-        blocks.set(20, y, 36, "minecraft:ladder", facing="east")
-    for y in range(13, 16):
-        for x in range(19, 26):
-            blocks.set(x, y, 33, "minecraft:blackstone")
-    blocks.set(22, 13, 36, "minecraft:air")
+    for y in range(2, SURFACE_Y):
+        blocks.set(24, y, 45, "minecraft:polished_blackstone_bricks")
+        blocks.set(25, y, 45, "minecraft:ladder", facing="east")
+    # Blackstone trim around the mouth in the dome.
+    for x in range(23, 32):
+        for z in range(41, 50):
+            if x in (23, 31) or z in (41, 49):
+                blocks.set(x, CEILING_Y, z, "minecraft:blackstone")
 
     # Surface platform and broken arch.
-    for x in range(16, 29):
-        for z in range(30, 41):
-            blocks.set(x, 39, z, "minecraft:cracked_polished_blackstone_bricks")
-    for x in range(20, 25):
-        for z in range(34, 39):
-            blocks.set(x, 39, z, "minecraft:air")
-    for x in (17, 28):
-        for y in range(36, 39):
-            blocks.set(x, y, 31, "minecraft:polished_blackstone_bricks")
-    for x in range(17, 29):
-        blocks.set(x, 38, 31, "minecraft:polished_blackstone_bricks")
-    for x in (17, 28):
-        blocks.set(x, 37, 31, "minecraft:chiseled_polished_blackstone")
-        blocks.set(x, 36, 31, "minecraft:soul_lantern", hanging="true")
+    for x in range(21, 35):
+        for z in range(39, 50):
+            blocks.set(x, SURFACE_Y, z, "minecraft:cracked_polished_blackstone_bricks")
+    for x in range(25, 30):
+        for z in range(43, 48):
+            blocks.set(x, SURFACE_Y, z, "minecraft:air")
+    for x in (21, 34):
+        for y in range(SURFACE_Y - 3, SURFACE_Y):
+            blocks.set(x, y, 41, "minecraft:polished_blackstone_bricks")
+    for x in range(21, 35):
+        blocks.set(x, SURFACE_Y - 1, 41, "minecraft:polished_blackstone_bricks")
+    for x in (21, 34):
+        blocks.set(x, SURFACE_Y - 2, 41, "minecraft:chiseled_polished_blackstone")
+        blocks.set(x, SURFACE_Y - 3, 41, "minecraft:soul_lantern", hanging="true")
     # Make sure every unset position inside the capsule is air, not terrain.
-    for x in range(3, 42):
-        for z in range(3, 42):
+    for x in range(3, 53):
+        for z in range(3, 53):
             dx = (x - cx) / rx
             dz = (z - cz) / rz
-            if math.sqrt(dx * dx + dz * dz) <= 0.82:
-                for y in range(2, 13):
+            if math.sqrt(dx * dx + dz * dz) <= INNER_RATIO:
+                for y in range(2, CEILING_Y):
                     if (x, y, z) not in blocks._blocks:
                         blocks.set(x, y, z, "minecraft:air")
     return palette, blocks
