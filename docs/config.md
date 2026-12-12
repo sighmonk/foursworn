@@ -896,3 +896,43 @@ for the same reason: the pack already ships that file, and a key added there win
 over any mod language file. Only `en_us` is covered - a client in another language
 still shows the raw key until the pack translates those languages too. Only the
 display names are pack-owned; terrain, features and structures stay Incendium's.
+
+## Regions Unexplored Nether biome frequency
+
+Regions Unexplored 0.6.3 does not override the multi-noise preset and does not use
+TerraBlender. `net.regions_unexplored.lithostitched.RULithostitched` registers
+Lithostitched biome injectors and regions in code, and both the weight and the
+`can_replace` target of every biome come from
+`config/regions_unexplored/common.json` (`biome_placements`). Each of the four Nether
+surface biomes owns one region, `regions_unexplored:<biome>`, that replaces exactly
+one vanilla biome:
+
+| RU biome | Replaces | Weight before | Share before | Weight after | Share after |
+| --- | --- | --- | --- | --- | --- |
+| `regions_unexplored:blackstone_basin` | `minecraft:crimson_forest` | 60 | 37.5% | 8 | 7.4% |
+| `regions_unexplored:glistering_meadow` | `minecraft:soul_sand_valley` | 60 | 37.5% | 8 | 7.4% |
+| `regions_unexplored:infernal_holt` | `minecraft:basalt_deltas` | 60 | 37.5% | 8 | 7.4% |
+| `regions_unexplored:mycotoxic_undergrowth` | `minecraft:nether_wastes` | 60 | 37.5% | 8 | 7.4% |
+
+The share is `weight / (weight + 100)` because Lithostitched ships the vanilla
+`lithostitched:the_nether` region with weight 100 over `#minecraft:is_nether`, and a
+region only competes for the biomes in its own `biomes` set. The real chunk
+percentage depends on the cellular region noise and has to be sampled in game; the
+table is the weight ratio the game rolls against.
+
+The weights are lowered through a datapack, not the mod config:
+`BiomeInjectorManager.applyBiomeInjectors` collects every datapack region first and
+then skips a code-declared region whose id already exists (`containsKey` before
+`put`). `config/paxi/datapacks/sighmonk-ru-nether-regions/` therefore ships
+`data/regions_unexplored/lithostitched/region/<biome>.json` for the four biomes with
+`weight: 8` and the original target biome, and Paxi loads it last. The mod config
+keeps its 60s because they only feed the code region that the datapack now shadows.
+
+Nothing is removed: the four biomes still generate, their structures and features
+are untouched, and every block stays obtainable in survival - it just takes about
+five times as much Nether travel to reach each biome. `regions_unexplored:inferno`
+is an Overworld cave biome and `regions_unexplored:redstone_abyss` does not exist in
+0.6.3, so neither is affected. The injectors are built when a level's biome source is
+created, so existing chunks keep the biomes they were generated with and a world
+restart (not `/reload`) is needed for the new weights to apply to new chunks.
+
