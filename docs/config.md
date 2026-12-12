@@ -34,7 +34,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
-| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, and disables the miniskyvillage and the tower of ochrum |
+| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage and the tower of ochrum, and stops the pillager boat carving air through the sea |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
 | `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
@@ -322,6 +322,33 @@ each own a dedicated set with weight 1, so an empty `structures` list would work
 it is a less documented state than the empty start pool and the file would have to
 track the mod's `spacing`, `separation` and `salt` to stay a copy. Nothing else
 shares either set, so the rest of Create: Structures Arise still generates.
+
+### The pillager boat's trench of air
+
+`create_structures_arise:pillager_boat` is a jigsaw on `surface_structures` with
+`terrain_adaptation: none`, `start_height` absolute 0 and
+`project_start_to_heightmap: WORLD_SURFACE_WG` in `#structures_arise:oceans`. The
+terrain adaptation is already `none`, so the beard is not what cuts the water.
+
+The cause is in the template. `create_structures_arise:pillager_boat` is
+28 x 65 x 76 and stores 6669 `minecraft:air` blocks, exactly 103 in every layer from
+y 0 to y 64: the whole `z = 0` row of the bounding box (with one gap) plus the whole
+`x = 0` column, a one-block-thick L on two outer faces that runs the full height of
+the structure. Placed in an ocean those air blocks overwrite the water, which is the
+trench that follows the boat.
+
+The fix overrides the structure's template pool
+(`data/create_structures_arise/worldgen/template_pool/pillager_boat.json`), keeps
+the single element and adds `{"Name": "minecraft:air"}` to the existing
+`minecraft:block_ignore` processor that already skipped `minecraft:structure_block`.
+An ignored block is never placed, so the water stays water, and above the waterline
+nothing changes because the world block there is already air. The hull, the fences
+and the machinery are untouched. The structure file itself needs no override.
+
+The caveat is the usual one for overriding another mod's template: if a future
+version of Create: Structures Arise starts using air below the waterline to carve a
+dry interior, that interior would stay flooded. The shipped NBT has air only on the
+two outer faces, so nothing is lost today.
 
 ## Alex's Caves and Distant Horizons
 
