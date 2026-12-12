@@ -514,7 +514,7 @@ hash = "f1e4349dbdb404ad09ea08343a0cf4240ad3f6673ae138ea6f47f6a4dbf636b4"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "64f245614b2417ed0f4dac044d9820adbb32d11a50e5ab9b4c0fe3e2a6b6df9f"
+hash = "0718872bc544c2310616768252d7a3cd4812516091b2035890b8769db1f7423c"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-apotheosis-balance/data/apotheosis/rarities/common.json"
@@ -567,6 +567,22 @@ hash = "be73e2f18fdc6ae7c9dfc2b7e3392e36a51283d5a1cc3d61f2ff446ab1ca863a"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-boss-arenas/pack.mcmeta"
 hash = "35e9c58597846aecaaede96e55a4512efdb24442cc69498ed1631392d54c60d3"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-frostmaw-lair/data/mowziesmobs/worldgen/structure/frostmaw_spawn.json"
+hash = "d56eb67544738105b4e1682680a1aab23959258522fed028dbb7001026248044"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-frostmaw-lair/data/mowziesmobs/worldgen/structure_set/frostmaw_spawns.json"
+hash = "0c1d17ab9f5774234ab0fcaad6d70e8517ab84848b6e01bc72f30fb38a4b07e0"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-frostmaw-lair/data/sighmonk/tags/worldgen/biome/frostmaw_lair.json"
+hash = "3fcba60ef2c3a09f6a6815e8ff25e86851e65ff168be3a0faf352bd665a2be65"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-frostmaw-lair/pack.mcmeta"
+hash = "eca2d88f09ff8d70d275ea8ee1bee0c673498fd14c8d1c704a504eda3da818d7"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/minecraft/tags/function/tick.json"
