@@ -16,19 +16,19 @@ follows. `validate.ps1` fails when it is stale.
 ```text
 Adventurer -> quests -> Choose Your Path -> first Draconic Legacy point
   -> pick a class in Draconic Legacy (1 dragon point)
-    -> class tree grows from quest points
+    -> class tree grows from quest tokens
       -> finish the branch network -> buy one subclass choice
-        -> subclass tree grows from quest points
-          -> kill a dragon -> one more Draconic Legacy point
+        -> subclass tree grows from quest tokens
+          -> clear the repeatable Reborn bounty -> 4 more tokens
             -> open another class, or training for the second subclass
 ```
 
-Before the first dragon a player has one class and one subclass. A class tree starts
-empty: its points arrive from quest rewards, and the two subclass choice nodes sit behind
+Before the first Reborn clear a player has one class and one subclass. A class tree starts
+empty: its points arrive from quest reward tokens, and the two subclass choice nodes sit behind
 three complete branches (22 spent points) with a 23-point spend limit, so exactly one can
-be bought. Every dragon kill adds one Draconic Legacy point; a point opens another class
-or buys that class's training gate, which unlocks the discipline you skipped. There are no
-exclusive edges, so the reborn dragon eventually opens every class, both subclasses of
+be bought. Only the repeatable Reborn quest keeps paying, so its tokens are what open another
+class or buy that class's training gate, which unlocks the discipline you skipped. There are no
+exclusive edges, so repeat clears eventually open every class, both subclasses of
 every class and every node in every tree.
 
 ## Tree layout
@@ -82,13 +82,17 @@ with zero spendable points except `base`, which starts with one.
   Draconic Legacy point (`sighmonk:adventurer_awakening`).
 - `dragon` (Draconic Legacy) starts with 0 points. It has four class gates and four
   training gates, each costing 1 point. The first point comes from the Adventurer
-  capstone; every later point comes from a dragon kill.
+  capstone. Later points have no automatic source: dragons no longer grant them, and the
+  token menu hides `dragon`, so they wait for the `sighmonk_tokens:dragon_token` item
+  tracked in [sighmonk-mods#139](https://github.com/sighmonk/sighmonk-mods/issues/139).
+  Until that jar ships, a player can open exactly one class and one discipline.
 - A class gate grants **no tree points**. It tags the player with
   `sighmonk_class_<class>` and opens that class tree, which starts at 0 points.
 - Quest and advancement rewards grant two `sighmonk_tokens:skill_token` items. The
   player spends them on one tree from the token menu, which caps the amount at that
-  tree's remaining spendable points. The class and subclass trees are therefore earned
-  by playing, not handed over on unlock.
+  tree's remaining spendable points. This is the only repeatable point source in the
+  pack. The class and subclass trees are therefore earned by playing, not handed over
+  on unlock.
 - A class tree is a root, 22 branch nodes in six tiers, and then the two subclass
   choice nodes. Each choice costs 1 point and requires all 22 branch points, and the
   class limit is 23, so only one choice can be bought. A choice tags the player with
@@ -225,26 +229,22 @@ Points come from these places:
    `sighmonk_tokens:skill_token` items. The token menu lists `base` and every class and
    subclass whose `sighmonk_class_*` or `sighmonk_tree_*` tag the player carries, and
    spends the chosen amount through Pufferfish's `Category.addPoints` after checking
-   `getPointsLeft`. The item is defined by the `sighmonk-tokens` mod.
+   `getPointsLeft`. The item is defined by the `sighmonk-tokens` mod. This is the only
+   source that scales with playtime: a repeatable quest keeps paying tokens.
 2. **Adventurer start.** `base` starts with 1 point, so the first stat node is free.
-   The Awakening capstone grants the first Draconic Legacy point.
-3. **Dragon kills.** The first Ender Dragon pays 1 Draconic Legacy point to every player
-   within 128 blocks of the death. Every Ender Dragon Reborn pays 1 Draconic Legacy
-   point and 1 Adventurer point to every participant through the boss definition's
-   `participantCommands`. The source is `sighmonk:dragon_kill`.
-4. **Dragon catch-up.** Every dragon kill also runs `sighmonk:tree_points`, which adds 1
-   point to each unlocked class and subclass tree of every nearby player. Repeatable
-   dragons therefore stay useful after every class gate is bought, and a player who
-   starts a tree late can still finish it.
+   The Awakening capstone grants the first Draconic Legacy point; a skill tree cannot
+   hand an item to the player, so that one point stays a direct `points set`.
+
+Dragon kills, boss kills and any other event no longer grant points. The old
+`sighmonk:dragon_kill` grants and the `sighmonk:tree_points` drip are gone, so a kill
+is worth exactly the quest tokens it completes.
 
 The Adventurer limit is 28, the 27 stat nodes plus Awakening, and Awakening only
 needs 5 of them spent. The 88 one-time quests award 176 tokens, one point each, and
 the repeatable Reborn dragon bounty adds four more per clear. The dragon limit is 8:
-four class gates and four training gates. A player needs the Awakening point
-plus 7 dragon kills to unlock every class and both disciplines of every class; further
-dragons only feed the tree catch-up. Repeatable Reborn kills also pay Adventurer points,
-so the base tree can be finished without every quest; once all 28 base points are spent
-the extra points sit in a full pool and buy nothing.
+four class gates and four training gates. A player needs the Awakening point plus
+seven more dragon points, which now arrive as quest tokens: the repeatable
+`bosses_final_dragon_repeat` card is the intended repeatable source.
 
 There is no XP-to-point conversion. `experience.json` is absent from every category,
 so killing mobs or mining blocks does not feed a tree.
@@ -257,7 +257,9 @@ more classes; a token is worth the same at any progress. Right-clicking the item
 a menu that lists `base` plus every class and subclass the player has tagged, with a
 slider capped at `min(held tokens, Category.getPointsLeft)`. The server re-checks the
 amount, consumes the tokens and calls `Category.addPoints`, so no point lands in a full
-tree. Draconic Legacy points stay dragon-only and never come from the token.
+tree. Draconic Legacy points stay dragon-only and never come from this token: the token
+menu hides `dragon`, and a second item, `sighmonk_tokens:dragon_token`, is being added
+for that tree; see [sighmonk-mods#139](https://github.com/sighmonk/sighmonk-mods/issues/139).
 
 Sizing snapshot, taken when the token landed; recompute it as content grows:
 
@@ -270,8 +272,8 @@ Sizing snapshot, taken when the token landed; recompute it as content grows:
 | Points to fill every tree | 352 |
 
 The 180 is 176 from the one-time quests plus one clear of
-`bosses_final_dragon_repeat`. After that, dragons and the repeatable bounty pay the
-rest. Recount the quests with
+`bosses_final_dragon_repeat`. After that, the repeatable Reborn bounty is the only
+repeatable payout; nothing else grants points. Recount the quests with
 `Select-String -Path config/heracles/quests -Pattern '"title": "[24] Skill Tokens"'`, and
 add the `cost` value of every node for the last row.
 
@@ -299,8 +301,8 @@ The Bosses row counts 23 one-time quests (46 tokens) plus the repeatable
 `bosses_final_dragon_repeat` (4 tokens); later Reborn kills keep paying 4 each. The
 first complete path (Adventurer, class and subclass finished) lands at the end of
 **Hearth and Trade** (79 cumulative points); everything after that feeds a second class
-or second subclass, and dragon kills top up whichever trees are open. Token counts are
-the payout, not a requirement:
+or second subclass, and repeatable Reborn clears top up whichever trees are open. Token
+counts are the payout, not a requirement:
 the tables above only prove that a tree never needs more points than the campaign hands
 out. Node costs are provisional and get rebalanced as quests are added.
 
@@ -311,9 +313,8 @@ out. Node costs are provisional and get rebalanced as quests are added.
 /puffish_skills points add @s base 5
 /puffish_skills points set @s base 21
 
-# dragon points (1 per kill, 1 from Awakening)
-/puffish_skills points add @s dragon 1 sighmonk:dragon_kill
-/puffish_skills points set @s dragon 8 sighmonk:dragon_kill
+# dragon points (1 from the Awakening node, the rest from the dragon token once it ships)
+/puffish_skills points set @s dragon 8 sighmonk:debug
 
 # buy a class, pick a subclass, then unlock the other discipline
 /puffish_skills points set @s dragon 1 sighmonk:debug
@@ -415,7 +416,7 @@ the strongest reward - a two-attribute node at the end of the chain. Named legac
 Every subclass tree has the same shape and no exclusivity: a root, three shared trunk
 nodes, five tiers of four to five nodes, a convergence capstone and a sustain node. The
 choice opens the tree at 0 points; the choice tags it and the 28 points arrive from quest
-rewards and dragon kills.
+reward tokens.
 
 ```text
 <subclass>_root (1)

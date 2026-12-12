@@ -86,7 +86,7 @@ hash = "8f3b4810b79f0994f281dde3d3dd17eedf7bc286f7ebd20822041fb6367f8aa3"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json"
-hash = "fd039b2586b99eef83db50f3126a1267ef07a84eab66fb2c6a4860f82f796422"
+hash = "12214f44b0b6e265f5529e0dd3233cea1a43899a671ac061f3081e5753514b31"
 
 [[files]]
 file = "config/fml.toml"
@@ -555,10 +555,6 @@ hash = "a510d9001a91bc844c34f30e7f8d0d73d28463537429c28fead49ed6defbd05d"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/training_tick.mcfunction"
 hash = "d1761e42efd0e0dcc4e8379a850d8febf68d30e5342ff788c61f3295c5b778d1"
-
-[[files]]
-file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/function/tree_points.mcfunction"
-hash = "30d94b0e4269fbae4fb7d556c7486500f8924e258bdf1f916b79006b2a3084ae"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/structure/incendium.json"
@@ -1046,7 +1042,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "43cb66727a324810773e2163cc45ae7918f685a9b33703ff66cc36f7f18a8c5c"
+hash = "bf20cd83b1b03a15fdaf7c740c1def264c460260797944ae07bb62166643e990"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_migration.js"

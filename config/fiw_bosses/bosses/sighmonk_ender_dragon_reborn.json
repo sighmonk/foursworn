@@ -220,10 +220,6 @@
     "minDamagePercent": 0.0,
     "commands": [
       "execute at {x} {y} {z} as @a[distance=..64] run heracles dummy sighmonk_final_dragon"
-    ],
-    "participantCommands": [
-      "puffish_skills points add {player} dragon 1 sighmonk:dragon_kill",
-      "puffish_skills points add {player} base 1 sighmonk:dragon_kill"
     ]
   },
   "variants": {
