@@ -376,15 +376,15 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   `IS_EVIL_EYE_OBTAINABLE` are off, vanilla Eye of Ender insertion/throwing is
   disabled, and `EYE_BREAK_PROBABILITY` is `100` so eyes always survive a throw.
 - `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
-  spawns the boss eye item on the boss death, sets the first-dragon flag, pays the
-  first dragon's 1 Draconic Legacy point, counts reborn kills to pick the next
-  difficulty tier, watches the Dragon Crystal positions in the End, spawns
-  `sighmonk_ender_dragon_reborn` above the island when the four colours are in
-  place, and leaves vanilla end crystals to Better End Island's normal respawn.
+  spawns the boss eye item on the boss death, sets the first-dragon flag, counts
+  reborn kills to pick the next difficulty tier, watches the Dragon Crystal positions
+  in the End, spawns `sighmonk_ender_dragon_reborn` above the island when the four
+  colours are in place, and leaves vanilla end crystals to Better End Island's normal
+  respawn. It grants no skill points.
 - `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
   dragon. Fiw Bosses validates it at load time; `/boss validate` reports problems.
-  It also carries the `tier_2`-`tier_12` difficulty variants and the
-  `participantCommands` that pay 1 dragon point per participant.
+  It also carries the `tier_2`-`tier_12` difficulty variants. Its reward hook only
+  fires the `sighmonk_final_dragon` Heracles dummy, so the kill pays quest tokens.
 - `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` - the four apocalypse
   bosses. Each one is summoned with its colour sigil and always drops its matching
   core; the cores craft the Dragon Crystals.
@@ -422,9 +422,10 @@ Hunt remain the difficulty ceiling; the raid configs deliberately stay below it.
 The fourteen Pufferfish categories (one base tree, one dragon tree, four class trees
 and eight subclass trees) are documented in [progression.md](progression.md). Quest
 rewards grant `sighmonk_tokens:skill_token` items from the `sighmonk-tokens` mod; the
-token menu writes the chosen amount into one tree and never into another. Dragon points
-buy class gates and class training gates; the trees themselves are funded by quest
-tokens. The respec item and the advancement tracker live in `kubejs/`. The part that is
+token menu writes the chosen amount into one tree and never into another. Tokens are the
+only repeatable point source: dragons pay quest tokens rather than points, and the
+Draconic Legacy tree waits for the `sighmonk_tokens:dragon_token` item. The respec item
+and the advancement tracker live in `kubejs/`. The part that is
 behavioural config here is the summon setup that makes the Summoner class readable:
 
 | File | Setting | Why |
