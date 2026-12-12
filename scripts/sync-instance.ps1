@@ -13,6 +13,19 @@ $packwiz = Join-Path $root 'tools\packwiz.exe'
 $bootstrap = Join-Path $root 'tools\packwiz-installer-bootstrap.jar'
 $gameDir = Join-Path $InstancePath 'minecraft'
 
+# The default path carries the pack name from before the rename, so fall back to the
+# one packwiz-managed Prism instance when -InstancePath was not given.
+if (-not $PSBoundParameters.ContainsKey('InstancePath') -and -not (Test-Path -LiteralPath $gameDir)) {
+    $instancesRoot = Join-Path $env:APPDATA 'PrismLauncher\instances'
+    $candidates = @(Get-ChildItem -LiteralPath $instancesRoot -Directory -ErrorAction SilentlyContinue |
+        Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'minecraft\packwiz.json') })
+    if ($candidates.Count -eq 1) {
+        $InstancePath = $candidates[0].FullName
+        $gameDir = Join-Path $InstancePath 'minecraft'
+        Write-Output "default instance is gone, syncing $InstancePath"
+    }
+}
+
 if (-not (Test-Path -LiteralPath $packwiz) -or -not (Test-Path -LiteralPath $bootstrap)) {
     & (Join-Path $PSScriptRoot 'get-tools.ps1')
 }
