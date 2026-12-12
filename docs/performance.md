@@ -94,10 +94,70 @@ top.
 | `lithostitched: Couldn't find template pool reference: minecraft:` | A structure ships a jigsaw with an empty pool reference, so that piece falls back. | Tracked in [#222](https://github.com/sighmonk/foursworn/issues/222). |
 | `Chunksmith: worldgen fault diagnostic active` and `config/chunksmith/worldgen-faults.txt` | Chunksmith caught a vanilla worldgen error and kept it out of the server log. Faults are attributed per structure in the file. | Read the file and report the named datapack; `create_structures_arise:createmonsterroom` was the 2026-12-12 case. |
 | `C2ME HookCompatibility: Certain optimizations may be disabled because ChunkDataEvent.Save is used by: architectury ...` | One Architectury mod listens to chunk saves, which costs a C2ME serialisation optimisation. | Ignore unless that mod is removed. |
-| `C2ME` plus `ConcurrentModificationException` in `PersistentEntitySectionManager.updateChunkStatus` on world load | Vanilla iterates a chunk's entity list while something mutates it. The task fails, the game continues. | Tracked in [#221](https://github.com/sighmonk/foursworn/issues/221). |
+| `C2ME` plus `ConcurrentModificationException` in `PersistentEntitySectionManager.updateChunkStatus` on world load | Vanilla walks a chunk section's entity list while something else mutates it; C2ME's chunk-system rewrite is what opens the window. The task fails, the game continues. | [Below](#the-c2me-entity-status-race). |
 | `GeckoLib: Unable to parse animation: idle` / `sit` / `attack` / `attack_single` / `supernova`, cause `Failed to parse expression '-'` | A mod ships an animation JSON GeckoLib rejects; the mob falls back to a static pose. The line does not name the mod. | Tracked in [#222](https://github.com/sighmonk/foursworn/issues/222); needs a bisect. |
 | `ModFile/LOADING: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!` | `pride` is `pridelib`, jar-in-jar inside `lambdynamiclights`; the AT entry in its metadata is stale. | Ignore. |
 | `StreamsReflowing` `SR-D00xx` INFO lines and `icys-better-horses` `HORSE_NATURAL_SPAWN` lines | Both mods log every terrain plate and every naturally spawned horse at INFO. | Ignore; they only cost log size. |
+
+## The C2ME entity-status race
+
+A fresh world logs one fatal task error, and long sessions log it again whenever new chunks
+are generated:
+
+```text
+[Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Chunk source main thread executor for minecraft:overworld
+java.util.ConcurrentModificationException: null
+  at java.util.ArrayList$Itr.checkForComodification
+  at net.minecraft.world.level.entity.PersistentEntitySectionManager.lambda$updateChunkStatus$6
+  at net.minecraft.world.level.entity.PersistentEntitySectionManager.updateChunkStatus
+  at net.minecraft.server.level.ChunkMap.onFullChunkStatusChange
+  at com.ishland.c2me.rewrites.chunksystem.common.TheChunkSystem.lambda$onItemUpgrade$0
+  at net.minecraft.util.thread.BlockableEventLoop.doRunTask
+  ...
+  at net.minecraft.server.MinecraftServer.prepareLevels
+```
+
+The failing frame is vanilla. `updateChunkStatus` first records the chunk's new visibility
+and only then walks every existing section: it updates the section status and runs the
+entity callbacks over `EntitySection.getEntities()`, which is a plain `ArrayList` inside
+`ClassInstanceMultiMap` with no lock, while `addEntity` and `removeEntity` mutate it
+unsynchronised. The status change itself arrives from C2ME's chunk-system rewrite, which
+schedules `ChunkMap.onFullChunkStatusChange` from `TheChunkSystem.onItemUpgrade` on the
+chunk-source main thread instead of the vanilla `ChunkHolder` path. If another thread
+registers or removes an entity in that section while the task runs, the walk throws.
+
+Measured on 2026-12-12, NeoForge 21.1.268, the pack's 214 server-side jars, fixed seed,
+fresh world each run, `-Xmx6G`. Every failing run logged exactly one exception, in the
+second after `Preparing start region for dimension minecraft:overworld`:
+
+| Jar set | Runs | `ConcurrentModificationException` |
+| --- | --- | --- |
+| C2ME 0.4.0-alpha.0.124 | 3 | 3 |
+| C2ME removed | 1 | 0 |
+| C2ME without `META-INF/jars/c2me-neoforge-rewrites-chunk-system-*.jar` | 2 | 0 |
+| C2ME without `notickvd` only | 1 | 1 |
+
+The same stack was already in the client logs of three separate sessions that day
+(`2026-12-12-4`, `-5` and `-6`; the last one logged it fifteen times in 45 minutes), so the
+dedicated runs reproduce the client behaviour rather than a server-only shape. Removing a
+different C2ME module keeps the exception, which places it in `rewrites-chunk-system` and
+not in C2ME as a whole.
+
+What it costs: the chunk visibility and the per-section status are written before the walk,
+so no chunk loses its status. Only the callback pass for the remaining entities of one
+section is skipped. No duplicated or missing entity has been observed in the pack's logs,
+and nothing in the stack names a mod, so the mutation source is anonymous. The worldgen
+suspects from the original report are not supported: the load-time failure happens before
+the first `icys-better-horses` chunk-generation spawn, and none of the fifteen session
+exceptions falls within two seconds of one.
+
+The pack cannot fix it. C2ME 0.4 ships every module as a jar-in-jar inside
+`c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar`, has no config switch for the chunk-system
+rewrite, and the pack does not ship modified jars. Removing the module (as in the table
+above) requires a doctored jar and is a diagnosis, not a shippable change. Re-check the
+same three-fresh-world run when C2ME is bumped; if the exception survives into a newer
+build and starts costing entities, dropping C2ME is the only pack-side lever.
+[#221](https://github.com/sighmonk/foursworn/issues/221) holds the bisect.
 
 ## Reading a log without reading everything
 
