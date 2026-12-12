@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 249 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 248 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -209,7 +209,6 @@ files it carries itself are the CurseForge-only jars listed under
 | Sighmonk Summons | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Sighmonk Tokens | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Simple Voice Chat | henkelmax, BreadLoaf, Stridey | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
-| Simply Bows | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-bows) |
 | Simply Tooltips | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-tooltips) |
 | Smart Completion | endorh | MIT License | [Modrinth](https://modrinth.com/mod/smart-completion) |
 | Smarter Farmers (farmers replant) | MehVahdJukaar | All Rights Reserved | [Modrinth](https://modrinth.com/mod/smarter-farmers-farmers-replant) |
@@ -227,7 +226,7 @@ files it carries itself are the CurseForge-only jars listed under
 | Spells Gone Wrong (Iron's Spells N Spellbooks) | KekeCreations | All Rights Reserved | [Modrinth](https://modrinth.com/mod/spells-gone-wrong) |
 | Spyglass Improvements | juancarloscp52 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/spyglass-improvements) |
 | Streams Reflowing | nice.john | All Rights Reserved | [Modrinth](https://modrinth.com/mod/streams-reflowing) |
-| Structory | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory) |
+| Structory | Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory) |
 | Structory: Towers | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory-towers) |
 | Stylish Effects | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/stylish-effects) |
 | Tax' Tree Giant | Taknax, Leonxkingx | All Rights Reserved, modpacks allowed | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tax-tree-giant) |
