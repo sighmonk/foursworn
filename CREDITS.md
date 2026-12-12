@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 253 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 250 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The only
 files it carries itself are the CurseForge-only jars listed under
 [Bundled files](#bundled-files), because a `.mrpack` cannot link to them.
@@ -27,13 +27,12 @@ files it carries itself are the CurseForge-only jars listed under
 | Apothic-Enchanting | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apothic-enchanting) |
 | Apothic-Spawners | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apothic-spawners) |
 | AppleSkin | squeek502 | The Unlicense | [Modrinth](https://modrinth.com/mod/appleskin) |
-| Architectury API | Juuz, MaxNeedsSnacks | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/architectury-api) |
+| Architectury API | shedaniel | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/architectury-api) |
 | Artifacts | ochotonida, florens | MIT License | [Modrinth](https://modrinth.com/mod/artifacts) |
 | AttributeFix | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/attributefix) |
 | AzureLib | AzureDoom, DerToaster98, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/azurelib) |
 | Bad Wither No Cookie - Reloaded | kreezxil, Mrbysco | MIT License | [Modrinth](https://modrinth.com/mod/bad-wither-no-cookie) |
 | Balm | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/balm) |
-| BCLib: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/bclib-neoforge) |
 | Beautiful Enchanted Books [MOD EDITION] | Lupin, Arkadyaaa, CerbonXD | All Rights Reserved | [Modrinth](https://modrinth.com/mod/beautiful-enchanted-books-mod-edition) |
 | Better Advanced Tooltips | Lat | MIT License | [Modrinth](https://modrinth.com/mod/better-advanced-tooltips) |
 | Better Combat | ZsoltMolnarrr | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-combat) |
@@ -42,7 +41,6 @@ files it carries itself are the CurseForge-only jars listed under
 | Better Enchantment Bookshelf Placement Mod | codenamemeleon | All Rights Reserved | [Modrinth](https://modrinth.com/mod/bebpm) |
 | Better Mods Button | Fuzs, LunaPixelStudios, SHXRKIE | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/better-mods-button) |
 | Better Third Person | Socolio | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-third-person) |
-| BetterEnd: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/betterend-neoforge) |
 | Boat Item View | 50ap5ud5 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/boat-item-view) |
 | Bookshelf | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/bookshelf-lib) |
 | Born in Chaos | Mongoose_artist | All Rights Reserved | [Modrinth](https://modrinth.com/mod/borninchaos) |
@@ -101,7 +99,7 @@ files it carries itself are the CurseForge-only jars listed under
 | EMI professions (EMIP) | Mrbysco | MIT License | [Modrinth](https://modrinth.com/mod/emi-professions-emip) |
 | EMIffect | moechakucha | MIT License | [Modrinth](https://modrinth.com/mod/emiffect) |
 | Enchantment Descriptions | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/enchantment-descriptions) |
-| End Remastered | jack-bagel, maxmitchelson | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/endrem) |
+| End Remastered | jack-bagel | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/endrem) |
 | Ender Dragon Fight Remastered | MrGenie151 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/edf-remastered) |
 | EndRemastered Eye Config | od105 | MIT | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/endremastered-eye-config) |
 | Entity Culling | tr7zw, Pelotrio, vicisacat | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/entityculling) |
@@ -246,8 +244,6 @@ files it carries itself are the CurseForge-only jars listed under
 | Waystones Teleport Pets | arcanealloy | All Rights Reserved | [Modrinth](https://modrinth.com/mod/waystones-teleport-pets) |
 | Weaker Spiderwebs | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/weaker-spiderwebs) |
 | WITS (What Is This Structure?) | TelepathicGrunt | MIT License | [Modrinth](https://modrinth.com/mod/wits) |
-| WorldWeaver: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/worldweaver-neoforge) |
-| WunderLib: New Dawn | Raijin2312 | MIT License | [Modrinth](https://modrinth.com/mod/wunderlib-neoforge) |
 | Xaero's Minimap | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-minimap) |
 | Xaero's Minimap & World Map - Waystones Compatibility | arcanealloy | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-minimap-world-map-waystones-compatibility-forge) |
 | Xaero's World Map | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-world-map) |
@@ -255,6 +251,7 @@ files it carries itself are the CurseForge-only jars listed under
 | YUNG's API | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-api) |
 | YUNG's Better Desert Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-desert-temples) |
 | YUNG's Better Dungeons | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-dungeons) |
+| YUNG's Better End Island | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-end-island) |
 | YUNG's Better Jungle Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-jungle-temples) |
 | YUNG's Better Mineshafts | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-mineshafts) |
 | YUNG's Better Nether Fortresses | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-nether-fortresses) |
