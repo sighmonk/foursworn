@@ -33,6 +33,26 @@ file = "config/betterdays-common.toml"
 hash = "54ad24ea23ab35b54982f69c78092aa1c87e6627ad8d9ff2abf85ef186424d50"
 
 [[files]]
+file = "config/boss_checklist/boss_checklist-client.json"
+hash = "f5ea9f520266f9da4cb14b86cddd726d8a78c2295860ffbf5c7ad7b01ebeb74d"
+
+[[files]]
+file = "config/boss_checklist/boss_checklist-server.json"
+hash = "9b244cf61e462f3f60bcd92de5ed37568a3a49a791b2db6a38d7cb799451cbcc"
+
+[[files]]
+file = "config/boss_checklist/override/bosses.json"
+hash = "8669e0a5cf797ace30bcdecd872ba8f4b280a4f3be3017f47be6448f5973f6c5"
+
+[[files]]
+file = "config/boss_checklist/override/en_us.json"
+hash = "642e14d72d7e07312908632a409c77ae8f792b9b09a2b7f747d7aa138186080a"
+
+[[files]]
+file = "config/boss_checklist/override/server_bosses_ids.json"
+hash = "bfdc730ceb7a688cd4c27f7dafe3131ebeec3b8b5e75b3ac6f245bf2e7a81003"
+
+[[files]]
 file = "config/c2me.toml"
 hash = "d23f6ab9a71091a6b2ddfcfc1eeedf4389873065a3dc4570cd48def763bc5c38"
 
@@ -370,7 +390,7 @@ hash = "2bfc93d9f6e34664594a3ca556ed01736cee7f32be14bd0aded3bf63e632c5ce"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_village.json"
-hash = "9408d73d9e9d77de12b192a4cb2e4b13e959df6c8a7df2e5edb4cacc11dc20e7"
+hash = "a0c53f2f0be6ea69e6599c4ea4898ef8c2902bde03db916c4df955bce2ab1e3e"
 
 [[files]]
 file = "config/heracles/quests/hearthandtrade/hearth_waystone.json"
@@ -565,6 +585,14 @@ file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/st
 hash = "7c3871f2bcb9aeb42550f731b94743f5c7cc85b956576d1bd4e0f93e512ac888"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/structure/villages_cold.json"
+hash = "f296742d977cc869d771b757e66b37079d421305640fe86e335c09cdc068ceb0"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-quest-data/data/sighmonk/tags/worldgen/structure/villages_temperate.json"
+hash = "7df760a94a4d793ac6d40ba9fdf389c061dcbac2c358e91646b46d3c3379b6c3"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/pack.mcmeta"
 hash = "372cb798159e82846149b2c09dfdcece6ffe323a646f15aef3a9ec26d85329fe"
 
@@ -746,7 +774,7 @@ hash = "467529bf99fd71663a6f408925de0798751d2eb282f252cd068202ca909730f1"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/definitions.json"
-hash = "b6a4111f6e619f3a7e4a9363cf8eeff85db40830b4d492a09bb8af77f14ed9c0"
+hash = "0582319283b932ad56cff4323fb06b4c1611be64c6014b98f35113b37994f0c7"
 
 [[files]]
 file = "config/puffish_skills/categories/dragon/skills.json"
