@@ -705,6 +705,10 @@ file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structure
 hash = "a7044f5d584afc48a91335623245a0873e7a82d537c52a19ae6585f03226a742"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createoldruine.json"
+hash = "ce1ad24c5f14e110a62f36bdc8f19b7e54c2efcbf0a0a3f019d7a629771cad4b"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createpickaxestatue.json"
 hash = "3ee2a73f5ce07734217826ee219a6276c20d4787ec48135d81acfc0a7099cca4"
 
