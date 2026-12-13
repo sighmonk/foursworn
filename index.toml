@@ -110,7 +110,7 @@ hash = "fc2e0293aabab327320dfa7be6c7c15c5171db8a9d6e7aec623f0d1922d63748"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json"
-hash = "12214f44b0b6e265f5529e0dd3233cea1a43899a671ac061f3081e5753514b31"
+hash = "c4c7d9b37a1c8cc6bbe10298ccff921cc8a5633b375582d406c4733e16266de3"
 
 [[files]]
 file = "config/fml.toml"
