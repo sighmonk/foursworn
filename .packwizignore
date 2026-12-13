@@ -11,4 +11,5 @@
 /scripts/
 /tools/
 /dist/
+/wip/
 *.mrpack

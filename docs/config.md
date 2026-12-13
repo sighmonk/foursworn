@@ -49,18 +49,20 @@ because the next sync overwrites them.
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
 | `config/eyeconfig.json` | strips every default End Remastered eye source so only bosses drop eyes |
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
-| `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phase multipliers, loot and quest hook |
-| `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses: summon item, phases, guaranteed core loot and quest dummies |
-| `config/boss_checklist/**` | the checklist UI defaults and the one custom boss entry, see [Boss Checklist](#boss-checklist) |
+| `wip/` | staged work in progress, excluded from `index.toml` and the `.mrpack`; currently the four apocalypse bosses and the reborn dragon, see [playtest.md](playtest.md) |
+| `wip/config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phase multipliers, loot and quest hook (not shipped in the playtest build) |
+| `wip/config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses: summon item, phases, guaranteed core loot and quest dummies (not shipped in the playtest build) |
+| `config/boss_checklist/**` | the checklist UI defaults; its custom Fiw Bosses entry is staged in `wip/`, see [Boss Checklist](#boss-checklist) |
 | `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, sets the first-dragon flag and leaves the Dragon Crystal ritual, portal and tier handling to the `sighmonk-bosses` mod |
-| `kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag |
-| `kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores |
+| `wip/kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag (not shipped in the playtest build) |
+| `wip/kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores (not shipped in the playtest build) |
+| `kubejs/server_scripts/sighmonk_arenas.js` | the `/sighmonk locate` boss structure locator and the operator-only `/sighmonk playtest tokens` / `eyes` helpers |
 | `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
 | `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe, registered only when `config/sighmonk.json` enables it |
 | `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree, behind the same switch |
 | `kubejs/server_scripts/sighmonk_advancements.js` | advancement counter for the advancement quest chain |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
-| `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe |
+| `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe, hides the disabled dragon crystals |
 | `kubejs/data/create/recipe/crushing/mithril_ore.json` | lets crushing wheels process mithril ore at the usual Create rate, so a factory is an alternative to hand mining instead of a gate |
 | `kubejs/data/create_ironworks/recipe/**` and `kubejs/data/create/recipe/**` | re-ships the Create: Ironworks 4.0.3 processing recipes with the 1.21 result encoding, so the brass, bronze, steel and tin chains load, see [performance.md](performance.md#the-create-121-result-encoding) |
 | `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip, relic name colour, the Astral Satchel name |
@@ -657,13 +659,15 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   leftover arena crystals after a vanilla dragon death. The Dragon Crystal ritual,
   anchor checks, portal seal, advancement and tier progression live in the
   `sighmonk-bosses` mod. It grants no skill points.
-- `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom final
-  dragon. Fiw Bosses validates it at load time; `/boss validate` reports problems.
-  It also carries the `tier_2`-`tier_12` difficulty variants. Its reward hook only
-  fires the `sighmonk_final_dragon` Heracles dummy, so the kill pays quest tokens.
-- `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` - the four apocalypse
+- `wip/config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom
+  final dragon. Fiw Bosses validates it at load time; `/boss validate` reports
+  problems. It also carries the `tier_2`-`tier_12` difficulty variants. Its reward
+  hook only fires the `sighmonk_final_dragon` Heracles dummy, so the kill pays quest
+  tokens. Staged in `wip/`, not shipped in the playtest build.
+- `wip/config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` - the four apocalypse
   bosses. Each one is summoned with its colour sigil and always drops its matching
-  core; the cores craft the Dragon Crystals.
+  core; the cores craft the Dragon Crystals. Staged in `wip/`, not shipped in the
+  playtest build.
 - `config/paxi/datapacks/sighmonk-boss-arenas/` - the Wither Mausoleum structure,
   its loot and the `/sighmonk locate` boss locator.
 - `config/sparsestructures.json5` - keeps the global structure spread at `2` but
@@ -834,9 +838,9 @@ from memory:
 | --- | --- |
 | `boss_checklist-client.json` | the complete client file: `progressionMode: true` and `searchBarEnabled: true`, plus the mod's own values for the open button, progress bar, statistics tab, health and armor display, animations and the inventory button |
 | `boss_checklist-server.json` | `saveBossKillerName: true`, `statisticsEnabled: true` and `asyncLogic: false` |
-| `override/bosses.json` | one custom entry, `fiw_bosses:boss`, placed last in the list (`position: 199`) |
-| `override/server_bosses_ids.json` | the same id in the server-side list, so a kill of that entity is recognised and broadcast |
-| `override/en_us.json` | name, mod label, summon and description text for the entry |
+| `wip/config/boss_checklist/override/bosses.json` | one custom entry, `fiw_bosses:boss`, placed last in the list (`position: 199`); staged, not shipped in the playtest build |
+| `wip/config/boss_checklist/override/server_bosses_ids.json` | the same id in the server-side list, so a kill of that entity is recognised and broadcast; staged, not shipped in the playtest build |
+| `wip/config/boss_checklist/override/en_us.json` | name, mod label, summon and description text for the entry; staged, not shipped in the playtest build |
 
 Progression mode is on because it is the whole point of a progression pack: an
 undefeated boss shows its spawn information only, so the checklist spoils neither
@@ -862,6 +866,9 @@ in-game editor writes the same three files, so a player edit overwrites them loc
 and the next sync restores the pack version.
 
 The pack registers one entry, `fiw_bosses:boss`, named "Apocalypse & Dragon Bosses".
+In the playtest build the three override files are staged in `wip/`, so the entry is
+not shown while the five fights are disabled.
+
 That is the maximum the mod allows: Fiw Bosses registers a single boss entity type
 and picks the encounter from the definition (`baseEntity: "custom"` plus
 `renderEntity`), so all five files in `config/fiw_bosses/bosses/` spawn the same
