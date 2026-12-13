@@ -40,8 +40,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage and the tower of ochrum, and stops the pillager boat carving air through the sea |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
-| `config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` | background for the Cozy's Improved Wolves and Cats advancement tabs |
-| `config/paxi/resourcepacks/sighmonk-language-names/` | disambiguates blocks two mods register under the same name, see [Overlapping names](#overlapping-names) |
+| `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: advancement tab background, skill tree tiles and the overlapping-name fixes, see [Overlapping names](#overlapping-names) |
 | `config/regions_unexplored/common.json` | which Regions Unexplored biomes may generate; disables the three that share a name with a Terralith biome |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree, see [progression.md](progression.md) |
 | `config/sighmonk_tokens.json` | which trees each token menu lists (`always_listed`, `hidden`, `dragon_token_listed`) and which tags unlock the rest, see [progression.md](progression.md) |
@@ -722,19 +721,18 @@ nor an extension. A working reference spells out the full
 `minecraft:textures/gui/advancements/backgrounds/<name>.png` path instead. Nothing
 shipped at either path, so both tabs rendered as blank holes.
 
-`config/paxi/resourcepacks/sighmonk-advancement-backgrounds/` ships exactly that path:
+`config/paxi/resourcepacks/sighmonk-resources/` ships exactly that path:
 a PNG with no file extension, because the lookup has none to add. The texture is the
 vanilla stone background darkened to 50%, the value Mindful Darkness uses for the
 vanilla GUI textures, so the tabs match the dark theme instead of glaring. Both mods
 use the same id, so one texture covers both tabs.
 
-`config/paxi/resourcepacks/sighmonk-skill-backgrounds/` is the same Paxi mechanism
-for the skill trees: thirteen 16x16 noisy tiles under
-`assets/sighmonk/textures/gui/skills/` (the `dragon` tab reuses `base.png`),
+The same pack is the Paxi mechanism for the skill trees: thirteen 16x16 noisy tiles
+under `assets/sighmonk/textures/gui/skills/` (the `dragon` tab reuses `base.png`),
 referenced by `category.json` as `sighmonk:textures/gui/skills/<id>.png`. The
 Arcanist, Spellslinger and Archmage tiles are muted indigo, slate and plum instead
-of the old bright gradients. Both packs are listed in
-`resourcepack_load_order.json`.
+of the old bright gradients. It is listed first in `resourcepack_load_order.json`,
+above the third-party packs.
 
 Paxi force-loads every pack in `config/paxi/resourcepacks`, so no `options.txt` entry
 and no manual pack selection is involved; `config/paxi/resourcepack_load_order.json`
@@ -746,7 +744,7 @@ stops using this file and the override can be deleted.
 
 Language files merge across resource packs, so a pack that ships only the changed keys
 renames blocks without touching models, textures or recipes.
-`config/paxi/resourcepacks/sighmonk-language-names/` renames two collisions introduced
+`sighmonk-resources` renames two collisions introduced
 with the wood and biome mods:
 
 | Block | Vanilla or pack name | Shipped name |
