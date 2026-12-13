@@ -60,7 +60,25 @@ cd foursworn
 ```
 
 `sync-instance.ps1` overwrites the instance `mods/` and every file the pack ships.
-It does not touch saves, options or logs.
+It does not touch saves, options or logs. It also installs the pinned shader and
+selects it in `config/iris.properties` - see [Shaders](#shaders).
+
+## Shaders
+
+`.\scripts\sync-instance.ps1` downloads the pinned Complementary Reimagined build
+from the official Modrinth CDN, verifies its SHA-512, puts it in
+`<instance>/shaderpacks/` and selects it in `<instance>/config/iris.properties`.
+Nothing is committed: the shader is not redistributed by this pack and never enters
+the `.mrpack`.
+
+- If the zip is already present with a matching hash, the download is skipped.
+- `-DryRun` prints what it would download and which keys it would set, without
+  writing anything.
+- To turn shaders off, set `enableShaders=false` in `config/iris.properties` or use
+  **Options -> Video Settings -> Shader Packs -> Off**. `F7` toggles them in game.
+- `.mrpack` players do not get the shader automatically: install Complementary
+  Reimagined from Modrinth once, then select it on the same screen.
+
 
 ## First launch
 

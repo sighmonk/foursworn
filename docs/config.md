@@ -548,6 +548,26 @@ Fullscreen is borderless: `fullscreen:true` in `options.txt` and
 `minecraft:windowed` window type, so `F11` fills the screen without grabbing it
 exclusively and alt-tab keeps working.
 
+### Shaders
+
+Iris ships with the pack and `scripts/sync-instance.ps1` installs one pinned shader:
+it downloads `ComplementaryReimagined_r5.10.1.zip` from the official Modrinth CDN,
+verifies its SHA-512, and only then writes it to `<instance>/shaderpacks/`. It also
+sets `shaderPack=ComplementaryReimagined_r5.10.1.zip` and `enableShaders=true` in
+`<instance>/config/iris.properties`, creating the file if the instance has none.
+
+`config/iris.properties` is generated, not shipped: a packwiz override cannot carry
+the shader zip, and a properties file pointing at a missing pack would be worse than
+none. The zip never enters the repository or the `.mrpack` because Complementary
+Reimagined is distributed by its author under a custom licence; the sync links to
+the official file instead of redistributing it. `-DryRun` reports the download and
+the two keys without touching the instance.
+
+Turn shaders off with `F7`, through **Options -> Video Settings -> Shader Packs ->
+Off**, or by setting `enableShaders=false` in `config/iris.properties`.
+`maxShadowRenderDistance` stays at `16`, the value `config/iris.properties` ships
+with, so the Distant Horizons setup keeps its framerate.
+
 Keybinds are set to keep keyboard keys unique. The mouse keeps its vanilla
 LMB/RMB/MMB actions, MB4 is Ping Wheel and MB5 casts the spellbook spell. The
 interesting ones:
@@ -572,8 +592,7 @@ interesting ones:
 | Weapon display settings (YDM's Weapon Master) | `F6` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
-transfer keys on `[` and `]`) are left at their mod defaults. Create's toolbelt and
-schematic-overlay keys are the exception: both defaulted to `Left Alt`, which the pack
+transfer keys on `[` and `]`) are left at their mod defaults. Create's toolbelt andschematic-overlay keys are the exception: both defaulted to `Left Alt`, which the pack
 already uses for Relics abilities, the Iron's spell bar modifier and the horse cart
 menu, so they move to `V` and `;`. YDM's Weapon Master opens its item-visibility
 window on `F6` for a separate reason: its own default is `V`, which Create's toolbelt
