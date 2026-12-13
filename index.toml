@@ -2786,12 +2786,12 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-bosses.pw.toml"
-hash = "284d556a8209795736080cd49d7c160bbbc789b7547eacf9dc32532d245a0d0a"
+hash = "abd5db0023a1b0b264c40a9753cbe2f5c99945d563e266f02fced15e90a0e65f"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-core.pw.toml"
-hash = "cbec433b456057c631d8342af77f4cae13b55ffac4a2e7f009466e4d59f1af6b"
+hash = "c2d72995ae38a345edc50fb86b04a13b85a24a7b128f80c78963bc212a1fd984"
 metafile = true
 
 [[files]]
