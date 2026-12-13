@@ -802,15 +802,7 @@ hash = "099f9195accce4aaa9f53a67c06262bfa29236f0e77a371cd99339c09d30e9ce"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "5352d4e43d0783e2ec8ee7c887da706c43cec68f8581e2fa9b5107e986ca0cf4"
-
-[[files]]
-file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/assets/minecraft/gui/advancements/backgrounds/adventure"
-hash = "8991f15896d9baf5fc31a8c9aac5b1975920bf1dd8f4a2f043678231e5d91464"
-
-[[files]]
-file = "config/paxi/resourcepacks/sighmonk-advancement-backgrounds/pack.mcmeta"
-hash = "e5c97999df8ff90b5d170eda703b5259531694287f22591fe6960e94cd59dea4"
+hash = "309f41ca608bd6b40ebea59f39fcc5399a3f20d84832ea1a335f18667e732de8"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-better-leaves.zip"
@@ -1173,72 +1165,72 @@ file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/pack.png"
 hash = "5bb7bb7f86cc8a7e019964bfb7e51874c2b16a785831b474eafd90cf98ab24f8"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-language-names/assets/regions_unexplored/lang/en_us.json"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/gui/advancements/backgrounds/adventure"
+hash = "8991f15896d9baf5fc31a8c9aac5b1975920bf1dd8f4a2f043678231e5d91464"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/regions_unexplored/lang/en_us.json"
 hash = "3668bc4b5a8d5d65177aac2f24128f969876ef9cc004a62ca9fb9885cef7d2e2"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-language-names/assets/twigs/lang/en_us.json"
-hash = "8af8a55d1f227607a2908d60160273655b09e54b8e284b0e52e0c3122a23bf03"
-
-[[files]]
-file = "config/paxi/resourcepacks/sighmonk-language-names/pack.mcmeta"
-hash = "f6582f547a545b7c76d39d08dab1f22b7852efffa48521579aa80aa508457b7f"
-
-[[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/arcanist.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/arcanist.png"
 hash = "21c4f7b091978c09e33ba930bf43145cb72e8e297ce0fb69bb2123f46ca27f88"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/arcanist_archmage.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/arcanist_archmage.png"
 hash = "4319c485ff928e2ca3bc9ca7efed36794f145a62fe45dcffebc3a0cb777608a8"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/arcanist_spellslinger.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/arcanist_spellslinger.png"
 hash = "27ebc82ef7f9214c3ba5394aed06c536471d89cab93ba955a300227e3b1c1850"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/base.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/base.png"
 hash = "fb41c9ac9d431a516e6e993a9df9a4eb3bb581689081536ed43862b663782dbe"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/melee.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/melee.png"
 hash = "bae90ccb8d5b1939476ed39712b916451c92e4085929ccdae0cc80ebad1c5781"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/melee_juggernaut.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/melee_juggernaut.png"
 hash = "a4d4c8ab3faec1e9c78c3c1fedd259f68bef24ae6dab1dcc3fce307a2fea4154"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/melee_skirmisher.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/melee_skirmisher.png"
 hash = "b67ff90d56dfe2656a7ab4eebc6e83587db0ebd1ae53cf84efbbf5cda2f62593"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/ranger.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/ranger.png"
 hash = "e29d9a6c18e4a8ed4af7ce84796ef436413aaf7e372678040d15b682ad696bec"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/ranger_gunner.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/ranger_gunner.png"
 hash = "dcf4c5088e4553088182c593583974a4f797fcc6508b7449b67a7567407f7ccd"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/ranger_marksman.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/ranger_marksman.png"
 hash = "0197224833b75c996b4ff3538a216818085a295bff3e2e2103faffdc2e2fafa1"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/summoner.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/summoner.png"
 hash = "1d9afbb9822e2dc5295d0cb84f2311831c86e884c62b60de9820e81d7dda7476"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/summoner_artillery.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/summoner_artillery.png"
 hash = "33c0d0263b939c52dd3f77a2d570f9ef740d2ca11afe88f3ecf2dfadec47acb4"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/assets/sighmonk/textures/gui/skills/summoner_fighter.png"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/summoner_fighter.png"
 hash = "2abef14339acefb33872c4a30adee1457957813cc779d4b8d418544c4c25323f"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-skill-backgrounds/pack.mcmeta"
-hash = "6376dab2e2b60754bec6ced5edc905affffd3dcf98c0ab6f3156009ac317cbec"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/twigs/lang/en_us.json"
+hash = "8af8a55d1f227607a2908d60160273655b09e54b8e284b0e52e0c3122a23bf03"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/pack.mcmeta"
+hash = "6b9b8fd22ba693bae9f519cb78e1f75440867506fef7409043051bc1bf67a83d"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/category.json"
