@@ -40,7 +40,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
 | `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage and the tower of ochrum, and stops the pillager boat carving air through the sea |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
-| `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors |
+| `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors, see [worldgen.md](worldgen.md) |
 | `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: advancement tab background, skill tree tiles and the overlapping-name fixes, see [Overlapping names](#overlapping-names) |
 | `config/regions_unexplored/common.json` | which Regions Unexplored biomes may generate; disables the three that share a name with a Terralith biome |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree, see [progression.md](progression.md) |
