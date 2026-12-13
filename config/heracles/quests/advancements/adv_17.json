@@ -43,7 +43,7 @@
           "id": "minecraft:knowledge_book"
         }
       },
-      "stat": "sighmonk:advancements",
+      "stat": "sighmonk_advancements:advancements",
       "target": 690
     }
   },

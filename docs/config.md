@@ -60,7 +60,7 @@ because the next sync overwrites them.
 | `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
 | `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe, registered only when `config/sighmonk.json` enables it |
 | `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree, behind the same switch |
-| `kubejs/server_scripts/sighmonk_advancements.js` | advancement counter for the advancement quest chain |
+| `mods/sighmonk-advancements.pw.toml` | advancement announcements and the advancement counter the hunter quests read |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
 | `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe, hides the disabled dragon crystals |
 | `kubejs/data/create/recipe/crushing/mithril_ore.json` | lets crushing wheels process mithril ore at the usual Create rate, so a factory is an alternative to hand mining instead of a gate |
@@ -95,13 +95,13 @@ shared nodes and one complete branch through `SkillsAPI`, and fires the
 in `player.persistentData`, so they survive a relog. The script has no client
 dependency and is safe on a dedicated server.
 
-`kubejs/server_scripts/sighmonk_advancements.js` is the third bridge. It counts
-displayed advancements in `persistentData`, ignores recipe advancements, seeds the
-counter from the player's existing advancements on first join, and publishes the total
-to the `sighmonk:advancements` custom stat registered in
-`kubejs/startup_scripts/sighmonk_stats.js`. The `Advancements` chapter reads that stat
-through `heracles:stat`, which is why every hunter card shows real `current / target`
-progress instead of flipping from `0/1`; `persistentData` stays the only counter.
+`sighmonk-advancements` (`AdvancementCounter`) is the third bridge, and the only one
+that lives in a mod rather than a script. It counts displayed advancements, ignores
+recipe advancements, seeds the counter from the player's existing advancements on first
+join, and publishes the total to the `sighmonk_advancements:advancements` custom stat
+registered by `ModStats`. The `Advancements` chapter reads that stat through
+`heracles:stat`, which is why every hunter card shows real `current / target` progress
+instead of flipping from `0/1`.
 
 `kubejs/server_scripts/sighmonk_migration.js` performs a one-time progression
 migration per player: it erases the class and subclass pools bottom-up, resets

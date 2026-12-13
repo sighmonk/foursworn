@@ -595,13 +595,13 @@ points it keeps are the ones quests already paid in. The handler is
 
 ## Advancement quests
 
-`kubejs/server_scripts/sighmonk_advancements.js` counts displayed advancements in
+`sighmonk-advancements` (`AdvancementCounter`) counts displayed advancements in
 `sighmonk_advancements`. Recipe advancements are ignored. On first join it seeds the
 counter from the advancements the player already has; on every later advancement it
-increments and publishes the total to the `sighmonk:advancements` custom stat that
-the hunter quests read. The same check runs on a 200-tick timer so a quest still
-completes after its reward is claimed even if the player earns no new advancement in
-that moment. A full recount every 1200 ticks raises the stored counter if the
+increments and publishes the total to the `sighmonk_advancements:advancements` custom
+stat that the hunter quests read. The same check runs on a 200-tick timer so a quest
+still completes after its reward is claimed even if the player earns no new advancement
+in that moment. A full recount every 1200 ticks raises the stored counter if the
 advancement event was ever missed.
 
 The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855, laid out
