@@ -89,15 +89,56 @@ top.
 | `mixin: Error loading class: me/jellysquid/mods/sodium/...` | A mod probes the old Sodium package names. | Ignore. |
 | `eyeconfig: [validation] endrem:lost_eye` / `undead_eye: remove_defaults is on but no source was given` | Both eyes are granted as boss-kill rewards in `kubejs/server_scripts/sighmonk_bosses.js`, so `eyeconfig` does not need a loot source. | Ignore; do not remove the entry. |
 | `irons_spells_js: Plugin ... EntityJSPlugin does not have required mod 'entityjs'` | Optional bridge for a mod the pack does not install. | Ignore. |
-| `KubeJS Server: Failed to parse recipe 'create_ironworks:...'` and `cataclysm_spellbooks:...` | Third-party recipe JSON uses a pre-1.21 result shape or names items the pack does not have. Those recipes do not load. | Tracked in [#222](https://github.com/sighmonk/foursworn/issues/222). |
+| `KubeJS Server: Failed to parse recipe 'create_ironworks:...'` for `create:mixing`, `pressing`, `crushing`, `splashing` and `sequenced_assembly` | `Create: Ironworks 4.0.3` is still the newest NeoForge 1.21.1 build and still writes the 1.20 result shape `results: [{"item": {"id": ...}}]`; Create 6 rejects every such recipe, which dropped the brass, bronze, steel and tin chains. | Fixed in the pack: the same recipe ids are re-shipped with the 1.21 encoding under `kubejs/data/create_ironworks/recipe/` and `kubejs/data/create/recipe/`. See [the encoding note](#the-create-121-result-encoding). |
+| `create_ironworks:misc/compat/better_smithing_upgrades/*` (8 smithing recipes) | The compat folder references `better_smithing_upgrades:basic_upgrade_smithing_template`, an item that does not exist because the mod is not installed, and the recipe carries no condition. | Ignore; it is the mod failing to gate a compat recipe, not a missing chain. |
+| `KubeJS Server: Failed to parse recipe 'cataclysm_spellbooks:...'` and `'alshanex_familiars:...'` | Both mods ship recipes for items they do not register (`cataclysm_spellbooks:murasama`, `excel_upgrade_mana`, ...) and a cauldron brew with an empty `fluid_stack[]` component. | Ignore; nothing in game references those recipes. |
 | `LootDataType: Couldn't parse element ... wares:chests/village/*_warehouse` | `ctov` ships stale compat loot tables for a mod the pack does not install; they use `minecraft:set_nbt`, which 1.21.1 removed. Nothing in game references them. | Ignore. |
-| `lithostitched: Couldn't find template pool reference: minecraft:` | A structure ships a jigsaw with an empty pool reference, so that piece falls back. | Tracked in [#222](https://github.com/sighmonk/foursworn/issues/222). |
+| `lithostitched: Couldn't find template pool reference: minecraft:` | A structure ships a jigsaw whose pool reference resolves to an empty path, so that piece falls back. No datapack JSON and no structure NBT in the instance carries an empty `pool`, so the jigsaw comes from mod code and cannot be attributed from the pack. | Ignore; the 2026-12-12 reports were single pieces at `-654, 19, 2009` and `87, 22, 1938`. |
+| `TagLoader: Couldn't load tag relics:relics` / `simplytooltips:simply_swords_compat` | A tag lists entries that no installed mod registers, so the tag loads empty. Nothing reads those two tags. | Ignore. |
 | `Chunksmith: worldgen fault diagnostic active` and `config/chunksmith/worldgen-faults.txt` | Chunksmith caught a vanilla worldgen error and kept it out of the server log. Faults are attributed per structure in the file. | Read the file and report the named datapack; `create_structures_arise:createmonsterroom` was the 2026-12-12 case. |
 | `C2ME HookCompatibility: Certain optimizations may be disabled because ChunkDataEvent.Save is used by: architectury ...` | One Architectury mod listens to chunk saves, which costs a C2ME serialisation optimisation. | Ignore unless that mod is removed. |
 | `C2ME` plus `ConcurrentModificationException` in `PersistentEntitySectionManager.updateChunkStatus` on world load | Vanilla walks a chunk section's entity list while something else mutates it; C2ME's chunk-system rewrite is what opens the window. The task fails, the game continues. | [Below](#the-c2me-entity-status-race). |
-| `GeckoLib: Unable to parse animation: idle` / `sit` / `attack` / `attack_single` / `supernova`, cause `Failed to parse expression '-'` | A mod ships an animation JSON GeckoLib rejects; the mob falls back to a static pose. The line does not name the mod. | Tracked in [#222](https://github.com/sighmonk/foursworn/issues/222); needs a bisect. |
+| `GeckoLib: Unable to parse animation: idle` / `sit` / `attack` / `attack_single` / `supernova` | Three mods ship animation JSON GeckoLib rejects; the affected mobs fall back to a static pose. | Ignore; owners are named [below](#animation-files-geckolib-rejects). |
 | `ModFile/LOADING: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!` | `pride` is `pridelib`, jar-in-jar inside `lambdynamiclights`; the AT entry in its metadata is stale. | Ignore. |
 | `StreamsReflowing` `SR-D00xx` INFO lines and `icys-better-horses` `HORSE_NATURAL_SPAWN` lines | Both mods log every terrain plate and every naturally spawned horse at INFO. | Ignore; they only cost log size. |
+
+## Animation files GeckoLib rejects
+
+`GeckoLib: Unable to parse animation: <name>` does not name a file, but the STDERR copy of
+the exception carries the expression that failed, and that is enough to find the owner:
+grep the jars for the expression, then read the animation names of the file that contains
+it. The 2026-12-12 session logged seven failures, fourteen lines, because GeckoLib prints
+the ERROR and its `LoggedPrintStream` echo:
+
+| Animation | Value GeckoLib cannot parse | Owner |
+| --- | --- | --- |
+| `idle` ×3, `attack` | `"vector": [0, "-", 0]` — a `-` placeholder where a number or Molang expression belongs | `born_in_chaos_v1` 1.7.6: `babyskeleton`, `babyskeletondeamon`, `boneimp` (`idle`), `scarletpersecutor` (`attack`) |
+| `sit` | `easeinoutsine` written where an expression belongs | `crittersandcompanions` 2.7.0: `baby_snail.animation.json` |
+| `supernova` | `nan-(math.sin(query.anim_time*2800)*3)` | `mowziesmobs` 1.8.2: `umvuthi.animation.json` |
+| `attack_single` | `27.5+math.cos((query.anim_time-0.5)*180)*-4-nan` | `mowziesmobs` 1.8.2: `elokosa.animation.json` |
+
+All three are all-rights-reserved, so the pack cannot ship corrected copies of their
+animation files; the entries stay until the mods fix them. To re-check after a bump, run
+`Select-String -Path logs/latest.log -Pattern 'Unable to parse animation' -Context 0,2`.
+
+## The Create 1.21 result encoding
+
+Create 6 changed how a processing output is serialised. The 1.20 form
+
+```json
+"results": [{ "item": { "id": "create:brass_ingot" } }]
+```
+
+fails with `No key id in MapLike[{"item":{"id":"..."}}]`; 1.21 wants
+
+```json
+"results": [{ "id": "create:brass_ingot", "count": 2, "chance": 0.5 }]
+```
+
+and `"processing_time"` rather than `"processingTime"`. `sequenced_assembly` uses the same
+encoding for `results` and `transitional_item`. A recipe that repairs a mod's data goes in
+`kubejs/data/<namespace>/recipe/...` under the same id and path as the file being replaced;
+the KubeJS data pack wins over the mod jar.
 
 ## The C2ME entity-status race
 

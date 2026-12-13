@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "create_ironworks:tin_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:tin_sheet"
+    }
+  ]
+}

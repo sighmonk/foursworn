@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "create:copper_nugget"
+    },
+    {
+      "tag": "c:nuggets/tin"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:bronze_nugget"
+    },
+    {
+      "chance": 0.1,
+      "id": "create:copper_nugget"
+    },
+    {
+      "chance": 0.1,
+      "id": "create_ironworks:tin_nugget"
+    },
+    {
+      "chance": 0.15,
+      "id": "create:experience_nugget"
+    }
+  ]
+}
