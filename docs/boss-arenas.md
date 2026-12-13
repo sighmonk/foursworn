@@ -40,8 +40,11 @@ rarer, but gives the boss structure sets their own factors in
 `config/sparsestructures.json5`:
 
 - Overworld bosses: `1.0`, except Lich Tower and Catacombs at `0.75`.
-- Nether bosses: `0.5`, so Burning Arena and Soul Black Smith target
-  **500-2500** blocks.
+- Nether bosses: `0.5`, so Burning Arena, Soul Black Smith and the Gauntlet
+  Arena target **500-2500** blocks.
+- End bosses: `1.0`, so Obsidilith is not pushed out by the global multiplier.
+- Void Blossom gets `1.0` as well: it spawns in open Overworld biomes and shares
+  its spread with ordinary structures.
 - Volcano gets `1.0`, so the optional Luxtructosaurus is not pushed out by the
   global multiplier.
 
