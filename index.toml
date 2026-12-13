@@ -1258,7 +1258,7 @@ hash = "462032a9e3b01b3a6c15291fec6b61e7133022dfa545e7c5657cc3e73ec5d371"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/definitions.json"
-hash = "6ece5c718e686e7c6da057b57ba0c60882c3df64d1268c19c29d123f6365d2b3"
+hash = "bfbf620d2e61473dc68fea1e8ba82d0fcaa3ac362dd9d729416113b47ff3062e"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_archmage/skills.json"
@@ -1274,7 +1274,7 @@ hash = "5ec14767b78cbe9e74242677210eda26648ecd3e203d428d5535d7aa1434b0ea"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/definitions.json"
-hash = "19899bb3b0287dee38b50988219afa2a5a8e138f9440ed82b7e828c9c3cd205d"
+hash = "4a807361f17b2f84ccb593abb1f099dd4344fb746dcb3676c6c8067b7faa34a4"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist_spellslinger/skills.json"
@@ -1338,7 +1338,7 @@ hash = "95365b6e45d23647625ea6560ae7d767f104c5166fcbeec2e710209ef7e4b544"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/definitions.json"
-hash = "26dab5aa6c3a5c7b0d6082574700811eb96e28981e83da7390eb027d709386d1"
+hash = "c0383543cf26005afe53cddabd59e786262bc1dc750a0992b7152da03aa72fa1"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_juggernaut/skills.json"
@@ -1354,7 +1354,7 @@ hash = "89b7d610c07fad7d9a449b86d4e699717531e7bf7b8968d7e3aaae3d15e2794b"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/definitions.json"
-hash = "afc5f0a01cad2d44950f0afea1e695d1524b8821e5e3a01debb2842f2cc9d007"
+hash = "d8d4200924b4717ff78c3064fec52e2bc822ea247148ccef099fe28f502da1f5"
 
 [[files]]
 file = "config/puffish_skills/categories/melee_skirmisher/skills.json"
@@ -1386,7 +1386,7 @@ hash = "1c7fb6afd6a8125d2c89d2bdda2029c89f436307db8c143375369f9b2640d2d7"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/definitions.json"
-hash = "b263227b77470357be096ab192dcc531563eba1a368ef6ca90dd069738ab9091"
+hash = "b45fe93652d0f9f72fbcc41153c8cf591119251f268eca003e1044fc759168cf"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_gunner/skills.json"
@@ -1402,7 +1402,7 @@ hash = "1a82b4e5f6b27e6de170efce5a3f695b6cc803ea080ab31ecc82725393e2cc12"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/definitions.json"
-hash = "6bf78093d0a8882dc59d6cd64043e6054397a83b93365eec1aea6eb2a0ccd873"
+hash = "ebcab697ca7677a12ef93afeaf934652a9141b0bbb8d49af7c5f45f7b015d326"
 
 [[files]]
 file = "config/puffish_skills/categories/ranger_marksman/skills.json"
@@ -1434,7 +1434,7 @@ hash = "ad4eb551a555128bb2c0c7f1cfccade077eaaab38ba47360a35ec1b3e80c185e"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/definitions.json"
-hash = "1b4ef2b330a0ad12667778fcef73c3bc506f859aef0bd1a97243eb633919efab"
+hash = "34354ee79cc18f026620e3869f4919a57fc5cac3dec626fd4495e9bf49a76ac3"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_artillery/skills.json"
@@ -1450,7 +1450,7 @@ hash = "619bd68eb76243949bf6faaa473bc3569cc1d369315b8c7c56f4a7688947366b"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/definitions.json"
-hash = "d2611b2b37500ac07bdf6d5d121bd374c75538fc9c69c9e0c08b536e2104f285"
+hash = "6a83c5619e943b7cc7aedf1c35878e35cb00e6f05f2e2d03df76a785f4974943"
 
 [[files]]
 file = "config/puffish_skills/categories/summoner_fighter/skills.json"
@@ -2796,7 +2796,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-spells-gear.pw.toml"
-hash = "46ff9e30163f269bcfec3bc57eefc4ddaa44e1d0d857ac9a0625d2132db091d9"
+hash = "85a03ee0b7b9cac89bbe959b92662cf6b9a6ae5a1749d1568091a43cc65c8699"
 metafile = true
 
 [[files]]
