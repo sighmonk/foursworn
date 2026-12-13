@@ -141,6 +141,30 @@ if (Test-Path -LiteralPath $indexPath) {
     }
 
     Write-Output "checked index.toml ($($indexEntries.Count) files)"
+
+    # Paxi silently ignores a load-order entry whose folder or zip is missing, and a
+    # pack that is present but unlisted never loads.
+    $loadOrderPath = Join-Path $root 'config/paxi/resourcepack_load_order.json'
+    if (Test-Path -LiteralPath $loadOrderPath) {
+        $packsRoot = Join-Path $root 'config/paxi/resourcepacks'
+        $order = (Get-Content -LiteralPath $loadOrderPath -Raw | ConvertFrom-Json).loadOrder
+        $listed = @{}
+        foreach ($entry in $order) {
+            $listed[$entry] = $true
+            if (-not (Test-Path -LiteralPath (Join-Path $packsRoot $entry))) {
+                Write-Output "FAIL resourcepack_load_order.json lists a missing pack: $entry"
+                $failed++
+            }
+        }
+        if (Test-Path -LiteralPath $packsRoot) {
+            foreach ($pack in Get-ChildItem -LiteralPath $packsRoot -Force) {
+                if (-not $listed.ContainsKey($pack.Name)) {
+                    Write-Output "FAIL resource pack not in load order: $($pack.Name)"
+                    $failed++
+                }
+            }
+        }
+    }
 } else {
     Write-Output 'FAIL index.toml is missing'
     $failed++
