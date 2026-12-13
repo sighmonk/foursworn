@@ -1569,8 +1569,120 @@ file = "kubejs/client_scripts/sighmonk_tooltips.js"
 hash = "120a1a71c279944886c827c4b36632478259b59b22e435eafb452e1eb1d65804"
 
 [[files]]
+file = "kubejs/data/create/recipe/crushing/deepslate_tin_ore.json"
+hash = "1552eef586298748659e3bf553730f9ee79b6c0ab4aa48c757a9c7a6d5a64bd8"
+
+[[files]]
 file = "kubejs/data/create/recipe/crushing/mithril_ore.json"
 hash = "8aa82cdf01d39472d56e31c3d543122c49319d62f983839f8e10a2dcf31af164"
+
+[[files]]
+file = "kubejs/data/create/recipe/crushing/raw_tin.json"
+hash = "8a030abc92f0bdd1f512564ce774b054518dbc9d5fab2ac880dfcce943354d93"
+
+[[files]]
+file = "kubejs/data/create/recipe/crushing/raw_tin_block.json"
+hash = "953e77ca5151fe37ba511ebae6d2c3932b4b0ccf71c85966bec2a3f18eb728d4"
+
+[[files]]
+file = "kubejs/data/create/recipe/crushing/tin_ore.json"
+hash = "c65b0bb63e3bbf27a48bd385c714868ae097e7778c477fc9b272392781818e45"
+
+[[files]]
+file = "kubejs/data/create/recipe/mixing/brass_ingot.json"
+hash = "177df89ae40a6f1b5af6d3822b64b66178fc52bdb27ed798a63bf4f3786dafc9"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/brass_from_crushed.json"
+hash = "ef5d25365fd58b3b360bdaf4f5e2062296d3c84839d3d1ec2feda5a5046b1297"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/brass_from_ingots.json"
+hash = "177df89ae40a6f1b5af6d3822b64b66178fc52bdb27ed798a63bf4f3786dafc9"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/brass_from_nuggets.json"
+hash = "1e6b9944722c1aa29fbea27d1fd54840c99f0ec2bb9645858da34a76f643bbd5"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/bronze_from_crushed.json"
+hash = "90a75d8acf8269f970e73aade8835c4a4c3ccdafe2509deda9c55c161c96248e"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/bronze_from_ingots.json"
+hash = "2f690bd4e0916285e6f512fb8a6f599113090b8ad19e9b33fd4137b3519d355b"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/bronze_from_nuggets.json"
+hash = "8e99254d77affa22f587d19ebbe1f0a6800ee327cea8945e94f142bd6666a4a1"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/steel_charcoal_from_crushed.json"
+hash = "ebc28de87dd21afa33148d5b95bf2937b74c33a061533d41ab490bc40b13fd39"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/steel_charcoal_from_ingots.json"
+hash = "c39a6da5b6ee2f7ee6d87fc326376a4f3daca1f4c370c991ef81a41dd79c81b0"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/steel_charcoal_from_nuggets.json"
+hash = "1bcb06428008aa4389ba18fd9d4b79892010227000d5ae5ade8c261d1879bdc6"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/steel_coal_from_crushed.json"
+hash = "660b808cd5a484787edcea2dc2c4e25dec8eba2b70e38fdaf6acecca1ed3446b"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/steel_coal_from_ingots.json"
+hash = "d77a64bc661c74cdebf7f07f6364af78af9db4e3afdca01f584ff92381b1f26f"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/alloys/steel_coal_from_nuggets.json"
+hash = "938db0d95ddae6dcd8970f4992ca873eb9b2deba28a0506fddb501eca1cb687c"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/plates/bronze_sheet.json"
+hash = "10116b6f740285ba2efea3def30f071efdc5dd7898d3efba233bc96f784ddd8f"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/plates/steel_sheet.json"
+hash = "23cf578e5074600d22007ca2d6d851741d826173779073543234f6b821c63e75"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/plates/tin_sheet.json"
+hash = "25644e46f853263ff8676d031334fbc20dcf00f14df922d870b90646147d90de"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/steel/sequenced_crafting_precision_mechanism.json"
+hash = "32d2da8103d570a1467ae16561363d56cb842ee8a5c6aa4dd0de53f8e4215b8f"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/tin/crushing/deepslate_tin_ore.json"
+hash = "1552eef586298748659e3bf553730f9ee79b6c0ab4aa48c757a9c7a6d5a64bd8"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/tin/crushing/raw_tin.json"
+hash = "8a030abc92f0bdd1f512564ce774b054518dbc9d5fab2ac880dfcce943354d93"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/tin/crushing/raw_tin_block.json"
+hash = "953e77ca5151fe37ba511ebae6d2c3932b4b0ccf71c85966bec2a3f18eb728d4"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/tin/crushing/tin_ore.json"
+hash = "c65b0bb63e3bbf27a48bd385c714868ae097e7778c477fc9b272392781818e45"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/materials/tin/splashing/tin_nuggets_from_raw_tin.json"
+hash = "2b548436ff9866367c6a151469dded411e3c6158695912d415ac23351f093f6f"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/misc/crushing/crushing_charcoal.json"
+hash = "dcd9ddd09091f6670ef3857e4f92d87aafba27d3501bb7c5cd70df5d0d089317"
+
+[[files]]
+file = "kubejs/data/create_ironworks/recipe/misc/crushing/crushing_coal.json"
+hash = "7723cea5b66566894bf85696fba294ebc2d6fa9ddcef594ff2ddb65aba1cd255"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_advancements.js"
