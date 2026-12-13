@@ -27,7 +27,7 @@
     // Nether, target 500-2500 blocks.
     { "structure": "cataclysm:burning_arena", "factor": 0.5 },
     { "structure": "cataclysm:soul_black_smith", "factor": 0.5 },
-    { "structure": "bosses_of_mass_destruction:gauntlet_arena", "factor": 0.5 },
+    { "structure": "bosses_of_mass_destruction:gauntlet_arena", "factor": 1.0 },
 
     // End, no global penalty.
     { "structure": "bosses_of_mass_destruction:obsidilith_arena", "factor": 1.0 }
