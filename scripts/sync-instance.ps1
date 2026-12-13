@@ -13,6 +13,78 @@ $packwiz = Join-Path $root 'tools\packwiz.exe'
 $bootstrap = Join-Path $root 'tools\packwiz-installer-bootstrap.jar'
 $gameDir = Join-Path $InstancePath 'minecraft'
 
+# Pinned shader. Complementary Reimagined is a custom licence: the pack never
+# redistributes it, the sync downloads the official Modrinth file and verifies it.
+$shaderName = 'ComplementaryReimagined_r5.10.1.zip'
+$shaderUrl = 'https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip'
+$shaderSha512 = '0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e'
+
+function Install-Shader {
+    param(
+        [Parameter(Mandatory)] [string]$GameDir,
+        [Parameter(Mandatory)] [string]$Name,
+        [Parameter(Mandatory)] [string]$Url,
+        [Parameter(Mandatory)] [string]$Sha512,
+        [switch]$DryRun
+    )
+
+    $shaderDir = Join-Path $GameDir 'shaderpacks'
+    $target = Join-Path $shaderDir $Name
+    $irisFile = Join-Path $GameDir 'config\iris.properties'
+
+    if (Test-Path -LiteralPath $target) {
+        $current = (Get-FileHash -LiteralPath $target -Algorithm SHA512).Hash.ToLowerInvariant()
+    } else {
+        $current = $null
+    }
+
+    if ($current -eq $Sha512) {
+        Write-Output "shader: $Name already present and verified"
+    } elseif ($DryRun) {
+        Write-Output "dry run, would download $Url to $target and verify SHA-512"
+    } else {
+        New-Item -ItemType Directory -Force -Path $shaderDir | Out-Null
+        $tmp = Join-Path $shaderDir "$Name.download"
+        try {
+            Invoke-WebRequest -Uri $Url -OutFile $tmp -UseBasicParsing
+            $actual = (Get-FileHash -LiteralPath $tmp -Algorithm SHA512).Hash.ToLowerInvariant()
+            if ($actual -ne $Sha512) {
+                throw "shader download hash mismatch: expected $Sha512, got $actual"
+            }
+            Move-Item -LiteralPath $tmp -Destination $target -Force
+            Write-Output "shader: downloaded $Name"
+        } finally {
+            if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force }
+        }
+    }
+
+    $lines = if (Test-Path -LiteralPath $irisFile) { @(Get-Content -LiteralPath $irisFile) } else { @() }
+    $wanted = [ordered]@{ 'shaderPack' = $Name; 'enableShaders' = 'true' }
+    $seen = @{}
+    $updated = foreach ($line in $lines) {
+        if ($line -match '^(shaderPack|enableShaders)=') {
+            $key = $Matches[1]
+            $seen[$key] = $true
+            "$key=$($wanted[$key])"
+        } else {
+            $line
+        }
+    }
+    foreach ($key in $wanted.Keys) {
+        if (-not $seen.ContainsKey($key)) { $updated += "$key=$($wanted[$key])" }
+    }
+
+    if ($DryRun) {
+        Write-Output "dry run, would set shaderPack=$Name and enableShaders=true in $irisFile"
+        return
+    }
+
+    $configDir = Split-Path -Parent $irisFile
+    if (-not (Test-Path -LiteralPath $configDir)) { New-Item -ItemType Directory -Force -Path $configDir | Out-Null }
+    Set-Content -LiteralPath $irisFile -Value $updated -Encoding UTF8
+    Write-Output "shader: selected $Name in iris.properties"
+}
+
 # The default path carries the pack name from before the rename, so fall back to the
 # one packwiz-managed Prism instance when -InstancePath was not given.
 if (-not $PSBoundParameters.ContainsKey('InstancePath') -and -not (Test-Path -LiteralPath $gameDir)) {
@@ -52,6 +124,7 @@ $packUrl = "http://localhost:$Port/pack.toml"
 Write-Output "pack: $packUrl -> $gameDir"
 if ($DryRun) {
     Write-Output "dry run, would execute: `"$java`" -jar `"$bootstrap`" -g $packUrl"
+    Install-Shader -GameDir $gameDir -Name $shaderName -Url $shaderUrl -Sha512 $shaderSha512 -DryRun
     return
 }
 
@@ -79,3 +152,5 @@ try {
 } finally {
     if (-not $server.HasExited) { Stop-Process -Id $server.Id -Force }
 }
+
+Install-Shader -GameDir $gameDir -Name $shaderName -Url $shaderUrl -Sha512 $shaderSha512
