@@ -18,6 +18,12 @@ Create and a full world generation set.
 > [#332](https://github.com/sighmonk/foursworn/issues/332); details in
 > [docs/bosses.md](docs/bosses.md).
 
+**Playtest builds** keep those five unfinished encounters out of the pack: the
+four apocalypse bosses, the Ender Dragon Reborn and their quests are staged in
+`wip/` instead of being shipped. The rest of the pack, including the eye hunt and
+the first dragon, is unchanged. See [docs/playtest.md](docs/playtest.md) for the
+friends playtest instructions, the operator commands and the test checklist.
+
 ## What is in the pack
 
 - **Fourteen skill trees.** One base tree, one dragon tree, four classes (Summoner,

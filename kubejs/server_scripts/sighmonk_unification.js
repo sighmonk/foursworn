@@ -9,6 +9,16 @@ const TUFF_DUPLICATES = [
   'twigs:polished_tuff_slab'
 ]
 
+// The playtest build disables the reborn ritual. The crystal blocks and items stay
+// registered by sighmonk-bosses, but they have no recipe and no working summon, so
+// keep them out of recipe viewers instead of advertising dead content.
+const DISABLED_DRAGON_CRYSTALS = [
+  'sighmonk_bosses:dragon_crystal_red',
+  'sighmonk_bosses:dragon_crystal_green',
+  'sighmonk_bosses:dragon_crystal_blue',
+  'sighmonk_bosses:dragon_crystal_purple'
+]
+
 // Cross-mod duplicates: keep one canonical item per role, hide dead leftovers.
 ServerEvents.tags('item', event => {
   // Create: Ironworks overrides Create's crushed raw tin crushing, so this item
@@ -19,6 +29,7 @@ ServerEvents.tags('item', event => {
   // Let the Create stone palette accept Alex's Caves limestone.
   event.add('create:stone_types/limestone', 'alexscaves:limestone')
   TUFF_DUPLICATES.forEach(id => event.add('c:hidden_from_recipe_viewers', id))
+  DISABLED_DRAGON_CRYSTALS.forEach(id => event.add('c:hidden_from_recipe_viewers', id))
 })
 
 ServerEvents.recipes(event => {

@@ -23,6 +23,9 @@ reaches a player.
 ## Contents
 
 - [install.md](install.md) - how a player installs the pack.
+- [playtest.md](playtest.md) - the friends playtest build: disabled WIP content,
+  LAN and dedicated-server setup, the operator commands, the test checklist and
+  how to report a bug.
 - [modpack.md](modpack.md) - pins, shipped versus local files, and what each mod
   in the pack is for.
 - [config.md](config.md) - day length, death rules, terrain height, map and Jade

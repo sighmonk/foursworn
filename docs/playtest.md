@@ -1,0 +1,189 @@
+# Playtest build
+
+This page is for the friends playtest of Foursworn. It explains what is disabled,
+how to install the pack, what to test and how to report a bug. The pack itself is
+the same as the normal release except for the staged work in progress listed below.
+
+## What this build disables
+
+The unfinished endgame is staged in `wip/` and is not part of the `.mrpack`:
+
+- the four custom apocalypse bosses (`sighmonk_apocalypse_red`, `_green`, `_blue`
+  and `_purple`), their sigils and their cores;
+- the **Ender Dragon Reborn** (`sighmonk_ender_dragon_reborn`) and the four Dragon
+  Crystals recipe;
+- the Heracles quests `bosses_ritual`, `bosses_final_dragon` and
+  `bosses_final_dragon_repeat`;
+- the Boss Checklist entry that describes those five fights.
+
+The natural versions of those mobs still exist as normal mod content: Echo of
+Tyros from Iron's Spells, Lord Pumpkinhead from Born in Chaos, Void Blossom from
+BOMD and Ender Guardian from Cataclysm. Only the pack's custom encounters are off.
+
+The Dragon Crystal blocks and items are registered by `sighmonk-bosses`, so they
+still exist in the registry. They have no recipe, are hidden from recipe viewers,
+and a ritual built in creative mode cannot spawn the boss.
+
+## Use a fresh instance and a new world
+
+This is not optional:
+
+- world generation (Terralith, Tectonic, Incendium, Nullscape) only shapes chunks
+  that have not been generated yet;
+- the pack no longer ships the WIP boss and quest files, but `packwiz-installer`
+  does not delete files that were removed from the pack. A previously synced
+  instance can still have them on disk;
+- the removed KubeJS items do not exist in this build, so an old save can contain
+  dead stacks.
+
+Install the client `.mrpack` into a new Prism Launcher instance and create a new
+world. Do not reuse an old instance or an old save for the playtest.
+
+## Requirements
+
+| | |
+| --- | --- |
+| Minecraft | 1.21.1, NeoForge 21.1.268, Java 21 |
+| Memory | 6144 MiB minimum, 8192 MiB recommended |
+| Disk | about 3 GB free after the first launch |
+| Network | the same pack version on every player |
+
+The first launch and the first ten minutes of a new world are the expensive part.
+See [performance.md](performance.md) for the memory budget and the log lines that
+are not bugs.
+
+## Playing together
+
+### LAN (one player hosts)
+
+1. The host launches the client pack, creates the world and runs **Open to LAN**.
+2. Every other player imports the same client `.mrpack` and joins the host's
+   address and port.
+3. The host is the only player with operator permissions by default. Run the
+   playtest commands there, or grant them with `/op <player>` if the group needs
+   them on another account.
+4. If Simple Voice Chat is used, allow UDP `24454` through the host firewall.
+
+### Dedicated server
+
+1. Download `foursworn-vX.Y.Z-server.mrpack` from the release.
+2. Install it with a hosting panel or unpack the `overrides/` folder and download
+   every file listed in `modrinth.index.json`.
+3. Java 21, at least 4 GB of RAM, TCP `25565` and UDP `24454` for voice chat.
+4. Set `online-mode=true` and a whitelist in `server.properties`.
+5. Give the testers operator permissions only if they need the playtest commands.
+
+Do not add client-only mods to the server and do not change the pack version per
+player. `Better Compatibility Checker` and the mod list must match on both sides.
+
+## Operator commands
+
+These commands are playtest helpers and require permission level 2:
+
+| Command | Effect |
+| --- | --- |
+| `/sighmonk playtest tokens` | 180 `sighmonk_tokens:skill_token` and 8 `sighmonk_tokens:dragon_token` |
+| `/sighmonk playtest eyes` | one of every End Remastered eye |
+| `/sighmonk locate` | coordinates of the sixteen eye-boss structures |
+| `/boss validate` | validates the loaded Fiw Bosses JSON |
+
+`bosses_final_dragon_repeat` was the only repeatable dragon-token source, so
+without the playtest command a player has exactly one Draconic Legacy point and
+can only open one class. Use the token command when a tester needs a different
+class or the second subclass gate. The eyes command is for testing the End and
+the first dragon without grinding the whole eye hunt.
+
+Do not use the commands to skip a bug you are trying to reproduce. Note in the
+report that a command was used.
+
+## Test checklist
+
+### Skills and classes
+
+- Open the skills screen with `K`; check every tab renders and the tree is usable
+  at the current GUI scale (see the known zoom issue below).
+- Buy a class gate after the Adventurer capstone; confirm the token menu lists the
+  class and that tokens only go into the tree they were spent on.
+- Finish a class tree, pick one subclass, then use the dragon tokens to test the
+  other discipline of the same class.
+- Relog and confirm points, unlocked nodes and class/subclass tags persist.
+- Spend tokens into a full tree and confirm the amount is capped, not lost.
+
+### Quests and rewards
+
+- Complete Awakening, Hearth and Trade, Beneath the Stone, The Burning Gate, The
+  Long Night, Mastery and Collector; check each reward and the chapter gates.
+- Confirm the Bosses chapter no longer shows the ritual or the Reborn dragon
+  cards, and that the remaining 21 cards still work.
+- Check the advancement chain and that the counter survives a relog.
+- Check that no quest references a missing item or a removed boss.
+
+### Eye hunt and the End
+
+- Kill at least one eye boss with one player and again with two players nearby.
+  Exactly one eye should drop, and the kill should count for both players.
+- Collect twelve different eyes and open the End portal.
+- Kill the first Ender Dragon; check the EDF bar, the Mad phase and the miniboss.
+- Confirm the normal dragon respawn with four vanilla end crystals still works.
+- Confirm the four apocalypse quests and the Reborn dragon are gone from the book.
+
+### Structures and world generation
+
+- Run `/sighmonk locate` and confirm sixteen coordinates are printed.
+- Visit the Wither Mausoleum and summon the Wither from its statue skull.
+- Check the custom structures for cascading worldgen, floating pieces, cut-off
+  rooms or missing loot, and record the seed and coordinates.
+- Check Terralith/Tectonic/Incendium/Nullscape terrain around spawn and at the
+  edges of explored chunks.
+
+### Performance and stability
+
+- Watch the first ten minutes of a new world; record stutter, memory warnings and
+  worldgen faults from `config/chunksmith/worldgen-faults.txt`.
+- Try a long flight with Distant Horizons, a Create factory and a busy village.
+- If the client stutters, run `/spark profiler start`, wait 30 seconds, then
+  `/spark profiler stop` and attach the link.
+
+### Multiplayer
+
+- Test two players fighting one boss, opening the same quest, using voice chat and
+  reconnecting after a server restart.
+- Confirm the eye drop and quest credit are not duplicated or lost in co-op.
+- Confirm the server does not kick players for a mismatched pack version.
+
+## Known issues and not-bugs
+
+Report these only if the behaviour differs from the description:
+
+- The skills screen opens centred but too zoomed in on some GUI scales (#268).
+- The sixteen eye bosses keep their own mod health bars; a unified treatment is
+  tracked in #262.
+- The WIP boss models and the Reborn dragon bar are not in this build at all.
+- Relics, Artifacts, villager trading and enchanting balance are first pass
+  (#198-#201). Feedback is welcome, but it is not a crash.
+- The respec item **Echo of Rebirth** is intentionally disabled by
+  `config/sighmonk.json`; right-clicking a creative-given copy only prints a
+  disabled message.
+- Create: Ironworks recipe parse errors, GeckoLib animation warnings, the C2ME
+  entity-status race and the other entries in
+  [performance.md](performance.md#known-third-party-noise) are known third-party
+  noise.
+- The Wither Mausoleum NBT is generated; `/place structure` and an actual world
+  are the real checks.
+
+## Reporting a bug
+
+Open a GitHub issue with the **Playtest bug** template and include:
+
+1. Pack version (`foursworn-vX.Y.Z`) and where it came from (client or server
+   `.mrpack`).
+2. Singleplayer, LAN or dedicated server; number of players.
+3. Steps to reproduce, expected result and actual result.
+4. Seed and coordinates for world generation, structures or terrain.
+5. `logs/latest.log` and any `crash-reports/` file from the session. Do not paste
+   only the last line of a stack trace.
+6. A screenshot or a short clip for visual problems.
+7. Whether a playtest command (`/sighmonk playtest ...`) was used.
+
+Keep a copy of the save before testing a destructive change. The pack writes
+normal world data; there is no automatic backup.
