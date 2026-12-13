@@ -36,11 +36,10 @@ token it pays is the only way to buy the remaining Draconic Legacy gates. There 
 exclusive edges, so repeat clears eventually open every class, both subclasses of
 every class and every node in every tree.
 
-**Playtest build.** `bosses_final_dragon_repeat` is staged in `wip/`, so the
-repeatable Reborn bounty and the dragon token it pays are not in this build. Every
-tester can reach the remaining classes and training gates with the operator command
-`/sighmonk playtest tokens` (180 skill tokens and 8 dragon tokens). The economy
-below describes the full pack.
+**Playtest build.** The repeatable `bosses_final_dragon_repeat` card is back, so
+dragon tokens come from the tiered Ender Dragon fight. The operator command
+`/sighmonk playtest tokens` (180 skill tokens and 8 dragon tokens) stays as a
+shortcut for testing several builds without a full playthrough.
 
 ## Tree layout
 
@@ -147,10 +146,11 @@ a config edit.
 | `unlocked_by_default` | `true` for every category; gating is done with points |
 | `exclusive_root` | `true` for class and subclass trees; `base` and `dragon` have one root |
 | `starting_points` | `base` 1, every other category 0 |
-| `spent_points_limit` | `base` 28, `dragon` 8, class 23, subclass 28 |
+| `spent_points_limit` | `base` 28, `dragon` 8, class 23, subclass 29 |
 
 Every node except a root costs 1 point, so the base, dragon and subclass limits equal
-the sum of their node costs. A class tree costs 24 but has a limit of 23: the 22 branch
+the sum of their node costs, and those trees can be filled completely. A class tree
+costs 24 but has a limit of 23: the 22 branch
 points plus one choice fill the limit, so the second choice can only be unlocked by the
 class training gate. There are no exclusive edges in any tree, and force-unlocking the
 second choice makes the class tree complete (24/23 spent; Pufferfish clamps the displayed
@@ -327,7 +327,8 @@ Sizing snapshot, taken when the token landed; recompute it as content grows:
 | Tokens per one-time quest | 2 |
 | Tokens from one clear of every quest | 180 |
 | Tokens per repeatable Reborn dragon clear | 4 skill tokens + 1 dragon token |
-| Points to fill every tree | 352 |
+| Skill points to fill every base, class and subclass tree | 352 |
+| Dragon points to buy every Draconic Legacy gate | 8 |
 
 The 180 is 176 from the one-time quests plus one clear of
 `bosses_final_dragon_repeat`. After that, the repeatable Reborn bounty is the only
@@ -337,8 +338,10 @@ add the `cost` value of every node for the last row.
 
 ### Point budget by chapter
 
-A single played path costs `28` (Adventurer) `+ 23` (class) `+ 28` (subclass) `= 79`
-points; a player who opens every class and subclass needs 352. Tokens arrive in chapter
+A single played path costs `28` (Adventurer) `+ 23` (class) `+ 29` (subclass) `= 80`
+skill points and one dragon point. Two paths cost `28 + 2 x (23 + 29) = 132` skill
+points and two dragon points; a player who opens every class and subclass needs 352
+skill points and 8 dragon points. Tokens arrive in chapter
 order (`config/heracles/groups.txt`), two per one-time quest and four per repeatable
 Reborn dragon clear:
 
@@ -358,9 +361,11 @@ Reborn dragon clear:
 The Bosses row counts 23 one-time quests (46 tokens) plus the repeatable
 `bosses_final_dragon_repeat` (4 skill tokens and 1 dragon token); later Reborn kills keep
 paying the same 4 and 1. The
-first complete path (Adventurer, class and subclass finished) lands at the end of
-**Hearth and Trade** (79 cumulative points); everything after that feeds a second class
-or second subclass, and repeatable Reborn clears top up whichever trees are open. Token
+first complete path (Adventurer, class and subclass finished) lands in
+**Beneath the Stone** (89 cumulative points); two paths land at the end of **Bosses**
+(135 points plus one extra Reborn kill for the second dragon point). Everything after
+that feeds another class or subclass, and repeatable Reborn clears top up whichever
+trees are open. Token
 counts are the payout, not a requirement:
 the tables above only prove that a tree never needs more points than the campaign hands
 out. Node costs are provisional and get rebalanced as quests are added.

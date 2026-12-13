@@ -143,8 +143,9 @@ recommended route. The real gate
 is the twelve different eyes accepted by End Remastered, not a quest dependency.
 
 `bosses_start` is an optional intro that completes on
-`minecraft:story/mine_diamond`. The sixteen boss quests use
-`heracles:kill_entity`; the dragon and optional End quests follow.
+`minecraft:story/mine_diamond`. The eighteen boss cards use `heracles:dummy`, fired
+for nearby players by `sighmonk_bosses.js`, so a co-op kill credits everyone and a
+summon can land the final hit.
 
 | id | Boss | Eye | Reward |
 | --- | --- | --- | --- |
@@ -550,15 +551,21 @@ Smoke test in a fresh world:
 ### Bosses status
 
 The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-four quests:
-`bosses_start`, sixteen `heracles:kill_entity` boss quests, `bosses_twelve_eyes`,
-`bosses_first_dragon`, two optional End bosses, `bosses_final_dragon` and the
-repeatable `bosses_final_dragon_repeat`.
+`bosses_start`, eighteen `heracles:dummy` boss quests, `bosses_twelve_eyes`,
+`bosses_first_dragon`, `bosses_ritual`, `bosses_final_dragon` and the repeatable
+`bosses_final_dragon_repeat`.
 
-**Playtest build.** `bosses_ritual`, `bosses_final_dragon` and
-`bosses_final_dragon_repeat` are staged in `wip/`, so this build ships 21 Bosses
-quests and the chapter ends at the first dragon. Restore the `wip/` files to
-re-enable them; the point table in [progression.md](progression.md) describes the
-full pack.
+Every kill quest is a dummy, not `kill_entity`: Heracles credits a `kill_entity`
+task only to the player who dealt the killing blow and never to a summon, so
+`kubejs/server_scripts/sighmonk_bosses.js` fires the dummy for every player within
+64 blocks of an eye boss and 128 blocks of the first dragon. Co-op and Summoner
+kills count for the whole group.
+
+**Playtest build.** The live `bosses_ritual`, `bosses_final_dragon` and
+`bosses_final_dragon_repeat` are playtest variants: the ritual tracks the four
+Cataclysm trophies (Ignis, Maledictus, Scylla, Ender Guardian) and the dragon
+cards describe the real, tiered Ender Dragon. The custom-fight originals stay in
+`wip/` and come back with `.\scripts\playtest.ps1 -Disable`.
 
 Every boss quest is independent: no dependencies, `hidden: LOCKED`. Heracles
 only records task progress for an unlocked quest, so a dependency chain would
@@ -568,9 +575,9 @@ route is ordered that way. Each boss node uses the eye it drops as its icon, and
 the sixteen eyes sit in one wide grid with the End sequence after them, so the
 chapter reads as one tree feeding the dragon.
 
-`bosses_ritual` tracks the four apocalypse bosses the ritual needs (Echo of
-Tyros, Lord Pumpkinhead, Void Blossom, Ender Guardian) through the
-`sighmonk_apocalypse_<color>` dummies their Fiw Bosses reward commands set.
+`bosses_ritual` tracks the four bosses the ritual needs through the
+`sighmonk_playtest_<color>` dummies the playtest script sets; the staged original
+used `sighmonk_apocalypse_<color>` dummies from the custom Fiw fights.
 `bosses_final_dragon` depends on `bosses_first_dragon` and `bosses_ritual`,
 because the ritual and the first kill are genuine prerequisites; every other node
 stays free.
@@ -581,10 +588,10 @@ twelve different eyes, and `bosses_twelve_eyes` completes on entering the End.
 `bosses_start` is an optional intro that uses the vanilla
 `minecraft:story/mine_diamond` advancement and gates nothing. `bosses_twelve_eyes`
 uses `changed_dimension`
-(Overworld → End). `bosses_first_dragon` uses a `kill_entity` task for
-`minecraft:ender_dragon`; `bosses_final_dragon` uses the `sighmonk_final_dragon`
-dummy value, set by the final boss reward command in
-`config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`.
+(Overworld → End). `bosses_first_dragon` uses the `sighmonk_first_dragon` dummy,
+fired for nearby players on an ordinary dragon death; `bosses_final_dragon` uses
+the `sighmonk_final_dragon` dummy, fired by the playtest dragon death handler (or
+by the custom boss reward command when the WIP content is restored).
 
 Every boss quest pays the default 2 skill tokens on top of its XP: 1 level per boss,
 3 for entering the End, and 5 for each dragon. `bosses_first_dragon` also pays the
@@ -716,20 +723,23 @@ Smoke test in a fresh world:
 Smoke test in a fresh world:
 
 1. Complete Hearth and Trade and mine a diamond.
-2. Open the Bosses chapter and confirm the sixteen boss quests are visible.
-3. Kill one boss and confirm its quest and the eye drop (test with two players to
-   confirm the eye still appears once).
+2. Open the Bosses chapter and confirm the eighteen boss quests plus the three
+   dragon/trophy cards are visible.
+3. Kill one boss with two players nearby and confirm both complete the dummy card
+   even if only one landed the killing blow; the eye still appears once.
 4. Open the End portal with twelve different eyes and enter; confirm
    `bosses_twelve_eyes` completes.
-5. Kill the first dragon; confirm `bosses_first_dragon` completes.
-6. Restore the `wip/` content first. Use a sigil to summon one apocalypse boss and
-   kill it; confirm the core drops and the matching `bosses_ritual` task completes.
+5. Kill the first dragon; confirm `bosses_first_dragon` completes for every player
+   within 128 blocks.
+6. Kill Ignis, Maledictus, Scylla and the Ender Guardian; confirm each matching
+   `bosses_ritual` task completes and craft the four Dragon Crystals from the
+   trophies.
 7. Place the four Dragon Crystals on the four bedrock pedestals inside the
-   Better End Island tower; confirm the portal closes, the custom boss spawns and
-   `bosses_final_dragon` completes after the kill.
+   Better End Island tower; confirm the portal closes, a real Ender Dragon appears
+   and `bosses_final_dragon` completes for everyone nearby after the kill.
 8. Claim the reward, confirm `bosses_final_dragon_repeat` also completed, claim its
-   4 skill tokens and 1 dragon token, then kill the Reborn dragon again and confirm the
-   quest resets and completes a second time.
+   4 skill tokens and 1 dragon token, then kill the dragon again and confirm the
+   quest resets and the next dragon is one tier stronger.
 
 
 
