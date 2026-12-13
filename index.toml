@@ -225,6 +225,10 @@ file = "config/heracles/quests/advancements/adv_20.json"
 hash = "055d44dabdb0ccea47645c7c2c3272fb3b9cb5086b44ec7ad3d2be1308b1bdf3"
 
 [[files]]
+file = "config/heracles/quests/advancements/adv_cycle.json"
+hash = "51b3d0b1d61398f83eafd389cf494907b88acdef16fd44a31fdd1139e65c6b94"
+
+[[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
 hash = "8c965ac25516c135b55b624477047eefef5726d333a35d49ccafd9e9a2850f7f"
 
@@ -2673,7 +2677,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-advancements.pw.toml"
-hash = "310511520d3ef83f48d9bd95da805a6d5ed2265e48afe2ebb8ae5381bc59d0ee"
+hash = "8ef4543c7f653ec837500109cf9af79f6f08e6291061bd7853018c264c248ad3"
 metafile = true
 
 [[files]]

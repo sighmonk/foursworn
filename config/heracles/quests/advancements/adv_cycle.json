@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:experience_bottle"
+      }
+    },
+    "title": "\"Advancement Cycle\"",
+    "subtitle": "\"Advancements\"",
+    "description": [
+      "The fixed chain ends, the world does not.",
+      "Every 25 displayed advancements after the last card earn two more skill tokens.",
+      "This one repeats for as long as you keep exploring."
+    ],
+    "groups": {
+      "Advancements": {
+        "position": [
+          0,
+          480
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "adv_20"
+  ],
+  "tasks": {
+    "threshold": {
+      "type": "heracles:stat",
+      "title": "25 more advancements",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:knowledge_book"
+        }
+      },
+      "stat": "sighmonk_advancements:advancement_cycle",
+      "target": 25
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:item",
+      "title": "2 Skill Tokens",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "sighmonk_tokens:skill_token"
+        }
+      },
+      "item": {
+        "id": "sighmonk_tokens:skill_token",
+        "count": 2
+      }
+    },
+    "cycle": {
+      "type": "heracles:command",
+      "title": "Reset the cycle",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:clock"
+        }
+      },
+      "command": "sighmonk_advancements claim_cycle"
+    }
+  }
+}
