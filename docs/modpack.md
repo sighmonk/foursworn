@@ -96,6 +96,26 @@ that directory is the authoritative list. The pieces that matter:
   Bridging Mod for Bedrock-style reacharound placement and bridging forward and
   Jake's Build Tools. Storage convenience lives in Quick Stack Inventory and
   Sophisticated Inventory Interactions, see [config.md](config.md).
+
+### Jake's Build Tools
+
+Jake's Build Tools adds no item ids. It is a data and resource pack delivered as
+a mod jar: every tool is an existing vanilla item handed out by a recipe with its
+own `custom_model_data`, `custom_name` and `custom_data`. An Iron Trowel, for
+example, is a `minecraft:warped_fungus_on_a_stick` with model data `102201`.
+
+Two consequences for players:
+
+- EMI and the creative search find nothing under "trowel", "chisel" or "hammer",
+  because the recipe index lists the carrier item. The carriers are
+  `minecraft:warped_fungus_on_a_stick` (trowels, chisels, mob bag, wrenches and
+  most handheld tools), `minecraft:iron_pickaxe` (hammer), `minecraft:rabbit_foot`
+  (item magnet) and a handful of others; search for the carrier or simply craft
+  the tool at a crafting table.
+- The tools do not appear as separate entries in any creative tab. In survival
+  this changes nothing: the recipes are normal shaped recipes with vanilla
+  ingredients.
+
 - **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
   for Raids: Enhanced, Ageing Spawners, Born In Configuration and Explosive
   Enhancement; Leaf Me Alone lets mounts ride through leaves and Custom Villager
