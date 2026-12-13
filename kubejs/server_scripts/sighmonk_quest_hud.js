@@ -123,8 +123,8 @@ function updatePin(player) {
 // Heracles ships SyncQuests and PinnedQuests in the same join batch, and the client
 // decodes PinnedQuests before it applies the quest list. A pin that exists at login
 // therefore makes the decoder skip the progress NBT and disconnects the player with
-// "found 71 bytes extra". Pins never survive a logout: they are dropped from the saved
-// data on quit and re-created in game, once the client knows the quest.
+// "found N bytes extra". Heracles syncs from the login event before this script runs, so
+// the saved list is also dropped on world load (see below) and kept empty here.
 let pinnedClass
 
 // KubeJS installs a Rhino ClassShutter, so a wrapped Java object has no getClass() and
@@ -147,6 +147,24 @@ function clearPin(server, player) {
     console.warn(`[sighmonk] could not clear pin: ${error}`)
   }
 }
+
+// Heracles reads the saved pin list when the first player joins and sends it in the same
+// tick as the quest list, before the client can decode it, so one saved pin makes the
+// world unjoinable. A crash skips the logout clear, and a playtest is all crashes, so the
+// list is dropped from disk after the worlds load and before anybody joins. That makes a
+// pin session state, which is what it is.
+const PIN_FILE = 'data/heracles_pinned_quests.dat'
+
+ServerEvents.loaded(event => {
+  try {
+    var files = Java.loadClass('java.nio.file.Files')
+    var resources = Java.loadClass('net.minecraft.world.level.storage.LevelResource')
+    var pinFile = event.server.getWorldPath(resources.ROOT).resolve(PIN_FILE)
+    files.deleteIfExists(pinFile)
+  } catch (error) {
+    console.warn(`[sighmonk] could not drop the saved pin list: ${error}`)
+  }
+})
 
 // A world saved while the pin survived a logout heals on the next join.
 PlayerEvents.loggedOut(event => {
