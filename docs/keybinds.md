@@ -14,7 +14,7 @@ every binding that combines with it. It is generated as well and needs JavaScrip
 the picture above stays the static view for GitHub, where a `.html` file only ever
 opens as source.
 
-64 bindings, 13 of them with a modifier, 7 colliding combinations.
+66 bindings, 23 of them with a modifier, 1 colliding combinations.
 The picture labels single-key bindings and outlines a key in red when two
 bindings share the same combination; modifier bindings are listed under
 [Combinations](#combinations) because one key cap cannot show them. Untouched vanilla
@@ -66,13 +66,13 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 
 | Action | Binding | Mod |
 | --- | --- | --- |
-| Active abilities | `Left Alt` | Relics |
+| Active abilities | `Ctrl+R` | Relics |
 | Boots ability | `Shift+C` | L_Ender's Cataclysm |
 | Cataclysm ability | `C` | L_Ender's Cataclysm |
 | Chestplate ability | `Alt+C` | L_Ender's Cataclysm |
 | Helmet ability | `Ctrl+C` | L_Ender's Cataclysm |
-| Radial mining | `Ctrl+O` | Apotheosis |
-| Research relic | `Left Shift` | Relics |
+| Radial mining | `Shift+O` | Apotheosis |
+| Research relic | `Shift+R` | Relics |
 
 ### Summons
 
@@ -80,32 +80,34 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 | --- | --- | --- |
 | Familiar screen | `Ctrl+H` | Familiarslib |
 | Summon familiar | `X` | Familiarslib |
+| Summon orders | `V` | sighmonk's Summons |
+| Summon roster | `Alt+V` | sighmonk's Summons |
 
 ### Map & waypoints
 
 | Action | Binding | Mod |
 | --- | --- | --- |
-| Enlarge minimap | `Tab` | Xaero's Minimap |
+| Enlarge minimap | `Ctrl+Tab` | Xaero's Minimap |
 | Map quick confirm | `Right Shift` | Xaero's World Map |
 | Minimap settings | `Y` | Xaero's Minimap |
 | New waypoint | `B` | Xaero's Minimap |
 | Open world map | `M` | Xaero's World Map |
 | Waypoint at cursor | `Numpad +` | Xaero's Minimap |
 | Waypoint list | `U` | Xaero's Minimap |
-| World map settings | `]` | Xaero's World Map |
+| World map settings | `Ctrl+M` | Xaero's World Map |
 
 ### Horse
 
 | Action | Binding | Mod |
 | --- | --- | --- |
 | Call horse | `H` | Icy's Better Horses |
-| Cart menu | `Left Alt` | Icy's Better Horses |
-| Horse charge | `B` | Icy's Better Horses |
+| Cart menu | `Ctrl+G` | Icy's Better Horses |
+| Horse charge | `Shift+B` | Icy's Better Horses |
 | Horse free look | `Left Ctrl` | Icy's Better Horses |
 | Horse gear | `Shift+G` | Icy's Better Horses |
-| Horse gear down | `Z` | Icy's Better Horses |
+| Horse gear down | `Ctrl+Z` | Icy's Better Horses |
 | Horse radial menu | `Shift+X` | Icy's Better Horses |
-| Rear horse | `H` | Icy's Better Horses |
+| Rear horse | `Shift+H` | Icy's Better Horses |
 | Rider panel | `Ctrl+E` | Icy's Better Horses |
 
 ### Voice chat
@@ -143,7 +145,7 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 | --- | --- | --- |
 | Ponder scene | `W` | Create |
 | Tool menu | `;` | Create |
-| Toolbelt menu | `V` | Create |
+| Toolbelt menu | `Shift+V` | Create |
 
 ### Cosmetics
 
@@ -160,17 +162,27 @@ A single key cap cannot show these, so they are listed separately.
 | Binding | Action | Mod |
 | --- | --- | --- |
 | `Alt+C` | Chestplate ability | L_Ender's Cataclysm |
+| `Alt+V` | Summon roster | sighmonk's Summons |
 | `Ctrl+C` | Helmet ability | L_Ender's Cataclysm |
 | `Ctrl+E` | Rider panel | Icy's Better Horses |
+| `Ctrl+G` | Cart menu | Icy's Better Horses |
 | `Ctrl+H` | Familiar screen | Familiarslib |
 | `Ctrl+K` | Attribute bonuses | Apotheosis |
+| `Ctrl+M` | World map settings | Xaero's World Map |
 | `Ctrl+O` | Disable voice chat | Simple Voice Chat |
-| `Ctrl+O` | Radial mining | Apotheosis |
+| `Ctrl+R` | Active abilities | Relics |
 | `Ctrl+T` | World tier select | Apotheosis |
+| `Ctrl+Tab` | Enlarge minimap | Xaero's Minimap |
+| `Ctrl+Z` | Horse gear down | Icy's Better Horses |
+| `Shift+B` | Horse charge | Icy's Better Horses |
 | `Shift+C` | Boots ability | L_Ender's Cataclysm |
 | `Shift+E` | Open backpack | Sophisticated Backpacks |
 | `Shift+G` | Horse gear | Icy's Better Horses |
+| `Shift+H` | Rear horse | Icy's Better Horses |
+| `Shift+O` | Radial mining | Apotheosis |
+| `Shift+R` | Research relic | Relics |
 | `Shift+T` | Link item to chat | Apotheosis |
+| `Shift+V` | Toolbelt menu | Create |
 | `Shift+X` | Horse radial menu | Icy's Better Horses |
 
 ## Collisions
@@ -181,19 +193,5 @@ uses; check the controls screen before moving one.
 
 | Binding | Action | Mod |
 | --- | --- | --- |
-| `]` | Transfer to inventory | Sophisticated Core |
-| `]` | World map settings | Xaero's World Map |
-| `B` | Horse charge | Icy's Better Horses |
-| `B` | New waypoint | Xaero's Minimap |
-| `Ctrl+O` | Disable voice chat | Simple Voice Chat |
-| `Ctrl+O` | Radial mining | Apotheosis |
-| `H` | Call horse | Icy's Better Horses |
-| `H` | Rear horse | Icy's Better Horses |
-| `Left Alt` | Active abilities | Relics |
-| `Left Alt` | Cart menu | Icy's Better Horses |
-| `Left Alt` | Spell bar modifier | Iron's Spells 'n Spellbooks |
 | `Left Shift` | Compare equipment | Apotheosis |
 | `Left Shift` | Jade details | Jade 🔍 |
-| `Left Shift` | Research relic | Relics |
-| `Z` | Horse gear down | Icy's Better Horses |
-| `Z` | Quick stack | Quick Stack Inventory |

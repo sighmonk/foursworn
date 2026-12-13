@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1674" height="508" viewBox="0 0 1674 508" role="img" aria-labelledby="keybind-title keybind-desc">
   <title id="keybind-title">Foursworn keybind map</title>
-  <desc id="keybind-desc">64 bindings. Coloured keys are labelled with their action; a red outline means two bindings share one combination.</desc>
+  <desc id="keybind-desc">66 bindings. Coloured keys are labelled with their action; a red outline means two bindings share one combination.</desc>
   <rect width="100%" height="100%" fill="#0f172a"/>
   <rect x="24" y="22" width="14" height="14" rx="3" fill="#b91c1c"/>
   <text x="44" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">Combat</text>
@@ -90,13 +90,13 @@
     <text x="878" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">'</text>
   </g>
   <g>
-    <title>B: New waypoint (B); Horse charge (B)</title>
-    <rect x="462" y="320" width="64" height="60" rx="7" fill="#78350f" stroke="#f87171" stroke-width="3"/>
+    <title>B: New waypoint (B); Horse charge (Shift+B)</title>
+    <rect x="462" y="320" width="64" height="60" rx="7" fill="#15803d" stroke="#0b1220" stroke-width="1.5"/>
     <text x="469" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">B</text>
-    <text x="494" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Horse</text>
-    <text x="494" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">charge</text>
-    <rect x="506" y="324" width="16" height="12" rx="3" fill="#dc2626"/>
-    <text x="514" y="334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff">!</text>
+    <text x="494" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">New</text>
+    <text x="494" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">waypoint</text>
+    <rect x="502" y="324" width="20" height="12" rx="3" fill="#0b1220" fill-opacity="0.75"/>
+    <text x="512" y="334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">+1</text>
   </g>
   <g>
     <title>\</title>
@@ -237,20 +237,20 @@
     <text x="686" y="97" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">packs</text>
   </g>
   <g>
-    <title>G: Curios menu (G); Horse gear (Shift+G)</title>
+    <title>G: Curios menu (G); Cart menu (Ctrl+G); Horse gear (Shift+G)</title>
     <rect x="426" y="254" width="64" height="60" rx="7" fill="#0f766e" stroke="#0b1220" stroke-width="1.5"/>
     <text x="433" y="269" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">G</text>
     <text x="458" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Curios menu</text>
     <rect x="466" y="258" width="20" height="12" rx="3" fill="#0b1220" fill-opacity="0.75"/>
-    <text x="476" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">+1</text>
+    <text x="476" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">+2</text>
   </g>
   <g>
-    <title>H: Familiar screen (Ctrl+H); Call horse (H); Rear horse (H)</title>
-    <rect x="496" y="254" width="64" height="60" rx="7" fill="#78350f" stroke="#f87171" stroke-width="3"/>
+    <title>H: Familiar screen (Ctrl+H); Call horse (H); Rear horse (Shift+H)</title>
+    <rect x="496" y="254" width="64" height="60" rx="7" fill="#78350f" stroke="#0b1220" stroke-width="1.5"/>
     <text x="503" y="269" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">H</text>
     <text x="528" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Call horse</text>
-    <rect x="540" y="258" width="16" height="12" rx="3" fill="#dc2626"/>
-    <text x="548" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff">!</text>
+    <rect x="536" y="258" width="20" height="12" rx="3" fill="#0b1220" fill-opacity="0.75"/>
+    <text x="546" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">+2</text>
   </g>
   <g>
     <title>I: Inventory interaction (I)</title>
@@ -280,13 +280,11 @@
     <text x="738" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">L</text>
   </g>
   <g>
-    <title>Alt: Spell bar modifier (Left Alt); Active abilities (Left Alt); Cart menu (Left Alt)</title>
-    <rect x="199" y="386" width="82" height="60" rx="7" fill="#c2410c" stroke="#f87171" stroke-width="3"/>
+    <title>Alt: Spell bar modifier (Left Alt)</title>
+    <rect x="199" y="386" width="82" height="60" rx="7" fill="#a21caf" stroke="#0b1220" stroke-width="1.5"/>
     <text x="206" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">Alt</text>
-    <text x="240" y="416" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Active</text>
-    <text x="240" y="427" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">abilities</text>
-    <rect x="261" y="390" width="16" height="12" rx="3" fill="#dc2626"/>
-    <text x="269" y="400" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff">!</text>
+    <text x="240" y="416" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Spell bar</text>
+    <text x="240" y="427" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">modifier</text>
   </g>
   <g>
     <title>[: Transfer to storage ([)</title>
@@ -302,7 +300,7 @@
     <text x="65" y="416" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Horse free look</text>
   </g>
   <g>
-    <title>Shift: Research relic (Left Shift); Compare equipment (Left Shift); Jade details (Left Shift)</title>
+    <title>Shift: Compare equipment (Left Shift); Jade details (Left Shift)</title>
     <rect x="24" y="320" width="152" height="60" rx="7" fill="#475569" stroke="#f87171" stroke-width="3"/>
     <text x="31" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">Shift</text>
     <text x="100" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Compare equipment</text>
@@ -315,11 +313,13 @@
     <text x="153" y="420" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">Win</text>
   </g>
   <g>
-    <title>M: Open world map (M)</title>
+    <title>M: Open world map (M); World map settings (Ctrl+M)</title>
     <rect x="602" y="320" width="64" height="60" rx="7" fill="#15803d" stroke="#0b1220" stroke-width="1.5"/>
     <text x="609" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">M</text>
     <text x="634" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Open world</text>
     <text x="634" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">map</text>
+    <rect x="642" y="324" width="20" height="12" rx="3" fill="#0b1220" fill-opacity="0.75"/>
+    <text x="652" y="334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">+1</text>
   </g>
   <g>
     <title>Menu</title>
@@ -437,12 +437,12 @@
     <text x="1334" y="156" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">-</text>
   </g>
   <g>
-    <title>O: Radial mining (Ctrl+O); Disable voice chat (Ctrl+O); Voice chat (O)</title>
-    <rect x="689" y="188" width="64" height="60" rx="7" fill="#0e7490" stroke="#f87171" stroke-width="3"/>
+    <title>O: Radial mining (Shift+O); Disable voice chat (Ctrl+O); Voice chat (O)</title>
+    <rect x="689" y="188" width="64" height="60" rx="7" fill="#0e7490" stroke="#0b1220" stroke-width="1.5"/>
     <text x="696" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">O</text>
     <text x="721" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Voice chat</text>
-    <rect x="733" y="192" width="16" height="12" rx="3" fill="#dc2626"/>
-    <text x="741" y="202" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff">!</text>
+    <rect x="729" y="192" width="20" height="12" rx="3" fill="#0b1220" fill-opacity="0.75"/>
+    <text x="739" y="202" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">+2</text>
   </g>
   <g>
     <title>P</title>
@@ -460,10 +460,12 @@
     <text x="161" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">Q</text>
   </g>
   <g>
-    <title>R: Spell wheel (R)</title>
+    <title>R: Spell wheel (R); Active abilities (Ctrl+R); Research relic (Shift+R)</title>
     <rect x="339" y="188" width="64" height="60" rx="7" fill="#a21caf" stroke="#0b1220" stroke-width="1.5"/>
     <text x="346" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">R</text>
     <text x="371" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Spell wheel</text>
+    <rect x="379" y="192" width="20" height="12" rx="3" fill="#0b1220" fill-opacity="0.75"/>
+    <text x="389" y="202" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">+2</text>
   </g>
   <g>
     <title>Alt</title>
@@ -471,13 +473,11 @@
     <text x="765" y="420" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">Alt</text>
   </g>
   <g>
-    <title>]: Transfer to inventory (]); World map settings (])</title>
-    <rect x="899" y="188" width="64" height="60" rx="7" fill="#0f766e" stroke="#f87171" stroke-width="3"/>
+    <title>]: Transfer to inventory (])</title>
+    <rect x="899" y="188" width="64" height="60" rx="7" fill="#0f766e" stroke="#0b1220" stroke-width="1.5"/>
     <text x="906" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">]</text>
     <text x="931" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Transfer to</text>
     <text x="931" y="229" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">inventory</text>
-    <rect x="943" y="192" width="16" height="12" rx="3" fill="#dc2626"/>
-    <text x="951" y="202" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff">!</text>
   </g>
   <g>
     <title>Ctrl</title>
@@ -523,10 +523,10 @@
     <text x="441" y="226" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-style="italic" fill="#e2e8f0" fill-opacity="0.8">2 combos</text>
   </g>
   <g>
-    <title>Tab: Enlarge minimap (Tab)</title>
+    <title>Tab: Enlarge minimap (Ctrl+Tab)</title>
     <rect x="24" y="188" width="99" height="60" rx="7" fill="#15803d" stroke="#0b1220" stroke-width="1.5"/>
     <text x="31" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">Tab</text>
-    <text x="74" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Enlarge minimap</text>
+    <text x="74" y="226" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-style="italic" fill="#e2e8f0" fill-opacity="0.8">combo</text>
   </g>
   <g>
     <title>U: Waypoint list (U)</title>
@@ -536,11 +536,13 @@
     <text x="581" y="229" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">list</text>
   </g>
   <g>
-    <title>V: Toolbelt menu (V)</title>
-    <rect x="392" y="320" width="64" height="60" rx="7" fill="#4d7c0f" stroke="#0b1220" stroke-width="1.5"/>
+    <title>V: Summon orders (V); Summon roster (Alt+V); Toolbelt menu (Shift+V)</title>
+    <rect x="392" y="320" width="64" height="60" rx="7" fill="#be185d" stroke="#0b1220" stroke-width="1.5"/>
     <text x="399" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">V</text>
-    <text x="424" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Toolbelt</text>
-    <text x="424" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">menu</text>
+    <text x="424" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Summon</text>
+    <text x="424" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">orders</text>
+    <rect x="432" y="324" width="20" height="12" rx="3" fill="#0b1220" fill-opacity="0.75"/>
+    <text x="442" y="334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">+2</text>
   </g>
   <g>
     <title>W: Ponder scene (W)</title>
@@ -566,13 +568,12 @@
     <text x="511" y="229" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">settings</text>
   </g>
   <g>
-    <title>Z: Quick stack (Z); Horse gear down (Z)</title>
-    <rect x="182" y="320" width="64" height="60" rx="7" fill="#78350f" stroke="#f87171" stroke-width="3"/>
+    <title>Z: Quick stack (Z); Horse gear down (Ctrl+Z)</title>
+    <rect x="182" y="320" width="64" height="60" rx="7" fill="#0f766e" stroke="#0b1220" stroke-width="1.5"/>
     <text x="189" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#ffffff" fill-opacity="0.72">Z</text>
-    <text x="214" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Horse gear</text>
-    <text x="214" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">down</text>
-    <rect x="226" y="324" width="16" height="12" rx="3" fill="#dc2626"/>
-    <text x="234" y="334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff">!</text>
+    <text x="214" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#ffffff">Quick stack</text>
+    <rect x="222" y="324" width="20" height="12" rx="3" fill="#0b1220" fill-opacity="0.75"/>
+    <text x="232" y="334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">+1</text>
   </g>
   <g transform="translate(1390,64)">
     <text x="10" y="14" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">Mouse</text>
@@ -609,5 +610,5 @@
       <rect x="10" y="382" width="8" height="8" rx="2" fill="#475569"/>
       <text x="23" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">MB5 Ping location</text>
   </g>
-  <text x="24" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8">64 bindings on 45 keys, 7 colliding combinations. Generated from config/defaultoptions/options.txt - do not edit by hand.</text>
+  <text x="24" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8">66 bindings on 45 keys, 1 colliding combinations. Generated from config/defaultoptions/options.txt - do not edit by hand.</text>
 </svg>

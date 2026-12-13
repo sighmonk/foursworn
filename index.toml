@@ -106,7 +106,7 @@ hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "950f5df163a20ec3731e3e1841f4c1c5e0d8219bc833bbcfc1d840d456478197"
+hash = "f9fbcaed4f175853e6b23113094fedfcb19aa1af23bae29722e9b1f6a76c1ffb"
 
 [[files]]
 file = "config/emi.css"

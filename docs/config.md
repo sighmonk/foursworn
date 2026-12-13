@@ -425,12 +425,12 @@ The scan goes through the NeoForge `IItemHandler` capability, so modded storage
 counts as a target. Items move only into containers that already hold a matching
 item and only where there is room; the hotbar is never emptied.
 
-The mod default is `V`, but Create's toolbelt owns that key, so
+The mod default is `V`, but sighmonk's Summons owns that key, so
 `config/defaultoptions/options.txt` moves `key.quickstack.quick_stack` to `Z`. On
-foot `Z` is otherwise unused; riding an Icy's horse it still shifts the gear, so
-the `QS` button in the inventory screen is the cleaner option in the saddle. The
-dump modifier stays `Left Shift` and clears the unmatched remainder into
-containers assigned with `Z` + right click.
+foot `Z` is otherwise unused; riding an Icy's horse the gear-down action is on
+`Ctrl+Z`, so the two no longer collide, but the `QS` button in the inventory screen
+is still the cleaner option in the saddle. The dump modifier stays `Left Shift` and
+clears the unmatched remainder into containers assigned with `Z` + right click.
 
 ## Maps: Xaero's minimap and world map
 
@@ -570,8 +570,8 @@ Off**, or by setting `enableShaders=false` in `config/iris.properties`.
 `maxShadowRenderDistance` stays at `16`, the value `config/iris.properties` ships
 with, so the Distant Horizons setup keeps its framerate.
 
-Keybinds are set to keep keyboard keys unique. The mouse keeps its vanilla
-LMB/RMB/MMB actions, MB4 is Ping Wheel and MB5 casts the spellbook spell. The
+Keybinds are set to keep keyboard combinations unique. The mouse keeps its vanilla
+LMB/RMB/MMB actions, MB4 casts the spellbook spell and MB5 pings a location. The
 interesting ones:
 
 | Action | Key |
@@ -581,24 +581,29 @@ interesting ones:
 | Spyglass zoom | `` ` `` |
 | Quests (Odyssey Quests) | `J` |
 | Skills (Pufferfish) | `K` |
-| World map / minimap settings / waypoints | `M` / `Y` / `U` |
-| Waypoint at cursor / enlarge minimap | `B` / `Tab` |
-| Spell wheel / cast spellbook spell | `R` / `MB5` |
-| Ping location | `MB4` |
+| World map / minimap settings / waypoint list | `M` / `Y` / `U` |
+| World map settings | `Ctrl+M` |
+| Waypoint at cursor / enlarge minimap | `B` / `Ctrl+Tab` |
+| Spell wheel / cast spellbook spell | `R` / `MB4` |
+| Ping location | `MB5` |
 | Cataclysm ability, helmet, chest, boots | `C`, `Ctrl+C`, `Alt+C`, `Shift+C` |
 | Iris shaders toggle, reload, pack screen | `F7`, `F8`, `F9` |
 | Voice chat push-to-talk, mute | `O`, `N` |
-| Horse call, radial, gear | `H`, `Shift+X`, `Shift+G` |
-| Create toolbelt / schematic focus | `V` / `;` |
+| Summon orders / roster (sighmonk's Summons) | `V` / `Alt+V` |
+| Horse call, rear, radial, gear, gear down, charge | `H`, `Shift+H`, `Shift+X`, `Shift+G`, `Ctrl+Z`, `Shift+B` |
+| Relics active abilities / research relic | `Ctrl+R` / `Shift+R` |
+| Apotheosis radial mining | `Shift+O` |
+| Create nearby toolboxes / schematic focus | `Shift+V` / `;` |
 | Quick stack to nearby containers / dump remainder | `Z` / `Shift+Z` |
 | Weapon display settings (YDM's Weapon Master) | `F6` |
 
 Bindings that only exist in a menu context (Create ponder on `W`, Sophisticated
-transfer keys on `[` and `]`) are left at their mod defaults. Create's toolbelt andschematic-overlay keys are the exception: both defaulted to `Left Alt`, which the pack
-already uses for Relics abilities, the Iron's spell bar modifier and the horse cart
-menu, so they move to `V` and `;`. YDM's Weapon Master opens its item-visibility
-window on `F6` for a separate reason: its own default is `V`, which Create's toolbelt
-already owns. The generated keyboard
+transfer keys on `[` and `]`) are left at their mod defaults. Create's
+nearby-toolboxes and schematic-overlay keys are the exception: both defaulted to
+`Left Alt`, which the pack already uses for the Iron's spell bar modifier, so they
+move to `Shift+V` and `;`. sighmonk's Summons owns `V` for its orders menu, with
+`Alt+V` as the roster, and YDM's Weapon Master opens its item-visibility window on
+`F6` because its own default is `V`. The generated keyboard
 map is in [keybinds.md](keybinds.md); regenerate it with
 `.\scripts\generate-keybind-map.ps1` after changing a binding.
 
