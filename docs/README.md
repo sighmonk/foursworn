@@ -28,11 +28,13 @@ reaches a player.
 - [config.md](config.md) - day length, death rules, terrain height, map and Jade
   fairness, load chatter, villager names: every behavioural file the pack ships.
 - [keybinds.md](keybinds.md) - generated keyboard map of every non-vanilla binding
-  in `config/defaultoptions/options.txt`, plus an interactive HTML view.
+  in `config/defaultoptions/options.txt`, plus an interactive HTML view at
+  [raw.githack.com/.../docs/keybinds.html](https://raw.githack.com/sighmonk/foursworn/main/docs/keybinds.html).
 - [quests.md](quests.md) - the quest outline: chapters, ids, objectives, rewards.
 - [progression.md](progression.md) - the Pufferfish Skills v3 trees, the Draconic
   Legacy point economy, their file format, and the rules for adding or changing
-  skills, plus the generated [skill tree page](skills.html).
+  skills, plus the generated [skill tree page on
+  raw.githack](https://raw.githack.com/sighmonk/foursworn/main/docs/skills.html).
 - [bosses.md](bosses.md) - the sixteen-boss eye route, the 12-eye End gate, the
   four apocalypse bosses and the Dragon Crystal ritual that brings back the dragon.
 - [boss-arenas.md](boss-arenas.md) - the structure or arena for every eye boss,
