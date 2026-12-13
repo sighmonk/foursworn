@@ -760,6 +760,20 @@ holds the ordering file Paxi reads on startup. The unusual asset path is deliber
 If a mod update fixes its reference to a proper `minecraft:textures/...` path, the tab
 stops using this file and the override can be deleted.
 
+The ownership rule:
+
+- Assets that ship inside a mod jar (models, textures, lang, sounds) stay there; the
+  pack only overrides a path when the mod cannot or should not change it.
+- Pack-authored visuals and licensed overrides live in
+  `config/paxi/resourcepacks/sighmonk-resources/`. New pack-owned art goes there, not
+  into `kubejs/assets/`, unless KubeJS must own it because it registers the item.
+- Every third-party pack or texture that stays has an entry in
+  [CREDITS.md](../CREDITS.md) with its licence; nothing is copied in without a
+  redistribution answer.
+- Every folder in `resourcepacks/` must appear in `resourcepack_load_order.json` and
+  vice versa; `scripts/validate.ps1` fails the build otherwise.
+
+
 ## Overlapping names
 
 Language files merge across resource packs, so a pack that ships only the changed keys
