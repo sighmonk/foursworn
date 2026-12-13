@@ -36,35 +36,6 @@
   "phases": [
     {
       "hpThresholdPercent": 1.0,
-      "abilities": [
-        {
-          "type": "fire_arrow",
-          "cooldownTicks": 100,
-          "params": {
-            "chargeTime": 20,
-            "damage": 18.0,
-            "explosionRadius": 5.0,
-            "speed": 2.5,
-            "range": 30.0
-          }
-        },
-        {
-          "type": "tracking_orb",
-          "cooldownTicks": 200,
-          "params": {
-            "damage": 10.0,
-            "duration": 220,
-            "fireRate": 35
-          }
-        },
-        {
-          "type": "summon_minions",
-          "cooldownTicks": 300,
-          "params": {
-            "taunt": "&5&lThe End answers."
-          }
-        }
-      ],
       "minions": [
         {
           "entityType": "cataclysm:endermaptera",
@@ -81,46 +52,14 @@
       ]
     },
     {
-      "hpThresholdPercent": 0.66,
-      "speedMultiplier": 1.15,
-      "damageMultiplier": 1.2,
-      "abilities": [
-        {
-          "type": "meteor",
-          "cooldownTicks": 180,
-          "params": {
-            "count": 6,
-            "height": 25.0,
-            "type": "fireball"
-          }
-        },
-        {
-          "type": "lightning_radial",
-          "cooldownTicks": 220,
-          "params": {
-            "bladeCount": 24,
-            "bladeRange": 14.0,
-            "damage": 16.0,
-            "channelTime": 16
-          }
-        },
-        {
-          "type": "pull",
-          "cooldownTicks": 200,
-          "params": {
-            "radius": 16.0,
-            "strength": 1.2,
-            "duration": 30
-          }
-        },
-        {
-          "type": "summon_minions",
-          "cooldownTicks": 280,
-          "params": {
-            "taunt": "&5&lThe sky is falling."
-          }
-        }
-      ],
+      "hpThresholdPercent": 0.75,
+      "speedMultiplier": 1.1,
+      "damageMultiplier": 1.15
+    },
+    {
+      "hpThresholdPercent": 0.5,
+      "speedMultiplier": 1.2,
+      "damageMultiplier": 1.3,
       "minions": [
         {
           "entityType": "cataclysm:ender_golem",
@@ -134,53 +73,12 @@
           "maxAlive": 12,
           "spawnRadius": 8.0
         }
-      ],
-      "transitionMessage": "&5&lThe dragon sheds its mortal form."
+      ]
     },
     {
-      "hpThresholdPercent": 0.33,
+      "hpThresholdPercent": 0.25,
       "speedMultiplier": 1.3,
       "damageMultiplier": 1.4,
-      "abilities": [
-        {
-          "type": "sonic_boom",
-          "cooldownTicks": 180,
-          "params": {
-            "damage": 30.0,
-            "radius": 24.0,
-            "coneAngle": 120.0,
-            "chargeTime": 30,
-            "knockback": 3.0,
-            "darkness": true
-          }
-        },
-        {
-          "type": "gravity_well",
-          "cooldownTicks": 200,
-          "params": {
-            "radius": 12.0,
-            "pullStrength": 0.8,
-            "levitationAmplifier": 2,
-            "duration": 50,
-            "impactDamage": 8.0
-          }
-        },
-        {
-          "type": "shield",
-          "cooldownTicks": 300,
-          "params": {
-            "durationTicks": 100,
-            "damageReduction": 0.5
-          }
-        },
-        {
-          "type": "summon_minions",
-          "cooldownTicks": 240,
-          "params": {
-            "taunt": "&5&lThe End has no mercy."
-          }
-        }
-      ],
       "minions": [
         {
           "entityType": "cataclysm:ender_golem",
@@ -194,8 +92,7 @@
           "maxAlive": 8,
           "spawnRadius": 10.0
         }
-      ],
-      "transitionMessage": "&5&lOnly the dragon remains."
+      ]
     }
   ],
   "loot": [
