@@ -414,10 +414,10 @@ The pack bridges that state with `heracles:dummy` tasks; `/heracles dummy <value
 only progresses quests that are currently unlocked (`CompletableQuests`), so
 dependencies stay honest. `sighmonk_quests.js` keeps a per-player counter for blaze
 rods and andesite alloy in `persistentData`, so the two counting quests are not
-limited to a full stack in the inventory at one moment. `sighmonk_advancements.js`
-does the same for the advancement counter, but publishes it as the
-`sighmonk:advancements` stat instead of a dummy because the hunter quests need a
-numeric `current/target` (see the advancement chain above).
+limited to a full stack in the inventory at one moment. The advancement counter is
+not a script any more: `sighmonk-advancements` keeps it and publishes the
+`sighmonk_advancements:advancements` stat, which the chain reads as a numeric
+`current/target` (see the advancement chain above).
 
 | Value | Source | Quest |
 | --- | --- | --- |
