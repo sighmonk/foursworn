@@ -1477,6 +1477,10 @@ file = "config/reliable_requiem.json"
 hash = "bf4d84f55fc936d1718e3a6d525f8a3a9c67b4e94c3d5565786d44c1844dc991"
 
 [[files]]
+file = "config/relics.yaml"
+hash = "3a06e656323ddfd8221469c3aebf0849e65638aa886d71ceb4cbf9e023b9787d"
+
+[[files]]
 file = "config/serilum/villagernames.json"
 hash = "4584c82a48d51ee7d20523768e44b1a28be056d10fdb76cbc90fe0fa8bb68c2e"
 
