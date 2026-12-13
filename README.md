@@ -122,6 +122,7 @@ starts with these; `/defaultoptions load` brings them back after a reset.
 | `Mouse 4` | Cast the selected spell |
 | `C`, `Shift+C`, `Alt+C`, `Ctrl+C` | Cataclysm ability, boots, chestplate, helmet |
 | `G` | Curios menu |
+| `V` | Summon orders (sighmonk's Summons) |
 | `Z` | Quick stack into nearby containers |
 | `M`, `B` | World map, new waypoint |
 | `F7`, `F8`, `F9` | Toggle shaders, reload shaders, shader packs |
