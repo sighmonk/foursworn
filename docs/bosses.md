@@ -342,7 +342,15 @@ size and protection multipliers all point at it.
 | `speed` | 0.33 | 0.28 | 0.3 | 0.27 |
 | `knockbackResistance` | 0.8 | 0.9 | 0.85 | 1.0 |
 | `arena.radius` | 40 | 32 | 44 | 36 |
-| `bossBar` | RED / `NOTCHED_10` | GREEN / `NOTCHED_20` | BLUE / `NOTCHED_12` | PURPLE / `NOTCHED_6` |
+| `bossBar` | RED / `NOTCHED_10` | GREEN / `NOTCHED_10` | BLUE / `NOTCHED_10` | PURPLE / `NOTCHED_10` |
+
+Every pack boss uses the same bar shape: a themed colour with `NOTCHED_10`, so the
+four apocalypse bosses and the reborn dragon read as one family. The sixteen eye
+bosses belong to their own mods and draw their own bars (Cataclysm and Mowzie's use
+a custom renderer, the others a vanilla `BossEvent`); the only knobs they expose are
+Cataclysm's `custombossbar` and Illager Invasion's `invoker_boss_bar`, both left on.
+The dragon is the exception: since `sighmonk_bosses` 1.5.0 it draws its own bar with
+the four phase segments and the Fiw bar is hidden for that boss only.
 
 Health and armour trade off against each other on purpose: the sniper has the most
 health and the least armour, the bruiser the least health and the most armour. Vanilla
@@ -488,8 +496,9 @@ matches its JSON; the TTK column is the one to correct after the first real figh
 - **`phases[].shield` pylons are not used.** The pylon form needs a custom minion
   definition in `config/fiw_bosses/minions/`, which the pack does not ship. The
   `shield` ability (flat damage reduction) is used instead.
-- **No per-phase boss bar.** The bar colour and overlay are per boss; phase changes
-  are announced by `transitionMessage` only.
+- **No per-phase boss bar in Fiw Bosses.** The bar colour and overlay are per boss
+  and phase changes are announced by `transitionMessage` only. The reborn dragon's
+  phase bar is drawn by `sighmonk_bosses` 1.5.0 on the client, not by Fiw.
 - **`minionsOnReset`, `rages` and `antiCheese`** exist in the mod but are not set in
   these four files.
 
