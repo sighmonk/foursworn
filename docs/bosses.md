@@ -5,6 +5,16 @@ bosses each carry one unique eye, and the End portal accepts twelve different
 eyes. The first Ender Dragon is the two-thirds point; every respawn after it is a
 custom final boss.
 
+> **Work in progress.** The four apocalypse encounters and the **Ender Dragon
+> Reborn** fight are playable but unfinished. Today the bosses render as borrowed
+> mod entities, their health bars are being reworked (#262, #335), and the dragon
+> still runs two phase tables (#321). Boss ids, the Dragon Crystal ritual and the
+> `tier_2`-`tier_12` scaling are stable and will not move. The current state and
+> the model work are tracked in
+> [#332](https://github.com/sighmonk/foursworn/issues/332),
+> [#333](https://github.com/sighmonk/foursworn/issues/333) and
+> [#334](https://github.com/sighmonk/foursworn/issues/334).
+
 ## Boss sources
 
 Boss Checklist is the in-game index, but it sorts by mod, not by progression.
@@ -124,7 +134,11 @@ The last third is the End and the optional endgame:
 The final boss is **Ender Dragon Reborn**, defined in
 `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`. It is a Fiw Bosses
 custom encounter that renders as an Ender Dragon, hovers, has 1500 HP in its base
-tier, three phases and new attacks. It spawns from the four-crystal ritual below.
+tier and new attacks. It spawns from the four-crystal ritual below.
+The fight is work in progress: the model, the health bar
+([#335](https://github.com/sighmonk/foursworn/issues/335)) and the phase split
+([#321](https://github.com/sighmonk/foursworn/issues/321)) are still changing,
+while its id, tier scaling and loot stay stable.
 Four vanilla end crystals on Better End Island's four bedrock anchors still start
 the normal Ender Dragon respawn; that is a separate, repeatable fight and never
 produces the reborn boss. On death, Fiw Bosses runs
@@ -195,7 +209,11 @@ sixteen-eye route does not use:
 Their definitions live in `config/fiw_bosses/bosses/sighmonk_apocalypse_<color>.json`.
 They render through Fiw Bosses disguises (`baseEntity: "custom"` plus
 `renderEntity`), have three phases, an arena leash and a guaranteed core.
-Replacing them with bespoke encounters is tracked separately.
+Replacing the borrowed models with bespoke encounters is tracked in
+[#333](https://github.com/sighmonk/foursworn/issues/333) (model research) and
+[#334](https://github.com/sighmonk/foursworn/issues/334) (implementation); both
+are part of the WIP work in
+[#332](https://github.com/sighmonk/foursworn/issues/332).
 
 ### Where the crystals hold
 
