@@ -40,8 +40,10 @@ rarer, but gives the boss structure sets their own factors in
 `config/sparsestructures.json5`:
 
 - Overworld bosses: `1.0`, except Lich Tower and Catacombs at `0.75`.
-- Nether bosses: `0.5`, so Burning Arena, Soul Black Smith and the Gauntlet
-  Arena target **500-2500** blocks.
+- Nether bosses: Burning Arena and Soul Black Smith at `0.5`, so their first
+  occurrence lands in **500-2500** blocks. The Gauntlet Arena keeps `1.0`: its raw
+  spacing of 32 chunks is already inside that window, and halving it would pull the
+  Nether Gauntlet to roughly 250-500 blocks.
 - End bosses: `1.0`, so Obsidilith is not pushed out by the global multiplier.
 - Void Blossom gets `1.0` as well: it spawns in open Overworld biomes and shares
   its spread with ordinary structures.
