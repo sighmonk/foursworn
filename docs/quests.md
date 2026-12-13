@@ -376,6 +376,20 @@ The task key is still `threshold`, so saves from the dummy version load unchange
 the stored boolean byte is read as the integer `1` and the first publish raises it
 to the real total.
 
+### Repeatable cycle
+
+`adv_cycle` sits below the fixed chain and repeats. Its task reads
+`sighmonk_advancements:advancement_cycle`, a second stat the mod publishes as
+`min(total - claimed × 25, 25)`, so the card always shows `n / 25` rather than a
+lifetime total. The quest is `repeatable`, and its second reward runs
+`sighmonk_advancements claim_cycle`, which moves the baseline up by one block and
+republishes.
+
+The command refuses unless a full block is banked, so a double click, a relog or a
+rejoin cannot pay the same 25 advancements twice. Heracles resets the task on claim,
+and because the command publishes `0` in the same tick, the card cannot re-complete
+itself.
+
 Debug commands for a test world:
 
 ```mcfunction
