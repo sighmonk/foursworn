@@ -12,7 +12,7 @@
   "attackDamage": 22.0,
   "bossBar": {
     "color": "PURPLE",
-    "overlay": "NOTCHED_6",
+    "overlay": "NOTCHED_10",
     "showHealth": true
   },
   "protection": {
