@@ -1,8 +1,8 @@
 name = "sighmonk's Advancements"
-filename = "sighmonk_advancements-0.1.2.jar"
+filename = "sighmonk_advancements-0.1.4.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.22.0/sighmonk_advancements-0.1.2.jar"
+url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.26.0/sighmonk_advancements-0.1.4.jar"
 hash-format = "sha256"
-hash = "3a8e60944bd8a79b9e3b542f30b01e52652f2a530f84f6ae25a689acb070a962"
+hash = "1d3e9750a846850edc2027ef0a63a08b0e9adf8f1c7808d99930b84fe0f56cd0"
