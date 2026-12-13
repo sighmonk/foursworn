@@ -12,8 +12,8 @@ Reborn, custom Sighmonk mods, Iron's Spells 'n Spellbooks, L_Ender's Cataclysm,
 Create and a full world generation set.
 
 > **Work in progress.** The four apocalypse bosses and the Ender Dragon Reborn
-> final fight are playable but unfinished: borrowed models, health bars still being
-> reworked, and the fight's phases still being tuned. Boss ids, the Dragon
+> final fight are playable but unfinished: borrowed models, the remaining boss
+> bars still being reworked, and the fight's phases still being tuned. Boss ids, the Dragon
 > Crystal ritual and the tier scaling are stable. Current state:
 > [#332](https://github.com/sighmonk/foursworn/issues/332); details in
 > [docs/bosses.md](docs/bosses.md).
