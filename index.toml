@@ -1498,7 +1498,7 @@ hash = "8d5276aff02f56817dc5788d71dbfa3882abe39010042faa487f23c44381e14e"
 
 [[files]]
 file = "config/sparsestructures.json5"
-hash = "aaf5e6e0248f414681f57c8bc89276e290553546aab3cff996ecd9ccf044023f"
+hash = "469b44815be18a356813360de8bbb340a4ee517221b43ad5ae67722585f21e4e"
 
 [[files]]
 file = "config/streamsreflowing.properties"
