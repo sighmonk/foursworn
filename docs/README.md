@@ -23,10 +23,9 @@ reaches a player.
 ## Contents
 
 - [install.md](install.md) - how a player installs the pack.
-- [playtest.md](playtest.md) - the friends playtest build: the trophy crystal
-  recipes, the tiered real dragon, co-op kill credit, the point budget, LAN and
-  dedicated-server setup, the operator commands, the test checklist, the switch
-  back and how to report a bug.
+- [playtest.md](playtest.md) - the friends playtest build: disabled WIP content,
+  LAN and dedicated-server setup, the operator commands, the test checklist and
+  how to report a bug.
 - [modpack.md](modpack.md) - pins, shipped versus local files, and what each mod
   in the pack is for.
 - [config.md](config.md) - day length, death rules, terrain height, map and Jade
@@ -52,6 +51,9 @@ reaches a player.
   third-party log lines that are safe to ignore.
 - [tooling.md](tooling.md) - what each script does, packwiz commands for adding
   and bumping mods, and troubleshooting.
+- [join-disconnect.md](join-disconnect.md) - "connection lost" on world join: how a
+  custom-payload length mismatch is traced to the sending mod with a `-javaagent`
+  probe, the Heracles pinned-quest case, and the dead ends worth skipping.
 
 Repository-wide rules live in [AGENTS.md](../AGENTS.md). This folder only carries
 the detail that does not belong in the root file.
