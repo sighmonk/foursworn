@@ -31,7 +31,7 @@
   },
   "tasks": {
     "kill": {
-      "type": "heracles:kill_entity",
+      "type": "heracles:dummy",
       "title": "Defeat the Ender Guardian",
       "icon": {
         "type": "heracles:item",
@@ -39,10 +39,8 @@
           "id": "cataclysm:gauntlet_of_guard"
         }
       },
-      "entity": {
-        "type": "cataclysm:ender_guardian"
-      },
-      "amount": 1
+      "value": "sighmonk_eye_bosses_ender_guardian",
+      "description": "Credit is shared with every player within 64 blocks of the kill."
     }
   },
   "rewards": {

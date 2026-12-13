@@ -43,7 +43,7 @@ because the next sync overwrites them.
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors, see [worldgen.md](worldgen.md) |
 | `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: advancement tab background, skill tree tiles and the overlapping-name fixes, see [Overlapping names](#overlapping-names) |
 | `config/regions_unexplored/common.json` | which Regions Unexplored biomes may generate; disables the three that share a name with a Terralith biome |
-| `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree, see [progression.md](progression.md) |
+| `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree; subclasses have a 29-point limit for 29 nodes, so they can be filled completely, see [progression.md](progression.md) |
 | `config/sighmonk_tokens.json` | which trees each token menu lists (`always_listed`, `hidden`, `dragon_token_listed`) and which tags unlock the rest, see [progression.md](progression.md) |
 | `config/sighmonk.json` | pack-owned KubeJS switches; today only `respec.enabled`, which gates the Echo of Rebirth respec item (off) |
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
@@ -53,16 +53,18 @@ because the next sync overwrites them.
 | `wip/config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phase multipliers, loot and quest hook (not shipped in the playtest build) |
 | `wip/config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses: summon item, phases, guaranteed core loot and quest dummies (not shipped in the playtest build) |
 | `config/boss_checklist/**` | the checklist UI defaults; its custom Fiw Bosses entry is staged in `wip/`, see [Boss Checklist](#boss-checklist) |
-| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, sets the first-dragon flag and leaves the Dragon Crystal ritual, portal and tier handling to the `sighmonk-bosses` mod |
+| `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, fires the shared-credit boss and first-dragon quest dummies, sets the first-dragon flag and leaves the Dragon Crystal ritual, portal and tier handling to the `sighmonk-bosses` mod |
+| `config/fiw_bosses/bosses/playtest_reborn_shim.json` | the Fiw shim the playtest ritual spawns before KubeJS swaps in a real, buffed Ender Dragon |
+| `kubejs/server_scripts/sighmonk_playtest.js` | playtest endgame: trophy crystal recipes, the shim swap, dragon tier scaling, shared trophy credit and the end-crystal respawn block |
 | `wip/kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag (not shipped in the playtest build) |
 | `wip/kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores (not shipped in the playtest build) |
-| `kubejs/server_scripts/sighmonk_arenas.js` | the `/sighmonk locate` boss structure locator and the operator-only `/sighmonk playtest tokens` / `eyes` helpers |
+| `kubejs/server_scripts/sighmonk_arenas.js` | the `/sighmonk locate` boss structure locator and the operator-only `/sighmonk playtest tokens`, `eyes` and `reset-dragon` helpers |
 | `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
 | `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe, registered only when `config/sighmonk.json` enables it |
 | `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree, behind the same switch |
 | `mods/sighmonk-advancements.pw.toml` | advancement announcements and the advancement counter the hunter quests read |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
-| `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe, hides the disabled dragon crystals |
+| `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe |
 | `kubejs/data/create/recipe/crushing/mithril_ore.json` | lets crushing wheels process mithril ore at the usual Create rate, so a factory is an alternative to hand mining instead of a gate |
 | `kubejs/data/create_ironworks/recipe/**` and `kubejs/data/create/recipe/**` | re-ships the Create: Ironworks 4.0.3 processing recipes with the 1.21 result encoding, so the brass, bronze, steel and tin chains load, see [performance.md](performance.md#the-create-121-result-encoding) |
 | `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip, relic name colour, the Astral Satchel name |
@@ -660,15 +662,26 @@ The full route is in [bosses.md](bosses.md). The behavioural files are:
   `IS_EVIL_EYE_OBTAINABLE` are off, vanilla Eye of Ender insertion/throwing is
   disabled, and `EYE_BREAK_PROBABILITY` is `100` so eyes always survive a throw.
 - `kubejs/server_scripts/sighmonk_bosses.js` - removes the three crafted eyes,
-  spawns the boss eye item on the boss death, sets the first-dragon flag and clears
-  leftover arena crystals after a vanilla dragon death. The Dragon Crystal ritual,
-  anchor checks, portal seal, advancement and tier progression live in the
+  spawns the boss eye item on the boss death, fires the shared-credit quest dummies
+  for the eighteen boss quests and the first dragon, sets the first-dragon flag and
+  clears leftover arena crystals after a vanilla dragon death. The Dragon Crystal
+  ritual, anchor checks, portal seal, advancement and tier progression live in the
   `sighmonk-bosses` mod. It grants no skill points.
+- `kubejs/server_scripts/sighmonk_playtest.js` - the playtest endgame. It adds the
+  four trophy recipes, swaps the ritual's Fiw shim for a real Ender Dragon, scales
+  health, damage, size and speed by tier, restores the exit portal, credits the
+  trophy quest dummies, and blocks vanilla end-crystal respawn. See
+  [playtest.md](playtest.md).
 - `wip/config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` - the custom
   final dragon. Fiw Bosses validates it at load time; `/boss validate` reports
   problems. It also carries the `tier_2`-`tier_12` difficulty variants. Its reward
   hook only fires the `sighmonk_final_dragon` Heracles dummy, so the kill pays quest
-  tokens. Staged in `wip/`, not shipped in the playtest build.
+  tokens. Staged in `wip/`, not shipped in the playtest build; the playtest ritual
+  uses `playtest_reborn_shim.json` and a real dragon instead.
+- `config/fiw_bosses/bosses/playtest_reborn_shim.json` - the only Fiw boss in the
+  playtest build. It keeps the `sighmonk_ender_dragon_reborn` id so the mod's
+  ritual command succeeds; KubeJS discards it two ticks later and spawns the real
+  dragon.
 - `wip/config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` - the four apocalypse
   bosses. Each one is summoned with its colour sigil and always drops its matching
   core; the cores craft the Dragon Crystals. Staged in `wip/`, not shipped in the

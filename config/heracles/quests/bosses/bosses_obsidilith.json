@@ -31,7 +31,7 @@
   },
   "tasks": {
     "kill": {
-      "type": "heracles:kill_entity",
+      "type": "heracles:dummy",
       "title": "Defeat Obsidilith",
       "icon": {
         "type": "heracles:item",
@@ -39,10 +39,8 @@
           "id": "bosses_of_mass_destruction:obsidian_heart"
         }
       },
-      "entity": {
-        "type": "bosses_of_mass_destruction:obsidilith"
-      },
-      "amount": 1
+      "value": "sighmonk_eye_bosses_obsidilith",
+      "description": "Credit is shared with every player within 64 blocks of the kill."
     }
   },
   "rewards": {

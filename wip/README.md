@@ -20,18 +20,23 @@ The unfinished endgame, temporarily disabled for the friends playtest:
 - `config/boss_checklist/override/` - the Boss Checklist entry and its text for
   the five custom fights.
 
-The dragon crystal blocks and items are registered by `sighmonk-bosses`, not by
-the pack, so they still exist. The pack hides them from recipe viewers and they
-have no recipe; a ritual built in creative mode fails to spawn a boss and the mod
-reopens the End portal.
+The playtest build keeps the ritual working with the Cataclysm trophy recipes and
+a real, tiered Ender Dragon; its files are live in `config/` and `kubejs/`, not
+here. `wip/playtest/` holds those playtest variants while playtest mode is
+disabled, so the same three quest paths exist in both states.
 
-## Restoring the content
+## Switching states
 
-1. Move the files back to their original paths (the folder mirrors the repository
-   root).
-2. Delete `/wip/` from `.packwizignore` only if this README should ship; the
-   `docs/` entry already keeps the instruction pages out of the pack.
-3. Run `.\scripts\validate.ps1` and export both `.mrpack` files.
+Use the script instead of moving files by hand:
 
-Keep `docs/bosses.md`, `docs/quests.md` and `docs/progression.md` in sync with the
-re-enabled state.
+```powershell
+.\scripts\playtest.ps1 -Disable   # put the custom fights back
+.\scripts\playtest.ps1 -Enable    # restore the playtest endgame
+```
+
+It swaps the WIP originals with the playtest variants, refreshes `index.toml` and
+runs `validate.ps1`. After `-Disable`, run `/function endfight:config/setup_config`
+once in every existing world so the ordinary dragon returns to 500 health.
+
+Keep `docs/bosses.md`, `docs/quests.md`, `docs/progression.md` and
+`docs/playtest.md` in sync with the active state.
