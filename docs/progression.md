@@ -137,7 +137,7 @@ a config edit.
 | --- | --- |
 | `title`, `description` | text on the category tab and the tree header |
 | `icon` | `{"type": "item", "data": {"item": "..."}}` |
-| `background` | `sighmonk:textures/gui/skills/<id>.png` from `sighmonk-skill-backgrounds`; `dragon` reuses `base.png` |
+| `background` | `sighmonk:textures/gui/skills/<id>.png` from `sighmonk-resources`; `dragon` reuses `base.png` |
 | `unlocked_by_default` | `true` for every category; gating is done with points |
 | `exclusive_root` | `true` for class and subclass trees; `base` and `dragon` have one root |
 | `starting_points` | `base` 1, every other category 0 |
@@ -638,7 +638,7 @@ the Gunner category and root use `irons_artifice:six_shooter`, so the two tabs n
 longer read as the same tree. Any change must keep the id valid: a missing item shows
 as a broken texture rather than failing loudly.
 
-Backgrounds live in `config/paxi/resourcepacks/sighmonk-skill-backgrounds/` as
+Backgrounds live in `config/paxi/resourcepacks/sighmonk-resources/` as
 16x16 noisy tiles. Every category points at its own file through
 `sighmonk:textures/gui/skills/<id>.png`; the `dragon` tab reuses `base.png` until it
 gets its own art. The Arcanist, Spellslinger and Archmage tiles use muted indigo,
