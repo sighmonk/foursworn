@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "create_ironworks:steel_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:steel_sheet"
+    }
+  ]
+}

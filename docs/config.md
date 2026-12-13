@@ -59,6 +59,7 @@ because the next sync overwrites them.
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
 | `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe |
 | `kubejs/data/create/recipe/crushing/mithril_ore.json` | lets crushing wheels process mithril ore at the usual Create rate, so a factory is an alternative to hand mining instead of a gate |
+| `kubejs/data/create_ironworks/recipe/**` and `kubejs/data/create/recipe/**` | re-ships the Create: Ironworks 4.0.3 processing recipes with the 1.21 result encoding, so the brass, bronze, steel and tin chains load, see [performance.md](performance.md#the-create-121-result-encoding) |
 | `kubejs/client_scripts/sighmonk_tooltips.js` | respec item tooltip, relic name colour, the Astral Satchel name |
 
 ## Quests and the KubeJS bridge

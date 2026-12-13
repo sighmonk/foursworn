@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "create_ironworks:bronze_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ironworks:bronze_sheet"
+    }
+  ]
+}

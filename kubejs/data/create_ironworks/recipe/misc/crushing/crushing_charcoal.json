@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "create_ironworks:charcoal_dust"
+    }
+  ]
+}
