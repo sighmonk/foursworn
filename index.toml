@@ -101,6 +101,10 @@ file = "config/chunksmith/config.json"
 hash = "091986f22fc9bdd05cd48802e7560830141850e367ae4b5ecb3a0f880d096db5"
 
 [[files]]
+file = "config/ctov-common.toml"
+hash = "f0fea7f44e84c3338e548ad349156c80bd319bd30a56cf612a03989de21fe0ad"
+
+[[files]]
 file = "config/curios-client.toml"
 hash = "f1e31eed2ff11e1c6eda6517dc8b24dabd5b752ba1f8a3503c5ce750af1fc7b4"
 
@@ -147,6 +151,18 @@ hash = "c4c7d9b37a1c8cc6bbe10298ccff921cc8a5633b375582d406c4733e16266de3"
 [[files]]
 file = "config/fml.toml"
 hash = "cc127c6067eb9e23289edc1c774afd71456456eef06c688af6731a72d3bba5e5"
+
+[[files]]
+file = "config/guardvillagers-client.toml"
+hash = "82951ac04a431320011e494cdfce9c6cd08f3bb13c26735b60ddfc092a93c43d"
+
+[[files]]
+file = "config/guardvillagers-common.toml"
+hash = "663d69b9ec26e699bcceea296b0bd6c4383f9bed0b1fb1bcf603428a2347b5a8"
+
+[[files]]
+file = "config/guardvillagers-startup.toml"
+hash = "2f5602a6b087b162e6b0977884c7663f072a9621f6131f1d369510bddb6fa8c7"
 
 [[files]]
 file = "config/heracles/group_settings.json"
