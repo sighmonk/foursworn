@@ -18,6 +18,7 @@ because the next sync overwrites them.
 | `config/alexscaves-client.toml` | Alex's Caves visuals that clash with Distant Horizons |
 | `config/DistantHorizons.toml` | Distant Horizons chat warnings and cave culling |
 | `config/ageingspawners-common.toml` | how many spawns a spawner survives |
+| `config/apotheosis/**` | captured Apotheosis, Apothic Attributes and Apothic Enchanting defaults; later balance edits happen here so they are reviewable, instead of in the instance |
 | `config/chunksmith/config.json` | whether joining a world starts Chunksmith's chunk pregeneration |
 | `config/irons_spellbooks-server.toml` | Iron's Spells server rules, including whether a player can hit their own summons |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
