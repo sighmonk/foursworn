@@ -130,15 +130,15 @@ hash = "9a8c853952434abb7d84f30abf89b3e91203379aa0ab26df17369c173f6a2c01"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_apocalypse_blue.json"
-hash = "71665378f40c1df13352692ce7b4e5331c43d25700bd57ed8c2cfc97d5489e34"
+hash = "b3c8c0ebe0ec0a1a0a716e789e380444c4b8ca000342ae37afe4e141b832075b"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_apocalypse_green.json"
-hash = "0e6e975b95ba919dce92358b3af73a75eeff70a88a4abbf29d0b6cdf787ad100"
+hash = "c70ecf85785205c5de7488848ebfa37cffbe6fd069108e894fde651ca9869f83"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_apocalypse_purple.json"
-hash = "9963ffb5cfce7a92824313639ac961eaf48864bea47166f516b4721e145096b1"
+hash = "f9c329295d0a05e7a31027439f296f3756ccce48f24aa1f9929717e26f51ce82"
 
 [[files]]
 file = "config/fiw_bosses/bosses/sighmonk_apocalypse_red.json"
