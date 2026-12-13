@@ -1,8 +1,8 @@
 name = "sighmonk's Core"
-filename = "sighmonk_core-0.2.1.jar"
+filename = "sighmonk_core-0.2.2.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.22.0/sighmonk_core-0.2.1.jar"
+url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.25.0/sighmonk_core-0.2.2.jar"
 hash-format = "sha256"
-hash = "bc325c8f3a27af64a2cf9941dc6b26c77242987615fb9fa07fd1a81a0478fa1b"
+hash = "bb345f9ab13d602c2ff2a403d71410126a66fb044dc9fc17260cb5142270f2aa"

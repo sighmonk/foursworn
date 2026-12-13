@@ -7,8 +7,8 @@ custom final boss.
 
 > **Work in progress.** The four apocalypse encounters and the **Ender Dragon
 > Reborn** fight are playable but unfinished. Today the bosses render as borrowed
-> mod entities, their health bars are being reworked (#262, #335), and the dragon's
-> phases are still being tuned. Boss ids, the Dragon Crystal ritual and the
+> mod entities, the remaining health bars are being reworked (#262), and the
+> dragon's phases are still being tuned. Boss ids, the Dragon Crystal ritual and the
 > `tier_2`-`tier_12` scaling are stable and will not move. The current state and
 > the model work are tracked in
 > [#332](https://github.com/sighmonk/foursworn/issues/332),
@@ -141,9 +141,12 @@ The final boss is **Ender Dragon Reborn**, defined in
 `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`. It is a Fiw Bosses
 custom encounter that renders as an Ender Dragon, hovers, has 1500 HP in its base
 tier and new attacks. It spawns from the four-crystal ritual below.
-The fight is work in progress: the model and the health bar
-([#335](https://github.com/sighmonk/foursworn/issues/335)) are still changing,
+The fight is work in progress: the model is still a placeholder,
 while its id, tier scaling, loot and phase thresholds stay stable.
+The dragon draws its own phase-aware bar since `sighmonk_bosses` 1.5.0: the client
+shows the display name, the health numbers and four segments at 100 / 75 / 50 / 25
+percent with the active phase's name, and the plain Fiw bar is hidden for this boss
+only. The bar is client-side, so it needs the 1.5.0 pin.
 The fight itself runs in `sighmonk_bosses`, which owns four phases at 100 / 75 / 50
 / 25 percent health (`data/sighmonk_bosses/dragon_phases.json`). The Fiw definition
 mirrors those thresholds only for the speed and damage multipliers and the add
