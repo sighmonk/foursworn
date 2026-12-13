@@ -192,9 +192,9 @@ ModernFix and Sodium have drifted apart again.
 - **Summon Guard is not shipped** - `sighmonk_summons` declares it `discouraged`
   because it rewrites every summon target each tick and conflicts with per-summon
   orders. All Sighmonk mods come from `sighmonk-mods` releases
-  (`sighmonk_core` 0.2.2, `sighmonk_summons` 0.15.1, `sighmonk_spells_gear` 1.1.0,
+  (`sighmonk_core` 0.2.3, `sighmonk_summons` 0.15.1, `sighmonk_spells_gear` 1.2.0,
   `sighmonk_bosses` 1.5.0, `sighmonk_tokens` 0.3.2 and `sighmonk_advancements`
-  0.1.2); bump a mod by repointing its pin.
+  0.1.5, all from `sighmonk-mods` v0.27.0); bump a mod by repointing its pin.
 - **Traveloptics is not in the pack** - All Rights Reserved jar with no public
   download. Its only 1.21.1 build (4.4.0.1) registers `KeyLootModifier` twice,
   throws `Adding duplicate value` during `RegisterEvent`, rolls the game back to

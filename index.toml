@@ -2687,12 +2687,12 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-core.pw.toml"
-hash = "35a8e5af8ac47ec3b363bc6ac6b1e148a001312036f213901772b8617758feba"
+hash = "0508481932f45f86460f01cd66d0b63de9121c8be2bdb025845b8ee930b1ebba"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-spells-gear.pw.toml"
-hash = "3eeb1468ff06a792096b141a1ba4501d0b0e146055f376233fb4db686f494dd0"
+hash = "6629cd1c45bdfdfba05f8bd452e096a87ba8089f30ccbd1a655616fa59ff3f4d"
 metafile = true
 
 [[files]]

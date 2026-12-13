@@ -144,7 +144,42 @@ dragon without grinding the whole eye hunt.
 Do not use the commands to skip a bug you are trying to reproduce. Note in the
 report that a command was used.
 
-## Test checklist
+## 0.4.0 smoke test
+
+Run this list first after the update; it covers everything that changed in 0.4.0
+plus the systems it touches. A tick means the described result happened, not only
+that the screen opened.
+
+### Sighmonk mods
+
+- [ ] Advancements Reloaded opens from the advancement key, not the vanilla screen,
+      and the last earned advancement is focused.
+- [ ] Earn one advancement and confirm the `adv_01` card reads `n/5` with the new
+      total; relog and confirm the number is unchanged.
+- [ ] Bank 25 advancements and claim `adv_cycle`: the card resets to `0/25`, the
+      reward pays, and `/advancement` history is untouched. The fixed chain
+      `adv_01`-`adv_20` still counts to 855 and is not reset by the claim.
+- [ ] Confirm the advancement counter is published by `sighmonk-advancements`
+      (`sighmonk_advancements:advancements` in F3 or `/scoreboard`), and that no
+      `sighmonk:advancements` stat remains.
+- [ ] Eight grimoires have eight different recipes and appear in the Sighmonk
+      creative tab; EMI shows no duplicate recipe for the same book.
+- [ ] Spectral Hammer: hit the cap and confirm the damage stops at the documented
+      maximum instead of climbing.
+- [ ] Core logs the skill-tree fit line at login and the log has no new WARN.
+
+### Playtest endgame
+
+- [ ] Craft all four Dragon Crystals from Ignis, Maledictus, Scylla and Ender
+      Guardian trophies.
+- [ ] The ritual spawns a real Ender Dragon with an EDF bar, the portal is open
+      during the fight, and the name shows `Tier 1`.
+- [ ] Kill it: `bosses_final_dragon` completes for everyone within 64 blocks, the
+      repeatable card resets, and the next ritual spawns `Tier 2` with visibly more
+      health.
+- [ ] `/sighmonk playtest reset-dragon` brings the next ritual back to tier 1.
+- [ ] Placing a vanilla end crystal in the End is refused with a hint.
+- [ ] `/sighmonk playtest tokens` and `/sighmonk playtest eyes` still work for ops.
 
 ### Skills and classes
 
