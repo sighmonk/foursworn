@@ -19,6 +19,7 @@ because the next sync overwrites them.
 | `config/DistantHorizons.toml` | Distant Horizons chat warnings and cave culling |
 | `config/ageingspawners-common.toml` | how many spawns a spawner survives |
 | `config/apotheosis/**` | captured Apotheosis, Apothic Attributes and Apothic Enchanting defaults; later balance edits happen here so they are reviewable, instead of in the instance |
+| `config/artifacts/**` | captured Artifacts defaults: supply rates, campsite density and the per-item loot flags |
 | `config/chunksmith/config.json` | whether joining a world starts Chunksmith's chunk pregeneration |
 | `config/irons_spellbooks-server.toml` | Iron's Spells server rules, including whether a player can hit their own summons |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
@@ -47,7 +48,7 @@ because the next sync overwrites them.
 | `config/heracles/**` | quest chapters, ids, tasks and rewards, see [quests.md](quests.md) |
 | `config/eyeconfig.json` | strips every default End Remastered eye source so only bosses drop eyes |
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
-| `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phases, attacks, loot and quest hook |
+| `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phase multipliers, loot and quest hook |
 | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses: summon item, phases, guaranteed core loot and quest dummies |
 | `config/boss_checklist/**` | the checklist UI defaults and the one custom boss entry, see [Boss Checklist](#boss-checklist) |
 | `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, sets the first-dragon flag and leaves the Dragon Crystal ritual, portal and tier handling to the `sighmonk-bosses` mod |
