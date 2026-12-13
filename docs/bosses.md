@@ -16,6 +16,13 @@ custom final boss.
 > [#334](https://github.com/sighmonk/foursworn/issues/334); the licence search is
 > written up in [boss-models.md](boss-models.md).
 
+**Playtest build.** The five unfinished encounters above are staged in `wip/` and
+are not shipped: the four `sighmonk_apocalypse_*` bosses, the
+`sighmonk_ender_dragon_reborn` fight, their sigils/cores and the three Heracles
+quests. The natural versions of those mod mobs stay in the pack, the eye hunt and
+the first dragon are unchanged, and the dragon-token economy is temporarily served
+by `/sighmonk playtest tokens`. See [playtest.md](playtest.md).
+
 ## Boss sources
 
 Boss Checklist is the in-game index, but it sorts by mod, not by progression.
@@ -548,6 +555,9 @@ attribute mod rather than adding a second boss framework.
   `health` in its JSON if the server regularly runs more players.
 
 ## In-game checks
+
+Steps 6-10 cover the staged apocalypse and Reborn content. They only apply after
+the `wip/` files are restored; the playtest build ends at step 5.
 
 1. Open a dungeon, mineshaft or igloo chest: no End Remastered eye.
 2. Kill one eye boss: exactly one eye item appears; check it in co-op with two

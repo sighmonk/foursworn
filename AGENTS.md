@@ -22,6 +22,7 @@ the source.
 | `config/heracles/` | quest files for Odyssey Quests, [docs/quests.md](docs/quests.md) |
 | `kubejs/` | KubeJS server scripts, [docs/config.md](docs/config.md) |
 | `scripts/` | local tooling, see below |
+| `wip/` | staged work in progress, excluded from packwiz and the `.mrpack`; currently the apocalypse bosses and the reborn dragon, see [docs/playtest.md](docs/playtest.md) |
 | `docs/` | contributor documentation, [docs/README.md](docs/README.md) |
 | `tools/` | downloaded binaries, gitignored |
 | `LICENSE` | CC BY-NC-SA 4.0 for the pack's own files |
@@ -80,6 +81,11 @@ of the pack, even if it sits in the Prism instance folder.
 - **`side` drives the exports.** `client` for client-only mods, `server` for
   server-only ones, `both` otherwise. Never mark a library `server` when another
   mod depends on it with `side=BOTH`.
+- **WIP content stays in `wip/` until it ships.** `/wip/` is in `.packwizignore`, so
+  staged bosses, quests and items never reach `index.toml` or the `.mrpack`. Move
+  files back to their real paths to re-enable them, then update
+  [docs/playtest.md](docs/playtest.md), [docs/bosses.md](docs/bosses.md) and
+  [docs/quests.md](docs/quests.md).
 - **Redistribution is licence-bound.** Modrinth and GitHub files stay links; the
   only jars carried in the `.mrpack` are CurseForge ones, and only when the
   licence allows it. Prefer a Modrinth source when the same file exists there.

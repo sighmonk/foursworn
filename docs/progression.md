@@ -36,6 +36,12 @@ token it pays is the only way to buy the remaining Draconic Legacy gates. There 
 exclusive edges, so repeat clears eventually open every class, both subclasses of
 every class and every node in every tree.
 
+**Playtest build.** `bosses_final_dragon_repeat` is staged in `wip/`, so the
+repeatable Reborn bounty and the dragon token it pays are not in this build. Every
+tester can reach the remaining classes and training gates with the operator command
+`/sighmonk playtest tokens` (180 skill tokens and 8 dragon tokens). The economy
+below describes the full pack.
+
 ## Tree layout
 
 ```text

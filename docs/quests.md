@@ -550,6 +550,12 @@ The Bosses chapter ships in `config/heracles/quests/bosses/` as twenty-four ques
 `bosses_first_dragon`, two optional End bosses, `bosses_final_dragon` and the
 repeatable `bosses_final_dragon_repeat`.
 
+**Playtest build.** `bosses_ritual`, `bosses_final_dragon` and
+`bosses_final_dragon_repeat` are staged in `wip/`, so this build ships 21 Bosses
+quests and the chapter ends at the first dragon. Restore the `wip/` files to
+re-enable them; the point table in [progression.md](progression.md) describes the
+full pack.
+
 Every boss quest is independent: no dependencies, `hidden: LOCKED`. Heracles
 only records task progress for an unlocked quest, so a dependency chain would
 silently swallow a kill made before the prerequisite was finished. The map
@@ -712,8 +718,8 @@ Smoke test in a fresh world:
 4. Open the End portal with twelve different eyes and enter; confirm
    `bosses_twelve_eyes` completes.
 5. Kill the first dragon; confirm `bosses_first_dragon` completes.
-6. Use a sigil to summon one apocalypse boss and kill it; confirm the core drops
-   and the matching `bosses_ritual` task completes.
+6. Restore the `wip/` content first. Use a sigil to summon one apocalypse boss and
+   kill it; confirm the core drops and the matching `bosses_ritual` task completes.
 7. Place the four Dragon Crystals on the four bedrock pedestals inside the
    Better End Island tower; confirm the portal closes, the custom boss spawns and
    `bosses_final_dragon` completes after the kill.
