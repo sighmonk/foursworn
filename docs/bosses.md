@@ -117,6 +117,11 @@ The first Ender Dragon is the EDF Remastered fight: 500 HP, the Mad phase and th
 EDF miniboss. With sixteen bosses before it, it lands around two-thirds of the
 full boss list.
 
+The eight signature grimoires are crafted, not handed out by the skill tree. Each
+recipe takes 4 Dragonskin, 2 Arcane Essence, 2 school runes and a Ruined Book.
+Dragonskin only drops from the Ender Dragon (6-10 per kill), so the craft opens
+with the first dragon and one kill is enough for one or two books.
+
 The last third is the End and the optional endgame:
 
 | Boss | Mod | Where |
