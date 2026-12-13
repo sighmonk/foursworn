@@ -11,6 +11,13 @@ apocalypse bosses that stand between the first dragon and the Ender Dragon
 Reborn, custom Sighmonk mods, Iron's Spells 'n Spellbooks, L_Ender's Cataclysm,
 Create and a full world generation set.
 
+> **Work in progress.** The four apocalypse bosses and the Ender Dragon Reborn
+> final fight are playable but unfinished: borrowed models, health bars still being
+> reworked, and the dragon's phase tables still being merged. Boss ids, the Dragon
+> Crystal ritual and the tier scaling are stable. Current state:
+> [#332](https://github.com/sighmonk/foursworn/issues/332); details in
+> [docs/bosses.md](docs/bosses.md).
+
 ## What is in the pack
 
 - **Fourteen skill trees.** One base tree, one dragon tree, four classes (Summoner,
