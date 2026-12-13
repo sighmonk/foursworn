@@ -15,6 +15,7 @@
 
     // Overworld, biome-locked or underground; slightly denser than default.
     { "structure": "bosses_of_mass_destruction:lich_tower", "factor": 0.75 },
+    { "structure": "bosses_of_mass_destruction:void_blossom", "factor": 1.0 },
     { "structure": "irons_spellbooks:catacombs", "factor": 0.75 },
     { "structure": "cataclysm:ancient_factory", "factor": 1.0 },
     { "structure": "cataclysm:cursed_pyramid", "factor": 1.0 },
@@ -25,6 +26,10 @@
 
     // Nether, target 500-2500 blocks.
     { "structure": "cataclysm:burning_arena", "factor": 0.5 },
-    { "structure": "cataclysm:soul_black_smith", "factor": 0.5 }
+    { "structure": "cataclysm:soul_black_smith", "factor": 0.5 },
+    { "structure": "bosses_of_mass_destruction:gauntlet_arena", "factor": 0.5 },
+
+    // End, no global penalty.
+    { "structure": "bosses_of_mass_destruction:obsidilith_arena", "factor": 1.0 }
   ]
 }
