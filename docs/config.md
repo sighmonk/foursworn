@@ -363,6 +363,12 @@ Distant Horizons cannot build matching LODs while that is on. The DH mod-support
 wiki and the Alex's Caves issue for it both point at the same fix, so
 `config/alexscaves-client.toml` ships `biome_ambient_light_coloring = false`.
 
+DH's compatibility check only sees that `alexscaves` is loaded; it cannot tell that
+the config fix is already applied, so it still prints "partially incompatible mod
+detected: Alex's Caves". The shipped
+`common.logging.warning.showModCompatibilityWarningsOnStartup = false` drops that
+false positive.
+
 The cave-biome fronts are still underground, and DH's cave culling keeps LODs out of
 0-light areas. `config/DistantHorizons.toml` lowers `caveCullingHeight` from `60` to
 `30` to match the shorter terrain; turn `enableCaveCulling` off if you want the cave
@@ -582,7 +588,8 @@ switch, so the value lives in the shipped config and the message never appears:
 | StreamsReflowing | `welcomeMessage = false` in `config/streamsreflowing.properties` | the one-time stream notice |
 | Terralith | `modules.intro_message = false` in `config/terralith.json` | its intro text |
 | Alex's Caves | `generation.warn_generation_incompatibility = false` in `config/alexscaves-general.toml` | the "incompatible generation mod detected" warning, which fires for the shipped Tectonic/Terralith pair |
-| Distant Horizons | `common.logging.warning.showModCompatibilityWarningsOnStartup = false` in `config/DistantHorizons.toml` | "partially incompatible mod detected: Alex's Caves" |
+| Distant Horizons | `common.logging.warning.showModCompatibilityWarningsOnStartup = false` in `config/DistantHorizons.toml` | "partially incompatible mod detected: Alex's Caves", a false positive: `config/alexscaves-client.toml` already carries the documented fix |
+| Distant Horizons (GC) | `common.logging.warning.showGarbageCollectorWarning = false` and `common.logging.warning.logGarbageCollectorWarning = false` in `config/DistantHorizons.toml` | "G1 Garbage collector detected": DH recommends ZGC, but this pack deliberately runs the JVM default G1 at 8 GB (see [performance.md](performance.md#budget)); switching to ZGC is an instance JVM-args change, not a pack change |
 
 Horde Nights talks through a datapack function instead, so Paxi overrides it. The
 same datapack already silences the two mods that used to be the only ones:

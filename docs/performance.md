@@ -54,6 +54,15 @@ measured, and it only affects loading screens.
 - Distant Horizons keeps LOD data for the world, not for the current render distance.
   `realTimeUpdateDistanceRadiusInChunks = 256` with generation requests out to 4096
   blocks is what makes flying reveal terrain ahead of the player.
+- The shipped client defaults are the DH quality preset `2. Low` and CPU load preset
+  `2. Low Impact`: `lodChunkRenderDistanceRadius = 128`, `numberOfThreads = 2`
+  (`ceil(8 * 0.25)` on this 8-logical-CPU machine) and `threadRunTimeRatio = 1.0`.
+  DH cannot store the presets themselves, only the values they apply, so a CPU with
+  more logical processors gets the same two threads rather than a scaled count.
+- DH recommends a concurrent collector when it sees G1, and the pack suppresses that
+  message in `config/DistantHorizons.toml`. The collector itself is unchanged: G1 at
+  8 GB is the deliberate choice described [above](#budget). Moving to ZGC means
+  editing the instance JVM arguments, not the pack.
 - Chunksmith writes an LOD store of its own. A flying session reported
   `14571 chunks, 80106363 bytes (5.4 KB/chunk)` in `latest.log`.
 - Both are disk/CPU heavy on the first pass and cheap afterwards; the chunk counts in a

@@ -111,9 +111,9 @@ that directory is the authoritative list. The pieces that matter:
   Reports, plus YUNG's Menu Tweaks for the title and settings screens.
 - **Performance and rendering**: Sodium 0.6.13, spark, Lithium, c2me,
   FerriteCore, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
-  AllTheLeaks, OBE, CreateBetterFps, Distant Horizons, LambDynamicLights, Sound
-  Physics, Cubes Without Borders and Not Enough Animations; KubeJS, Rhino and
-  Architectury for scripts.
+  AllTheLeaks, OBE, CreateBetterFps, Distant Horizons 3.3.3 with SeedGen,
+  LambDynamicLights, Sound Physics, Cubes Without Borders and Not Enough
+  Animations; KubeJS, Rhino and Architectury for scripts.
 
 The raid content is Illager Invasion 21.1.6 and Raids: Enhanced 1.0.2, both
 `side = "both"`. Their configs are in [config.md](config.md#raids-and-illagers).
@@ -130,31 +130,40 @@ and a client config, so it stays `both` rather than `server`.
 
 - **Structory: Towers 1.0.16** - the 1.0.17 NeoForge build has no `modLoader` in
   `neoforge.mods.toml`, so FML rejects it (`Stardust-Labs-MC/Structory-Towers#9`).
-- **Sodium 0.6.13, Iris 1.8.12, Distant Horizons 2.4.3-b and MoreCulling 1.0.7
-  are pinned on request** - the owner runs this exact set. The Iris/Sodium pair
-  has to match the Sodium generation: newer Iris builds (`1.8.14-beta` and up)
-  mix into Sodium 0.8.x only (`mixins.iris.compat.sodium.json` targets
+- **Sodium 0.6.13, Iris 1.8.12 and MoreCulling 1.0.7 are pinned on request** -
+  the owner runs this exact set. The Iris/Sodium pair has to match the Sodium
+  generation: newer Iris builds (`1.8.14-beta` and up) mix into Sodium 0.8.x only
+  (`mixins.iris.compat.sodium.json` targets
   `net.caffeinemc.mods.sodium.client.gui.SodiumOptions$PerformanceSettings`,
   a class that does not exist in 0.6.x), which kills startup with
   `MixinPreProcessorException` / `ClassNotFoundException`. `1.8.12` is the build
   that still works next to Sodium 0.6.13, so bumping Sodium to 0.8.x means
   bumping Iris in the same commit.
-  **JEI is not shipped**: EMI is the recipe viewer, so nothing needs Just Enough
-  Items any more. Keeping an old JEI broke Polymorph and Sophisticated Core,
-  which demand 19.32+ while the removed Thermal bundle pinned 19.27.
-  **Quark is not shipped** - removed on request; Zeta, its library, stays so a
-  future re-add is one entry, and nothing else in the pack depends on it.
-  **Iron's Spells Dynamic Skill Trees is not shipped** - its `irons_skills`
-  datapack adds the Magic I, School I/II and Magic II categories, which duplicate
-  the pack's own fourteen skill trees. Re-add it only if its trees are retuned to the
-  pack's categories instead of running in parallel.
-  **ModernFix is back, only because Sodium is 0.6.13.** The beta Sodium jars
-  (0.8.x) exported `net.caffeinemc.mods.sodium.client.console.message` from both
-  `sodium` and `sodium_service` to `module modernfix`, and JPMS refused to resolve
-  the layer (`Modules sodium and sodium_service export package ... to module
-  modernfix`). With the stable 0.6.13 jar that clash does not exist, so
-  ModernFix 5.28.0 ships again - if startup ever fails with that JPMS message,
-  ModernFix and Sodium have drifted apart again.
+- **Distant Horizons 3.3.3** - SeedGen 0.9.1 needs DH `[3.2,)`, and DH 3.4.1
+  changed `WorldGeneratorInjector.worldGeneratorByLevelWrapper` from `HashMap`
+  to `ConcurrentHashMap`. SeedGen's `@Accessor` still expects `HashMap`, so the
+  pair crashes on world save. 3.3.3 is the newest 3.3 build on Modrinth and the
+  one SeedGen 0.9.1 was built against; bump both together, never only DH.
+
+**JEI is not shipped**: EMI is the recipe viewer, so nothing needs Just Enough
+Items any more. Keeping an old JEI broke Polymorph and Sophisticated Core,
+which demand 19.32+ while the removed Thermal bundle pinned 19.27.
+
+**Quark is not shipped** - removed on request; Zeta, its library, stays so a
+future re-add is one entry, and nothing else in the pack depends on it.
+
+**Iron's Spells Dynamic Skill Trees is not shipped** - its `irons_skills`
+datapack adds the Magic I, School I/II and Magic II categories, which duplicate
+the pack's own fourteen skill trees. Re-add it only if its trees are retuned to
+the pack's categories instead of running in parallel.
+
+**ModernFix is back, only because Sodium is 0.6.13.** The beta Sodium jars
+(0.8.x) exported `net.caffeinemc.mods.sodium.client.console.message` from both
+`sodium` and `sodium_service` to `module modernfix`, and JPMS refused to resolve
+the layer (`Modules sodium and sodium_service export package ... to module
+modernfix`). With the stable 0.6.13 jar that clash does not exist, so
+ModernFix 5.28.0 ships again - if startup ever fails with that JPMS message,
+ModernFix and Sodium have drifted apart again.
 - **TxniLib is not shipped** - it bundles Sinytra's `forgified-fabric-api`,
   whose `fabric-networking-api-v1` encoder is a stub that throws
   `UnsupportedOperationException`; joining a world then dies encoding

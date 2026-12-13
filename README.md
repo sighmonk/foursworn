@@ -75,7 +75,8 @@ list.
    -> Settings -> Memory*. 8 GB is the size this page and the instance are tuned for;
    6 GB is the floor from the requirements table, and more than 10 GB does not speed up
    chunk generation, it only makes each collection longer. The instance deliberately
-   runs the JVM default G1 collector with no extra flags - see the
+   runs the JVM default G1 collector with no extra flags, and Distant Horizons' G1
+   recommendation is suppressed to match - see the
    [budget notes](docs/performance.md#budget).
 2. **Lower the render distance before a long flight.** Distant Horizons keeps drawing
    the terrain past the vanilla distance, so dropping to 8 chunks while flying costs
