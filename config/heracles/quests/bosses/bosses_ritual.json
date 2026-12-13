@@ -1,0 +1,111 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "cataclysm:ignitium_ingot"
+      }
+    },
+    "title": "\"The Four Trophies\"",
+    "subtitle": "\"Bosses\"",
+    "description": [
+      "Crystals alone bring back a corpse. The dragon needs four endgame trophies.",
+      "Defeat Ignis, Maledictus, Scylla and the Ender Guardian, then set each trophy in its dragon crystal recipe.",
+      "Red: Ignitium. Green: Cursium. Blue: Essence of the Storm. Purple: Gauntlet of Guard."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          -484,
+          -100
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "tasks": {
+    "red": {
+      "type": "heracles:dummy",
+      "title": "Ignis",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:ignitium_ingot"
+        }
+      },
+      "value": "sighmonk_playtest_red",
+      "description": "Defeat Ignis in the Soul Black Smith. Credit is shared with everyone within 64 blocks."
+    },
+    "green": {
+      "type": "heracles:dummy",
+      "title": "Maledictus",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:cursium_ingot"
+        }
+      },
+      "value": "sighmonk_playtest_green",
+      "description": "Defeat Maledictus in the Frosted Prison. Credit is shared with everyone within 64 blocks."
+    },
+    "blue": {
+      "type": "heracles:dummy",
+      "title": "Scylla",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:essence_of_the_storm"
+        }
+      },
+      "value": "sighmonk_playtest_blue",
+      "description": "Defeat Scylla at the Acropolis. Credit is shared with everyone within 64 blocks."
+    },
+    "purple": {
+      "type": "heracles:dummy",
+      "title": "Ender Guardian",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "cataclysm:gauntlet_of_guard"
+        }
+      },
+      "value": "sighmonk_playtest_purple",
+      "description": "Defeat the Ender Guardian in the Ruined Citadel. Credit is shared with everyone within 64 blocks."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:item",
+      "title": "2 Skill Tokens",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "sighmonk_tokens:skill_token"
+        }
+      },
+      "item": {
+        "id": "sighmonk_tokens:skill_token",
+        "count": 2
+      }
+    },
+    "levels": {
+      "type": "heracles:xp",
+      "title": "3 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 3
+    }
+  }
+}

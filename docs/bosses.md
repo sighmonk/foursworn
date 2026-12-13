@@ -16,12 +16,14 @@ custom final boss.
 > [#334](https://github.com/sighmonk/foursworn/issues/334); the licence search is
 > written up in [boss-models.md](boss-models.md).
 
-**Playtest build.** The five unfinished encounters above are staged in `wip/` and
-are not shipped: the four `sighmonk_apocalypse_*` bosses, the
-`sighmonk_ender_dragon_reborn` fight, their sigils/cores and the three Heracles
-quests. The natural versions of those mod mobs stay in the pack, the eye hunt and
-the first dragon are unchanged, and the dragon-token economy is temporarily served
-by `/sighmonk playtest tokens`. See [playtest.md](playtest.md).
+**Playtest build.** The four custom `sighmonk_apocalypse_*` bosses, their sigils
+and cores, and the custom `sighmonk_ender_dragon_reborn` definition are staged in
+`wip/` and are not shipped. The ritual still works: the four Dragon Crystals are
+crafted from Cataclysm endgame trophies (Ignis, Maledictus, Scylla, Ender Guardian)
+and the ritual raises a real EDF Ender Dragon whose health, damage, size and speed
+grow with every kill. The three Heracles quests are back as dummy-based variants
+with shared co-op credit. Vanilla end-crystal respawn is blocked. The tier table,
+recipes and the switch back are in [playtest.md](playtest.md).
 
 ## Boss sources
 
@@ -145,9 +147,10 @@ The last third is the End and the optional endgame:
 | Gateways to Eternity | Gateways to Eternity | wave encounters |
 
 The final boss is **Ender Dragon Reborn**, defined in
-`config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json`. It is a Fiw Bosses
-custom encounter that renders as an Ender Dragon, hovers, has 1500 HP in its base
-tier and new attacks. It spawns from the four-crystal ritual below.
+`wip/config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` (the playtest build
+uses the trophy ritual and a real dragon instead, see [playtest.md](playtest.md)). It
+is a Fiw Bosses custom encounter that renders as an Ender Dragon, hovers, has 1500
+HP in its base tier and new attacks. It spawns from the four-crystal ritual below.
 The fight is work in progress: the model is still a placeholder,
 while its id, tier scaling, loot and phase thresholds stay stable.
 The dragon draws its own phase-aware bar since `sighmonk_bosses` 1.5.0: the client
@@ -531,8 +534,10 @@ keeps the island as its arena.
 | BOMD | BOMD common config | per-boss `health`, `armor`, `attack` |
 | Iron's Spells | `config/irons_spellbooks-server.toml` | `["Boss Config".*]` `additionalHealth`, `additionalAttackDamage`, `additionalSpellPower` |
 | Ender Dragon | `config/endfight` scoreboards | `DragonHealth`, `DivisionConstant`, Mad threshold |
-| Final dragon | `config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | health, armor, damage, phases, abilities, minions, loot, `tier_2`-`tier_12` multipliers |
-| Apocalypse bosses | `config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses, their guaranteed cores and the tuning in [The apocalypse encounters](#the-apocalypse-encounters) |
+| Final dragon (WIP) | `wip/config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | health, armor, damage, phases, abilities, minions, loot, `tier_2`-`tier_12` multipliers |
+| Playtest dragon | `kubejs/server_scripts/sighmonk_playtest.js` | trophy recipes, the real dragon's per-tier health, damage, scale and speed |
+| Apocalypse bosses | `wip/config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses, their guaranteed cores and the tuning in [The apocalypse encounters](#the-apocalypse-encounters); staged, not shipped in the playtest build |
+| Playtest dragon | `config/fiw_bosses/bosses/playtest_reborn_shim.json` | the Fiw shim the ritual spawns before KubeJS swaps in a real, buffed Ender Dragon |
 | Co-op | ScalingMobs, Multiplayer Bosses | nearby-player health scaling and per-player boss loot |
 
 No extra difficulty mod is required for the shipped bosses. Alex's Caves'
@@ -556,8 +561,9 @@ attribute mod rather than adding a second boss framework.
 
 ## In-game checks
 
-Steps 6-10 cover the staged apocalypse and Reborn content. They only apply after
-the `wip/` files are restored; the playtest build ends at step 5.
+Steps 6-10 cover the custom apocalypse and Reborn content. They only apply after
+`.\scripts\playtest.ps1 -Disable`; the playtest build uses the trophy ritual
+described in [playtest.md](playtest.md) instead.
 
 1. Open a dungeon, mineshaft or igloo chest: no End Remastered eye.
 2. Kill one eye boss: exactly one eye item appears; check it in co-op with two
@@ -582,7 +588,8 @@ the `wip/` files are restored; the playtest build ends at step 5.
    Place four different colours off-anchor: all four stay and the "probably in the
    wrong place" message appears.
 9. Place four vanilla end crystals on the four bedrock anchors inside the Better
-   End Island tower: a normal Ender Dragon respawns and no reborn boss appears.
+   End Island tower: a normal Ender Dragon respawns and no reborn boss appears. In
+   the playtest build the placement is refused instead.
 10. Kill the final boss: the portal reopens, `bosses_final_dragon` and
     `bosses_final_dragon_repeat` complete in the Bosses chapter and every nearby
     player can claim their tokens. No skill points are granted. Respawn it and

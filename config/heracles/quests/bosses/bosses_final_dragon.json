@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dragon_egg"
+      }
+    },
+    "title": "\"The Dragon Reborn\"",
+    "subtitle": "\"Bosses\"",
+    "description": [
+      "Craft the four Dragon Crystals from the endgame trophies and place one colour on each bedrock pedestal in the End.",
+      "The ritual raises a real Ender Dragon, stronger than the one before: more health, more damage and a larger body.",
+      "Vanilla end crystals no longer summon anything. The ritual is the only way back."
+    ],
+    "groups": {
+      "Bosses": {
+        "position": [
+          -196,
+          -100
+        ]
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": false,
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "tasks": {
+    "final": {
+      "type": "heracles:dummy",
+      "title": "Defeat the summoned Ender Dragon",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:dragon_egg"
+        }
+      },
+      "value": "sighmonk_final_dragon",
+      "description": "Kill the Ender Dragon raised by the four-crystal ritual. Every player within 64 blocks gets credit."
+    }
+  },
+  "rewards": {
+    "points": {
+      "type": "heracles:item",
+      "title": "2 Skill Tokens",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "sighmonk_tokens:skill_token"
+        }
+      },
+      "item": {
+        "id": "sighmonk_tokens:skill_token",
+        "count": 2
+      }
+    },
+    "levels": {
+      "type": "heracles:xp",
+      "title": "5 XP levels",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:experience_bottle"
+        }
+      },
+      "xptype": "LEVEL",
+      "amount": 5
+    }
+  },
+  "dependencies": [
+    "bosses_first_dragon",
+    "bosses_ritual"
+  ]
+}

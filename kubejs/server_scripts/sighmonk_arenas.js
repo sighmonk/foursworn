@@ -89,6 +89,17 @@ ServerEvents.commandRegistry(event => {
               return 1
             })
           )
+          .then(
+            Commands.literal('reset-dragon').executes(ctx => {
+              const source = ctx.source
+              const server = source.server
+              server.persistentData.putInt('sighmonk_playtest_tier', 1)
+              server.runCommandSilent('scoreboard players set DragonHealth EDFR.config 500')
+              server.runCommandSilent('scoreboard players set MadThreshold EDFR.config 250')
+              if (source.player) source.player.tell(Text.gold('Playtest dragon tier reset to 1.'))
+              return 1
+            })
+          )
       )
   )
 })

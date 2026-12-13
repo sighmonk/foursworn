@@ -183,6 +183,28 @@ Parameters:
 The install overwrites the instance's `mods/` folder and every file the pack ships.
 It does not touch saves, options, logs or crash reports.
 
+## [playtest.ps1](../scripts/playtest.ps1)
+
+Switches the endgame between the friends playtest and the custom fights.
+
+```powershell
+.\scripts\playtest.ps1 -Enable    # trophy recipes + real buffed dragon
+.\scripts\playtest.ps1 -Disable   # custom apocalypse bosses + custom reborn dragon
+```
+
+`-Enable` moves the WIP originals into `wip/`, restores the playtest variants from
+`wip/playtest/` and leaves the playtest endgame live. `-Disable` reverses it and
+puts the custom fights back. Both run `validate.ps1` at the end, so a broken swap
+fails loudly.
+
+The two states are the same tracked files in different places: the three Heracles
+quests exist as a WIP original in `wip/` and as a playtest variant in
+`wip/playtest/`, and the same applies to the Fiw shim and the playtest script.
+Commit the result after a swap.
+
+After `-Disable`, run `/function endfight:config/setup_config` once in every
+existing world so the ordinary dragon returns to 500 health.
+
 ## packwiz commands
 
 Run these from the repository root. `packwiz.exe` lives in the gitignored `tools/`,
