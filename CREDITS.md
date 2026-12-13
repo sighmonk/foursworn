@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 261 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 262 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -94,6 +94,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Diagonal Walls | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-walls) |
 | Diagonal Windows | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-windows) |
 | Distant Horizons | jeseibel, cola98765, coolGi, jckf, Karnatour, larvey, Morippi, Ran, s809, TomTheFurry, yeshi__ | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/distanthorizons) |
+| Distant Horizons SeedGen | mobiusmeansbusiness | All Rights Reserved | [Modrinth](https://modrinth.com/mod/distant-horizons-seedgen) |
 | Easy Anvils | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-anvils) |
 | Easy Magic | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-magic) |
 | Ecologics | samedifferent, Kitteh6660 | Multiple | [Modrinth](https://modrinth.com/mod/ecologics) |
@@ -219,7 +220,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | sighmonk's Spells & Gear | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | sighmonk's Summons | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | sighmonk's Tokens | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Simple Voice Chat | henkelmax, BreadLoaf, Stridey | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
+| Simple Voice Chat | henkelmax | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
 | Simply Tooltips | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-tooltips) |
 | Smart Completion | endorh | MIT License | [Modrinth](https://modrinth.com/mod/smart-completion) |
 | Smarter Farmers (farmers replant) | MehVahdJukaar | All Rights Reserved | [Modrinth](https://modrinth.com/mod/smarter-farmers-farmers-replant) |
@@ -241,7 +242,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Structory: Towers | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory-towers) |
 | Stylish Effects | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/stylish-effects) |
 | Tax' Tree Giant | Taknax, Leonxkingx | All Rights Reserved, modpacks allowed | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tax-tree-giant) |
-| Tectonic | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/tectonic) |
+| Tectonic | Apollo, DawnKiro | MIT License | [Modrinth](https://modrinth.com/mod/tectonic) |
 | Terralith | Apollo, catter1, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/terralith) |
 | The Roads More Travelled [TRMT] | milkucha | Creative Commons Attribution Non Commercial 4.0 International | [Modrinth](https://modrinth.com/mod/the-roads-more-travelled) |
 | Twigs | Ninni, Orcinus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/twigs) |
