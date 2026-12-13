@@ -39,6 +39,8 @@ reaches a player.
   four apocalypse bosses and the Dragon Crystal ritual that brings back the dragon.
 - [boss-arenas.md](boss-arenas.md) - the structure or arena for every eye boss,
   the Wither Mausoleum, the range tuning and the locator.
+- [boss-models.md](boss-models.md) - the licence search for bespoke boss models:
+  what exists, what needs the author's permission, and which route each boss takes.
 - [worldgen.md](worldgen.md) - every structure set the pack loads, the cross-mod
   biome clashes, the Sparse Structures overrides and the density budget per ring.
 - [performance.md](performance.md) - memory budget, what a fresh world costs,

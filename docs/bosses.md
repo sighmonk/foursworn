@@ -13,7 +13,8 @@ custom final boss.
 > the model work are tracked in
 > [#332](https://github.com/sighmonk/foursworn/issues/332),
 > [#333](https://github.com/sighmonk/foursworn/issues/333) and
-> [#334](https://github.com/sighmonk/foursworn/issues/334).
+> [#334](https://github.com/sighmonk/foursworn/issues/334); the licence search is
+> written up in [boss-models.md](boss-models.md).
 
 ## Boss sources
 
