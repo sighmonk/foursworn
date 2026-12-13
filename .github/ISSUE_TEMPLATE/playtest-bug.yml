@@ -1,0 +1,106 @@
+name: Playtest bug
+description: Report a bug found in the Foursworn friends playtest build.
+title: "[Playtest] "
+labels: ["playtest", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Foursworn. This build deliberately disables the four
+        apocalypse bosses and the Ender Dragon Reborn; do not report those as
+        missing content. Read [docs/playtest.md](https://github.com/sighmonk/foursworn/blob/main/docs/playtest.md)
+        before filing: it lists the known issues and the log lines that are not bugs.
+  - type: input
+    id: version
+    attributes:
+      label: Pack version
+      description: The exact file you installed, from the release page.
+      placeholder: foursworn-v0.3.91-client.mrpack
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did it happen?
+      options:
+        - Singleplayer
+        - LAN (one player hosts)
+        - Dedicated server
+    validations:
+      required: true
+  - type: input
+    id: players
+    attributes:
+      label: How many players were online?
+      placeholder: "1, 2, 4..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Number every step, including the world, dimension and any command used.
+      placeholder: |
+        1. Create a new world with seed ...
+        2. Go to ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the full error text, not only the first line.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Seed and coordinates
+      description: Required for world generation, structure, terrain or mob-spawn issues.
+      placeholder: seed 123456789, x 120 y 64 z -430, minecraft:overworld
+  - type: dropdown
+    id: playtest-command
+    attributes:
+      label: Did you use a playtest command?
+      description: /sighmonk playtest tokens or /sighmonk playtest eyes.
+      options:
+        - "No"
+        - "Yes, /sighmonk playtest tokens"
+        - "Yes, /sighmonk playtest eyes"
+        - "Yes, both"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and crash reports
+      description: |
+        Attach `logs/latest.log` and any file from `crash-reports/`. For a stutter,
+        run `/spark profiler start`, wait 30 seconds, then `/spark profiler stop`
+        and paste the link. Do not paste a log as a screenshot.
+      placeholder: Drag the files into this box or link the spark report.
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or video
+      description: Optional, but required for visual problems.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I used a fresh instance and a new world for this test.
+          required: true
+        - label: I checked the known issues and the third-party log noise list.
+          required: true
+        - label: I am reporting one bug per issue.
+          required: true
