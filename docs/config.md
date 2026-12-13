@@ -21,6 +21,7 @@ because the next sync overwrites them.
 | `config/apotheosis/**` | captured Apotheosis, Apothic Attributes and Apothic Enchanting defaults; later balance edits happen here so they are reviewable, instead of in the instance |
 | `config/artifacts/**` | captured Artifacts defaults: supply rates, campsite density and the per-item loot flags |
 | `config/guardvillagers-*.toml`, `config/ctov-common.toml` | captured Guard Villagers and CTOV defaults, so their AI and village toggles are reviewable; trades are still vanilla |
+| `config/relics.yaml` | Relics base config: the Hunting Belt revival blacklist and the Ring of the Seven Deadly Sins attribute blacklist; extended per-relic configs stay off until generated in a world |
 | `config/chunksmith/config.json` | whether joining a world starts Chunksmith's chunk pregeneration |
 | `config/irons_spellbooks-server.toml` | Iron's Spells server rules, including whether a player can hit their own summons |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
