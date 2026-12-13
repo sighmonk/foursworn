@@ -351,21 +351,25 @@ fits a 1080p quest screen. The chain stays linear, each quest depends on the
 previous one, and each grants two skill tokens. Rows alternate direction, so every
 arrow is one step left or right, never a jump back across the screen.
 
-Each task is a `heracles:stat` on the custom stat `sighmonk:advancements`, with
-`target` set to the threshold. Heracles formats a stat task as `current/target`, so
-the card reads `3/5` instead of the old boolean `0/1`. The stat is registered in
-`kubejs/startup_scripts/sighmonk_stats.js`; an id that is missing from
-`minecraft:custom_stat` is dropped when the player's stats file loads.
+Each task is a `heracles:stat` on the custom stat `sighmonk_advancements:advancements`,
+with `target` set to the threshold. Heracles formats a stat task as `current/target`, so
+the card reads `3/5` instead of the old boolean `0/1`.
 
-`kubejs/server_scripts/sighmonk_advancements.js` counts displayed advancements in
-`persistentData`, ignores recipe advancements, seeds the counter from the player's
-existing advancements on first join, and publishes the total to the stat on each
-advancement, on login and on a 200-tick timer. Writing the stat is silent, so the
-script also awards it at zero; that runs the stat hook Heracles listens to. This
-counter is the only source of truth: the stat is a projection of it. A full recount
-runs every 1200 ticks and only ever raises the counter, so a missed event cannot
-stall the chain. The timer is what completes the next quest after the previous
-reward is claimed even if no new advancement is earned in that moment.
+The stat and the counter live in `sighmonk-advancements` (`ModStats`,
+`AdvancementCounter`), not in a script. The mod registers the id in
+`minecraft:custom_stat` with a `DeferredRegister`, increments the count on every
+displayed advancement, keeps the total in the player's persistent data, seeds it from
+the player's existing advancements on first join, and publishes it on each
+advancement, on login, every 200 ticks and with a full recount every 1200 ticks that
+only ever raises the value. Writing the stat is silent, so the mod then awards it with
+a delta of zero; that runs the `ServerPlayer#awardStat` hook Heracles listens to. The
+timer is what completes the next quest after the previous reward is claimed even if no
+new advancement is earned in that moment.
+
+That replaces the KubeJS version of this counter: publishing the stat from a script
+failed with a `NullPointerException` inside `Stat`'s constructor, because the id never
+reached `BuiltInRegistries.CUSTOM_STAT` through the script bridge, and the failure was
+only logged once.
 
 The task key is still `threshold`, so saves from the dummy version load unchanged:
 the stored boolean byte is read as the integer `1` and the first publish raises it
