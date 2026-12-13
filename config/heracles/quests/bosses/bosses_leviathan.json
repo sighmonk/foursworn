@@ -31,7 +31,7 @@
   },
   "tasks": {
     "kill": {
-      "type": "heracles:kill_entity",
+      "type": "heracles:dummy",
       "title": "Defeat The Leviathan",
       "icon": {
         "type": "heracles:item",
@@ -39,10 +39,8 @@
           "id": "endrem:black_eye"
         }
       },
-      "entity": {
-        "type": "cataclysm:the_leviathan"
-      },
-      "amount": 1
+      "value": "sighmonk_eye_bosses_leviathan",
+      "description": "Credit is shared with every player within 64 blocks of the kill."
     }
   },
   "rewards": {

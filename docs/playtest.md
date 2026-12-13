@@ -4,25 +4,73 @@ This page is for the friends playtest of Foursworn. It explains what is disabled
 how to install the pack, what to test and how to report a bug. The pack itself is
 the same as the normal release except for the staged work in progress listed below.
 
-## What this build disables
+## What this build changes
 
-The unfinished endgame is staged in `wip/` and is not part of the `.mrpack`:
+The unfinished custom endgame is staged in `wip/`, but the ritual still works with
+a different final boss:
 
 - the four custom apocalypse bosses (`sighmonk_apocalypse_red`, `_green`, `_blue`
-  and `_purple`), their sigils and their cores;
-- the **Ender Dragon Reborn** (`sighmonk_ender_dragon_reborn`) and the four Dragon
-  Crystals recipe;
-- the Heracles quests `bosses_ritual`, `bosses_final_dragon` and
-  `bosses_final_dragon_repeat`;
-- the Boss Checklist entry that describes those five fights.
+  and `_purple`), their sigils and their cores are **not shipped**;
+- the custom **Ender Dragon Reborn** (`sighmonk_ender_dragon_reborn`) is **not
+  shipped**; the four-crystal ritual instead raises a **real, buffed Ender
+  Dragon** (EDF Remastered) whose health, damage, size and speed grow with every
+  kill;
+- the four Dragon Crystals are crafted from **Cataclysm endgame trophies**;
+- the quests `bosses_ritual`, `bosses_final_dragon` and
+  `bosses_final_dragon_repeat` are back, built for the trophy route and shared
+  kill credit;
+- vanilla end-crystal dragon respawn is **blocked** during the playtest;
+- the Boss Checklist entry for the custom fights stays out.
 
-The natural versions of those mobs still exist as normal mod content: Echo of
-Tyros from Iron's Spells, Lord Pumpkinhead from Born in Chaos, Void Blossom from
-BOMD and Ender Guardian from Cataclysm. Only the pack's custom encounters are off.
+The natural versions of the old apocalypse mobs still exist as normal mod content:
+Echo of Tyros from Iron's Spells, Lord Pumpkinhead from Born in Chaos, Void
+Blossom from BOMD and Ender Guardian from Cataclysm.
 
-The Dragon Crystal blocks and items are registered by `sighmonk-bosses`, so they
-still exist in the registry. They have no recipe, are hidden from recipe viewers,
-and a ritual built in creative mode cannot spawn the boss.
+## The endgame ritual
+
+Craft one crystal per colour. Each recipe is seven glass, the matching trophy and
+an Eye of Ender:
+
+| Colour | Boss | Trophy |
+| --- | --- | --- |
+| Red | Ignis, Soul Black Smith | Ignitium Ingot |
+| Green | Maledictus, Frosted Prison | Cursium Ingot |
+| Blue | Scylla, Acropolis | Essence of the Storm |
+| Purple | Ender Guardian, Ruined Citadel | Gauntlet of Guard |
+
+Place the four colours on the four bedrock pedestals of the Better End Island
+tower. The ritual closes the portal, raises the towers and summons the dragon; the
+portal opens again as soon as the fight starts, so nobody is trapped.
+
+Each dragon has a tier. Tier 1 starts at 750 HP and vanilla contact damage; every
+kill raises the next one:
+
+| Tier | HP | Damage | Size |
+| --- | --- | --- | --- |
+| 1 | 750 | 1.00x | 1.00x |
+| 4 | 1425 | 1.36x | 1.15x |
+| 8 | 2325 | 1.84x | 1.35x |
+| 12 | 3225 | 2.32x | 1.55x |
+
+The tier is stored in the world and survives a restart. `/sighmonk playtest
+reset-dragon` puts it back to 1.
+
+Every player within 64 blocks of the kill gets quest credit for the dragon and
+for the four trophies, no killing blow needed. The same is true for the sixteen
+eye bosses and the first dragon (128 blocks), so a Summoner whose summons land
+the last hit still counts.
+
+## Points from quests
+
+The pack has 88 one-time quests worth 176 skill tokens, plus the repeatable
+Reborn bounty (4 skill tokens and 1 dragon token per kill). A full path is the
+Adventurer tree 28, one class 23 and one subclass 29: **80 skill points and one
+dragon point**. Two full paths need **132 skill points and two dragon points**.
+Every tree needs 352 skill points and 8 dragon points.
+
+One path is complete by the end of Beneath the Stone, two by the end of Bosses
+plus one extra Reborn kill. The `/sighmonk playtest tokens` command is only a
+shortcut for testing multiple builds, not the intended source.
 
 ## Use a fresh instance and a new world
 
@@ -84,14 +132,14 @@ These commands are playtest helpers and require permission level 2:
 | --- | --- |
 | `/sighmonk playtest tokens` | 180 `sighmonk_tokens:skill_token` and 8 `sighmonk_tokens:dragon_token` |
 | `/sighmonk playtest eyes` | one of every End Remastered eye |
+| `/sighmonk playtest reset-dragon` | sets the next ritual back to tier 1 |
 | `/sighmonk locate` | coordinates of the sixteen eye-boss structures |
 | `/boss validate` | validates the loaded Fiw Bosses JSON |
 
-`bosses_final_dragon_repeat` was the only repeatable dragon-token source, so
-without the playtest command a player has exactly one Draconic Legacy point and
-can only open one class. Use the token command when a tester needs a different
-class or the second subclass gate. The eyes command is for testing the End and
-the first dragon without grinding the whole eye hunt.
+The repeatable Reborn bounty is the real dragon-token source again. The token
+command is a shortcut for testing a second class or the second subclass gate
+without a full playthrough. The eyes command is for testing the End and the first
+dragon without grinding the whole eye hunt.
 
 Do not use the commands to skip a bug you are trying to reproduce. Note in the
 report that a command was used.
@@ -106,6 +154,7 @@ report that a command was used.
   class and that tokens only go into the tree they were spent on.
 - Finish a class tree, pick one subclass, then use the dragon tokens to test the
   other discipline of the same class.
+- Fill a subclass tree completely: the limit is 29 points for 29 nodes.
 - Relog and confirm points, unlocked nodes and class/subclass tags persist.
 - Spend tokens into a full tree and confirm the amount is capped, not lost.
 
@@ -113,8 +162,10 @@ report that a command was used.
 
 - Complete Awakening, Hearth and Trade, Beneath the Stone, The Burning Gate, The
   Long Night, Mastery and Collector; check each reward and the chapter gates.
-- Confirm the Bosses chapter no longer shows the ritual or the Reborn dragon
-  cards, and that the remaining 21 cards still work.
+- Confirm the Bosses chapter shows all 24 cards, including the four trophies and
+  both dragon cards.
+- Kill one trophy boss with two players nearby and confirm both complete their
+  `bosses_ritual` task, even if only one landed the killing blow.
 - Check the advancement chain and that the counter survives a relog.
 - Check that no quest references a missing item or a removed boss.
 
@@ -124,8 +175,13 @@ report that a command was used.
   Exactly one eye should drop, and the kill should count for both players.
 - Collect twelve different eyes and open the End portal.
 - Kill the first Ender Dragon; check the EDF bar, the Mad phase and the miniboss.
-- Confirm the normal dragon respawn with four vanilla end crystals still works.
-- Confirm the four apocalypse quests and the Reborn dragon are gone from the book.
+- Place a vanilla end crystal in the End and confirm it is refused with a hint.
+- Craft the four Dragon Crystals and run the ritual. Confirm a real Ender Dragon
+  appears (EDF bar and attacks), the portal is open during the fight and the tier
+  in its name matches the last kill.
+- Kill it and confirm `bosses_final_dragon` completes for every player nearby, the
+  repeatable card resets, and the next ritual is one tier stronger.
+- Confirm the custom apocalypse bosses and their sigils do not exist.
 
 ### Structures and world generation
 
@@ -158,7 +214,11 @@ Report these only if the behaviour differs from the description:
 - The skills screen opens centred but too zoomed in on some GUI scales (#268).
 - The sixteen eye bosses keep their own mod health bars; a unified treatment is
   tracked in #262.
-- The WIP boss models and the Reborn dragon bar are not in this build at all.
+- The custom apocalypse bosses and the custom Reborn dragon are not in this build.
+  The ritual dragon is the ordinary EDF fight with scaled attributes, so EDF's
+  scripted lightning and fangs do not scale with the tier; contact damage does.
+- Size scaling on the dragon depends on the `generic.scale` attribute; if a client
+  renders it at normal size, report it rather than treating it as a crash.
 - Relics, Artifacts, villager trading and enchanting balance are first pass
   (#198-#201). Feedback is welcome, but it is not a crash.
 - The respec item **Echo of Rebirth** is intentionally disabled by
@@ -170,6 +230,23 @@ Report these only if the behaviour differs from the description:
   noise.
 - The Wither Mausoleum NBT is generated; `/place structure` and an actual world
   are the real checks.
+
+## Switching the playtest mode
+
+The playtest endgame is a file swap, not a permanent cut. From a clone:
+
+```powershell
+# restore the custom apocalypse bosses, the custom Reborn dragon and their quests
+.\scripts\playtest.ps1 -Disable
+
+# put the trophy recipes and the buffed vanilla dragon back
+.\scripts\playtest.ps1 -Enable
+```
+
+The script moves the WIP originals back to their real paths, stages the playtest
+variants in `wip/playtest/`, refreshes `index.toml` and runs the validation. After
+`-Disable`, run `/function endfight:config/setup_config` once in every existing
+world so the ordinary dragon returns to 500 health.
 
 ## Reporting a bug
 

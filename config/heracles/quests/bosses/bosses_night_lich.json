@@ -31,7 +31,7 @@
   },
   "tasks": {
     "kill": {
-      "type": "heracles:kill_entity",
+      "type": "heracles:dummy",
       "title": "Defeat Night Vanquisher",
       "icon": {
         "type": "heracles:item",
@@ -39,10 +39,8 @@
           "id": "endrem:undead_eye"
         }
       },
-      "entity": {
-        "type": "bosses_of_mass_destruction:lich"
-      },
-      "amount": 1
+      "value": "sighmonk_eye_bosses_night_lich",
+      "description": "Credit is shared with every player within 64 blocks of the kill."
     }
   },
   "rewards": {

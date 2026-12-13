@@ -22,7 +22,8 @@ the source.
 | `config/heracles/` | quest files for Odyssey Quests, [docs/quests.md](docs/quests.md) |
 | `kubejs/` | KubeJS server scripts, [docs/config.md](docs/config.md) |
 | `scripts/` | local tooling, see below |
-| `wip/` | staged work in progress, excluded from packwiz and the `.mrpack`; currently the apocalypse bosses and the reborn dragon, see [docs/playtest.md](docs/playtest.md) |
+| `wip/` | staged work in progress, excluded from packwiz and the `.mrpack`; currently the custom apocalypse bosses, the custom reborn dragon and their quests, see [docs/playtest.md](docs/playtest.md) |
+| `wip/playtest/` | the playtest-only files while playtest mode is disabled; `scripts/playtest.ps1` swaps both sets |
 | `docs/` | contributor documentation, [docs/README.md](docs/README.md) |
 | `tools/` | downloaded binaries, gitignored |
 | `LICENSE` | CC BY-NC-SA 4.0 for the pack's own files |
@@ -45,6 +46,10 @@ the source.
 
 # rebuild CREDITS.md after adding, removing or replacing a mod (needs network)
 .\scripts\generate-credits.ps1
+
+# switch the playtest endgame on or off (moves wip/ files and validates)
+.\scripts\playtest.ps1 -Enable
+.\scripts\playtest.ps1 -Disable
 
 # push the pack into the Prism instance (starts a local packwiz server, runs the installer)
 .\scripts\sync-instance.ps1 -DryRun
@@ -82,9 +87,10 @@ of the pack, even if it sits in the Prism instance folder.
   server-only ones, `both` otherwise. Never mark a library `server` when another
   mod depends on it with `side=BOTH`.
 - **WIP content stays in `wip/` until it ships.** `/wip/` is in `.packwizignore`, so
-  staged bosses, quests and items never reach `index.toml` or the `.mrpack`. Move
-  files back to their real paths to re-enable them, then update
-  [docs/playtest.md](docs/playtest.md), [docs/bosses.md](docs/bosses.md) and
+  staged bosses, quests and items never reach `index.toml` or the `.mrpack`. Switch
+  states with `.\scripts\playtest.ps1 -Enable` / `-Disable` instead of moving files by
+  hand; it swaps the WIP originals with the playtest variants and validates. Then
+  update [docs/playtest.md](docs/playtest.md), [docs/bosses.md](docs/bosses.md) and
   [docs/quests.md](docs/quests.md).
 - **Redistribution is licence-bound.** Modrinth and GitHub files stay links; the
   only jars carried in the `.mrpack` are CurseForge ones, and only when the

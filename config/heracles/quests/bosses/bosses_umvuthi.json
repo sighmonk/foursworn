@@ -31,7 +31,7 @@
   },
   "tasks": {
     "kill": {
-      "type": "heracles:kill_entity",
+      "type": "heracles:dummy",
       "title": "Defeat The Sunbird",
       "icon": {
         "type": "heracles:item",
@@ -39,10 +39,8 @@
           "id": "endrem:evil_eye"
         }
       },
-      "entity": {
-        "type": "mowziesmobs:umvuthi"
-      },
-      "amount": 1
+      "value": "sighmonk_eye_bosses_umvuthi",
+      "description": "Credit is shared with every player within 64 blocks of the kill."
     }
   },
   "rewards": {

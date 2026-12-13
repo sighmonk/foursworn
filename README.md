@@ -18,11 +18,12 @@ Create and a full world generation set.
 > [#332](https://github.com/sighmonk/foursworn/issues/332); details in
 > [docs/bosses.md](docs/bosses.md).
 
-**Playtest builds** keep those five unfinished encounters out of the pack: the
-four apocalypse bosses, the Ender Dragon Reborn and their quests are staged in
-`wip/` instead of being shipped. The rest of the pack, including the eye hunt and
-the first dragon, is unchanged. See [docs/playtest.md](docs/playtest.md) for the
-friends playtest instructions, the operator commands and the test checklist.
+**Playtest builds** keep the five unfinished encounters out of the pack: the
+custom apocalypse bosses and the custom Ender Dragon Reborn are staged in `wip/`.
+The endgame ritual still works - its four crystals are crafted from Cataclysm
+endgame trophies and it raises a real EDF Ender Dragon that grows stronger with
+every kill. See [docs/playtest.md](docs/playtest.md) for the recipes, the tier
+table, the operator commands, the co-op kill credit and the switch back.
 
 ## What is in the pack
 
