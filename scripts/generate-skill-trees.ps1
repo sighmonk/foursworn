@@ -15,6 +15,12 @@ $skillsRoot = Join-Path $root 'config\puffish_skills'
 $configPath = Join-Path $skillsRoot 'config.json'
 $htmlPath = Join-Path $root 'docs\skills.html'
 
+# GitHub serves a committed .html file as source, so the rendered page is linked through
+# raw.githack, which serves the same file from this repository with the HTML content type.
+# The page itself links back here, so a reader who lands on the rendered copy can find
+# the JSON it came from.
+$repoUrl = 'https://github.com/sighmonk/foursworn'
+
 # Node cards are 168x76 and centred on their point, so layout bounds must budget for
 # half a card on each side.
 $nodeHalfWidth = 84.0
@@ -757,9 +763,9 @@ $template = @'
 </ul>
 </header>
 <main id="views"></main>
-<noscript><p style="padding:0 24px;color:#fca5a5">This page renders the trees with JavaScript. The source data is in <code>config/puffish_skills</code> and <a href="progression.md" style="color:#93c5fd">progression.md</a> describes the format.</p></noscript>
+<noscript><p style="padding:0 24px;color:#fca5a5">This page renders the trees with JavaScript. The source data is in <code>config/puffish_skills</code> and <a href="__REPO__/blob/main/docs/progression.md" style="color:#93c5fd">progression.md</a> describes the format.</p></noscript>
 <div id="tooltip" role="tooltip" hidden></div>
-<footer>Data source: <code>config/puffish_skills/categories/&lt;id&gt;/{category,skills,definitions,connections}.json</code>. Generated file, do not edit by hand.</footer>
+<footer>Data source: <code>config/puffish_skills/categories/&lt;id&gt;/{category,skills,definitions,connections}.json</code>. Generated file, do not edit by hand; open <a href="__REPO__" style="color:#93c5fd">__REPO__</a> for the JSON, the generator and the rest of the pack.</footer>
 <script>
 const TREE_DATA = __DATA__;
 
@@ -1200,7 +1206,7 @@ const TREE_DATA = __DATA__;
 </html>
 '@
 
-$htmlText = $template.Replace('__DATA__', $dataJson)
+$htmlText = $template.Replace('__DATA__', $dataJson).Replace('__REPO__', $repoUrl)
 $htmlText = $htmlText.Replace("`r`n", "`n")
 if (-not $htmlText.EndsWith("`n")) {
     $htmlText += "`n"

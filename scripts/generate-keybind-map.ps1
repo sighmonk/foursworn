@@ -13,6 +13,10 @@ $docsPath = Join-Path $root 'docs\keybinds.md'
 $svgPath = Join-Path $root 'docs\keybinds.svg'
 $htmlPath = Join-Path $root 'docs\keybinds.html'
 
+# GitHub serves a committed .html file as source, so the rendered page is linked through
+# raw.githack, which serves the same file from this repository with the HTML content type.
+$pageUrl = 'https://raw.githack.com/sighmonk/foursworn/main/docs/keybinds.html'
+
 foreach ($required in @($optionsPath, $mappingPath)) {
     if (-not (Test-Path -LiteralPath $required)) {
         throw "missing $required"
@@ -944,9 +948,10 @@ $markdown.Add('`.\scripts\generate-keybind-map.ps1`, and the picture and the tab
 $markdown.Add('')
 $markdown.Add('![Foursworn keybind map](keybinds.svg)')
 $markdown.Add('')
-$markdown.Add('[Open the interactive keyboard](keybinds.html): click Ctrl, Alt or Shift to see')
+$markdown.Add("`[Open the interactive keyboard`]($pageUrl): click Ctrl, Alt or Shift to see")
 $markdown.Add('every binding that combines with it. It is generated as well and needs JavaScript;')
-$markdown.Add('the picture above stays the static view for GitHub.')
+$markdown.Add('the picture above stays the static view for GitHub, where a `.html` file only ever')
+$markdown.Add('opens as source.')
 $markdown.Add('')
 $markdown.Add(('{0} bindings, {1} of them with a modifier, {2} colliding combinations.' -f $orderedBindings.Count, @($orderedBindings | Where-Object { $_.IsCombo }).Count, $collisionGroups.Count))
 $markdown.Add('The picture labels single-key bindings and outlines a key in red when two')
