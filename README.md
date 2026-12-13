@@ -113,9 +113,11 @@ starts with these; `/defaultoptions load` brings them back after a reset.
 | `M`, `B` | World map, new waypoint |
 | `F7`, `F8`, `F9` | Toggle shaders, reload shaders, shader packs |
 
-[Open the interactive keyboard](docs/keybinds.html) to click through every binding,
-including the modifiers, or read [the full binding table](docs/keybinds.md). Both are
-generated from `config/defaultoptions/options.txt`, so they cannot drift from the pack.
+[Open the interactive
+keyboard](https://raw.githack.com/sighmonk/foursworn/main/docs/keybinds.html) to click
+through every binding, including the modifiers, or read [the full binding
+table](docs/keybinds.md). Both are generated from `config/defaultoptions/options.txt`,
+so they cannot drift from the pack.
 
 ## Skill trees
 
@@ -123,8 +125,10 @@ Foursworn has fourteen Pufferfish's Skills trees: **Adventurer** stats, the **Dr
 Legacy** gate tree, four classes and eight subclasses. Press `K` in game, or open the
 rendered page:
 
-**[Open the skill trees](docs/skills.html)** - one tab per category, an **All trees**
-view, and a hover card with cost, rewards and exclusions for every node.
+**[Open the skill
+trees](https://raw.githack.com/sighmonk/foursworn/main/docs/skills.html)** - one tab per
+category, an **All trees** view, and a hover card with cost, rewards and exclusions for
+every node.
 
 - **Adventurer** starts with one point and grows from quest tokens, two per point quest.
   Its capstone, *Choose Your Path*, hands over the first Dragon point.
@@ -139,9 +143,14 @@ Points, limits, the branch map and the respec item are documented in
 [docs/progression.md](docs/progression.md); the quest side is in
 [docs/quests.md](docs/quests.md).
 
-Both pages are generated HTML. GitHub shows `.html` files as source, so open them from a
-clone - or use the tables in [docs/keybinds.md](docs/keybinds.md) and
-[docs/progression.md](docs/progression.md) instead.
+Both pages are generated and committed as plain HTML, with every style, script and data
+row inlined. The links above serve them straight out of this repository through
+`raw.githack.com`, which sends the HTML content type, so they render in the browser with
+no hosting, no build step and no third-party account. A relative link would not do: on
+GitHub a `.html` file always opens as source. Because those URLs point at `main`, a page
+that was just merged can trail the commit until the CDN cache expires - open the file from
+a clone when you need the exact bytes. The tables in [docs/keybinds.md](docs/keybinds.md)
+and [docs/progression.md](docs/progression.md) cover the same content as text.
 
 ## Repository
 
