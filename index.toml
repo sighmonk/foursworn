@@ -25,6 +25,26 @@ file = "config/alexscaves-general.toml"
 hash = "20844c55bed9d55f4f5b02960a89359e640ad687d10ecd619de9647f27a38c61"
 
 [[files]]
+file = "config/apotheosis/apotheosis.cfg"
+hash = "ea5fc67fefb159e19bcd5b4e6a811a98be20ec7c8dd58bcac9b60840ac1ec298"
+
+[[files]]
+file = "config/apotheosis/apothic_attributes.cfg"
+hash = "0ce3691bf114d731d9af982f809af2ca88c6cdb2173597f2d82513cdd5610a41"
+
+[[files]]
+file = "config/apotheosis/apothic_enchanting.cfg"
+hash = "d44a28ad5ba29bd441c06aa30938bc6ccac38d844a7517a9c965c99b67657abd"
+
+[[files]]
+file = "config/apotheosis/enchantments.cfg"
+hash = "45a054e97647647bb80d7caa746a0feabf99cfc4713be2579787b8ea98415dca"
+
+[[files]]
+file = "config/apotheosis/name_generation.cfg"
+hash = "760023c89c781cb89296e86797e07e5830be56e459dc80bb4da36e4dc2547a2c"
+
+[[files]]
 file = "config/azurelib.json"
 hash = "9f136b36f13fb0f7d0de277ecf6d933914c7dcc3f646136cd09a68e904659109"
 
