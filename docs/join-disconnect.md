@@ -64,16 +64,37 @@ client can decode one:
 - `clearPin(server, player)` empties the player's pin through the public API -
   `PinnedQuestHandler.getPinned(player).clear()` - then persists it with
   `PinnedQuestHandler.read(server).setDirty()`.
-- It runs on **login and logout**, so a world saved while the bug was live repairs
-  itself on the next attempt.
+- It runs on **login and logout**.
 - The auto-pin waits `JOIN_GRACE_TICKS` (100 ticks) after login, so `SyncQuests`
   has already been applied.
+- `ServerEvents.loaded` deletes `data/heracles_pinned_quests.dat` from the
+  overworld before any player joins, so a list saved by an abnormal exit never
+  reaches the decoder.
 
-There is no reflection and no `ServerEvents.loaded` sweep: see the dead ends.
+### Why the 2026-12-11 version was not enough
+
+Clearing only on login and logout repairs the saved data but not the join. Both
+hooks are on the same event as Heracles' own sync, and Heracles' listener runs
+first: the clear happens **after** the pinned packet was already written, so the
+world is saved with an empty list while the player was still kicked. Confirmed on
+2026-12-13 - `saves/New World (6)/data/heracles_pinned_quests.dat` was empty after
+the disconnect, and the same 78-byte failure came back on every world.
+
+Only deleting the list *before* anyone joins fixes the ordering, which is why the
+`ServerEvents.loaded` sweep exists. It deletes a file and needs no reflection;
+the reflection-based variant of that sweep is the dead end below.
+
+`SyncQuestProgressPacket$Type#decode` has the same `Optional.ifPresent(readNbt)`
+shape, but progress is only synced when it changes, long after the quest list, so
+it is not a join hazard.
+
 
 ## Verifying a fix
 
-1. Delete the stale save data first - it is only a list of ids:
+The pack deletes the stale list itself now, so the manual step is only for a world
+that already failed to load once:
+
+1. If a join still fails, delete the stale save data - it is only a list of ids:
 
    ```powershell
    $saves = "$env:APPDATA\PrismLauncher\instances\Sighmonk Modpack 1.21.1\minecraft\saves"
@@ -85,6 +106,10 @@ There is no reflection and no `ServerEvents.loaded` sweep: see the dead ends.
 2. `.\scripts\sync-instance.ps1`, launch, join a world, leave, join again.
 3. In `logs/latest.log` there must be **no** `[sighmonk] pinned quest` warning and
    no `bytes extra`; `data/heracles_pinned_quests.dat` must be missing or empty.
+4. The real regression test is the abnormal exit: let a quest get pinned, kill the
+   game from the task manager, start again and join. That is the case the
+   `ServerEvents.loaded` sweep exists for; a normal quit passes either way.
+
 
 ## Payload probe: naming the real culprit
 
@@ -308,8 +333,13 @@ before saying it is fixed.
 ## Rules that keep this from coming back
 
 - No script may leave a Heracles pin in saved data across a session; a pin is
-  session state.
+  session state. Because any clear that runs on a join event loses the race with
+  the sender, the guarantee has to come from `ServerEvents.loaded`, before players
+  exist.
 - Anything sent to the client during login must be written so an unknown id costs
   zero bytes, or it must be delayed until the client knows the id.
+- If a third packet gains the same `Optional.ifPresent(readNbt)` shape, the durable
+  fix is a mixin on `decode` that always consumes the NBT; the pack-side sweep only
+  covers the pinned list.
 - A diagnostic `-javaagent`, `WrapperCommand` or `JoinWorldOnLaunch` must be reset
   on the instance after the investigation.
