@@ -72,6 +72,8 @@
     "key.apotheosis.toggle_radial_mining": { "label": "Radial mining", "group": "abilities", "mod": "apotheosis" },
     "key.familiarslib.summoning_key": { "label": "Summon familiar", "group": "summons", "mod": "familiarslib" },
     "key.familiarslib.screen_key": { "label": "Familiar screen", "group": "summons", "mod": "familiarslib" },
+    "key.sighmonk_summons.orders": { "label": "Summon orders", "group": "summons", "mod": "sighmonk-summons" },
+    "key.sighmonk_summons.roster": { "label": "Summon roster", "group": "summons", "mod": "sighmonk-summons" },
     "key.sophisticatedbackpacks.open_backpack": { "label": "Open backpack", "group": "inventory", "mod": "sophisticated-backpacks" },
     "key.sophisticatedbackpacks.inventory_interaction": { "label": "Inventory interaction", "group": "inventory", "mod": "sophisticated-backpacks" },
     "key.sophisticatedcore.transfer_to_storage": { "label": "Transfer to storage", "group": "inventory", "mod": "sophisticated-core" },
