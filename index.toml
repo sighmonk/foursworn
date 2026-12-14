@@ -1578,7 +1578,7 @@ hash = "ad4bee3093ff636f8635b81cac94ba526939a8ac2c4003ba1e0b433d6e074122"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_playtest.js"
-hash = "1f88600d6f59b304e09197cfaf377eb8798854b7f7a3f1a956665a3b3855d8f3"
+hash = "bd203f571e379c6c2cd21a8192c6e1d4c9abf43eddcff0990d841986a354ae8a"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
