@@ -125,16 +125,20 @@ file = "config/fancymenu/assets/version.txt"
 hash = "af4c36d9a91d5ba8a48924341b144f7b26517678c00c9ed377d1a2493f46b04e"
 
 [[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "7a2120239c2400cfefdb24bcfa073e686c893050d82f45f4f84f8f56377d4a6a"
+
+[[files]]
 file = "config/fancymenu/customization/pause_screen_layout.txt"
 hash = "5e105c80a0e6b2d4ccc12fcde3e63324f978ad22394d77266fa89121ff1a19aa"
 
 [[files]]
 file = "config/fancymenu/customization/title_screen_layout.txt"
-hash = "26b63a048d5950275b6b2c3cdb07c6c54bed3388a125896652cbcc0c87f3a236"
+hash = "aeb0ec3f61fe004fc63c904b7449757e61710a84ffa98da81430dc3e9a0f7563"
 
 [[files]]
 file = "config/fancymenu/options.txt"
-hash = "d2596e8572fda39df61a246c7539da57a418e25dd12de9ccd4485b444987b91a"
+hash = "2f26cbc84434205b68f5cdafb0f4767d59b1398301ba7ee811ffdff6a9ca0cf2"
 
 [[files]]
 file = "config/fiw_bosses/bosses/playtest_reborn_shim.json"

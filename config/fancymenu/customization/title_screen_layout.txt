@@ -13,15 +13,17 @@ layout-meta {
 }
 
 menu_background {
+  instance_identifier = 8f1d0d4e-4ba7-4b26-9d31-3a0f9a1e0002-1797292800000
+  background_type = image
+  show_background = true
   image_path = [source:local]/config/fancymenu/assets/title_background.png
   slide = false
   repeat_texture = false
   parallax = false
-  parallax_intensity = 0.02
+  parallax_intensity_x = 0.02
+  parallax_intensity_y = 0.02
   invert_parallax = false
   restart_animated_on_menu_load = false
-  instance_identifier = 8f1d0d4e-4ba7-4b26-9d31-3a0f9a1e0002-1797292800000
-  background_type = image
 }
 
 customization {
@@ -157,7 +159,7 @@ element {
 
 element {
   interactable = false
-  source = v{"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/version.txt"}}
+  source = {"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/version.txt","mode":"all","separator":"\n","last_lines":"1"}}
   source_mode = direct
   shadow = false
   scale = 0.75
