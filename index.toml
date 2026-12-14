@@ -138,7 +138,7 @@ hash = "aeb0ec3f61fe004fc63c904b7449757e61710a84ffa98da81430dc3e9a0f7563"
 
 [[files]]
 file = "config/fancymenu/options.txt"
-hash = "a832ef7e8b24717ab1e9d8db867152c3819f04b98fa3b1368a598897c6c15d70"
+hash = "2f26cbc84434205b68f5cdafb0f4767d59b1398301ba7ee811ffdff6a9ca0cf2"
 
 [[files]]
 file = "config/fiw_bosses/bosses/playtest_reborn_shim.json"
