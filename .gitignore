@@ -17,6 +17,8 @@ server-resource-packs/
 downloads/
 options.txt
 !config/defaultoptions/options.txt
+# FancyMenu's own settings file, not Minecraft's runtime options.txt.
+!config/fancymenu/options.txt
 usercache.json
 *.log
 

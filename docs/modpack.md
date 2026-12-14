@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-259 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+265 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -76,6 +76,9 @@ that directory is the authoritative list. The pieces that matter:
   found. It only enhances the mobs listed in its own `MobLists` config (vanilla
   zombies, husks, creepers, skeletons, strays, witches and zombie villagers by
   default), so it adds no spawns of its own.
+- **Menus**: FancyMenu with Melody and Konkrete ship the custom title screen
+  and its "Report a bug" button. They are client-only; the pack keeps the vanilla
+  menu fallback when FancyMenu is absent.
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration and Inventory Interactions, Quick Stack Inventory, Waystones with

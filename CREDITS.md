@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 262 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 265 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -118,6 +118,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Explosive Enhancement: Reforged | Xylonity | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/explosive-enhancement-forge) |
 | Familiarslib | Alshanex | MIT License | [Modrinth](https://modrinth.com/mod/familiarslib) |
 | Fancy Toasts \| Better Advancements | Bivrik | MIT License | [Modrinth](https://modrinth.com/mod/fancy-toasts) |
+| FancyMenu | Keksuccino | DSMSLv3.1 | [Modrinth](https://modrinth.com/mod/fancymenu) |
 | Farmer's Delight | vectorwing | MIT License | [Modrinth](https://modrinth.com/mod/farmers-delight) |
 | FDLib | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/fdlib) |
 | FerriteCore | malte0811 | MIT License | [Modrinth](https://modrinth.com/mod/ferrite-core) |
@@ -125,7 +126,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Fragmentum | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/fragmentum) |
 | Fzzy Config | fzzyhmstrs | TDL M | [Modrinth](https://modrinth.com/mod/fzzy-config) |
 | Gateways to Eternity | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/gateways-to-eternity) |
-| Geckolib | Gecko, DerToaster98, KyoSleep, mchorse, Tslat, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/geckolib) |
+| Geckolib | Gecko | MIT License | [Modrinth](https://modrinth.com/mod/geckolib) |
 | GlitchCore | Adubbz | All Rights Reserved | [Modrinth](https://modrinth.com/mod/glitchcore) |
 | Golem Spawn Fix | bo_bo | All Rights Reserved | [Modrinth](https://modrinth.com/mod/golem-spawn-fix) |
 | Guard Villagers | seymourimadeit | Custom | [Modrinth](https://modrinth.com/mod/guard-villagers) |
@@ -146,6 +147,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | JeremySeq's Damage Indicator | JeremySeq | MIT License | [Modrinth](https://modrinth.com/mod/jeremyseqs-damage-indicator) |
 | JinxedLib | KekeCreations | KekeCreations License Version 1.0 January 2025 | [Modrinth](https://modrinth.com/mod/jinxedlib) |
 | Kiwi 🥝 | Snownee, settingdust | MIT License | [Modrinth](https://modrinth.com/mod/kiwi) |
+| Konkrete | Keksuccino | Apache License 2.0 | [Modrinth](https://modrinth.com/mod/konkrete) |
 | Kotlin for Forge | thedarkcolour | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/kotlin-for-forge) |
 | KubeJS | Lat | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/kubejs) |
 | KubeJS Create | Lat | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/kubejs-create) |
@@ -159,6 +161,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Loot Journal: Pickup Notifier | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/loot-journal) |
 | Lootr | noobanidus, embeddedt, ZestyBlaze | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lootr) |
 | Luki's Strongholds | lukidonu | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lukis-strongholds) |
+| Melody | Keksuccino | MIT License | [Modrinth](https://modrinth.com/mod/melody) |
 | MezzConfig | mezz | MIT License | [Modrinth](https://modrinth.com/mod/mezzconfig) |
 | Mindful Darkness | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/mindful-darkness) |
 | MmmMmmMmmMmm | MehVahdJukaar, Plantkillable | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
@@ -220,7 +223,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | sighmonk's Spells & Gear | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | sighmonk's Summons | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | sighmonk's Tokens | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Simple Voice Chat | henkelmax | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
+| Simple Voice Chat | henkelmax, BreadLoaf, Stridey | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
 | Simply Tooltips | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-tooltips) |
 | Smart Completion | endorh | MIT License | [Modrinth](https://modrinth.com/mod/smart-completion) |
 | Smarter Farmers (farmers replant) | MehVahdJukaar | All Rights Reserved | [Modrinth](https://modrinth.com/mod/smarter-farmers-farmers-replant) |

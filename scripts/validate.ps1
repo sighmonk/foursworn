@@ -29,6 +29,22 @@ foreach ($file in $pwFiles) {
         $failed++
     }
 }
+# FancyMenu layouts are a hand-written DSL, so at least catch a truncated file or a
+# stray brace before a fresh instance discovers it.
+$fancyLayouts = Get-ChildItem -LiteralPath (Join-Path $root 'config\fancymenu\customization') -File -Filter '*.txt' -ErrorAction SilentlyContinue
+foreach ($file in $fancyLayouts) {
+    $relative = $file.FullName.Substring($root.Length + 1)
+    $content = Get-Content -LiteralPath $file.FullName -Raw
+    $opens = ([regex]::Matches($content, '\{')).Count
+    $closes = ([regex]::Matches($content, '\}')).Count
+    if ($content -notmatch '(?m)^type = fancymenu_layout$' -or $opens -ne $closes) {
+        Write-Output "FAIL $relative : malformed FancyMenu layout"
+        $failed++
+    } else {
+        Write-Output "ok   $relative"
+    }
+}
+
 $nbtFiles = Get-ChildItem -LiteralPath (Join-Path $root 'config\paxi\datapacks') -Recurse -File -Filter '*.nbt' |
     Where-Object { $_.FullName -notmatch '\\tools\\|\\dist\\|\\\.git\\' }
 
@@ -130,6 +146,21 @@ if (Test-Path -LiteralPath $indexPath) {
     }
 
     $packToml = Get-Content -LiteralPath (Join-Path $root 'pack.toml') -Raw
+    $packVersion = [regex]::Match($packToml, '(?m)^version = "(.+)"').Groups[1].Value
+    $versionFile = Join-Path $root 'config/fancymenu/assets/version.txt'
+    if (-not $packVersion) {
+        Write-Output 'FAIL pack.toml has no version field'
+        $failed++
+    } elseif (-not (Test-Path -LiteralPath $versionFile)) {
+        Write-Output 'FAIL config/fancymenu/assets/version.txt is missing'
+        $failed++
+    } elseif ((Get-Content -LiteralPath $versionFile -Raw).Trim() -ne $packVersion) {
+        Write-Output "FAIL config/fancymenu/assets/version.txt does not match pack.toml ($packVersion)"
+        $failed++
+    } else {
+        Write-Output "ok   config/fancymenu/assets/version.txt ($packVersion)"
+    }
+
     $indexHash = [regex]::Match($packToml, '(?m)^\[index\][\s\S]*?^hash = "(.+)"').Groups[1].Value
     $actualIndex = (Get-FileHash -LiteralPath $indexPath -Algorithm SHA256).Hash.ToLower()
     if (-not $indexHash) {
