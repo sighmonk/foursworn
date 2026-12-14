@@ -24,6 +24,7 @@ because the next sync overwrites them.
 | `config/relics.yaml` | Relics base config: the Hunting Belt revival blacklist and the Ring of the Seven Deadly Sins attribute blacklist; extended per-relic configs stay off until generated in a world |
 | `config/chunksmith/config.json` | whether joining a world starts Chunksmith's chunk pregeneration |
 | `config/irons_spellbooks-server.toml` | Iron's Spells server rules, including whether a player can hit their own summons |
+| `config/irons_spellbooks_spell_config/irons_spellbooks/spectral_hammer.json` | Spectral Hammer balance: a 120 s cooldown at every level and a 6.0 mana multiplier, so the large prism costs 90-210 mana instead of 15-35 and cannot be spammed |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
 | `config/xaero/minimap/profiles/info_display_config/default.cfg.txt` | which lines the minimap HUD shows |
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal, and its zoom limits |

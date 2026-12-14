@@ -164,8 +164,8 @@ that the screen opened.
       `sighmonk:advancements` stat remains.
 - [ ] Eight grimoires have eight different recipes and appear in the Sighmonk
       creative tab; EMI shows no duplicate recipe for the same book.
-- [ ] Spectral Hammer: hit the cap and confirm the damage stops at the documented
-      maximum instead of climbing.
+- [ ] Spectral Hammer: the tooltip reads a 120 s cooldown and 210 mana at level 5;
+      casting spends it, starts the cooldown and digs the full prism, not a capped one.
 - [ ] Core logs the skill-tree fit line at login and the log has no new WARN.
 
 ### Playtest endgame
