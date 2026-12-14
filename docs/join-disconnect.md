@@ -58,57 +58,73 @@ list) and the pin was persisted between sessions.
 
 ## The fix that works
 
-`sighmonk_quest_hud.js` now never leaves a pin behind and never pins before the
-client can decode one:
+The decoder is patched in `sighmonk_core` (`HeraclesQuestProgressMixin` and
+`HeraclesPinnedQuestsMixin`, both a `@Redirect` on the `Optional.ifPresent` call).
+The redirect reads the progress NBT whether or not the quest is known, so an unknown
+quest costs zero leftover bytes and the length assert can never trip. `defaultRequire`
+stays `0`, so a Heracles update that reshapes the method drops the redirect instead of
+failing to launch.
+
+The pack keeps two secondary guards in `sighmonk_quest_hud.js`, which are hygiene now
+that a pin cannot disconnect anybody:
 
 - `clearPin(server, player)` empties the player's pin through the public API -
   `PinnedQuestHandler.getPinned(player).clear()` - then persists it with
-  `PinnedQuestHandler.read(server).setDirty()`.
-- It runs on **login and logout**.
-- The auto-pin waits `JOIN_GRACE_TICKS` (100 ticks) after login, so `SyncQuests`
-  has already been applied.
-- `ServerEvents.loaded` deletes `data/heracles_pinned_quests.dat` from the
-  overworld before any player joins, so a list saved by an abnormal exit never
-  reaches the decoder.
+  `PinnedQuestHandler.read(server).setDirty()`. It runs on login and logout.
+- The auto-pin waits `JOIN_GRACE_TICKS` (100 ticks), so `SyncQuests` has already been
+  applied when the first pin is written.
 
-### Why the 2026-12-11 version was not enough
+### Why clearing pins was never the real fix
 
-Clearing only on login and logout repairs the saved data but not the join. Both
-hooks are on the same event as Heracles' own sync, and Heracles' listener runs
-first: the clear happens **after** the pinned packet was already written, so the
-world is saved with an empty list while the player was still kicked. Confirmed on
-2026-12-13 - `saves/New World (6)/data/heracles_pinned_quests.dat` was empty after
-the disconnect, and the same 78-byte failure came back on every world.
+Clearing only on login and logout repairs the saved data but not the join. Both hooks
+sit on the same event as Heracles' own sync and Heracles' listener runs first, so the
+clear happens **after** the packet was written. Confirmed on 2026-12-13:
+`saves/New World (6)/data/heracles_pinned_quests.dat` was empty right after the
+disconnect and the 78-byte failure came back on every world.
 
-Only deleting the list *before* anyone joins fixes the ordering, which is why the
-`ServerEvents.loaded` sweep exists. It deletes a file and needs no reflection;
-the reflection-based variant of that sweep is the dead end below.
+A `ServerEvents.loaded` sweep that deletes the saved file looks like it fixes the
+ordering, but on 2026-12-14 a brand-new world still disconnected with an **empty** pin
+file, which proved pins were only ever half of the story.
 
-`SyncQuestProgressPacket$Type#decode` has the same `Optional.ifPresent(readNbt)`
-shape, but progress is only synced when it changes, long after the quest list, so
-it is not a join hazard.
+### What the 2026-12-14 probe showed
+
+The same `-javaagent` probe, extended to print the payload id, named the real second
+sender:
+
+```text
+P8IN  heracles:main/v1/heracles/sync_pinned_quests
+P8OUT 0
+P8IN  heracles:main/v1/heracles/sync_quest_progress
+P8OUT 78
+```
+
+`SyncQuestProgressPacket` is sent in the join batch too, has the identical
+`Optional.ifPresent(readNbt)` shape, and leaves the 78 bytes. Any pack-side fix would
+have to stop Heracles from syncing progress at join, which the mod does not expose, so
+the patch has to live in the decoder.
+
 
 
 ## Verifying a fix
 
-The pack deletes the stale list itself now, so the manual step is only for a world
-that already failed to load once:
+The regression test is simply a join, because the progress packet is sent on every
+join:
 
-1. If a join still fails, delete the stale save data - it is only a list of ids:
+1. `.\scripts\sync-instance.ps1`, launch, join a new world.
+2. In `logs/latest.log` there must be no `bytes extra` and no
+   `Client disconnected with reason`.
+3. To confirm the patch is live rather than the symptom being absent by luck, run the
+   probe below: every `P8OUT` must print `0`.
 
-   ```powershell
-   $saves = "$env:APPDATA\PrismLauncher\instances\Sighmonk Modpack 1.21.1\minecraft\saves"
-   Get-ChildItem $saves -Directory | ForEach-Object {
-       Remove-Item (Join-Path $_.FullName 'data\heracles_pinned_quests.dat') -ErrorAction SilentlyContinue
-   }
-   ```
+If a join still fails, delete the stale save data and retry - it is only a list of ids:
 
-2. `.\scripts\sync-instance.ps1`, launch, join a world, leave, join again.
-3. In `logs/latest.log` there must be **no** `[sighmonk] pinned quest` warning and
-   no `bytes extra`; `data/heracles_pinned_quests.dat` must be missing or empty.
-4. The real regression test is the abnormal exit: let a quest get pinned, kill the
-   game from the task manager, start again and join. That is the case the
-   `ServerEvents.loaded` sweep exists for; a normal quit passes either way.
+```powershell
+$saves = "$env:APPDATA\PrismLauncher\instances\Sighmonk Modpack 1.21.1\minecraft\saves"
+Get-ChildItem $saves -Directory | ForEach-Object {
+    Remove-Item (Join-Path $_.FullName 'data\heracles_pinned_quests.dat') -ErrorAction SilentlyContinue
+}
+```
+
 
 
 ## Payload probe: naming the real culprit
@@ -332,14 +348,15 @@ before saying it is fixed.
 
 ## Rules that keep this from coming back
 
-- No script may leave a Heracles pin in saved data across a session; a pin is
-  session state. Because any clear that runs on a join event loses the race with
-  the sender, the guarantee has to come from `ServerEvents.loaded`, before players
-  exist.
+- A packet whose length depends on data the client may not have yet must not be
+  decoded conditionally. Patrol for `Optional.ifPresent` around a buffer read in any
+  mod's `decode`; the fix belongs in the decoder, not in the sender.
+- Pins stay session state: `clearPin` on login and logout, and the auto-pin waits for
+  `JOIN_GRACE_TICKS`. That is hygiene, not the safety net - the mixin is.
 - Anything sent to the client during login must be written so an unknown id costs
   zero bytes, or it must be delayed until the client knows the id.
-- If a third packet gains the same `Optional.ifPresent(readNbt)` shape, the durable
-  fix is a mixin on `decode` that always consumes the NBT; the pack-side sweep only
-  covers the pinned list.
+- If another packet gains the same `Optional.ifPresent(readNbt)` shape, the durable
+  fix is a mixin on `decode` that always consumes the NBT, like the two in
+  `sighmonk-core`.
 - A diagnostic `-javaagent`, `WrapperCommand` or `JoinWorldOnLaunch` must be reset
   on the instance after the investigation.

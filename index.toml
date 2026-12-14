@@ -1658,7 +1658,7 @@ hash = "1f88600d6f59b304e09197cfaf377eb8798854b7f7a3f1a956665a3b3855d8f3"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
-hash = "020f588beb0cfca83ed631ca7944edeaf8ebed9473f310468ecd06b21f6bf85d"
+hash = "b4f1b5193d4a436a37f7b18b7ecfa8493140fb1757230f1b218d2b728596fba8"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quests.js"
@@ -2687,7 +2687,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-core.pw.toml"
-hash = "0508481932f45f86460f01cd66d0b63de9121c8be2bdb025845b8ee930b1ebba"
+hash = "e2ac2b85e11c3402c09c3bdbb2c71d3331007ff35c92528122c48b79147a41ab"
 metafile = true
 
 [[files]]
