@@ -58,16 +58,20 @@ function dimensionOf(entity) {
   return dimension && dimension.location ? `${dimension.location()}` : `${dimension}`
 }
 
+let sighmonkFiwBossesApi = null
+
 function bossIdOf(entity) {
   try {
-    const api = Java.loadClass('com.fiw.fiw_bosses.api.FiwBossesAPI')
-    const id = api.getBossId(entity)
-    if (id) return `${id}`
+    if (!sighmonkFiwBossesApi) {
+      sighmonkFiwBossesApi = Java.loadClass('com.fiw.fiw_bosses.api.FiwBossesAPI')
+    }
+    const fiwBossId = sighmonkFiwBossesApi.getBossId(entity)
+    if (fiwBossId) return `${fiwBossId}`
   } catch (error) {
     console.warn(`[sighmonk] Fiw Bosses API unavailable for the playtest shim: ${error}`)
   }
-  const name = entity.getCustomName()
-  return name && `${name.getString()}`.toLowerCase().indexOf('ender dragon reborn') >= 0 ? SHIM_ID : ''
+  const shimName = entity.getCustomName()
+  return shimName && `${shimName.getString()}`.toLowerCase().indexOf('ender dragon reborn') >= 0 ? SHIM_ID : ''
 }
 
 // The ritual closes the exit portal after the boss spawns, and the unfinished mod
