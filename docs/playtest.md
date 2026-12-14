@@ -58,6 +58,13 @@ kill raises the next one:
 The tier is stored in the world and survives a restart. `/sighmonk playtest
 reset-dragon` puts it back to 1.
 
+A dragon summoned by command never joins `EndDragonFight`, so it gets no vanilla
+boss bar and EDF's datapack never engages it at full health. The playtest script
+therefore keeps its own `Ender Dragon [Tier N]` bar in sync with the dragon and
+leaves it one point below max health, which is what tells EDF to start its attack
+timer. The bar is removed when the fight ends and reattached after a restart if the
+dragon is still alive.
+
 Every player within 64 blocks of the kill gets quest credit for the dragon and
 for the four trophies, no killing blow needed. The same is true for the sixteen
 eye bosses and the first dragon (128 blocks), so a Summoner whose summons land
@@ -175,8 +182,8 @@ that the screen opened.
 
 - [ ] Craft all four Dragon Crystals from Ignis, Maledictus, Scylla and Ender
       Guardian trophies.
-- [ ] The ritual spawns a real Ender Dragon with an EDF bar, the portal stays
-      closed during the fight, and the name shows `Tier 1`.
+- [ ] The ritual spawns a real Ender Dragon with the tier health bar, the portal
+      stays closed during the fight, and the name shows `Tier 1`.
 - [ ] Kill it: `bosses_final_dragon` completes for everyone within 64 blocks, the
       repeatable card resets, and the next ritual spawns `Tier 2` with visibly more
       health.
@@ -207,7 +214,7 @@ that the screen opened.
   both dragon cards.
 - Kill one trophy boss with two players nearby and confirm both complete their
   `bosses_ritual` task, even if only one landed the killing blow.
-- Check the advancement chain and that the counter survives a relog.
+- Check the advancement cycle and that the counter survives a relog.
 - Check that no quest references a missing item or a removed boss.
 
 ### Eye hunt and the End
@@ -218,7 +225,7 @@ that the screen opened.
 - Kill the first Ender Dragon; check the EDF bar, the Mad phase and the miniboss.
 - Place a vanilla end crystal in the End and confirm it is refused with a hint.
 - Craft the four Dragon Crystals and run the ritual. Confirm a real Ender Dragon
-  appears (EDF bar and attacks), the portal stays closed during the fight and the tier
+  appears (tier bar and attacks), the portal stays closed during the fight and the tier
   in its name matches the last kill.
 - Kill it and confirm `bosses_final_dragon` completes for every player nearby, the
   repeatable card resets, and the next ritual is one tier stronger.
@@ -256,7 +263,8 @@ Report these only if the behaviour differs from the description:
 - The sixteen eye bosses keep their own mod health bars; a unified treatment is
   tracked in #262.
 - The custom apocalypse bosses and the custom Reborn dragon are not in this build.
-  The ritual dragon is the ordinary EDF fight with scaled attributes, so EDF's
+  The ritual dragon is the ordinary EDF fight with scaled attributes; its health bar
+  is script-owned because a command summon cannot join `EndDragonFight`, so EDF's
   scripted lightning and fangs do not scale with the tier; contact damage does.
 - Size scaling on the dragon depends on the `generic.scale` attribute; if a client
   renders it at normal size, report it rather than treating it as a crash.

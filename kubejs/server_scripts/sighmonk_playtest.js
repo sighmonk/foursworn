@@ -17,6 +17,8 @@ const DRAGON_TAG = 'sighmonk_playtest_dragon'
 const SHIM_TAG = 'sighmonk_playtest_shim'
 const TIER_PREFIX = 'sighmonk_tier_'
 const PORTAL_KEY = 'sighmonk_playtest_portal'
+const BOSS_BAR = 'sighmonk_playtest_dragon'
+const BOSS_BAR_KEY = 'sighmonk_playtest_boss_bar'
 
 function hpFor(tier) {
   return Math.round(BASE_HP * (1.5 + 0.45 * (tier - 1)))
@@ -101,7 +103,9 @@ function reopenPortal(server) {
 let portalGuardDelay = 0
 let portalCheckDelay = 0
 
-function dragonAlive(server) {
+// A command-summoned dragon never joins EndDragonFight, so it gets no vanilla boss
+// bar. Keep our own bar on the fight instead and let EDF own the attacks.
+function hasTaggedDragon(server) {
   return server.runCommandSilent(
     `execute in minecraft:the_end if entity @e[type=minecraft:ender_dragon,tag=${DRAGON_TAG}]`
   ) > 0
@@ -118,8 +122,33 @@ function guardPortal(server) {
     return
   }
   portalCheckDelay = 20
-  if (dragonAlive(server)) return
+  if (hasTaggedDragon(server)) return
   reopenPortal(server)
+}
+
+function showDragonBar(server, tier) {
+  const health = hpFor(tier)
+  const name = `{"text":"Ender Dragon [Tier ${tier}]","color":"light_purple","bold":false,"italic":false,"underlined":false}`
+  server.runCommandSilent(`bossbar remove ${BOSS_BAR}`)
+  server.runCommandSilent(`bossbar add ${BOSS_BAR} ${name}`)
+  server.runCommandSilent(`bossbar set ${BOSS_BAR} color purple`)
+  server.runCommandSilent(`bossbar set ${BOSS_BAR} max ${health}`)
+  server.runCommandSilent(`bossbar set ${BOSS_BAR} value ${health}`)
+  server.runCommandSilent(`bossbar set ${BOSS_BAR} visible true`)
+  server.runCommandSilent(`execute in minecraft:the_end run bossbar set ${BOSS_BAR} players @a`)
+  server.persistentData.putString(BOSS_BAR_KEY, '1')
+}
+
+function updateDragonBar(server) {
+  server.runCommandSilent(
+    `execute in minecraft:the_end store result bossbar ${BOSS_BAR} value run data get entity @e[type=minecraft:ender_dragon,tag=${DRAGON_TAG},limit=1] Health`
+  )
+  server.runCommandSilent(`execute in minecraft:the_end run bossbar set ${BOSS_BAR} players @a`)
+}
+
+function hideDragonBar(server) {
+  server.runCommandSilent(`bossbar remove ${BOSS_BAR}`)
+  server.persistentData.remove(BOSS_BAR_KEY)
 }
 
 ServerEvents.recipes(event => {
@@ -183,6 +212,7 @@ EntityEvents.spawned('fiw_bosses:boss', event => {
       `execute in minecraft:the_end run summon minecraft:ender_dragon ${x} ${y} ${z} ` +
       `{PersistenceRequired:1b,Tags:["${DRAGON_TAG}","${TIER_PREFIX}${tier}"],CustomName:'{"text":"Ender Dragon [Tier ${tier}]","color":"light_purple"}'}`
     )
+    showDragonBar(server, tier)
 
     // EDF rewrites the attribute list on the first tick; scale after that.
     server.scheduleInTicks(2, () => {
@@ -195,7 +225,9 @@ EntityEvents.spawned('fiw_bosses:boss', event => {
       server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.movement_speed base set ${(0.1 * speed).toFixed(3)}`)
       server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.flying_speed base set ${(0.1 * speed).toFixed(3)}`)
       server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.armor base set ${armor}`)
-      server.runCommandSilent(`execute in minecraft:the_end run data merge entity ${selector} {Health:${hpFor(tier)}f}`)
+      // EDF only starts its attack timer once dragonHealth < DragonHealth. Leaving
+      // the dragon one point below max makes it engage without changing the tier HP.
+      server.runCommandSilent(`execute in minecraft:the_end run data merge entity ${selector} {Health:${hpFor(tier) - 1}f}`)
     })
   })
 })
@@ -209,6 +241,7 @@ EntityEvents.death('minecraft:ender_dragon', event => {
   if (!server) return
 
   reopenPortal(server)
+  hideDragonBar(server)
 
   const next = Math.min(currentTier(server) + 1, MAX_TIER)
   server.persistentData.putInt(TRIAL_TIER_KEY, next)
@@ -237,15 +270,30 @@ EntityEvents.beforeHurt(event => {
 // Death, despawn, /kill and reset all end with no tagged dragon; the guard then
 // restores the captured portal blocks. A restart with the dragon still alive keeps
 // it closed because the entity, the tag and the stored blocks all persist.
+let barCheckDelay = 0
+
 ServerEvents.tick(event => {
-  guardPortal(event.server)
+  const server = event.server
+  guardPortal(server)
+  if (!server.persistentData.getString(BOSS_BAR_KEY)) return
+  if (barCheckDelay > 0) {
+    barCheckDelay--
+    return
+  }
+  barCheckDelay = 20
+  if (!hasTaggedDragon(server)) {
+    hideDragonBar(server)
+    return
+  }
+  updateDragonBar(server)
 })
 
 ServerEvents.unloaded(event => {
   try {
     reopenPortal(event.server)
+    hideDragonBar(event.server)
   } catch (error) {
-    console.warn(`[sighmonk] could not restore the exit portal during shutdown: ${error}`)
+    console.warn(`[sighmonk] could not restore the playtest state during shutdown: ${error}`)
   }
 })
 
