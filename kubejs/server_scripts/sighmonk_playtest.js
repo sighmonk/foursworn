@@ -85,7 +85,7 @@ function capturePortal(level) {
   return positions.join(';')
 }
 
-function reopenPortal(level, server) {
+function reopenPortal(server) {
   const stored = server.persistentData.getString(PORTAL_KEY)
   if (!stored) return
   stored.split(';').filter(Boolean).forEach(position => {
@@ -93,6 +93,33 @@ function reopenPortal(level, server) {
     server.runCommandSilent(`execute in minecraft:the_end run setblock ${x} ${y} ${z} minecraft:end_portal replace`)
   })
   server.persistentData.remove(PORTAL_KEY)
+}
+
+// The portal must stay closed for the whole fight. The guard only starts after the
+// shim has had time to be swapped for the real dragon, so the two-tick gap between
+// capture and summon cannot be mistaken for a finished fight.
+let portalGuardDelay = 0
+let portalCheckDelay = 0
+
+function dragonAlive(server) {
+  return server.runCommandSilent(
+    `execute in minecraft:the_end if entity @e[type=minecraft:ender_dragon,tag=${DRAGON_TAG}]`
+  ) > 0
+}
+
+function guardPortal(server) {
+  if (portalGuardDelay > 0) {
+    portalGuardDelay--
+    return
+  }
+  if (!server.persistentData.getString(PORTAL_KEY)) return
+  if (portalCheckDelay > 0) {
+    portalCheckDelay--
+    return
+  }
+  portalCheckDelay = 20
+  if (dragonAlive(server)) return
+  reopenPortal(server)
 }
 
 ServerEvents.recipes(event => {
@@ -141,13 +168,14 @@ EntityEvents.spawned('fiw_bosses:boss', event => {
   const { x, y, z } = boss
   const portal = capturePortal(boss.level)
   if (portal) server.persistentData.putString(PORTAL_KEY, portal)
+  portalGuardDelay = 40
+  portalCheckDelay = 0
 
   boss.addTag(SHIM_TAG)
 
   server.scheduleInTicks(2, () => {
     if (!boss.isAlive()) return
     boss.discard()
-    reopenPortal(boss.level, server)
 
     server.runCommandSilent(`scoreboard players set DragonHealth EDFR.config ${hpFor(tier)}`)
     server.runCommandSilent(`scoreboard players set MadThreshold EDFR.config ${Math.floor(hpFor(tier) / 2)}`)
@@ -180,6 +208,8 @@ EntityEvents.death('minecraft:ender_dragon', event => {
   const server = dragon.server
   if (!server) return
 
+  reopenPortal(server)
+
   const next = Math.min(currentTier(server) + 1, MAX_TIER)
   server.persistentData.putInt(TRIAL_TIER_KEY, next)
   server.runCommandSilent('scoreboard players set DragonHealth EDFR.config 500')
@@ -202,6 +232,21 @@ EntityEvents.beforeHurt(event => {
   const tier = tierOf(source.entity)
   if (tier <= 0) return
   event.damage = event.damage * damageFactor(tier)
+})
+
+// Death, despawn, /kill and reset all end with no tagged dragon; the guard then
+// restores the captured portal blocks. A restart with the dragon still alive keeps
+// it closed because the entity, the tag and the stored blocks all persist.
+ServerEvents.tick(event => {
+  guardPortal(event.server)
+})
+
+ServerEvents.unloaded(event => {
+  try {
+    reopenPortal(event.server)
+  } catch (error) {
+    console.warn(`[sighmonk] could not restore the exit portal during shutdown: ${error}`)
+  }
 })
 
 // Vanilla end crystals are the ordinary respawn path; the playtest uses the
