@@ -54,10 +54,18 @@ the source.
 # push the pack into the Prism instance (starts a local packwiz server, runs the installer)
 .\scripts\sync-instance.ps1 -DryRun
 .\scripts\sync-instance.ps1
+
+# "connection lost" on world join: build and attach the payload probe
+.\scripts\payload-probe.ps1 -Install
+.\scripts\payload-probe.ps1 -Remove
 ```
 
 `sync-instance.ps1` overwrites the instance `mods/` and every file the pack ships.
 It does not touch saves, options or logs.
+
+A join that ends with `custom_payload ... found N bytes extra` is a decoder/sender
+mismatch, not a corrupt world. `docs/join-disconnect.md` has the runbook: probe,
+read the payload id, fix the decoder. Do not start by bisecting 262 mods.
 
 ## Adding or updating mods
 

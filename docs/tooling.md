@@ -205,6 +205,23 @@ Commit the result after a swap.
 After `-Disable`, run `/function endfight:config/setup_config` once in every
 existing world so the ordinary dragon returns to 500 health.
 
+## [payload-probe.ps1](../scripts/payload-probe.ps1)
+
+Builds the `-javaagent` payload probe that names the mod responsible for a
+`custom_payload ... found N bytes extra` disconnect, and points an instance at it.
+
+```powershell
+.\scripts\payload-probe.ps1 -Install   # build, set JvmArgs on the instance
+.\scripts\payload-probe.ps1            # build only, prints the jar path
+.\scripts\payload-probe.ps1 -Remove    # reset JvmArgs
+```
+
+Join a world from the Play button, then read `logs/latest.log`: every decoded payload
+logs `P8IN <id>` and `P8OUT <unread bytes>`, and the non-zero `P8OUT` before the
+exception is the culprit. Compiles for Java 21 with only JDK calls in the injected
+code; both are non-obvious and documented in
+[join-disconnect.md](join-disconnect.md), which is the page to read first.
+
 ## packwiz commands
 
 Run these from the repository root. `packwiz.exe` lives in the gitignored `tools/`,
