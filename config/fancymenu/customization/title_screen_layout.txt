@@ -27,12 +27,6 @@ menu_background {
 }
 
 customization {
-  action = autoscale
-  basewidth = 1920
-  baseheight = 1080
-}
-
-customization {
   action = backgroundoptions
   keepaspectratio = false
 }
@@ -52,15 +46,14 @@ layout_action_executable_blocks {
 }
 
 element {
-  interactable = false
-  source = FOURSWORN
-  source_mode = direct
-  scale = 1.6
-  shadow = true
-  rotation = 0.0
-  base_color = #F2C94C
-  bouncing = true
-  element_type = splash_text
+  source = [source:local]/config/fancymenu/assets/title_logo.png
+  repeat_texture = false
+  nine_slice_texture = false
+  nine_slice_texture_border_x = 5
+  nine_slice_texture_border_y = 5
+  image_tint = #FFFFFF
+  restart_animated_on_menu_load = false
+  element_type = image
   instance_identifier = 8f1d0d4e-4ba7-4b26-9d31-3a0f9a1e0010-1797292800000
   custom_element_layer_name = title
   appearance_delay = no_delay
@@ -74,11 +67,11 @@ element {
   auto_sizing_base_screen_width = 1920
   auto_sizing_base_screen_height = 1080
   sticky_anchor = false
-  anchor_point = mid-left
-  x = 40
-  y = -50
-  width = 260
-  height = 40
+  anchor_point = top-centered
+  x = 0
+  y = 24
+  width = 352
+  height = 65
   stretch_x = false
   stretch_y = false
   stay_on_screen = true
@@ -92,65 +85,6 @@ element {
   load_once_per_session = false
   in_editor_color = #FFC800FF
   layer_hidden_in_editor = false
-  rotation_degrees = 0.0
-  advanced_rotation_mode = false
-  vertical_tilt_degrees = 0.0
-  advanced_vertical_tilt_mode = false
-  horizontal_tilt_degrees = 0.0
-  advanced_horizontal_tilt_mode = false
-}
-
-element {
-  interactable = false
-  source = Four classes. One End.
-  source_mode = direct
-  shadow = true
-  scale = 1.0
-  base_color = #D8CFE8FF
-  text_border = 2
-  line_spacing = 2
-  enable_scrolling = false
-  auto_line_wrapping = false
-  remove_html_breaks = true
-  parse_markdown = false
-  element_type = text_v2
-  instance_identifier = 8f1d0d4e-4ba7-4b26-9d31-3a0f9a1e0020-1797292800000
-  custom_element_layer_name = tagline
-  appearance_delay = no_delay
-  appearance_delay_seconds = 1.0
-  fade_in_v2 = no_fading
-  fade_in_speed = 1.0
-  fade_out = no_fading
-  fade_out_speed = 1.0
-  base_opacity = 1.0
-  auto_sizing = false
-  auto_sizing_base_screen_width = 1920
-  auto_sizing_base_screen_height = 1080
-  sticky_anchor = false
-  anchor_point = mid-left
-  x = 48
-  y = -12
-  width = 220
-  height = 12
-  stretch_x = false
-  stretch_y = false
-  stay_on_screen = true
-  element_loading_requirement_container_identifier = 8f1d0d4e-4ba7-4b26-9d31-3a0f9a1e0021-1797292800000
-  [loading_requirement_container_meta:8f1d0d4e-4ba7-4b26-9d31-3a0f9a1e0021-1797292800000] = [groups:][instances:]
-  enable_parallax = false
-  parallax_intensity_v2 = 0.5
-  invert_parallax = false
-  animated_offset_x = 0
-  animated_offset_y = 0
-  load_once_per_session = false
-  in_editor_color = #FFC800FF
-  layer_hidden_in_editor = false
-  rotation_degrees = 0.0
-  advanced_rotation_mode = false
-  vertical_tilt_degrees = 0.0
-  advanced_vertical_tilt_mode = false
-  horizontal_tilt_degrees = 0.0
-  advanced_horizontal_tilt_mode = false
 }
 
 element {
@@ -181,8 +115,8 @@ element {
   auto_sizing_base_screen_height = 1080
   sticky_anchor = false
   anchor_point = top-left
-  x = 16
-  y = 12
+  x = 8
+  y = 8
   width = 80
   height = 10
   stretch_x = false
@@ -228,10 +162,10 @@ element {
   auto_sizing_base_screen_width = 1920
   auto_sizing_base_screen_height = 1080
   sticky_anchor = false
-  anchor_point = bottom-centered
-  x = -75
-  y = -24
-  width = 150
+  anchor_point = bottom-left
+  x = 8
+  y = -10
+  width = 140
   height = 20
   stretch_x = false
   stretch_y = false
