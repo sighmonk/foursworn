@@ -63,7 +63,9 @@ boss bar and EDF's datapack never engages it at full health. The playtest script
 therefore keeps its own `Ender Dragon [Tier N]` bar in sync with the dragon and
 leaves it one point below max health, which is what tells EDF to start its attack
 timer. The bar is removed when the fight ends and reattached after a restart if the
-dragon is still alive.
+dragon is still alive. The `sighmonk-quiet-load` datapack only strips EDF's chat
+lines; it keeps the scoreboard objectives and config setup the EDF attacks need.
+Leaving and rejoining mid-fight keeps both the bar and the closed portal.
 
 Every player within 64 blocks of the kill gets quest credit for the dragon and
 for the four trophies, no killing blow needed. The same is true for the sixteen
@@ -187,6 +189,8 @@ that the screen opened.
       Guardian trophies.
 - [ ] The ritual spawns a real Ender Dragon with the tier health bar, the portal
       stays closed during the fight, and the name shows `Tier 1`.
+- [ ] The dragon attacks on EDF's timer instead of circling forever, damage lowers
+      the tier bar, and relogging mid-fight keeps the bar and the portal closed.
 - [ ] Kill it: `bosses_final_dragon` completes for everyone within 64 blocks, the
       repeatable card resets, and the next ritual spawns `Tier 2` with visibly more
       health.

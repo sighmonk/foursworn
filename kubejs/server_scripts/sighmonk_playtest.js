@@ -110,12 +110,47 @@ function reopenPortal(server) {
 let portalGuardDelay = 0
 let portalCheckDelay = 0
 
+// KubeJS runCommandSilent returns void, so ask the command manager for the result
+// when the script needs to know whether a selector matched anything.
+function commandResult(server, command) {
+  return server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command)
+}
+
 // A command-summoned dragon never joins EndDragonFight, so it gets no vanilla boss
 // bar. Keep our own bar on the fight instead and let EDF own the attacks.
 function hasTaggedDragon(server) {
-  return server.runCommandSilent(
+  return commandResult(
+    server,
     `execute in minecraft:the_end if entity @e[type=minecraft:ender_dragon,tag=${DRAGON_TAG}]`
   ) > 0
+}
+
+function taggedDragonHas(server, tag) {
+  return commandResult(
+    server,
+    `execute in minecraft:the_end as @e[type=minecraft:ender_dragon,tag=${DRAGON_TAG}] if entity @s[tag=${tag}]`
+  ) > 0
+}
+
+function dragonEngaged(server) {
+  return taggedDragonHas(server, 'engaged')
+}
+
+function applyTierSetup(server, tier) {
+  const selector = `@e[type=minecraft:ender_dragon,tag=${DRAGON_TAG},limit=1]`
+  const scale = scaleFor(tier)
+  const speed = speedFor(tier)
+  const armor = Math.min(4 + 2 * (tier - 1), 16)
+  server.runCommandSilent(`scoreboard players set DragonHealth EDFR.config ${hpFor(tier)}`)
+  server.runCommandSilent(`scoreboard players set MadThreshold EDFR.config ${Math.floor(hpFor(tier) / 2)}`)
+  server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.max_health base set ${hpFor(tier)}`)
+  server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.scale base set ${scale}`)
+  server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.movement_speed base set ${(0.1 * speed).toFixed(3)}`)
+  server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.flying_speed base set ${(0.1 * speed).toFixed(3)}`)
+  server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.armor base set ${armor}`)
+  // EDF only starts its attack timer once dragonHealth < DragonHealth. Leaving the
+  // dragon one point below max makes it engage without changing the tier HP.
+  server.runCommandSilent(`execute in minecraft:the_end run data merge entity ${selector} {Health:${hpFor(tier) - 1}f}`)
 }
 
 function guardPortal(server) {
@@ -144,6 +179,7 @@ function showDragonBar(server, tier) {
   server.runCommandSilent(`bossbar set ${BOSS_BAR} visible true`)
   server.runCommandSilent(`execute in minecraft:the_end run bossbar set ${BOSS_BAR} players @a`)
   server.persistentData.putString(BOSS_BAR_KEY, '1')
+  barAttached = true
 }
 
 function updateDragonBar(server) {
@@ -156,6 +192,7 @@ function updateDragonBar(server) {
 function hideDragonBar(server) {
   server.runCommandSilent(`bossbar remove ${BOSS_BAR}`)
   server.persistentData.remove(BOSS_BAR_KEY)
+  barAttached = false
 }
 
 ServerEvents.recipes(event => {
@@ -221,20 +258,13 @@ EntityEvents.spawned('fiw_bosses:boss', event => {
     )
     showDragonBar(server, tier)
 
-    // EDF rewrites the attribute list on the first tick; scale after that.
-    server.scheduleInTicks(2, () => {
-      const selector = `@e[type=minecraft:ender_dragon,tag=${DRAGON_TAG},limit=1]`
-      const scale = scaleFor(tier)
-      const speed = speedFor(tier)
-      const armor = Math.min(4 + 2 * (tier - 1), 16)
-      server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.max_health base set ${hpFor(tier)}`)
-      server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.scale base set ${scale}`)
-      server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.movement_speed base set ${(0.1 * speed).toFixed(3)}`)
-      server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.flying_speed base set ${(0.1 * speed).toFixed(3)}`)
-      server.runCommandSilent(`execute in minecraft:the_end run attribute ${selector} minecraft:generic.armor base set ${armor}`)
-      // EDF only starts its attack timer once dragonHealth < DragonHealth. Leaving
-      // the dragon one point below max makes it engage without changing the tier HP.
-      server.runCommandSilent(`execute in minecraft:the_end run data merge entity ${selector} {Health:${hpFor(tier) - 1}f}`)
+    // EDF's dragon_init resets health and the attribute list on its first tick, so
+    // the tier setup has to land after that; the tick loop also retries until EDF
+    // tags the dragon engaged, which covers a restart before this callback runs.
+    server.scheduleInTicks(10, () => {
+      if (taggedDragonHas(server, 'ticked') && !dragonEngaged(server)) {
+        applyTierSetup(server, tier)
+      }
     })
   })
 })
@@ -276,31 +306,44 @@ EntityEvents.beforeHurt(event => {
 
 // Death, despawn, /kill and reset all end with no tagged dragon; the guard then
 // restores the captured portal blocks. A restart with the dragon still alive keeps
-// it closed because the entity, the tag and the stored blocks all persist.
+// it closed because the entity, the tag and the stored blocks all persist. Never
+// reopen or hide the bar on world unload, or a relog loses the active fight.
 let barCheckDelay = 0
+let barAttached = false
 
 ServerEvents.tick(event => {
   const server = event.server
   guardPortal(server)
-  if (!server.persistentData.getString(BOSS_BAR_KEY)) return
+
+  const hasBarKey = !!server.persistentData.getString(BOSS_BAR_KEY)
+  if (!hasBarKey && barCheckDelay > 0) {
+    barCheckDelay--
+    return
+  }
+  if (!hasBarKey) barCheckDelay = 20
+
+  if (!hasTaggedDragon(server)) {
+    if (hasBarKey) hideDragonBar(server)
+    return
+  }
+
+  if (!hasBarKey || !barAttached) {
+    showDragonBar(server, currentTier(server))
+    updateDragonBar(server)
+    if (taggedDragonHas(server, 'ticked') && !dragonEngaged(server)) {
+      applyTierSetup(server, currentTier(server))
+    }
+    return
+  }
+
   if (barCheckDelay > 0) {
     barCheckDelay--
     return
   }
   barCheckDelay = 20
-  if (!hasTaggedDragon(server)) {
-    hideDragonBar(server)
-    return
-  }
   updateDragonBar(server)
-})
-
-ServerEvents.unloaded(event => {
-  try {
-    reopenPortal(event.server)
-    hideDragonBar(event.server)
-  } catch (error) {
-    console.warn(`[sighmonk] could not restore the playtest state during shutdown: ${error}`)
+  if (taggedDragonHas(server, 'ticked') && !dragonEngaged(server)) {
+    applyTierSetup(server, currentTier(server))
   }
 })
 

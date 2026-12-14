@@ -618,7 +618,7 @@ hash = "372cb798159e82846149b2c09dfdcece6ffe323a646f15aef3a9ec26d85329fe"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quiet-load/data/endfight/function/load.mcfunction"
-hash = "3f32a736836d56fbff90627be074f4c0366ad49db1707f37a475eed53328c521"
+hash = "e0241704e3208ec9630517b70a50d96c73b602e1fe14cfdfb50fcf17d238c6e1"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quiet-load/data/h-nigh/function/ref/tellraw/init.mcfunction"
@@ -1614,7 +1614,7 @@ hash = "ad4bee3093ff636f8635b81cac94ba526939a8ac2c4003ba1e0b433d6e074122"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_playtest.js"
-hash = "18e786b5c7747ebb1d2748061814f11e9c8a7677189a318d11dcdf9becca6ea0"
+hash = "5bd9965d3002b4ceeff5d3c6ec4ee620a1f2b93f3b65ef6d7ebdc18b13a0b90e"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
