@@ -133,10 +133,28 @@ The exception does not name the payload. This probe does. It is a `-javaagent`
 that rewrites one vanilla method and prints the payload id plus the bytes left in
 the buffer.
 
+### Printing the id (added 2026-12-14)
+
+The first version only printed byte counts, so the offending packet had to be inferred
+from its size. Printing the id is one extra call and removes the guessing: at
+`visitCode`, before the delegate runs, the buffer still starts with the payload id as a
+UTF-8 resource location, so dumping the head of the buffer names it.
+
+```java
+// injected at the start of CustomPacketPayload$1#decode, with `buf` = local 1
+sink.append(buf.toString(buf.readerIndex(), Math.min(buf.readableBytes(), 48), StandardCharsets.UTF_8));
+```
+
+`ByteBuf.toString(int, int, Charset)` and `Math.min` are enough; no helper class, which
+is what keeps the agent clear of the `NoClassDefFoundError` dead end below. With that in
+place the log reads `P8IN  heracles:main/v1/heracles/sync_quest_progress` and the
+`P8OUT` line right after it carries the leftover count.
+
 ### Build the agent
 
 Requires JDK 21 (`--release 21` matters, see the dead ends) and the ASM jar from
 the Prism libraries.
+
 
 ```powershell
 $d = "$env:TEMP\payloadprobe"
