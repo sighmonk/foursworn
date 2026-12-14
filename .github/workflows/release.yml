@@ -67,7 +67,8 @@ jobs:
           git remote set-url origin "git@github.com:${{ github.repository }}.git"
 
           $identity = @('-c', 'user.name=sajmon', '-c', 'user.email=116080178+sighmonk@users.noreply.github.com')
-          git add pack.toml index.toml
+          # The FancyMenu title screen reads its version from this file.
+          git add pack.toml index.toml config/fancymenu/assets/version.txt
           # A hand-set minor or major version makes the bump a no-op, so there is
           # nothing to commit and the tag belongs on the merge commit itself.
           git diff --cached --quiet

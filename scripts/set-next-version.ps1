@@ -29,4 +29,14 @@ $next = '{0}.{1}.{2}' -f $base.Major, $base.Minor, ($base.Build + 1)
 
 $updated = [regex]::Replace($text, '(?m)^version = ".+"', "version = `"$next`"")
 [IO.File]::WriteAllText($packToml, $updated)
+
+# FancyMenu shows the pack version on the title screen; keep it in step with the
+# same bump so the menu can never advertise the previous release.
+$versionFile = Join-Path $root 'config/fancymenu/assets/version.txt'
+$versionDir = Split-Path -Parent $versionFile
+if (-not (Test-Path -LiteralPath $versionDir)) {
+    New-Item -ItemType Directory -Force -Path $versionDir | Out-Null
+}
+[IO.File]::WriteAllText($versionFile, "$next`n")
+
 Write-Output $next

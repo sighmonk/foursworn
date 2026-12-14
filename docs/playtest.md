@@ -194,6 +194,16 @@ that the screen opened.
 - [ ] Placing a vanilla end crystal in the End is refused with a hint.
 - [ ] `/sighmonk playtest tokens` and `/sighmonk playtest eyes` still work for ops.
 
+### Client menus
+
+- [ ] A fresh instance opens on the Foursworn title screen: pack-owned
+      background, FOURSWORN wordmark and the current pack version. Singleplayer,
+      Multiplayer, Mods and Options each open their screen.
+- [ ] The "Report a bug" button on the title screen opens the GitHub issue
+      chooser in the browser.
+- [ ] Shrink the window and raise the GUI scale: the title and version stay on
+      screen without overlapping the vanilla buttons.
+
 ### Skills and classes
 
 - Open the skills screen with `K`; check every tab renders and the tree is usable
