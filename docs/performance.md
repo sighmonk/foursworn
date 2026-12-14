@@ -104,12 +104,62 @@ top.
 | `LootDataType: Couldn't parse element ... wares:chests/village/*_warehouse` | `ctov` ships stale compat loot tables for a mod the pack does not install; they use `minecraft:set_nbt`, which 1.21.1 removed. Nothing in game references them. | Ignore. |
 | `lithostitched: Couldn't find template pool reference: minecraft:` | A structure ships a jigsaw whose pool reference resolves to an empty path, so that piece falls back. No datapack JSON and no structure NBT in the instance carries an empty `pool`, so the jigsaw comes from mod code and cannot be attributed from the pack. | Ignore; the 2026-12-12 reports were single pieces at `-654, 19, 2009` and `87, 22, 1938`. |
 | `TagLoader: Couldn't load tag relics:relics` / `simplytooltips:simply_swords_compat` | A tag lists entries that no installed mod registers, so the tag loads empty. Nothing reads those two tags. | Ignore. |
-| `Chunksmith: worldgen fault diagnostic active` and `config/chunksmith/worldgen-faults.txt` | Chunksmith caught a vanilla worldgen error and kept it out of the server log. Faults are attributed per structure in the file. | Read the file and report the named datapack; `create_structures_arise:createmonsterroom` was the 2026-12-12 case. |
+| `BiomeWrapper_neoforge: unable to serialize: net.minecraft.world.level.biome.Biome@...` | Distant Horizons 3.3.3 logged a WARN for every biome wrapper while generating LODs; one session reached ~265k lines. DH is now 3.4.1 and the shipped config sets `globalFileMaxLevel = "ERROR"` and disables the world-gen/renderer/network file categories. | Fixed in the pack; re-enable a category in `config/DistantHorizons.toml` only while debugging DH. |
+| `EventBus: Exception caught during firing event: null` on `FinalizeSpawnEvent` from a DH world-gen thread | Apotheosis 8.9.0 (`ApothMobEvents.finalizeMobSpawns`) throws on some world-gen spawns that have no spawner; it aborts that event only, and the mob still spawns. | Upstream Apotheosis bug; harmless, report the stack in its tracker if it grows. |
+| `AttributeMap: Ignoring unknown attribute 'forge:step_height_addition'` / `'forge:entity_gravity'` | Apothic Attributes 2.11.0 still applies the old Forge attribute ids on NeoForge 1.21.1, so vanilla drops those two modifiers. | [Upstream issue 116](https://github.com/Shadows-of-Fire/Apothic-Attributes/issues/116); harmless to gameplay, no log filter is shipped. |
+| `Chunksmith: worldgen fault diagnostic active` and `config/chunksmith/worldgen-faults.txt` | Chunksmith caught a vanilla worldgen error and kept it out of the server log. Faults are attributed per structure in the file. | Read the file and report the named datapack; `create_structures_arise:createmonsterroom`, then `pillagersteampunkairship` and `pillager_boat`, were the 2026-12-12/14 cases. The two pillager structures are now disabled by the structure-placement datapack. |
 | `C2ME HookCompatibility: Certain optimizations may be disabled because ChunkDataEvent.Save is used by: architectury ...` | One Architectury mod listens to chunk saves, which costs a C2ME serialisation optimisation. | Ignore unless that mod is removed. |
 | `C2ME` plus `ConcurrentModificationException` in `PersistentEntitySectionManager.updateChunkStatus` on world load | Vanilla walks a chunk section's entity list while something else mutates it; C2ME's chunk-system rewrite is what opens the window. The task fails, the game continues. | [Below](#the-c2me-entity-status-race). |
 | `GeckoLib: Unable to parse animation: idle` / `sit` / `attack` / `attack_single` / `supernova` | Three mods ship animation JSON GeckoLib rejects; the affected mobs fall back to a static pose. | Ignore; owners are named [below](#animation-files-geckolib-rejects). |
 | `ModFile/LOADING: Access transformer file META-INF/accesstransformer.cfg provided by mod pride does not exist!` | `pride` is `pridelib`, jar-in-jar inside `lambdynamiclights`; the AT entry in its metadata is stale. | Ignore. |
 | `StreamsReflowing` `SR-D00xx` INFO lines and `icys-better-horses` `HORSE_NATURAL_SPAWN` lines | Both mods log every terrain plate and every naturally spawned horse at INFO. | Ignore; they only cost log size. |
+
+## Known client crashes
+
+### Ladder render crash: Eye Config + Not Enough Animations
+
+The repeatable `Rendering entity in world` crash is:
+
+```text
+java.lang.IllegalStateException: Cannot get config value before config is loaded.
+  at ... ModConfigSpec$ConfigValue.getRaw
+  at ... CommonHooks.isLivingOnLadder
+  at ... LivingEntity.onClimbable
+  at ... notenoughanimations ... LadderAnimation.isValid
+  ... eyeconfig.mixins.json:CommonHooksMixin ...
+```
+
+`Not Enough Animations` calls `onClimbable` while rendering another player on a ladder,
+and `EndRemastered Eye Config`'s `CommonHooksMixin` reads its own config during that
+render-thread call, before the config is loaded. It is a mod-pair bug, not a pack
+setting.
+
+The pack keeps `Not Enough Animations` and `eyeconfig`; removing `eyeconfig` would put
+all sixteen eyes back into default loot. If a client hits the crash repeatedly, remove
+`notenoughanimations-neoforge-*.jar` from that instance as a local workaround and report
+the stack; a fresh launch also clears the broken session.
+
+### Alex's Caves lightmap crash after another crash
+
+`ACLightmapAdditions.ambientBonus` dereferences `Minecraft.getInstance().player` while
+the client is recovering from a mod-loading or render failure. Alex's Caves Continued
+1.1.3 is the newest 1.21.1 build, so this is downstream of the first crash (in the
+reviewed logs, `eyeconfig` and the stale Regions Unexplored config). Fix or avoid the
+first crash rather than reporting this one alone.
+
+## Locating a tick-lag source
+
+`Can't keep up!` with multi-second stalls needs a profile, not more log reading. Start
+the capture **before** the lag and let spark stop and upload it:
+
+```text
+/spark profiler --timeout 120
+```
+
+Reproduce the stall, then paste the `https://spark.lucko.me/...` link into the issue.
+A profiler left running for 20 minutes with no reproduction produced no useful profile
+in the 0.4.0 session; `/spark profiler stop` without a link is equally useless. On a
+dedicated server use `/spark profiler --timeout 120 --save-to-file` and attach the file.
 
 ## Animation files GeckoLib rejects
 
@@ -233,9 +283,9 @@ not whether the game stopped.
 2. Let a session finish its first LOD pass before judging memory.
 3. Keep `alltheleaks` installed: without it these reports do not exist at all.
 4. Do not stack a second chunk-cache or pregeneration mod on top of Chunksmith.
-5. Report a stutter with a profile: `/spark profiler start`, wait 30 s, `/spark profiler
-   stop`. A stack from `latest.log` and the chunk counts alone do not show what a frame
-   spends its time on.
+5. Report a stutter with a profile: `/spark profiler --timeout 120` started before the
+   lag, then paste the uploaded link. A stack from `latest.log` and the chunk counts
+   alone do not show what a frame spends its time on.
 6. Cap `maxFps` at the panel's refresh rate. `config/defaultoptions/options.txt` ships
    160 and a running instance keeps whatever its own `options.txt` says (the reviewed
    session had drifted to 120 with vsync off), so frames past the refresh rate are

@@ -126,7 +126,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Fragmentum | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/fragmentum) |
 | Fzzy Config | fzzyhmstrs | TDL M | [Modrinth](https://modrinth.com/mod/fzzy-config) |
 | Gateways to Eternity | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/gateways-to-eternity) |
-| Geckolib | Gecko | MIT License | [Modrinth](https://modrinth.com/mod/geckolib) |
+| Geckolib | Gecko, DerToaster98, KyoSleep, mchorse, Tslat, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/geckolib) |
 | GlitchCore | Adubbz | All Rights Reserved | [Modrinth](https://modrinth.com/mod/glitchcore) |
 | Golem Spawn Fix | bo_bo | All Rights Reserved | [Modrinth](https://modrinth.com/mod/golem-spawn-fix) |
 | Guard Villagers | seymourimadeit | Custom | [Modrinth](https://modrinth.com/mod/guard-villagers) |

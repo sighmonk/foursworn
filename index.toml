@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "e97bfba5d94080c9caa366bcb6437a7090d003cdd0deae2a9309a1b93c281de3"
+hash = "a8142656379cf23f07789f4fa0e4454d70ddadcb0ec1b43e0c4b91e2df3c1235"
 
 [[files]]
 file = "config/EndRemastered-NeoForge/endrem.json"
@@ -703,6 +703,14 @@ hash = "ce1ad24c5f14e110a62f36bdc8f19b7e54c2efcbf0a0a3f019d7a629771cad4b"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createpickaxestatue.json"
 hash = "3ee2a73f5ce07734217826ee219a6276c20d4787ec48135d81acfc0a7099cca4"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/pillager_boat.json"
+hash = "1753e7db7b4d4749f69f20a900871cf871670c6c02331859721a1eedf3d0bd52"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/pillagersteampunkairship.json"
+hash = "1753e7db7b4d4749f69f20a900871cf871670c6c02331859721a1eedf3d0bd52"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/towerofochrum.json"
@@ -2036,7 +2044,7 @@ metafile = true
 
 [[files]]
 file = "mods/distanthorizons.pw.toml"
-hash = "0c20fea3407ed0db85b4b171f1820a24987f2659946fadd30bae044205041b09"
+hash = "2a53305675ed19d31c4cfb445cf93c07488ff50ae35fd572490ed174e2844138"
 metafile = true
 
 [[files]]
