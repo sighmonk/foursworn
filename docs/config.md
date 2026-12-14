@@ -20,7 +20,7 @@ because the next sync overwrites them.
 | `config/streamsreflowing.properties` | Streams Reflowing river tuning and its one-time chat notice |
 | `config/alexscaves-general.toml` | Alex's Caves world-generation warnings |
 | `config/alexscaves-client.toml` | Alex's Caves visuals that clash with Distant Horizons |
-| `config/DistantHorizons.toml` | Distant Horizons chat warnings and cave culling |
+| `config/DistantHorizons.toml` | Distant Horizons chat warnings, cave culling and file logging (`ERROR` global; world-gen/renderer/network categories off) |
 | `config/ageingspawners-common.toml` | how many spawns a spawner survives |
 | `config/apotheosis/**` | captured Apotheosis, Apothic Attributes and Apothic Enchanting defaults; later balance edits happen here so they are reviewable, instead of in the instance |
 | `config/artifacts/**` | captured Artifacts defaults: supply rates, campsite density and the per-item loot flags |
@@ -43,7 +43,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
-| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage and the tower of ochrum, and stops the pillager boat carving air through the sea |
+| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage, the tower of ochrum and the two `create_structures_arise` pillager structures that caused jigsaw anchor faults |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors, see [worldgen.md](worldgen.md) |
 | `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: advancement tab background, skill tree tiles and the overlapping-name fixes, see [Overlapping names](#overlapping-names) |
@@ -321,13 +321,21 @@ lush variant by overriding `#bettermineshafts:has_structure/better_mineshaft_lus
 (which also removes it from every dry cave) or reporting it to YUNG's; the pack
 keeps the variant and documents the flaw.
 
-### Two Create: Structures Arise structures removed from worldgen
+### Four Create: Structures Arise structures removed from worldgen
 
 `create_structures_arise:createminiskyvillage` and
 `create_structures_arise:towerofochrum` ship as overrides in the same datapack, with
 `"start_pool": "minecraft:empty"` and every other field copied from the mod. The
 miniskyvillage contains a beacon, which the pack does not hand out from worldgen, and
 the tower of ochrum goes with it.
+
+`create_structures_arise:pillagersteampunkairship` and
+`create_structures_arise:pillager_boat` are disabled the same way after Chunksmith
+attributed seven `block-attached entity: anchor more than 16 blocks from the entity`
+faults to them on 2026-12-14. The boat also had a `block_ignore` template-pool
+override for carving air through the sea; that file stays but is no longer reached
+while the structure is disabled. Report the faults upstream before re-enabling either
+structure.
 
 `minecraft:empty` is vanilla's pool without elements (`elements: []`), the one every
 `fallback` points at; `JigsawPlacement` returns no start for it, so the structure is
