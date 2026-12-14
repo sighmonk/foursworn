@@ -609,11 +609,12 @@ still completes after its reward is claimed even if the player earns no new adva
 in that moment. A full recount every 1200 ticks raises the stored counter if the
 advancement event was ever missed.
 
-The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855, laid out
-as a four by five grid. Each quest is a `heracles:stat` task showing `current/target`
-and grants two skill tokens. After removing
-Simply Swords the pack has 1006 advancement files without recipes, 879 of them
-displayed, so the last step leaves a small buffer.
+The `Advancements` chapter has one repeatable quest, `adv_cycle`, with no
+dependencies. Each card asks for 25 displayed advancements, shows `current/target`,
+and grants two skill tokens; claiming it moves the baseline up by one block, so the
+next 25 count from there. The old fixed chain `adv_01`-`adv_20` is retired and its
+ids stay unused. After removing Simply Swords the pack has 1006 advancement files
+without recipes, 879 of them displayed, so the 25-step cycle never runs out.
 
 ## Boss progression
 

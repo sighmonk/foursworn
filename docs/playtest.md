@@ -154,14 +154,14 @@ that the screen opened.
 
 - [ ] Advancements Reloaded opens from the advancement key, not the vanilla screen,
       and the last earned advancement is focused.
-- [ ] Earn one advancement and confirm the `adv_01` card reads `n/5` with the new
+- [ ] The Advancements chapter shows one card, `adv_cycle`, with no fixed chain.
+- [ ] Earn one advancement and confirm `adv_cycle` reads `n/25` with the new
       total; relog and confirm the number is unchanged.
 - [ ] Bank 25 advancements and claim `adv_cycle`: the card resets to `0/25`, the
-      reward pays, and `/advancement` history is untouched. The fixed chain
-      `adv_01`-`adv_20` still counts to 855 and is not reset by the claim.
+      reward pays, and `/advancement` history is untouched.
 - [ ] Confirm the advancement counter is published by `sighmonk-advancements`
-      (`sighmonk_advancements:advancements` in F3 or `/scoreboard`), and that no
-      `sighmonk:advancements` stat remains.
+      (`sighmonk_advancements:advancement_cycle` in F3 or `/scoreboard`), and that
+      no `sighmonk:advancements` stat remains.
 - [ ] Eight grimoires have eight different recipes and appear in the Sighmonk
       creative tab; EMI shows no duplicate recipe for the same book.
 - [ ] Spectral Hammer: the tooltip reads a 120 s cooldown and 210 mana at level 5;
