@@ -9,15 +9,15 @@
     "title": "\"Advancement Cycle\"",
     "subtitle": "\"Advancements\"",
     "description": [
-      "The fixed chain ends, the world does not.",
-      "Every 25 displayed advancements after the last card earn two more skill tokens.",
+      "Every displayed advancement counts; recipe unlocks do not.",
+      "Reach 25 displayed advancements to earn two skill tokens.",
       "This one repeats for as long as you keep exploring."
     ],
     "groups": {
       "Advancements": {
         "position": [
           0,
-          480
+          0
         ]
       }
     }
@@ -30,9 +30,7 @@
     "repeatable": true,
     "autoClaimRewards": false
   },
-  "dependencies": [
-    "adv_20"
-  ],
+  "dependencies": [],
   "tasks": {
     "threshold": {
       "type": "heracles:stat",

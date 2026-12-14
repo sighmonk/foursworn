@@ -344,17 +344,20 @@ token never lists `dragon` and cannot buy a class gate, while the
 the Rewards tab as Available, and the player clicks each one to claim it. Odyssey
 Quests 2.0.3 has no claim-all button, so this is one click per reward.
 
-### Advancement chain
+### Advancement cycle
 
-The `Advancements` chapter has 20 quests with thresholds 5, 15, 30 ... 855. They sit
-in a wrapped grid, four columns by five rows and 96 px apart, so the whole chain
-fits a 1080p quest screen. The chain stays linear, each quest depends on the
-previous one, and each grants two skill tokens. Rows alternate direction, so every
-arrow is one step left or right, never a jump back across the screen.
+The `Advancements` chapter has one repeatable quest, `adv_cycle`. It has no
+dependencies, so it is the chapter root and visible from the first join. The card
+asks for 25 displayed advancements and pays two skill tokens; its second reward runs
+`sighmonk_advancements claim_cycle`, which resets the cycle.
 
-Each task is a `heracles:stat` on the custom stat `sighmonk_advancements:advancements`,
-with `target` set to the threshold. Heracles formats a stat task as `current/target`, so
-the card reads `3/5` instead of the old boolean `0/1`.
+The old fixed chain `adv_01`-`adv_20` (thresholds 5, 15, 30 ... 855) is retired.
+Its ids are not reused for other quests, because Heracles stores player progress by
+quest id.
+
+The task is a `heracles:stat` on `sighmonk_advancements:advancement_cycle`, with
+`target` 25. Heracles formats a stat task as `current/target`, so the card reads
+`3/25` instead of a lifetime total.
 
 The stat and the counter live in `sighmonk-advancements` (`ModStats`,
 `AdvancementCounter`), not in a script. The mod registers the id in
@@ -364,26 +367,17 @@ the player's existing advancements on first join, and publishes it on each
 advancement, on login, every 200 ticks and with a full recount every 1200 ticks that
 only ever raises the value. Writing the stat is silent, so the mod then awards it with
 a delta of zero; that runs the `ServerPlayer#awardStat` hook Heracles listens to. The
-timer is what completes the next quest after the previous reward is claimed even if no
-new advancement is earned in that moment.
+timer is what completes the next cycle after the reward is claimed even if no new
+advancement is earned in that moment.
 
 That replaces the KubeJS version of this counter: publishing the stat from a script
 failed with a `NullPointerException` inside `Stat`'s constructor, because the id never
 reached `BuiltInRegistries.CUSTOM_STAT` through the script bridge, and the failure was
 only logged once.
 
-The task key is still `threshold`, so saves from the dummy version load unchanged:
-the stored boolean byte is read as the integer `1` and the first publish raises it
-to the real total.
-
-### Repeatable cycle
-
-`adv_cycle` sits below the fixed chain and repeats. Its task reads
-`sighmonk_advancements:advancement_cycle`, a second stat the mod publishes as
-`min(total - claimed × 25, 25)`, so the card always shows `n / 25` rather than a
-lifetime total. The quest is `repeatable`, and its second reward runs
-`sighmonk_advancements claim_cycle`, which moves the baseline up by one block and
-republishes.
+`adv_cycle` publishes `min(total - claimed × 25, 25)`, so the card always shows
+`n / 25` rather than a lifetime total. The claim baseline starts at zero, so the
+first 25 displayed advancements count from the first one the player earns.
 
 The command refuses unless a full block is banked, so a double click, a relog or a
 rejoin cannot pay the same 25 advancements twice. Heracles resets the task on claim,
