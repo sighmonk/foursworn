@@ -107,6 +107,7 @@ EntityEvents.death('minecraft:ender_dragon', event => {
   if (dimensionOf(event.entity) !== END_DIMENSION) return
   const data = server.persistentData
   data.putBoolean(FIRST_DRAGON_FLAG, true)
+  server.runCommandSilent('execute in minecraft:the_end run kill @e[tag=sighmonk_dragon_minion]')
 
   // The playtest ritual spawns a buffed vanilla dragon; it pays the repeatable
   // final-dragon bounty instead, so do not credit the first-dragon quest here.

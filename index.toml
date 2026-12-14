@@ -549,6 +549,14 @@ file = "config/paxi/datapacks/sighmonk-boss-arenas/pack.mcmeta"
 hash = "35e9c58597846aecaaede96e55a4512efdb24442cc69498ed1631392d54c60d3"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-dragon-minions/data/endfight/function/attacks/shulker.mcfunction"
+hash = "c4dc7f254b08f112a3a8f6f2523cd25d6024a766eb21d3ab79b789a5956ac5f6"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-dragon-minions/pack.mcmeta"
+hash = "c402effa7abd1d4bb243b53782e98f3b9d2994330ab2affe4ad1c828a7a65b50"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-frostmaw-lair/data/mowziesmobs/worldgen/structure/frostmaw_spawn.json"
 hash = "d56eb67544738105b4e1682680a1aab23959258522fed028dbb7001026248044"
 
@@ -1606,7 +1614,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
-hash = "9fc8f6929b6193535fea4c69f4fde759fae5badd47f31cbbe4981791e231c18d"
+hash = "c77ad9e5ea0fd22894e1d73d871469f294528360eb535a999c3467985e047a4c"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_migration.js"
@@ -1614,7 +1622,7 @@ hash = "ad4bee3093ff636f8635b81cac94ba526939a8ac2c4003ba1e0b433d6e074122"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_playtest.js"
-hash = "5bd9965d3002b4ceeff5d3c6ec4ee620a1f2b93f3b65ef6d7ebdc18b13a0b90e"
+hash = "610882b5adc0e5c965e4623b98557d04a29129819e95ad6a24908ec1f190ab86"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_quest_hud.js"
