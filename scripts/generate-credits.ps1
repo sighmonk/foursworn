@@ -119,7 +119,7 @@ foreach ($mod in ($mods | Where-Object Source -eq 'github')) {
     $rows += [pscustomobject]@{
         Name    = $mod.Name
         Authors = 'Sighmonk'
-        License = 'No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods)'
+        License = 'All Rights Reserved, modpack use allowed'
         Link    = "[GitHub](https://github.com/sighmonk/sighmonk-mods/releases)"
     }
 }
