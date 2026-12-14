@@ -145,88 +145,8 @@ file = "config/heracles/groups.txt"
 hash = "7865daf512ae208adf4d40113a4737d9a1e8f6716dfe45381c9ff3e09e3fdc20"
 
 [[files]]
-file = "config/heracles/quests/advancements/adv_01.json"
-hash = "908c1377d6749b1ea2af2ed9a66637d99642b577d43e3708abdb0942b5efc6f6"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_02.json"
-hash = "7bba9bc961a807b3c8fdc28243f37148eb06ce7819cac67ae3acc947ba8e1c8b"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_03.json"
-hash = "b04d765671ac2406fd2e441cf0c55de855b3608983f22d53a8ca8fead484f869"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_04.json"
-hash = "2c497198d8b6c42a15379a233c4cf093e492bc2fdb1bfd41dc112f113b96dfb0"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_05.json"
-hash = "6557458dc3db0a9d971300c0cb5ce5f4318d29b1d5e536abf3a105def0383580"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_06.json"
-hash = "362c895bd274efbea483fa2c137734f3b83e36959fdc225977b076dcf3301e3c"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_07.json"
-hash = "9e54f89f6ea6c4e171552b61c8b4c48046c4963e4d9f55ba91addd6a1b8b415c"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_08.json"
-hash = "05128615c99a66935063e33f4627a5b442abc614ecbd4023378682c69ecdbed4"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_09.json"
-hash = "a2a8f083f111d8ba25ea1c41e2449d6629daf043c3721edb96b4c69ff0a88af8"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_10.json"
-hash = "95439b39876476cf8a4ac8f6616d7d69fb7df3975174e15b0e383e51dee44544"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_11.json"
-hash = "4e8a2320a10c6c6d748b3e62feb8c2b97d35fcf05ae04334a7390b31d4f45baa"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_12.json"
-hash = "e02040730a50ba403e1a9b3529e1f5998a071b7c5689a6fbf6e686da70ebdc93"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_13.json"
-hash = "45da239cc182dc0e85549b77b4ca67df30e35431c0aa1045a5c8c073d1c0eb4e"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_14.json"
-hash = "69fc72de1e8144748907f4a9053f4b6441249cad20de9e35205312bb0c8206e0"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_15.json"
-hash = "8d14ef4bf24f05296e55da215e74156e72e985ee994b7c2187684d62aebedc63"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_16.json"
-hash = "4d5f3fadba97c0b755fcc8d5d652adfbe0e17248174ef1c5536f2c30fbed7d42"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_17.json"
-hash = "aff04f642b115b7c37e91c13e7cc3b02d8f5e6aec52a4865bef35858cff27b85"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_18.json"
-hash = "1ceee4ed9aeb5fd5713de2306b9e8b2171a57a5605385d4280d8ac5060ac4d02"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_19.json"
-hash = "466c1b7fe1766b58904e5b20dfbe841066082f1a042b4d35a9503c3e6e6d01d5"
-
-[[files]]
-file = "config/heracles/quests/advancements/adv_20.json"
-hash = "055d44dabdb0ccea47645c7c2c3272fb3b9cb5086b44ec7ad3d2be1308b1bdf3"
-
-[[files]]
 file = "config/heracles/quests/advancements/adv_cycle.json"
-hash = "51b3d0b1d61398f83eafd389cf494907b88acdef16fd44a31fdd1139e65c6b94"
+hash = "de08328d2279073c6106b1f753d7b3b8378402f613b6c64a118900c432824f97"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"
