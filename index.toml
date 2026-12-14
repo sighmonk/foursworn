@@ -130,11 +130,11 @@ hash = "7a2120239c2400cfefdb24bcfa073e686c893050d82f45f4f84f8f56377d4a6a"
 
 [[files]]
 file = "config/fancymenu/customization/pause_screen_layout.txt"
-hash = "5e105c80a0e6b2d4ccc12fcde3e63324f978ad22394d77266fa89121ff1a19aa"
+hash = "58f003cef204f82784286d5097663ddb8ae9aa35a90f2a0db600c268098db2b2"
 
 [[files]]
 file = "config/fancymenu/customization/title_screen_layout.txt"
-hash = "aeb0ec3f61fe004fc63c904b7449757e61710a84ffa98da81430dc3e9a0f7563"
+hash = "6e92d786bb2fea9022b98be049d7f9e990a6c8653fcb48a730d04000e2f8b0f3"
 
 [[files]]
 file = "config/fancymenu/options.txt"
