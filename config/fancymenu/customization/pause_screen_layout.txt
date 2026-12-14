@@ -45,7 +45,7 @@ element {
   navigatable = true
   element_type = custom_button
   instance_identifier = a2c81f7e-0b5a-4d43-8e61-6d2f4b7a0012-1797296400000
-  label = Report a bug
+  label = Report a pack bug
   label_alignment = Centered
   custom_element_layer_name = bug_report
   appearance_delay = no_delay
@@ -62,7 +62,7 @@ element {
   anchor_point = bottom-left
   x = 12
   y = -40
-  width = 110
+  width = 140
   height = 20
   stretch_x = false
   stretch_y = false
