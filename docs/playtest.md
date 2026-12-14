@@ -282,7 +282,7 @@ Report these only if the behaviour differs from the description:
   documented Eye Config + Not Enough Animations pair in
   [performance.md](performance.md#ladder-render-crash-eye-config--not-enough-animations).
   Remove Not Enough Animations from that instance as a local workaround.
-- Distant Horizons world-gen log spam should be gone in 3.4.1 with the shipped
+- Distant Horizons world-gen log spam should be gone on 3.3.3 with the shipped
   `ERROR` file level. `FinalizeSpawnEvent: null` from Apotheosis and the
   `forge:*` unknown-attribute warnings remain upstream; they are harmless and
   documented in [performance.md](performance.md#known-third-party-noise).

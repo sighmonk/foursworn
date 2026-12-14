@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "a8142656379cf23f07789f4fa0e4454d70ddadcb0ec1b43e0c4b91e2df3c1235"
+hash = "eb6f5a25c747d9b29e53590bcde8d3417d3d04ad185eeeaa0012d9ceba462df7"
 
 [[files]]
 file = "config/EndRemastered-NeoForge/endrem.json"
@@ -2048,7 +2048,7 @@ metafile = true
 
 [[files]]
 file = "mods/distanthorizons.pw.toml"
-hash = "2a53305675ed19d31c4cfb445cf93c07488ff50ae35fd572490ed174e2844138"
+hash = "0c20fea3407ed0db85b4b171f1820a24987f2659946fadd30bae044205041b09"
 metafile = true
 
 [[files]]
