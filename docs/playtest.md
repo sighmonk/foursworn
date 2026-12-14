@@ -91,6 +91,9 @@ This is not optional:
 - the pack no longer ships the WIP boss and quest files, but `packwiz-installer`
   does not delete files that were removed from the pack. A previously synced
   instance can still have them on disk;
+- an old `config/regions_unexplored/common.json` with `config_version: 1` makes
+  Regions Unexplored 0.6.3 throw during mod loading. The pack ships version 2;
+  delete the instance copy (or use a fresh instance) rather than carrying it over;
 - the removed KubeJS items do not exist in this build, so an old save can contain
   dead stacks.
 
@@ -258,8 +261,9 @@ that the screen opened.
 - Watch the first ten minutes of a new world; record stutter, memory warnings and
   worldgen faults from `config/chunksmith/worldgen-faults.txt`.
 - Try a long flight with Distant Horizons, a Create factory and a busy village.
-- If the client stutters, run `/spark profiler start`, wait 30 seconds, then
-  `/spark profiler stop` and attach the link.
+- If the client stutters, run `/spark profiler --timeout 120` **before** the lag,
+  reproduce it, and attach the uploaded `https://spark.lucko.me/...` link. A profile
+  that was never stopped or uploaded has no link to analyse.
 
 ### Multiplayer
 
@@ -273,6 +277,15 @@ that the screen opened.
 Report these only if the behaviour differs from the description:
 
 - The skills screen opens centred but too zoomed in on some GUI scales (#268).
+- Rendering another player on a ladder can crash with
+  `Cannot get config value before config is loaded` from `eyeconfig`; it is the
+  documented Eye Config + Not Enough Animations pair in
+  [performance.md](performance.md#ladder-render-crash-eye-config--not-enough-animations).
+  Remove Not Enough Animations from that instance as a local workaround.
+- Distant Horizons world-gen log spam should be gone in 3.4.1 with the shipped
+  `ERROR` file level. `FinalizeSpawnEvent: null` from Apotheosis and the
+  `forge:*` unknown-attribute warnings remain upstream; they are harmless and
+  documented in [performance.md](performance.md#known-third-party-noise).
 - The sixteen eye bosses keep their own mod health bars; a unified treatment is
   tracked in #262.
 - The custom apocalypse bosses and the custom Reborn dragon are not in this build.
