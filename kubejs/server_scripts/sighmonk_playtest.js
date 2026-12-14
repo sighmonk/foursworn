@@ -208,11 +208,13 @@ EntityEvents.beforeHurt(event => {
 // four-colour ritual instead. EDF summons its own crystals, so only the item use
 // is blocked. Placement targets a block, so BlockEvents is the one that matters;
 // ItemEvents covers a click that resolves to item use.
+// KubeJS event.cancel() throws EventExit and stops the handler immediately, so the
+// hint has to be sent before the cancel, not after it.
 function refuseEndCrystal(event) {
   const player = event.player
   if (!player || dimensionOf(player) !== 'minecraft:the_end') return
-  event.cancel()
   player.tell(Text.red('The End crystals do not answer here. Use the four Dragon Crystals.'))
+  event.cancel()
 }
 
 BlockEvents.rightClicked(event => {
