@@ -214,12 +214,12 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Second Chance (Forge) | HellionGames, Astrazoey, InfernalStudios, SwanX1 | MIT License | [Modrinth](https://modrinth.com/mod/second-chance-forge) |
 | Serene Seasons | Adubbz, Forstride | All Rights Reserved | [Modrinth](https://modrinth.com/mod/serene-seasons) |
 | ShatterLib \| OctoLib | SSKirillSS, catboybinary | All Rights Reserved | [Modrinth](https://modrinth.com/mod/shatterbyte-lib) |
-| sighmonk's Advancements | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| sighmonk's Bosses | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| sighmonk's Core | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| sighmonk's Spells & Gear | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| sighmonk's Summons | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| sighmonk's Tokens | Sighmonk | No licence declared in [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Advancements | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Bosses | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Core | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Spells & Gear | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Summons | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
+| sighmonk's Tokens | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Simple Voice Chat | henkelmax | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
 | Simply Tooltips | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-tooltips) |
 | Smart Completion | endorh | MIT License | [Modrinth](https://modrinth.com/mod/smart-completion) |
