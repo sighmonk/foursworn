@@ -122,7 +122,7 @@ hash = "6681ad12cd0752686dd2bf2ccd397a883be519546744db41ecd25d6f842a40f8"
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "652baa3455d4d7859b79e5d31d59bb76519f20df3d074cc3ad30ff75aa927abe"
+hash = "ce5a9d8bac793d537c96e857ee8208e0e44ef680706724a624da8174121d6453"
 
 [[files]]
 file = "config/fancymenu/customization/pause_screen_layout.txt"
