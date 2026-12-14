@@ -8,8 +8,38 @@ Packet play/clientbound/minecraft:custom_payload (ClientboundCustomPayloadPacket
 was larger than I expected, found N bytes extra
 ```
 
-This page records the 2026-12-11 investigation, the working fix, and the dead ends,
-so the next occurrence can skip straight to the probe.
+This page starts with the procedure, then records the investigations, so the next
+occurrence takes minutes instead of an evening.
+
+## Runbook: it happened again
+
+Stop at the first step that explains the byte count.
+
+1. **Note the byte count.** `found 78 bytes extra` separates a known cause from a new
+   one. Known so far: 71 and 78 both came from Heracles quest sync, fixed in
+   `sighmonk_core` 0.2.4.
+2. **Check the instance actually has the fixed mod.** `Get-ChildItem
+   <instance>\minecraft\mods -Filter 'sighmonk_core*'` must show 0.2.4 or newer. A stale
+   install, not a missing fix, is the most common reason a join still fails.
+3. **Name the payload instead of guessing:**
+
+   ```powershell
+   .\scripts\payload-probe.ps1 -Install
+   ```
+
+   Launch with the Play button, join any world, then read `logs/latest.log`. The
+   `P8OUT` line with a non-zero value just before `Exception caught in connection` is
+   the culprit.
+
+4. **Read that packet's `decode`** (`javap -p -c -cp <extracted jar> <class>`). Look for a
+   buffer read inside `Optional.ifPresent`, a conditional, or a callback: any read that
+   can be skipped leaves exactly the reported number of bytes behind.
+5. **Fix the decoder, not the sender.** The sender bakes the length into the packet, so
+   only a decoder-side mixin is durable. `sighmonk_core`'s `HeraclesQuestProgressMixin`
+   is the shape to copy: `@Redirect` the `Optional.ifPresent` and consume the data on the
+   empty path.
+6. **Detach and clean up:** `.\scripts\payload-probe.ps1 -Remove`, then confirm
+   `JvmArgs=`, `JoinWorldOnLaunch=` and `WrapperCommand=` are empty in `instance.cfg`.
 
 ## What the error means
 
@@ -129,175 +159,45 @@ Get-ChildItem $saves -Directory | ForEach-Object {
 
 ## Payload probe: naming the real culprit
 
-The exception does not name the payload. This probe does. It is a `-javaagent`
-that rewrites one vanilla method and prints the payload id plus the bytes left in
-the buffer.
-
-### Printing the id (added 2026-12-14)
-
-The first version only printed byte counts, so the offending packet had to be inferred
-from its size. Printing the id is one extra call and removes the guessing: at
-`visitCode`, before the delegate runs, the buffer still starts with the payload id as a
-UTF-8 resource location, so dumping the head of the buffer names it.
-
-```java
-// injected at the start of CustomPacketPayload$1#decode, with `buf` = local 1
-sink.append(buf.toString(buf.readerIndex(), Math.min(buf.readableBytes(), 48), StandardCharsets.UTF_8));
-```
-
-`ByteBuf.toString(int, int, Charset)` and `Math.min` are enough; no helper class, which
-is what keeps the agent clear of the `NoClassDefFoundError` dead end below. With that in
-place the log reads `P8IN  heracles:main/v1/heracles/sync_quest_progress` and the
-`P8OUT` line right after it carries the leftover count.
-
-### Build the agent
-
-Requires JDK 21 (`--release 21` matters, see the dead ends) and the ASM jar from
-the Prism libraries.
-
-
-```powershell
-$d = "$env:TEMP\payloadprobe"
-New-Item -ItemType Directory -Force "$d\src\payloadprobe","$d\classes","$d\fat" | Out-Null
-$asm = "$env:APPDATA\PrismLauncher\libraries\org\ow2\asm\asm\9.10.1\asm-9.10.1.jar"
-$jdk = "$env:APPDATA\PrismLauncher\java\eclipse_temurin_jre21.0.9+10\bin"
-```
-
-`$d\src\payloadprobe\Agent.java`:
-
-```java
-package payloadprobe;
-
-import java.lang.instrument.ClassFileTransformer;
-import java.lang.instrument.Instrumentation;
-import java.security.ProtectionDomain;
-
-public final class Agent {
-    public static void premain(String args, Instrumentation inst) {
-        System.err.println("P8 premain");
-        inst.addTransformer(new ClassFileTransformer() {
-            @Override
-            public byte[] transform(ClassLoader loader, String name, Class<?> type,
-                    ProtectionDomain domain, byte[] bytes) {
-                if (bytes == null) return null;
-                if (!"net/minecraft/network/protocol/common/custom/CustomPacketPayload$1".equals(name)) return null;
-                return Patcher.patch(bytes);
-            }
-        });
-        System.err.println("P8 installed");
-    }
-    private Agent() {}
-}
-```
-
-`$d\src\payloadprobe\Patcher.java` - injects logging only with JDK classes, never
-with a helper of its own (that is a dead end):
-
-```java
-package payloadprobe;
-
-import org.objectweb.asm.*;
-
-public final class Patcher {
-    private static final String DEC = "(Lnet/minecraft/network/FriendlyByteBuf;)Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;";
-    private static final String BUF = "net/minecraft/network/FriendlyByteBuf";
-
-    public static byte[] patch(byte[] bytes) {
-        ClassReader reader = new ClassReader(bytes);
-        ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_MAXS);
-        reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
-            @Override
-            public MethodVisitor visitMethod(int a, String method, String desc, String sig, String[] ex) {
-                MethodVisitor mv = super.visitMethod(a, method, desc, sig, ex);
-                if (!"decode".equals(method) || !DEC.equals(desc)) return mv;
-                return new MethodVisitor(Opcodes.ASM9, mv) {
-                    @Override
-                    public void visitCode() {
-                        super.visitCode();
-                        begin("P8 ");
-                        super.visitVarInsn(Opcodes.ALOAD, 1);
-                        super.visitMethodInsn(Opcodes.INVOKEVIRTUAL, BUF, "readableBytes", "()I", false);
-                        super.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/StringBuilder", "append", "(I)Ljava/lang/StringBuilder;", false);
-                        end();
-                    }
-                    @Override
-                    public void visitInsn(int opcode) {
-                        if (opcode == Opcodes.ARETURN) {
-                            begin("P8EXIT ");
-                            super.visitVarInsn(Opcodes.ALOAD, 1);
-                            super.visitMethodInsn(Opcodes.INVOKEVIRTUAL, BUF, "readableBytes", "()I", false);
-                            super.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/StringBuilder", "append", "(I)Ljava/lang/StringBuilder;", false);
-                            end();
-                        }
-                        super.visitInsn(opcode);
-                    }
-                    private void begin(String text) {
-                        super.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/System", "err", "Ljava/io/PrintStream;");
-                        super.visitTypeInsn(Opcodes.NEW, "java/lang/StringBuilder");
-                        super.visitInsn(Opcodes.DUP);
-                        super.visitMethodInsn(Opcodes.INVOKESPECIAL, "java/lang/StringBuilder", "<init>", "()V", false);
-                        super.visitLdcInsn(text);
-                        super.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/StringBuilder", "append", "(Ljava/lang/String;)Ljava/lang/StringBuilder;", false);
-                    }
-                    private void end() {
-                        super.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/StringBuilder", "toString", "()Ljava/lang/String;", false);
-                        super.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V", false);
-                    }
-                };
-            }
-        }, 0);
-        return writer.toByteArray();
-    }
-    private Patcher() {}
-}
-```
-
-Package it as a fat jar so ASM travels with the agent:
-
-```powershell
-& "$jdk\javac.exe" --release 21 -cp $asm -d "$d\classes" "$d\src\payloadprobe\Agent.java" "$d\src\payloadprobe\Patcher.java"
-Copy-Item "$d\classes\payloadprobe" "$d\fat\payloadprobe" -Recurse -Force
-Push-Location "$d\fat"; & "$jdk\jar.exe" xf $asm; Pop-Location
-@'
-Premain-Class: payloadprobe.Agent
-'@ | Set-Content "$d\manifest.txt" -Encoding ascii
-Push-Location "$d\fat"; & "$jdk\jar.exe" cfm "$d\probe.jar" "$d\manifest.txt" payloadprobe org; Pop-Location
-```
-
-### Run it
-
-The instance JVM arguments live in `instance.cfg`; edit the file while Prism is
-closed, launch from Prism, then **reset the line to empty afterwards**.
-
-```powershell
-$cfg = "$env:APPDATA\PrismLauncher\instances\Sighmonk Modpack 1.21.1\instance.cfg"
-$t = Get-Content $cfg -Raw
-$t = $t -replace '(?m)^JvmArgs=.*$', ('JvmArgs="-javaagent:' + $env:TEMP + '/payloadprobe/probe.jar"')
-Set-Content -Path $cfg -Value $t -Encoding utf8 -NoNewline
-```
-
-Join the world, then read `logs/latest.log` - the game redirects `System.err` into
-it, so the lines arrive as `[STDERR]: P8 ...`:
+The exception does not name the payload. The probe does. It is a `-javaagent` that
+rewrites `CustomPacketPayload$1#decode` and prints, for every payload the client decodes:
 
 ```text
-P8 135                       <- readableBytes when decode starts
-P8EXIT 71                    <- readableBytes when decode returns
+P8IN  <payload id, first 48 bytes decoded as UTF-8>
+P8OUT <bytes still unread when the codec returned>
 ```
 
-The `P8EXIT` with a non-zero value immediately before the `Exception caught in
-connection` line names the offender. In this incident it was
-`heracles:main/v1/heracles/sync_pinned_quests` with `135` in and `71` left.
+The `P8OUT` line with a non-zero value immediately before `Exception caught in
+connection` names the offender. On 2026-12-14 that was
+`heracles:main/v1/heracles/sync_quest_progress` with `78` left after a `0` for
+`sync_pinned_quests`, which is what ruled the pinned list out.
 
-### Clean up
+`scripts/payload-probe.ps1` builds it and attaches it:
 
 ```powershell
-$cfg = "$env:APPDATA\PrismLauncher\instances\Sighmonk Modpack 1.21.1\instance.cfg"
-$t = (Get-Content $cfg -Raw) -replace '(?m)^JvmArgs=.*$', 'JvmArgs=""'
-Set-Content -Path $cfg -Value $t -Encoding utf8 -NoNewline
+.\scripts\payload-probe.ps1 -Install   # build and set JvmArgs on the instance
+.\scripts\payload-probe.ps1            # build only, prints the jar path
+.\scripts\payload-probe.ps1 -Remove    # reset JvmArgs
 ```
 
-Also check that `JoinWorldOnLaunch` and `WrapperCommand` are empty - earlier
-attempts set them and left them behind.
+Three details decide between a working probe and an evening lost to silence, and the
+script handles all three:
+
+- The agent must be compiled for Java 21 (`--release 21`). A jar built for Java 25 is
+  class version 69, the game runs 65, and `-javaagent` fails before `premain` with no
+  message in any log.
+- Injected code may only call JDK classes (`System.err`, `StringBuilder`,
+  `ByteBuf.toString`, `Math.min`). A helper class of the probe's own is invisible to the
+  loader that defines the patched class, and the player is kicked with the agent's own
+  `NoClassDefFoundError`.
+- Hook `net/minecraft/network/protocol/common/custom/CustomPacketPayload$1`, not
+  `NetworkRegistry.getCodec`. NeoForge 21.1.268 resolves the codec from the registry map
+  inside that anonymous class; `getCodec` is only the fallback for unknown ids, so it
+  prints nothing for the payload that breaks.
+
+Launch from the Play button. `prismlauncher.exe --launch "<instance>"` only opens the
+instance window, and Prism empties `JoinWorldOnLaunch` on start, so a scripted launch
+never auto-joins.
 
 ## Dead ends
 
@@ -339,9 +239,15 @@ part of the instance name as the main class, and a corrected command dies with
   mod's public API.
 - `const` or `let` inside a `try` block throws `InternalError: redeclaration of
   var handler`. Declare every local as `var` at the top of the function.
+- `java.nio.file.Files` is blocked by KubeJS' class filter:
+  `InternalError: Failed to load Java class 'java.nio.file.Files': Class is not allowed
+  by class filter!`. Use a `Path` you already have and call `.toFile().delete()`, and
+  never assume a `Java.loadClass` succeeded.
 - Both failures above are swallowed by a `try`/`catch` that only warns once, so the
   script looks "installed" while doing nothing. Read the first world load in
-  `latest.log`, not the absence of a crash.
+  `latest.log`, not the absence of a crash. On 2026-12-14 exactly this happened: a
+  `ServerEvents.loaded` sweep that deleted the pin file never ran, and the join still
+  failed.
 
 ### A fix that is not merged is not a fix
 
