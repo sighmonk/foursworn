@@ -2616,7 +2616,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-spells-gear.pw.toml"
-hash = "6629cd1c45bdfdfba05f8bd452e096a87ba8089f30ccbd1a655616fa59ff3f4d"
+hash = "23c4b924a5e0a38afe117d502fd9549f3401b0bb1c7d42a1beebc498cab5e07b"
 metafile = true
 
 [[files]]
