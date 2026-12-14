@@ -1,2 +1,4 @@
-modpack_mode = true
-show_welcome_screen = false
+##[customization]
+
+B:modpack_mode = 'true';
+B:show_welcome_screen = 'false';
