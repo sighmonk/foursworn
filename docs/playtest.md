@@ -191,6 +191,8 @@ that the screen opened.
       stays closed during the fight, and the name shows `Tier 1`.
 - [ ] The dragon attacks on EDF's timer instead of circling forever, damage lowers
       the tier bar, and relogging mid-fight keeps the bar and the portal closed.
+- [ ] EDF's summoning wave brings Endermaptera, an End Islands Enderman, an Iron's
+      Spells necromancer and a Born in Chaos bone imp instead of vanilla zombies.
 - [ ] Kill it: `bosses_final_dragon` completes for everyone within 64 blocks, the
       repeatable card resets, and the next ritual spawns `Tier 2` with visibly more
       health.
