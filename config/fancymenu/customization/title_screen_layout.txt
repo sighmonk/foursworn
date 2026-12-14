@@ -71,7 +71,7 @@ element {
   x = 0
   y = 24
   width = 352
-  height = 65
+  height = 57
   stretch_x = false
   stretch_y = false
   stay_on_screen = true
