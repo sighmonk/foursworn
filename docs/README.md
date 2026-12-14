@@ -51,9 +51,10 @@ reaches a player.
   third-party log lines that are safe to ignore.
 - [tooling.md](tooling.md) - what each script does, packwiz commands for adding
   and bumping mods, and troubleshooting.
-- [join-disconnect.md](join-disconnect.md) - "connection lost" on world join: how a
-  custom-payload length mismatch is traced to the sending mod with a `-javaagent`
-  probe, the Heracles pinned-quest case, and the dead ends worth skipping.
+- [join-disconnect.md](join-disconnect.md) - "connection lost" on world join: the
+  runbook, the `scripts/payload-probe.ps1` probe that names the sending mod, the
+  Heracles quest-sync case, and the dead ends worth skipping. Start here when a join
+  fails with `custom_payload ... found N bytes extra`.
 
 Repository-wide rules live in [AGENTS.md](../AGENTS.md). This folder only carries
 the detail that does not belong in the root file.
