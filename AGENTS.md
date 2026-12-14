@@ -141,7 +141,13 @@ tier; trees run left to right, so tiers step along `x`.
 ## Related
 
 - [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) - NeoForge
-  multi-module repo for the custom Java mods the pack pins.
+  multi-module repo for the custom Java mods the pack pins. When a request says
+  "my mod", it means a module there, not a file in this pack: `sighmonk-core`
+  (sighmonk's Core), `sighmonk-advancements` (sighmonk's Advancements),
+  `sighmonk-bosses` (sighmonk's Bosses), `sighmonk-spells-gear` (sighmonk's
+  Spells & Gear), `sighmonk-summons` (sighmonk's Summons) and `sighmonk-tokens`
+  (sighmonk's Tokens). Pack-side behaviour stays in `config/` and `kubejs/`; a
+  change that needs Java belongs in that repository.
 
 ## Workflow
 
