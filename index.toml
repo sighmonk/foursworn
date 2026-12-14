@@ -122,7 +122,7 @@ hash = "6681ad12cd0752686dd2bf2ccd397a883be519546744db41ecd25d6f842a40f8"
 
 [[files]]
 file = "config/fancymenu/assets/title_logo.png"
-hash = "3b39e49e09c0f4418372074087b93114c88a7384adb5178fa1c2adc214380c65"
+hash = "1ace94adafe2e95c53867e483e2db81c800fc02868db75cba7b7011a258f9f56"
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
@@ -138,7 +138,7 @@ hash = "58f003cef204f82784286d5097663ddb8ae9aa35a90f2a0db600c268098db2b2"
 
 [[files]]
 file = "config/fancymenu/customization/title_screen_layout.txt"
-hash = "917dae5cee00929c329bfebe16afdec015a264b45a4e1a65d9cb85c8d6484942"
+hash = "23f24210fe03ff4a3eaf53a818269adf2476949bbd64f4d4bcd0ca1ca0834394"
 
 [[files]]
 file = "config/fancymenu/options.txt"
