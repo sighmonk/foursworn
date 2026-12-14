@@ -94,14 +94,23 @@ function capturePortal(level) {
   return positions.join(';')
 }
 
-function reopenPortal(server) {
+function setPortalBlocks(server, block) {
   const stored = server.persistentData.getString(PORTAL_KEY)
   if (!stored) return
   stored.split(';').filter(Boolean).forEach(position => {
     const [x, y, z] = position.split(',')
-    server.runCommandSilent(`execute in minecraft:the_end run setblock ${x} ${y} ${z} minecraft:end_portal replace`)
+    server.runCommandSilent(`execute in minecraft:the_end run setblock ${x} ${y} ${z} ${block} replace`)
   })
+}
+
+function reopenPortal(server) {
+  if (!server.persistentData.getString(PORTAL_KEY)) return
+  setPortalBlocks(server, 'minecraft:end_portal')
   server.persistentData.remove(PORTAL_KEY)
+}
+
+function closePortal(server) {
+  setPortalBlocks(server, 'minecraft:air')
 }
 
 // The portal must stay closed for the whole fight. The guard only starts after the
@@ -110,30 +119,22 @@ function reopenPortal(server) {
 let portalGuardDelay = 0
 let portalCheckDelay = 0
 
-// KubeJS runCommandSilent returns void, so ask the command manager for the result
-// when the script needs to know whether a selector matched anything.
-function commandResult(server, command) {
-  return server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command)
+// KubeJS command helpers return void, so probe the loaded entity list directly.
+function findTaggedDragon(server) {
+  let found = null
+  server.entities.forEach(entity => {
+    if (found) return
+    if (`${entity.type}` === 'minecraft:ender_dragon' && entity.getTags().contains(DRAGON_TAG)) {
+      found = entity
+    }
+  })
+  return found
 }
 
 // A command-summoned dragon never joins EndDragonFight, so it gets no vanilla boss
 // bar. Keep our own bar on the fight instead and let EDF own the attacks.
 function hasTaggedDragon(server) {
-  return commandResult(
-    server,
-    `execute in minecraft:the_end if entity @e[type=minecraft:ender_dragon,tag=${DRAGON_TAG}]`
-  ) > 0
-}
-
-function taggedDragonHas(server, tag) {
-  return commandResult(
-    server,
-    `execute in minecraft:the_end as @e[type=minecraft:ender_dragon,tag=${DRAGON_TAG}] if entity @s[tag=${tag}]`
-  ) > 0
-}
-
-function dragonEngaged(server) {
-  return taggedDragonHas(server, 'engaged')
+  return !!findTaggedDragon(server)
 }
 
 function applyTierSetup(server, tier) {
@@ -262,9 +263,10 @@ EntityEvents.spawned('fiw_bosses:boss', event => {
     // the tier setup has to land after that; the tick loop also retries until EDF
     // tags the dragon engaged, which covers a restart before this callback runs.
     server.scheduleInTicks(10, () => {
-      if (taggedDragonHas(server, 'ticked') && !dragonEngaged(server)) {
-        applyTierSetup(server, tier)
-      }
+      const dragon = findTaggedDragon(server)
+      if (!dragon) return
+      const tags = dragon.getTags()
+      if (tags.contains('ticked') && !tags.contains('engaged')) applyTierSetup(server, tier)
     })
   })
 })
@@ -279,6 +281,7 @@ EntityEvents.death('minecraft:ender_dragon', event => {
 
   reopenPortal(server)
   hideDragonBar(server)
+  server.runCommandSilent('execute in minecraft:the_end run kill @e[tag=sighmonk_dragon_minion]')
 
   const next = Math.min(currentTier(server) + 1, MAX_TIER)
   server.persistentData.putInt(TRIAL_TIER_KEY, next)
@@ -310,39 +313,40 @@ EntityEvents.beforeHurt(event => {
 // reopen or hide the bar on world unload, or a relog loses the active fight.
 let barCheckDelay = 0
 let barAttached = false
+let portalRecoveryChecked = false
 
 ServerEvents.tick(event => {
   const server = event.server
   guardPortal(server)
-
-  const hasBarKey = !!server.persistentData.getString(BOSS_BAR_KEY)
-  if (!hasBarKey && barCheckDelay > 0) {
-    barCheckDelay--
-    return
-  }
-  if (!hasBarKey) barCheckDelay = 20
-
-  if (!hasTaggedDragon(server)) {
-    if (hasBarKey) hideDragonBar(server)
-    return
-  }
-
-  if (!hasBarKey || !barAttached) {
-    showDragonBar(server, currentTier(server))
-    updateDragonBar(server)
-    if (taggedDragonHas(server, 'ticked') && !dragonEngaged(server)) {
-      applyTierSetup(server, currentTier(server))
-    }
-    return
-  }
 
   if (barCheckDelay > 0) {
     barCheckDelay--
     return
   }
   barCheckDelay = 20
+
+  const dragon = findTaggedDragon(server)
+  const hasBarKey = !!server.persistentData.getString(BOSS_BAR_KEY)
+  if (!dragon) {
+    portalRecoveryChecked = false
+    if (hasBarKey) hideDragonBar(server)
+    return
+  }
+
+  if (!hasBarKey || !barAttached) showDragonBar(server, currentTier(server))
   updateDragonBar(server)
-  if (taggedDragonHas(server, 'ticked') && !dragonEngaged(server)) {
+
+  if (!portalRecoveryChecked && !server.persistentData.getString(PORTAL_KEY)) {
+    portalRecoveryChecked = true
+    const portal = capturePortal(dragon.level)
+    if (portal) {
+      server.persistentData.putString(PORTAL_KEY, portal)
+      closePortal(server)
+    }
+  }
+
+  const tags = dragon.getTags()
+  if (tags.contains('ticked') && !tags.contains('engaged')) {
     applyTierSetup(server, currentTier(server))
   }
 })
