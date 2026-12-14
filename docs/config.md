@@ -40,7 +40,7 @@ because the next sync overwrites them.
 | `config/jade/hide-entities.json` | entity types Jade never shows a tooltip for |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
-| `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat |
+| `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat; the `endfight:load` override keeps the full EDF 5.0.2 setup minus the `tellraw` lines |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
 | `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage, the tower of ochrum and the two `create_structures_arise` pillager structures that caused jigsaw anchor faults |
