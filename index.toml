@@ -138,7 +138,7 @@ hash = "58f003cef204f82784286d5097663ddb8ae9aa35a90f2a0db600c268098db2b2"
 
 [[files]]
 file = "config/fancymenu/customization/title_screen_layout.txt"
-hash = "23f24210fe03ff4a3eaf53a818269adf2476949bbd64f4d4bcd0ca1ca0834394"
+hash = "274cbf00d70bc208e6fc3e23a987e31653b8379c37ac7159e18a0dea4e396212"
 
 [[files]]
 file = "config/fancymenu/options.txt"
