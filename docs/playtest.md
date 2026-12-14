@@ -39,8 +39,11 @@ an Eye of Ender:
 | Purple | Ender Guardian, Ruined Citadel | Gauntlet of Guard |
 
 Place the four colours on the four bedrock pedestals of the Better End Island
-tower. The ritual closes the portal, raises the towers and summons the dragon; the
-portal opens again as soon as the fight starts, so nobody is trapped.
+tower. The ritual closes the portal, raises the towers and summons the dragon. The
+portal stays closed for the whole fight so nobody can leave the island, and returns
+the moment the tagged dragon dies, despawns or the server restarts with no dragon
+left. A restart in the middle of the fight keeps it closed because the dragon and
+the saved portal blocks both persist.
 
 Each dragon has a tier. Tier 1 starts at 750 HP and vanilla contact damage; every
 kill raises the next one:
@@ -172,11 +175,14 @@ that the screen opened.
 
 - [ ] Craft all four Dragon Crystals from Ignis, Maledictus, Scylla and Ender
       Guardian trophies.
-- [ ] The ritual spawns a real Ender Dragon with an EDF bar, the portal is open
-      during the fight, and the name shows `Tier 1`.
+- [ ] The ritual spawns a real Ender Dragon with an EDF bar, the portal stays
+      closed during the fight, and the name shows `Tier 1`.
 - [ ] Kill it: `bosses_final_dragon` completes for everyone within 64 blocks, the
       repeatable card resets, and the next ritual spawns `Tier 2` with visibly more
       health.
+- [ ] The exit portal returns as soon as the tagged dragon dies; abort a fight with
+      `/kill @e[type=minecraft:ender_dragon,tag=sighmonk_playtest_dragon]` and confirm
+      it also returns there, with no permanent lockout.
 - [ ] `/sighmonk playtest reset-dragon` brings the next ritual back to tier 1.
 - [ ] Placing a vanilla end crystal in the End is refused with a hint.
 - [ ] `/sighmonk playtest tokens` and `/sighmonk playtest eyes` still work for ops.
@@ -212,7 +218,7 @@ that the screen opened.
 - Kill the first Ender Dragon; check the EDF bar, the Mad phase and the miniboss.
 - Place a vanilla end crystal in the End and confirm it is refused with a hint.
 - Craft the four Dragon Crystals and run the ritual. Confirm a real Ender Dragon
-  appears (EDF bar and attacks), the portal is open during the fight and the tier
+  appears (EDF bar and attacks), the portal stays closed during the fight and the tier
   in its name matches the last kill.
 - Kill it and confirm `bosses_final_dragon` completes for every player nearby, the
   repeatable card resets, and the next ritual is one tier stronger.
