@@ -201,6 +201,9 @@ that the screen opened.
       Multiplayer, Mods and Options each open their screen.
 - [ ] The "Report a bug" button on the title screen opens the GitHub issue
       chooser in the browser.
+- [ ] In a world and on a server, Esc shows the bottom-left "Report a bug"
+      button; it opens the same issue chooser and never covers the vanilla pause
+      buttons. Closing the browser returns to a working pause menu.
 - [ ] Shrink the window and raise the GUI scale: the title and version stay on
       screen without overlapping the vanilla buttons.
 

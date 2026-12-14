@@ -11,6 +11,7 @@ because the next sync overwrites them.
 | `config/defaultoptions/options.txt` | graphics and keybinds a fresh install starts with |
 | `config/fancymenu/options.txt` | FancyMenu modpack mode: menu bar and hotkeys off, welcome screen off |
 | `config/fancymenu/customization/title_screen_layout.txt` | main menu background, FOURSWORN wordmark, version line and "Report a bug" button |
+| `config/fancymenu/customization/pause_screen_layout.txt` | "Report a bug" button in the Esc menu, bottom-left so it never covers the vanilla buttons |
 | `config/fancymenu/assets/` | pack-owned title background and the generated `version.txt`; a missing FancyMenu leaves the vanilla menu |
 | `config/cwb.json` | borderless fullscreen for Cubes Without Borders |
 | `config/reliable_requiem.json` | what a player keeps and loses on death, and how they respawn |
