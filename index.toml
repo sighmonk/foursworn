@@ -517,6 +517,10 @@ file = "config/irons_spellbooks-server.toml"
 hash = "d03bccc6ba88c41354e7050111dd029f315ce42873b48c5a811218b06e4c5717"
 
 [[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/spectral_hammer.json"
+hash = "3d371118744e32d23fb852a20c242d8de0f4de0db33ab057f9472cc447180d44"
+
+[[files]]
 file = "config/jade/hide-entities.json"
 hash = "92fa955b14ddaed68749818db66f90d0aedb2225db560afc3c3967fa4a7fd894"
 
