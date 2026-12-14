@@ -117,6 +117,22 @@ file = "config/eyeconfig.json"
 hash = "9a8c853952434abb7d84f30abf89b3e91203379aa0ab26df17369c173f6a2c01"
 
 [[files]]
+file = "config/fancymenu/assets/title_background.png"
+hash = "6681ad12cd0752686dd2bf2ccd397a883be519546744db41ecd25d6f842a40f8"
+
+[[files]]
+file = "config/fancymenu/assets/version.txt"
+hash = "3ef06a0f7df0d7628ea8ab23ccb6a09baf828f624009fdc9968080c98774f6d1"
+
+[[files]]
+file = "config/fancymenu/customization/title_screen_layout.txt"
+hash = "26b63a048d5950275b6b2c3cdb07c6c54bed3388a125896652cbcc0c87f3a236"
+
+[[files]]
+file = "config/fancymenu/options.txt"
+hash = "d2596e8572fda39df61a246c7539da57a418e25dd12de9ccd4485b444987b91a"
+
+[[files]]
 file = "config/fiw_bosses/bosses/playtest_reborn_shim.json"
 hash = "4dcadadb9c2de7a0e7f7aec936623013b6f750f50fa0132aabd7f87dce1b47a8"
 
@@ -2145,6 +2161,11 @@ hash = "9bb08d909ea9fb10b51d8a0eb6c6f4dd5ac977da03e88fa5c4b5f1ec53b60b76"
 metafile = true
 
 [[files]]
+file = "mods/fancymenu.pw.toml"
+hash = "7572347e294b9674d207995e0fbec16f84e01ab80fc1988ceb2332c58b292dac"
+metafile = true
+
+[[files]]
 file = "mods/farmers-delight.pw.toml"
 hash = "97347efd9e808841d72fe3599da8a11add8422e97f89ae1c85cdfc0acfa18f96"
 metafile = true
@@ -2280,6 +2301,11 @@ hash = "2dd4bc415aeb9298b8ac5561f5de0704780947d0aa4fb5fc18ef0fa31ba5c678"
 metafile = true
 
 [[files]]
+file = "mods/konkrete.pw.toml"
+hash = "5707b722541648df013644f3b4d50083c77965d536f219df9fac5026f6103777"
+metafile = true
+
+[[files]]
 file = "mods/kotlin-for-forge.pw.toml"
 hash = "52be2f8af37fa9a10f817b3a676e56c9cdf33a3632048d8e922312878244b794"
 metafile = true
@@ -2337,6 +2363,11 @@ metafile = true
 [[files]]
 file = "mods/lukis-strongholds.pw.toml"
 hash = "338f32c02d925119fc87cbd69e6539c4c284d56725cae17efaea727067b7a21e"
+metafile = true
+
+[[files]]
+file = "mods/melody.pw.toml"
+hash = "9dff522b00f5269538d0351536f34b22384996de30be454ef1369f1b1e5c1aeb"
 metafile = true
 
 [[files]]
