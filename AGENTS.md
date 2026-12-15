@@ -44,6 +44,9 @@ the source.
 # regenerate the rendered skill trees after editing config/puffish_skills
 .\scripts\generate-skill-trees.ps1
 
+# deep-validate Pufferfish skill trees (also run by validate.ps1)
+.\scripts\validate-skills.ps1
+
 # rebuild CREDITS.md after adding, removing or replacing a mod (needs network)
 .\scripts\generate-credits.ps1
 
@@ -124,7 +127,8 @@ tier; trees run left to right, so tiers step along `x`.
 
 ## Verification
 
-- `.\scripts\validate.ps1` must exit 0 before any commit. It also fails when
+- `.\scripts\validate.ps1` must exit 0 before any commit. It also runs
+  `.\scripts\validate-skills.ps1` for Pufferfish tree structure, and fails when
   `docs/keybinds.md`, `docs/keybinds.svg` or `docs/skills.html` are stale, so run
   `.\scripts\generate-keybind-map.ps1` after changing a binding and
   `.\scripts\generate-skill-trees.ps1` after changing a skill tree.
