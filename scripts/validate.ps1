@@ -95,6 +95,23 @@ if (Test-Path -LiteralPath $skillTrees) {
     $failed++
 }
 
+# Pufferfish skill trees: structural checks beyond JSON parsing (dangling
+# connections, missing definitions, roots, layout grid and attribute ids).
+$validateSkills = Join-Path $root 'scripts\validate-skills.ps1'
+if (Test-Path -LiteralPath $validateSkills) {
+    $global:LASTEXITCODE = 0
+    & $validateSkills
+    if ($LASTEXITCODE -ne 0) {
+        Write-Output 'FAIL skill tree structure'
+        $failed++
+    } else {
+        Write-Output 'ok   skill tree structure'
+    }
+} else {
+    Write-Output 'FAIL scripts/validate-skills.ps1 is missing'
+    $failed++
+}
+
 $packwiz = Join-Path $root 'tools\packwiz.exe'
 if (Test-Path -LiteralPath $packwiz) {
     & $packwiz refresh

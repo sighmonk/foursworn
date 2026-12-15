@@ -45,7 +45,9 @@ Run this after every change to `config/`, `mods/` or `pack.toml`.
    `config/defaultoptions/options.txt`.
 6. Runs `scripts/generate-skill-trees.ps1 -Check` and fails when
    `docs/skills.html` no longer matches `config/puffish_skills`.
-7. Exits `1` if any check failed, `0` otherwise. Without `tools/` it prints
+7. Runs `scripts/validate-skills.ps1` and fails when a Pufferfish skill tree is
+   structurally broken (see below).
+8. Exits `1` if any check failed, `0` otherwise. Without `tools/` it prints
    `skip packwiz refresh` and still checks JSON, mod metadata, the generated docs
    and the index.
 
@@ -113,6 +115,29 @@ The script is read-only: it writes `docs/skills.html` and nothing else. Missing
 definitions or connections do not break the page; they print as `hint <text>` so
 the tree can still be inspected while the JSON is fixed. `validate.ps1` runs it
 with `-Check`, so a tree edit without regenerating fails CI.
+
+## [validate-skills.ps1](../scripts/validate-skills.ps1)
+
+Deep validation of `config/puffish_skills`, called from `validate.ps1` so CI
+catches structural mistakes before a client launch prints "Invalid configuration":
+
+- every category in `config.json` matches `[a-z0-9_-]+` and has `category.json`,
+  `definitions.json`, `skills.json` and `connections.json`
+- every connection endpoint exists in `skills.json`
+- every skill's `definition` exists in `definitions.json`
+- every category has exactly one `root: true` skill and every skill is reachable
+  from it
+- positions keep the tree grid (x on the 90 px tier grid with one 180 px phase per
+  category, y on a 60 px or 96 px step) with no overlapping nodes
+- `puffish_skills:attribute` rewards use valid vanilla 1.21.1
+  `minecraft:generic.*` ids, and well-formed modded ids elsewhere
+
+```powershell
+.\scripts\validate-skills.ps1
+```
+
+It exits `1` with the failing file and reason, `0` otherwise. Pufferfish skill ids
+stay permanent, so this is a structural check, not a rename helper.
 
 ## [generate-wither-mausoleum.py](../scripts/generate-wither-mausoleum.py)
 
@@ -245,8 +270,8 @@ sync, then launch the instance.
 [.github/workflows/validate.yml](../.github/workflows/validate.yml) runs on every
 push to `main` and on every pull request, on `windows-latest`:
 
-1. `./scripts/validate.ps1` - JSON, mod metadata, the keybind map and the full
-   index, without downloading packwiz.
+1. `./scripts/validate.ps1` - JSON, mod metadata, the keybind map, skill tree
+   structure and the full index, without downloading packwiz.
 2. `git ls-files -- '*.jar' '*.mrpack'` must be empty, so a jar cannot slip into
    the repository.
 
