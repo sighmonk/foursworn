@@ -293,7 +293,10 @@ push to `main` (and on manual dispatch):
 3. `scripts/export-mrpack.ps1` exports the pack twice, filtered by the `side`
    field: `foursworn-v<version>-client.mrpack` for players and
    `foursworn-v<version>-server.mrpack` for a dedicated server.
-4. The bump is committed to `main`, tagged `v<version>`, and both files are
+4. `scripts/check-mrpack.ps1` compares every exported mod list, including
+   `overrides/mods/`, against `mods/*.pw.toml` and fails on a missing or extra
+   mod before anything is published.
+5. The bump is committed to `main`, tagged `v<version>`, and both files are
    attached to a new release with generated notes. When `pack.toml` already
    carries the release version there is nothing to commit, so the tag goes on the
    merge commit instead.
@@ -317,13 +320,17 @@ Local export, the same artifacts the workflow builds:
 ```powershell
 .\scripts\export-mrpack.ps1 -Side client -Output dist\foursworn-v0.1.0-client.mrpack
 .\scripts\export-mrpack.ps1 -Side server -Output dist\foursworn-v0.1.0-server.mrpack
+.\scripts\check-mrpack.ps1 -Side client -Path dist\foursworn-v0.1.0-client.mrpack
+.\scripts\check-mrpack.ps1 -Side server -Path dist\foursworn-v0.1.0-server.mrpack
 ```
 
 The script runs `packwiz modrinth export` and then drops every file whose
 `env.client` or `env.server` is `unsupported` from that export's
 `modrinth.index.json` (and from `overrides/` if present). With today's metadata
 that means the client file omits `netherportalfix` and the server file omits the
-36 client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
+46 client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
+`check-mrpack.ps1` is the guard that the exported list still matches the
+declared `side` of every mod.
 
 Modrinth-hosted mods and the Sighmonk GitHub releases stay as downloads in
 `modrinth.index.json`. Three CurseForge-only mods (`alltheleaks`,

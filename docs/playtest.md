@@ -129,15 +129,17 @@ are not bugs.
 
 ### Dedicated server
 
-1. Download `foursworn-vX.Y.Z-server.mrpack` from the release.
-2. Install it with a hosting panel or unpack the `overrides/` folder and download
-   every file listed in `modrinth.index.json`.
-3. Java 21, at least 4 GB of RAM, TCP `25565` and UDP `24454` for voice chat.
-4. Set `online-mode=true` and a whitelist in `server.properties`.
-5. Give the testers operator permissions only if they need the playtest commands.
+1. Download `foursworn-vX.Y.Z-server.mrpack` from the release and follow the
+   dedicated server steps in [install.md](install.md#dedicated-server).
+2. Use Java 21, NeoForge 21.1.268 and at least 4 GB of RAM; open TCP `25565` and
+   UDP `24454` for voice chat.
+3. Set `online-mode=true` and a whitelist in `server.properties`.
+4. Give the testers operator permissions only if they need the playtest commands.
 
 Do not add client-only mods to the server and do not change the pack version per
-player. `Better Compatibility Checker` and the mod list must match on both sides.
+player. YDM's Weapon Master and Loot Journal are client-only and are not part of
+the server pack. `Better Compatibility Checker` compares the pack version on
+join, so every player and the server need the same release.
 
 ## Operator commands
 

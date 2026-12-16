@@ -48,6 +48,14 @@ jobs:
           ./scripts/export-mrpack.ps1 -Side client -Output "dist/foursworn-v$env:VERSION-client.mrpack"
           ./scripts/export-mrpack.ps1 -Side server -Output "dist/foursworn-v$env:VERSION-server.mrpack"
 
+      - name: Check .mrpack mod lists
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          ./scripts/check-mrpack.ps1 -Side client -Path "dist/foursworn-v$env:VERSION-client.mrpack"
+          ./scripts/check-mrpack.ps1 -Side server -Path "dist/foursworn-v$env:VERSION-server.mrpack"
+
       - name: Commit version and tag
         shell: pwsh
         env:
