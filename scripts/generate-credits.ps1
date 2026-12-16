@@ -116,11 +116,20 @@ foreach ($mod in ($mods | Where-Object Source -eq 'curseforge')) {
 }
 
 foreach ($mod in ($mods | Where-Object Source -eq 'github')) {
-    $rows += [pscustomobject]@{
-        Name    = $mod.Name
-        Authors = 'Sighmonk'
-        License = 'All Rights Reserved, modpack use allowed'
-        Link    = "[GitHub](https://github.com/sighmonk/sighmonk-mods/releases)"
+    if ($mod.Id -match '^https://github\.com/sighmonk/Heracles/') {
+        $rows += [pscustomobject]@{
+            Name    = $mod.Name
+            Authors = 'Terrarium Earth (patched build)'
+            License = 'MIT'
+            Link    = "[GitHub](https://github.com/sighmonk/Heracles/releases)"
+        }
+    } else {
+        $rows += [pscustomobject]@{
+            Name    = $mod.Name
+            Authors = 'Sighmonk'
+            License = 'All Rights Reserved, modpack use allowed'
+            Link    = "[GitHub](https://github.com/sighmonk/sighmonk-mods/releases)"
+        }
     }
 }
 

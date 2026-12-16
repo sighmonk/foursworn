@@ -1,13 +1,14 @@
 # Installing Foursworn
 
-The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 253 mods.
+The pack has 265 mods in source: Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
+A client installation gets 264 mods; a dedicated server gets 219.
 
 ## What you need
 
 - Minecraft: Java Edition with a Microsoft account
 - Java 21, 64-bit (Temurin is the safe pick)
-- 6 GB of RAM assigned to the instance - Distant Horizons and 253 mods do not fit
-  comfortably in the default 2 GB
+- 6 GB of RAM assigned to the instance - Distant Horizons and the full mod list
+  do not fit comfortably in the default 2 GB
 - Roughly 3 GB of free disk after the first launch
 
 ## Fastest: Prism Launcher
@@ -23,9 +24,9 @@ The pack is client-side: Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 253 mods.
 **Modrinth App** works the same way: Add instance -> From file -> select the
 `.mrpack`. MultiMC and ATLauncher can import the format too.
 
-The import needs internet: 244 mods are downloaded from `cdn.modrinth.com`, six
-from the `sighmonk-mods` GitHub release, and the three CurseForge-only mods are
-bundled inside the `.mrpack`.
+The import needs internet: most mods are downloaded from `cdn.modrinth.com`, the
+Sighmonk mods and the patched Odyssey Quests build from their GitHub releases,
+and the three CurseForge-only mods are bundled inside the `.mrpack`.
 
 ## Dedicated server
 
@@ -36,16 +37,78 @@ Every release ships two files:
 | `foursworn-vX.Y.Z-client.mrpack` | players, singleplayer |
 | `foursworn-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
 
-The server file drops the 40 client-only mods (Sodium, EntityCulling,
-ImmediatelyFast, Xaero's maps, AppleSkin, ...); the client file drops
-`NetherPortalFix`, which only does something on the logical server. Everything
-else is in both.
+The server file has 219 mods and drops the 46 client-only ones (Sodium,
+EntityCulling, ImmediatelyFast, Xaero's maps, AppleSkin, YDM's Weapon Master,
+Loot Journal, ...). YDM's Weapon Master is optional on the server and Loot
+Journal does not support a server at all, so neither belongs in the server
+mods folder. The client file has 264 mods and drops `NetherPortalFix`, which
+only does something on the logical server. Everything else is in both.
 
-A dedicated server needs Java 21, NeoForge 21.1.268 and at least 4 GB of RAM.
-Hosting panels and tools that accept Modrinth packs can import the server file
-directly. If yours cannot, the file is a zip: unpack `overrides/` into the server
-directory and download every file listed in `modrinth.index.json` to the same
-relative path.
+Use a fresh server directory and the same pack version as every player.
+`Better Compatibility Checker` compares the pack version on join.
+
+### Requirements
+
+- Java 21, 64-bit (Temurin is the safe pick)
+- NeoForge 21.1.268, the same loader as the client pack
+- at least 4 GB of RAM for the server, 6 GB recommended
+- TCP `25565` (change it in `server.properties` if needed)
+- UDP `24454` if Simple Voice Chat is enabled
+
+### Option A: hosting panel
+
+Import `foursworn-vX.Y.Z-server.mrpack` as a Modrinth pack, or upload it to the
+panel's pack installer. Select Java 21, NeoForge 21.1.268 and at least 4 GB of
+RAM, then start the server once so it creates `server.properties`, `eula.txt`
+and the world.
+
+### Option B: manual install
+
+1. Download `foursworn-vX.Y.Z-server.mrpack` from the release, plus the NeoForge
+   21.1.268 installer from `neoforged.net`.
+2. In an empty server directory run:
+
+   ```powershell
+   java -jar neoforge-21.1.268-installer.jar --installServer
+   ```
+
+3. Open the `.mrpack` as a zip and copy the contents of `overrides/` into the
+   server directory, preserving the folder layout (`config/`, `kubejs/`, and the
+   bundled `mods/` jars).
+4. Read `modrinth.index.json` from the same zip. For every entry in `files`,
+   download `downloads[0]` to the relative `path` in the server directory and
+   check the file against the listed SHA-512 (or SHA-1) hash. Do not copy jars
+   from a client instance: the client-only mods listed above must stay out of the
+   server.
+5. Open `eula.txt`, set `eula=true`, then edit `server.properties`: keep
+   `online-mode=true`, set a whitelist if the server is public and choose the
+   port.
+6. Start the server with `run.bat` on Windows or `./run.sh` on Linux. A first
+   launch takes a few minutes while the mods create their configuration and the
+   world generates.
+
+### Updating an existing server
+
+1. Stop the server and make a backup of the world and `server.properties`.
+2. Download the new `foursworn-vX.Y.Z-server.mrpack` for the same version as
+   the clients.
+3. Replace `config/`, `kubejs/` and the mods listed in `modrinth.index.json`
+   with the new files. Delete jars that are no longer in that index so two
+   versions of the same mod cannot load together.
+4. Keep the world, `server.properties`, `whitelist.json` and other runtime files.
+5. Start the server and check the log for the pack version and mod count before
+   players connect.
+
+A dedicated server with world generation and the full mod list needs more
+memory than the default 1-2 GB; start with 4 GB and raise it if the log has
+out-of-memory errors or chunk generation causes long pauses.
+
+### Joining problems
+
+If a player is disconnected as soon as they join, check the client log for
+`custom_payload`, `DecoderException` or `bytes extra` and see
+[join-disconnect.md](join-disconnect.md). The server and every client must
+both contain the patched Odyssey Quests jar pinned by the pack.
 
 ## From source (contributors)
 

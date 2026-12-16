@@ -13,8 +13,12 @@ occurrence takes minutes instead of an evening.
 
 ## Runbook: it happened again
 
-Stop at the first step that explains the byte count.
+Stop at the first step that explains the error.
 
+0. **If the log has `registryAccessSupplier is null` instead of a byte count**, this is
+   the dedicated-server Heracles startup bug, not the decoder-skip bug below. Jump to
+   [Dedicated server: registry access is null](#dedicated-server-registry-access-is-null)
+   and check that both sides have the patched Heracles jar.
 1. **Note the byte count.** `found 78 bytes extra` separates a known cause from a new
    one. Known so far: 71 and 78 both came from Heracles quest sync, fixed in
    `sighmonk_core` 0.2.4.
@@ -135,15 +139,63 @@ the patch has to live in the decoder.
 
 
 
+## Dedicated server: registry access is null
+
+Seen on 2026-12-16 on a remote dedicated server. The dedicated server works and
+singleplayer works, but every player is disconnected during quest sync:
+
+```text
+Failed decoding custom payload heracles:main/v1/heracles/sync_quests:
+java.lang.NullPointerException: Cannot invoke "java.util.function.Supplier.get()"
+because "earth.terrarium.heracles.Heracles.registryAccessSupplier" is null
+```
+
+The client stack trace names `Heracles.getRegistryAccess`, `SyncQuestsPacket$Type.decode`
+and `CustomPacketPayload$1.decode`. It is **not** the `bytes extra` decoder shape:
+the byte stream is consumed correctly, the packet decoder crashes before it can
+return.
+
+Root cause, tracked upstream as
+[terrarium-earth/Heracles#292](https://github.com/terrarium-earth/Heracles/issues/292):
+
+- `Heracles.setRegistryAccess(...)` is called only from the server starting event.
+- Heracles 2.0.3 contains `HeraclesClient.init()`, which installs the client
+  supplier backed by `Minecraft.getInstance().getConnection().registryAccess()`,
+  but `HeraclesNeoForgeClient.onClientSetup` never calls it.
+- Singleplayer hides the bug because the integrated server runs in the same
+  process and its server-side call sets the static supplier for both sides.
+- On a dedicated server the client supplier stays null and the first
+  `sync_quests` packet fails to decode.
+
+Upstream fixed this in
+[commit `0f71ee80`](https://github.com/terrarium-earth/Heracles/commit/0f71ee807a8e6fd1189a90085b0ff13995dc99bb)
+(`Add calls to HeraclesClient.init()...`). There is no Modrinth release newer
+than 2.0.3 with that commit, so the pack pins a patched build of that commit as
+`heracles-neoforge-1.21.1-2.0.3.jar` for both the client and the server.
+
+To check an instance or server:
+
+```powershell
+Get-ChildItem <instance-or-server>\mods -Filter 'heracles-neoforge-1.21.1-2.0.3.jar' |
+    Get-FileHash -Algorithm SHA256
+```
+
+The hash must match `mods/odyssey-quests.pw.toml` in the pack. If an older
+Heracles jar is still present next to it, remove the old jar: two versions of
+the same mod fail to load. Then restart the server and reconnect the client.
+
 ## Verifying a fix
 
-The regression test is simply a join, because the progress packet is sent on every
+The regression test is a join, because the progress packet is sent on every
 join:
 
-1. `.\scripts\sync-instance.ps1`, launch, join a new world.
-2. In `logs/latest.log` there must be no `bytes extra` and no
+1. Singleplayer: `.\scripts\sync-instance.ps1`, launch, join a new world.
+2. Dedicated server: install the server `.mrpack`, start the server, join with
+   the client `.mrpack` (do this at least once for any `join-disconnect` fix).
+3. In `logs/latest.log` there must be no `bytes extra`, no
+   `registryAccessSupplier`, no `DecoderException` and no
    `Client disconnected with reason`.
-3. To confirm the patch is live rather than the symptom being absent by luck, run the
+4. To confirm the patch is live rather than the symptom being absent by luck, run the
    probe below: every `P8OUT` must print `0`.
 
 If a join still fails, delete the stale save data and retry - it is only a list of ids:
