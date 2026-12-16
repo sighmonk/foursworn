@@ -153,9 +153,25 @@ first crash rather than reporting this one alone.
 2026-12-12 and 2026-12-13 sessions the biggest stalls landed at world entry (view
 distance change, `Chunksmith: LOD store enabled`) and alongside Chunksmith in-band LOD
 fetch/inject and chunk generation: 34.9 s, 23.6 s, 15.4 s and 14.2 s in the reviewed
-logs. That is a correlation from log timestamps, not a named hotspot; the profile is
-still what decides. Start the capture **before** the lag and let spark stop and upload
-it:
+logs.
+
+The 2026-12-16 profile ([spark.lucko.me/z6XtcXqPdU](https://spark.lucko.me/z6XtcXqPdU),
+`/spark profiler --timeout 120`, 120 s, 2116 ticks instead of 2400, about 17.6 TPS) has
+no single busy loop. Shares of the Server thread samples:
+
+| Hotspot | Share | Detail |
+| --- | --- | --- |
+| Entity ticking (`EntityTickList.forEach`) | 33 % | vanilla villagers alone are 6.2 % (`Villager.customServerAiStep` -> `Brain.tick`, mostly `startEachNonRunningBehavior`) |
+| Chunksmith LOD extraction on chunk save/unload (`CsLodExtractor.extractSection`) | ~10 % | mostly `BlockStateParser.serialize` (5.4 %) and `CsLodExtractor$Palette.id` (2.2 %); runs inside `ChunkMap.save` and `ExploredLodGuard.onUnload` |
+| Chunk mob spawning (`NaturalSpawner.spawnForChunk`) | 4.7 % | vanilla, scales with loaded chunks |
+| Datapack tick functions (`ServerFunctionManager.executeTagFunctions`) | 4.0 % | dominated by `endfight:tick` entity-selector scans (`@e[...]`, `scoreboard players reset`, `stopsound`) |
+| Idle between ticks (`waitUntilNextTick`) | 28 % | not a hotspot |
+
+The largest pack-side cost is Chunksmith converting saved and unloaded chunk sections to
+LOD data on the Server thread; `lodFromExploredChunks` in `config/chunksmith/config.json`
+is the switch for that extraction. Villager AI and chunk spawning are vanilla costs that
+scale with the loaded village and chunk count. Start the capture **before** the lag and
+let spark stop and upload it:
 
 ```text
 /spark profiler --timeout 120
