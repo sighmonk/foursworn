@@ -30,7 +30,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Apothic-Enchanting | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apothic-enchanting) |
 | Apothic-Spawners | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apothic-spawners) |
 | AppleSkin | squeek502 | The Unlicense | [Modrinth](https://modrinth.com/mod/appleskin) |
-| Architectury API | Juuz, MaxNeedsSnacks | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/architectury-api) |
+| Architectury API | shedaniel | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/architectury-api) |
 | Artifacts | ochotonida, florens | MIT License | [Modrinth](https://modrinth.com/mod/artifacts) |
 | AttributeFix | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/attributefix) |
 | Axes Are Weapons | Fourmisain | MIT License | [Modrinth](https://modrinth.com/mod/axes-are-weapons) |
@@ -182,7 +182,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Not Enough Animations | tr7zw | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/not-enough-animations) |
 | Not Enough Crashes | natanfudge | MIT License | [Modrinth](https://modrinth.com/mod/notenoughcrashes) |
 | Nyf's Spiders | Nyfaria | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/nyfs-spiders) |
-| Odyssey Quests | AlexNijjar, MsRandom, ThatGravyBoat | MIT License | [Modrinth](https://modrinth.com/mod/odyssey-quests) |
+| Odyssey Quests | Terrarium Earth (patched build) | MIT | [GitHub](https://github.com/sighmonk/Heracles/releases) |
 | Optimized Block Entities [OBE] | maDU59_ | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/obe) |
 | Overflowing Bars | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/overflowing-bars) |
 | Particle Rain | PigCart | MIT License | [Modrinth](https://modrinth.com/mod/particle-rain) |
