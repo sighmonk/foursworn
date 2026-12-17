@@ -386,7 +386,7 @@ hash = "5eec978ce62b4a719fc2e789d58c2a4fc8a9771192809e8fb8db969619d59504"
 
 [[files]]
 file = "config/heracles/quests/longnight/end_stronghold.json"
-hash = "29b937b0e57870aa92e79f0dc7165e2eecbe863e1de950308c32cfcd14b061ff"
+hash = "c8eaba877146bbc18934d0bdf49483685b3935b66281bacbfd9dc9e9041e9924"
 
 [[files]]
 file = "config/heracles/quests/mastery/mastery_alloy.json"

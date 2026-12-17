@@ -650,7 +650,7 @@ Chapter 5 ships in `config/heracles/quests/longnight/` as four quests:
 | Quest | Signal |
 | --- | --- |
 | `end_eyes` | `heracles:composite` with `amount: 12` over sixteen `heracles:item` tasks, one per End Remastered eye |
-| `end_stronghold` | `heracles:structure` `minecraft:stronghold`; Luki's Strongholds replaces the layout but keeps the vanilla structure id |
+| `end_stronghold` | `heracles:location` with a `minecraft:stronghold` structure predicate, which checks the structure pieces at the player's position, so flying above the surface does not count; Luki's Strongholds replaces the layout but keeps the vanilla structure id |
 | `end_elytra` | `heracles:item` `minecraft:elytra` |
 | `end_shulker` | `heracles:item` `#minecraft:shulker_boxes`, so any colour counts |
 
