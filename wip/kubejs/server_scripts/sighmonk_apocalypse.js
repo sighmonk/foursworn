@@ -11,6 +11,13 @@ const SIGIL_MATERIAL = {
   purple: 'minecraft:amethyst_block'
 }
 
+const APOCALYPSE_SUMMON_TROPHY = {
+  red: 'cataclysm:ignitium_ingot',
+  green: 'cataclysm:cursium_ingot',
+  blue: 'cataclysm:essence_of_the_storm',
+  purple: 'cataclysm:gauntlet_of_guard'
+}
+
 ServerEvents.tags('item', event => {
   event.add('sighmonk:end_eyes', [
     'endrem:black_eye',
@@ -48,5 +55,15 @@ ServerEvents.recipes(event => {
       C: `kubejs:apocalypse_core_${color}`,
       E: 'minecraft:ender_eye'
     }).id(`sighmonk:dragon_crystal_${color}`)
+
+    event.shaped(`sighmonk:summon_apocalypse_${color}`, [
+      'NTN',
+      'TET',
+      'NTN'
+    ], {
+      N: 'minecraft:netherite_ingot',
+      T: APOCALYPSE_SUMMON_TROPHY[color],
+      E: 'minecraft:ender_eye'
+    }).id(`sighmonk:summon_apocalypse_${color}`)
   })
 })
