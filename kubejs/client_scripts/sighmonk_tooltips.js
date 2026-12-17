@@ -15,6 +15,28 @@ ClientEvents.lang('en_us', event => {
   event.add('biome.incendium.withered_forest', 'Withered Forest')
 })
 
+const SIGHMONK_SUMMON_TOOLTIPS = [
+  ['sighmonk:summon_wroughtnaut', 'Ferrous Wroughtnaut'],
+  ['sighmonk:summon_night_lich', 'Night Lich'],
+  ['sighmonk:summon_dead_king', 'The Dead King'],
+  ['sighmonk:summon_umvuthi', 'Umvuthi, the Sunbird'],
+  ['sighmonk:summon_frostmaw', 'Frostmaw'],
+  ['sighmonk:summon_sculptor', 'Tongbi, the Sculptor'],
+  ['sighmonk:summon_invoker', 'Invoker'],
+  ['sighmonk:summon_netherite_monstrosity', 'Netherite Monstrosity'],
+  ['sighmonk:summon_ignis', 'Ignis'],
+  ['sighmonk:summon_harbinger', 'The Harbinger'],
+  ['sighmonk:summon_ancient_remnant', 'Ancient Remnant'],
+  ['sighmonk:summon_luxtructosaurus', 'Luxtructosaurus'],
+  ['sighmonk:summon_maledictus', 'Maledictus'],
+  ['sighmonk:summon_scylla', 'Scylla'],
+  ['sighmonk:summon_leviathan', 'The Leviathan'],
+  ['sighmonk:summon_apocalypse_red', 'Echo of Tyros, the Crimson Flame'],
+  ['sighmonk:summon_apocalypse_green', 'Lord Pumpkinhead, the Verdant Rot'],
+  ['sighmonk:summon_apocalypse_blue', 'Void Blossom, the Azure Bloom'],
+  ['sighmonk:summon_apocalypse_purple', 'Ender Guardian, the Violet Warden']
+]
+
 ItemEvents.modifyTooltips(event => {
   // Relics paints relic names with an animated per-character gradient (see
   // docs/config.md); the dynamic handler below flattens that line back.
@@ -26,6 +48,16 @@ ItemEvents.modifyTooltips(event => {
     Text.gray('Sneak + right-click to refund all spent skill points'),
     Text.darkGray('Consumed on use')
   ])
+
+  // The four apocalypse summon items are staged in wip/ with their bosses, so
+  // skip any id that is not registered in the active pack state.
+  SIGHMONK_SUMMON_TOOLTIPS.forEach(([id, boss]) => {
+    if (Item.of(id).isEmpty()) return
+    event.add(id, [
+      Text.gray(`Right-click to summon ${boss}`),
+      Text.darkGray('Consumed on use')
+    ])
+  })
 })
 
 ItemEvents.dynamicTooltips('sighmonk_relic_name', event => {

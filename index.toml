@@ -1486,7 +1486,7 @@ hash = "c41266586a86ee9b09c9378803aa28eef8bbf58b0d2e892041d1881eec953610"
 
 [[files]]
 file = "kubejs/client_scripts/sighmonk_tooltips.js"
-hash = "120a1a71c279944886c827c4b36632478259b59b22e435eafb452e1eb1d65804"
+hash = "d4ccb41379573cdc941f05a64f0fcf55dae266903309c48e1c0385d062a2995d"
 
 [[files]]
 file = "kubejs/data/create/recipe/crushing/deepslate_tin_ore.json"
@@ -1641,12 +1641,24 @@ file = "kubejs/server_scripts/sighmonk_respec.js"
 hash = "dee2fe97065c11a3cc66744da3c2716d69967eb203cd6d85b50d422f05e07c36"
 
 [[files]]
+file = "kubejs/server_scripts/sighmonk_summon.js"
+hash = "63b7907e0bd34afabaf8d42cbee8130a7172d82812c4098cbf618c65c4be24d5"
+
+[[files]]
+file = "kubejs/server_scripts/sighmonk_summon_recipes.js"
+hash = "0eb0b40de2114b221f87cd61ed65d3a2208cb4ebb50d83067dcc7b947f9fec72"
+
+[[files]]
 file = "kubejs/server_scripts/sighmonk_unification.js"
 hash = "2796f1dd7e7e7777414721f741f8fa3b36dfb76b82f274566405ce3b9046dd5d"
 
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_items.js"
 hash = "12ef57b203cdbc12bb9aeb12d936eddd9debcb7f7f4e52ad3596ecd5509af935"
+
+[[files]]
+file = "kubejs/startup_scripts/sighmonk_summon_items.js"
+hash = "c14396931f250fa42b04ff1b8372d549e4f78fa7b97438d5f4858f0826806c9d"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
@@ -2164,11 +2176,6 @@ hash = "99857db04ebd4c6fedbff4dede7032163f15ecd355699b3a496018e87bb967c5"
 metafile = true
 
 [[files]]
-file = "mods/explorers-compass.pw.toml"
-hash = "0670ca65c7208aa8211883fae30c935f53cad38196aac46723b10e7bbc695113"
-metafile = true
-
-[[files]]
 file = "mods/explosive-enhancement-forge.pw.toml"
 hash = "e2ac64c1fe834e9ea0a9094e5baf15a69be32cb219b8feea00803b5b2b8c50ef"
 metafile = true
@@ -2466,11 +2473,6 @@ metafile = true
 [[files]]
 file = "mods/mutant-monsters.pw.toml"
 hash = "e672245ac368cb42b521a0be668fed61a5b5129d25eec7b8db7722e8f49e2292"
-metafile = true
-
-[[files]]
-file = "mods/natures-compass.pw.toml"
-hash = "35acdf433fe8f8599f59975e848efdb717663c2c471d3a5dc18743799795a736"
 metafile = true
 
 [[files]]
