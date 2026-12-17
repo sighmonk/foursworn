@@ -259,6 +259,37 @@ The default log path resolves the Prism instance the same way `check-instance.ps
 does. This does not replace opening the skills screen in game: a malformed tree still
 needs the visual check after a load.
 
+## [server-console.ps1](../scripts/server-console.ps1)
+
+Small RCON client for the running dedicated server, implemented over a plain TCP
+socket with no extra dependencies. It sends commands and prints the responses; it
+never starts or stops the server. The server needs `enable-rcon=true` and
+`rcon.password` in `server.properties` - see
+[playtest.md](playtest.md#rcon-console) for the setup.
+
+```powershell
+$env:FOURSWORN_RCON_PASSWORD = '<rcon.password>'
+.\scripts\server-console.ps1 -Command "list"
+.\scripts\server-console.ps1 -Command "kubejs reload" -WaitFor "reload"
+.\scripts\server-console.ps1 -Commands .\smoke-commands.txt
+```
+
+| Parameter | Default | Notes |
+| --- | --- | --- |
+| `-Server` | `FOURSWORN_RCON_HOST`, then `127.0.0.1` | host of the dedicated server |
+| `-Port` | `FOURSWORN_RCON_PORT`, then `25575` | RCON port |
+| `-Password` | `FOURSWORN_RCON_PASSWORD` | never written to the repository or the output |
+| `-Command` | - | one command, response printed |
+| `-WaitFor` | - | regex; repeat `-Command` every 500 ms until the response matches |
+| `-TimeoutSeconds` | `30` | deadline for `-WaitFor`; exits `1` when it expires |
+| `-Commands` | - | file with one command per line, `#` and blank lines skipped |
+| `-ReadTimeoutSeconds` | `10` | how long one command may wait for its response |
+
+The client handles the Source RCON framing (length-prefixed little-endian
+packets), authentication failure (`id -1`), a leading empty packet before the auth
+response and multi-packet responses. A connection error, wrong password, timeout or
+protocol mismatch fails with a short message and a non-zero exit code.
+
 ## [playtest.ps1](../scripts/playtest.ps1)
 
 Switches the endgame between the friends playtest and the custom fights.

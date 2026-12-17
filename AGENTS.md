@@ -64,6 +64,11 @@ the source.
 # scan the Prism client latest.log for known pack failure patterns
 .\scripts\check-client-log.ps1
 
+# send commands to the running dedicated server over RCON (needs enable-rcon=true)
+$env:FOURSWORN_RCON_PASSWORD = '<rcon.password>'
+.\scripts\server-console.ps1 -Command "list"
+.\scripts\server-console.ps1 -Command "kubejs reload" -WaitFor "reload"
+
 # "connection lost" on world join: build and attach the payload probe
 .\scripts\payload-probe.ps1 -Install
 .\scripts\payload-probe.ps1 -Remove

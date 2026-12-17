@@ -136,6 +136,47 @@ are not bugs.
 3. Set `online-mode=true` and a whitelist in `server.properties`.
 4. Give the testers operator permissions only if they need the playtest commands.
 
+#### RCON console
+
+`scripts\server-console.ps1` sends commands to the running server over RCON and
+prints the response, so server-side checks do not need a client join. It never
+starts or stops the server.
+
+Enable RCON in the server's `server.properties` and restart it:
+
+```properties
+enable-rcon=true
+rcon.port=25575
+rcon.password=<a long random secret>
+```
+
+RCON is unencrypted TCP with a shared password. Keep `rcon.port` closed on the
+public firewall and reach it through loopback or a tunnel. Never commit
+`server.properties` or the password to the repository.
+
+Set the password in the shell environment (or pass `-Password`) and run a command:
+
+```powershell
+$env:FOURSWORN_RCON_PASSWORD = '<the rcon.password value>'
+.\scripts\server-console.ps1 -Command "list"
+.\scripts\server-console.ps1 -Command "kubejs reload" -WaitFor "reload"
+.\scripts\server-console.ps1 -Commands .\smoke-commands.txt
+```
+
+Host and port default to `127.0.0.1:25575` and can be overridden with
+`FOURSWORN_RCON_HOST`, `FOURSWORN_RCON_PORT` or `-Server`/`-Port`. The commands
+file has one command per line; `#` lines and blank lines are ignored:
+
+```text
+kubejs reload
+boss validate
+list
+```
+
+`-WaitFor <regex>` repeats `-Command` every 500 ms until the response matches the
+regex, up to `-TimeoutSeconds` (30 by default), and exits `1` on timeout. RCON
+uses permission level 4, so playtest operator commands work without `/op`.
+
 Do not add client-only mods to the server and do not change the pack version per
 player. YDM's Weapon Master and Loot Journal are client-only and are not part of
 the server pack. `Better Compatibility Checker` compares the pack version on
