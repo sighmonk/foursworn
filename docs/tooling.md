@@ -208,6 +208,30 @@ Parameters:
 The install overwrites the instance's `mods/` folder and every file the pack ships.
 It does not touch saves, options, logs or crash reports.
 
+## [check-instance.ps1](../scripts/check-instance.ps1)
+
+Read-only drift check between the pack in the repository and a Prism instance:
+answers "did the sync actually go through, and is something left over".
+
+```powershell
+.\scripts\check-instance.ps1
+.\scripts\check-instance.ps1 -InstancePath "<instance>"
+```
+
+It resolves the default instance the same way `sync-instance.ps1` does, then
+compares `index.toml` with the instance's `minecraft/` folder:
+
+- every shipped file (`config/`, `kubejs/` and root overrides) that is missing from
+  the instance or whose SHA-256 differs from the index hash;
+- every `mods/*.pw.toml` entry without its jar in the instance (server-only mods are
+  skipped, because the client install does not receive them);
+- every `mods/*.jar` in the instance that has no matching metadata file.
+
+Extra files under the instance's `config/` or `kubejs/` are not reported: mods write
+their own configs there at runtime. The script prints one `drift` line per difference
+and exits `1`; a clean instance prints `ok instance matches the pack` and exits `0`.
+The fix is `.\scripts\sync-instance.ps1`, then remove the extra jars it listed.
+
 ## [playtest.ps1](../scripts/playtest.ps1)
 
 Switches the endgame between the friends playtest and the custom fights.

@@ -58,6 +58,9 @@ the source.
 .\scripts\sync-instance.ps1 -DryRun
 .\scripts\sync-instance.ps1
 
+# read-only drift check between the pack and the Prism instance
+.\scripts\check-instance.ps1
+
 # "connection lost" on world join: build and attach the payload probe
 .\scripts\payload-probe.ps1 -Install
 .\scripts\payload-probe.ps1 -Remove
