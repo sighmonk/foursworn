@@ -1,12 +1,12 @@
 name = "Foursworn"
 author = "Sighmonk"
-version = "0.4.37"
+version = "0.4.38"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "a9aa5ddef29518e3862a903cef97872416ccaba4c94a3e449dc2755a2605be58"
+hash = "0a7a8d2a658e5672c794cadd806a55618176f76d82fc513df26464ba14dd05d1"
 
 [versions]
 minecraft = "1.21.1"
