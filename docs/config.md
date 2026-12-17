@@ -57,15 +57,18 @@ because the next sync overwrites them.
 | `config/EndRemastered-NeoForge/endrem.json` | disables the Cryptic/Evil eye default sources, vanilla eye insertion and eye break on throw |
 | `wip/` | staged work in progress, excluded from `index.toml` and the `.mrpack`; currently the four apocalypse bosses and the reborn dragon, see [playtest.md](playtest.md) |
 | `wip/config/fiw_bosses/bosses/sighmonk_ender_dragon_reborn.json` | the custom final dragon: stats, phase multipliers, loot and quest hook (not shipped in the playtest build) |
-| `wip/config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four sigil bosses: summon item, phases, guaranteed core loot and quest dummies (not shipped in the playtest build) |
+| `wip/config/fiw_bosses/bosses/sighmonk_apocalypse_*.json` | the four apocalypse bosses: sigil and summon items, phases, guaranteed core loot and quest dummies (not shipped in the playtest build) |
 | `config/boss_checklist/**` | the checklist UI defaults; its custom Fiw Bosses entry is staged in `wip/`, see [Boss Checklist](#boss-checklist) |
 | `kubejs/server_scripts/sighmonk_bosses.js` | removes the crafted eyes, drops the 16 boss eyes, fires the shared-credit boss and first-dragon quest dummies, sets the first-dragon flag and leaves the Dragon Crystal ritual, portal and tier handling to the `sighmonk-bosses` mod |
 | `config/fiw_bosses/bosses/playtest_reborn_shim.json` | the Fiw shim the playtest ritual spawns before KubeJS swaps in a real, buffed Ender Dragon |
 | `kubejs/server_scripts/sighmonk_playtest.js` | playtest endgame: trophy crystal recipes, the shim swap, dragon tier scaling, shared trophy credit and the end-crystal respawn block |
-| `wip/kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil and core -> crystal recipes plus the `#sighmonk:end_eyes` tag (not shipped in the playtest build) |
-| `wip/kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils and four cores (not shipped in the playtest build) |
+| `wip/kubejs/server_scripts/sighmonk_apocalypse.js` | the eye -> sigil, core -> crystal and apocalypse summon recipes plus the `#sighmonk:end_eyes` tag (not shipped in the playtest build) |
+| `wip/kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils, four cores and four apocalypse summon items (not shipped in the playtest build) |
 | `kubejs/server_scripts/sighmonk_arenas.js` | the `/sighmonk locate` boss structure locator and the operator-only `/sighmonk playtest tokens`, `eyes` and `reset-dragon` helpers |
 | `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
+| `kubejs/startup_scripts/sighmonk_summon_items.js` | registers the 15 Eye Hunt summon items (`sighmonk:summon_*`; the Wither stays on the skull altar) |
+| `kubejs/server_scripts/sighmonk_summon.js` | right-click summoning for those items, refusing a second copy of the same boss within 128 blocks |
+| `kubejs/server_scripts/sighmonk_summon_recipes.js` | the demanding 3x3 recipes for the 15 Eye Hunt summon items |
 | `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe, registered only when `config/sighmonk.json` enables it |
 | `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree, behind the same switch |
 | `mods/sighmonk-advancements.pw.toml` | advancement announcements and the advancement counter the hunter quests read |
@@ -556,10 +559,10 @@ a sync; no mod rebuild is involved.
 Options. It applies on a fresh install, or when a player runs
 `/defaultoptions load`; an existing instance keeps its own file.
 
-Graphics baseline: `renderDistance 12`, `simulationDistance 12`, `maxFps 120`,
+Graphics baseline: `renderDistance 8`, `simulationDistance 8`, `maxFps 120`,
 `guiScale 5`, `bobView true`, fancy graphics with ambient occlusion on, vsync off,
 brightness 100 and directional audio on; subtitles are off and the multiplayer
-warning is skipped. Music is muted while the other sound categories sit around
+warning is skipped. Music sits at 0.3 while the other sound categories sit around
 0.4. Sodium, Iris and Distant Horizons do the heavy lifting, so the vanilla values
 stay modest on purpose.
 
