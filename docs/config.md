@@ -556,10 +556,12 @@ a sync; no mod rebuild is involved.
 Options. It applies on a fresh install, or when a player runs
 `/defaultoptions load`; an existing instance keeps its own file.
 
-Graphics baseline: `renderDistance 12`, `simulationDistance 10`, `maxFps 160`,
-`guiScale 3`, `bobView false`, fancy graphics with ambient occlusion on, vsync off,
-brightness 100, directional audio and subtitles on. Sodium, Iris and Distant
-Horizons do the heavy lifting, so the vanilla values stay modest on purpose.
+Graphics baseline: `renderDistance 12`, `simulationDistance 12`, `maxFps 120`,
+`guiScale 5`, `bobView true`, fancy graphics with ambient occlusion on, vsync off,
+brightness 100 and directional audio on; subtitles are off and the multiplayer
+warning is skipped. Music is muted while the other sound categories sit around
+0.4. Sodium, Iris and Distant Horizons do the heavy lifting, so the vanilla values
+stay modest on purpose.
 
 Fullscreen is borderless: `fullscreen:true` in `options.txt` and
 `config/cwb.json` pinning `fullscreenMode = BORDERLESS` with the
