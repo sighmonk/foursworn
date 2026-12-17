@@ -32,7 +32,7 @@
     },
     {
       "name": "kubejs-known-recipe-errors",
-      "regex": "Failed to parse recipe '(create_ironworks:|cataclysm_spellbooks:|alshanex_familiars:|better_smithing_upgrades:)",
+      "regex": "Failed to parse recipe '(create_ironworks:|cataclysm_spellbooks:|alshanex_familiars:|better_smithing_upgrades:|irons_spellbooks:|incendium:|minecraft:alchemist_cauldron)",
       "doc": "docs/performance.md#known-third-party-noise",
       "ignore": true
     },

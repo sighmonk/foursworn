@@ -153,12 +153,7 @@ vanilla actions so the mouse panel is complete. Labels, groups and mod names com
 | --- | --- | --- |
 | Toggle trails | `Numpad 9` | Placebo |
 | Toggle wings | `Numpad 8` | Placebo |
-
-### Other
-
-| Action | Binding | Mod |
-| --- | --- | --- |
-| Opengui | `F6` | Weaponmaster ydm |
+| Weapon display settings | `F6` | YDM's Weapon Master |
 
 ## Combinations
 
