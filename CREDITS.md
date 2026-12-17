@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 265 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 263 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -114,7 +114,6 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Entity Culling | tr7zw, Pelotrio, vicisacat | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/entityculling) |
 | Eternal Hunts [Cataclysm & Mowzie's Mobs & Born in Chaos] | ringoway | All Rights Reserved | [Modrinth](https://modrinth.com/mod/eternal-hunts) |
 | Every Compat (Wood Good) | MehVahdJukaar, Plantkillable, xelbayria | All Rights Reserved | [Modrinth](https://modrinth.com/mod/every-compat) |
-| Explorer's Compass | Chaosyr | Creative Commons Attribution Non Commercial Share Alike 4.0 International | [Modrinth](https://modrinth.com/mod/explorers-compass) |
 | Explosive Enhancement: Reforged | Xylonity | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/explosive-enhancement-forge) |
 | Familiarslib | Alshanex | MIT License | [Modrinth](https://modrinth.com/mod/familiarslib) |
 | Fancy Toasts \| Better Advancements | Bivrik | MIT License | [Modrinth](https://modrinth.com/mod/fancy-toasts) |
@@ -176,7 +175,6 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | MRU | IMB11, Cassian | All Rights Reserved | [Modrinth](https://modrinth.com/mod/mru) |
 | Multiplayer Bosses | perl | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/multiplayerbosses) |
 | Mutant Monsters | Fuzs | GNU Affero General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/mutant-monsters) |
-| Nature's Compass | Chaosyr | Creative Commons Attribution Non Commercial Share Alike 4.0 International | [Modrinth](https://modrinth.com/mod/natures-compass) |
 | NetherPortalFix | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/netherportalfix) |
 | No Chat Reports | Aizistral, robotkoer | Do What The F*ck You Want To Public License | [Modrinth](https://modrinth.com/mod/no-chat-reports) |
 | Not Enough Animations | tr7zw | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/not-enough-animations) |

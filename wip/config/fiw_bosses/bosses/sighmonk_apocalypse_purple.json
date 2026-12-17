@@ -39,6 +39,11 @@
       "item": "kubejs:apocalypse_sigil_purple",
       "consume": true,
       "message": "&5{player}&7 breaks the violet sigil. {boss}&7 steps through!"
+    },
+    {
+      "item": "sighmonk:summon_apocalypse_purple",
+      "consume": true,
+      "message": "&5{player}&7 lights the amethyst summon. {boss}&7 steps through!"
     }
   ],
   "spawnLimits": {

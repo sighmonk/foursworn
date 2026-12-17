@@ -135,6 +135,10 @@ sends the coordinates to the player. The datapack function is the fallback for
 operators; its output goes to the server source. The locator is intentionally a
 structure finder, not a teleport; the player still has to travel.
 
+The pack no longer ships Explorer's Compass or Nature's Compass. The locator, the
+boss structures and the craftable summon items described in
+[bosses.md](bosses.md#summon-items) are the ways to reach a boss.
+
 ## Limits
 
 - **Biome-locked structures can be farther than 5000.** Lich Tower needs a cold
