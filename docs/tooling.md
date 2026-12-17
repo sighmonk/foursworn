@@ -232,6 +232,33 @@ their own configs there at runtime. The script prints one `drift` line per diffe
 and exits `1`; a clean instance prints `ok instance matches the pack` and exits `0`.
 The fix is `.\scripts\sync-instance.ps1`, then remove the extra jars it listed.
 
+## [check-client-log.ps1](../scripts/check-client-log.ps1)
+
+Scans a Prism client `logs/latest.log` for the pack's known failure patterns and
+points every hit at the doc that explains it.
+
+```powershell
+.\scripts\check-client-log.ps1
+.\scripts\check-client-log.ps1 -LogPath "<log file>" -ShowIgnored
+```
+
+The patterns are data in [client-log-patterns.json](../scripts/client-log-patterns.json),
+so adding a newly recognised log line is a JSON edit, not a script change. Each entry
+has a `name`, a `regex`, the `doc` to read, and optionally `"ignore": true` for
+third-party noise documented in [performance.md](performance.md#known-third-party-noise).
+Matching stops at the first entry that fits a line, so specific ignore entries come
+before the generic failure patterns.
+
+- Failure matches print `FAIL`, the line number, the pattern name, the matched line and
+  the doc path, and the script exits `1` when there is at least one.
+- Ignored noise is counted per pattern instead of flooding the output; pass
+  `-ShowIgnored` to print every ignored line with its number.
+- A clean log prints `ok no known failure patterns` and exits `0`.
+
+The default log path resolves the Prism instance the same way `check-instance.ps1`
+does. This does not replace opening the skills screen in game: a malformed tree still
+needs the visual check after a load.
+
 ## [playtest.ps1](../scripts/playtest.ps1)
 
 Switches the endgame between the friends playtest and the custom fights.
