@@ -32,15 +32,18 @@
   "dependencies": [],
   "tasks": {
     "stronghold": {
-      "type": "heracles:structure",
-      "title": "Locate a stronghold",
+      "type": "heracles:location",
+      "title": "Enter a stronghold",
       "icon": {
         "type": "heracles:item",
         "item": {
           "id": "minecraft:stone_bricks"
         }
       },
-      "structures": "minecraft:stronghold"
+      "description": "Descend into the stronghold and stand inside its walls, not merely above it.",
+      "predicate": {
+        "structures": "minecraft:stronghold"
+      }
     }
   },
   "rewards": {
