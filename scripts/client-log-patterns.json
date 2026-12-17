@@ -1,0 +1,144 @@
+{
+  "patterns": [
+    {
+      "name": "mixin-refmap",
+      "regex": "\\[mixin/\\]: Reference map '.*\\.refmap\\.json'.*could not be read",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "sodium-sky-mixin",
+      "regex": "Sodium: Force-disabling mixin 'features\\.render\\.world\\.sky",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "sodium-old-class",
+      "regex": "\\[mixin/\\]: Error loading class: me/jellysquid/mods/sodium",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "eyeconfig-validation",
+      "regex": "eyeconfig: \\[validation\\]|remove_defaults is on but no source",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "entityjs-optional",
+      "regex": "EntityJSPlugin does not have required mod 'entityjs'",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "kubejs-known-recipe-errors",
+      "regex": "Failed to parse recipe '(create_ironworks:|cataclysm_spellbooks:|alshanex_familiars:|better_smithing_upgrades:)",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "ctov-loot-tables",
+      "regex": "LootDataType: Couldn't parse element .*wares:chests/village",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "lithostitched-template-pool",
+      "regex": "lithostitched: Couldn't find template pool reference: minecraft:",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "missing-tags",
+      "regex": "TagLoader: Couldn't load tag (relics:relics|simplytooltips:simply_swords_compat)",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "dh-biome-serialize",
+      "regex": "BiomeWrapper_neoforge: unable to serialize",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "apotheosis-eventbus-null",
+      "regex": "EventBus: Exception caught during firing event: null",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "apothic-forge-attributes",
+      "regex": "AttributeMap: Ignoring unknown attribute 'forge:(step_height_addition|entity_gravity)'",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "c2me-architectury-hook",
+      "regex": "C2ME HookCompatibility: Certain optimizations may be disabled because ChunkDataEvent\\.Save is used by: architectury",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "geckolib-animations",
+      "regex": "GeckoLib: Unable to parse animation",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "pride-accesstransformer",
+      "regex": "Access transformer file META-INF/accesstransformer\\.cfg provided by mod pride does not exist",
+      "doc": "docs/performance.md#known-third-party-noise",
+      "ignore": true
+    },
+    {
+      "name": "pufferfish-invalid-configuration",
+      "regex": "puffish_skills.*[Ii]nvalid configuration|Invalid configuration.*puffish_skills",
+      "doc": "docs/playtest.md"
+    },
+    {
+      "name": "join-disconnect-bytes-extra",
+      "regex": "custom_payload.*found \\d+ bytes extra|found \\d+ bytes extra.*custom_payload",
+      "doc": "docs/join-disconnect.md"
+    },
+    {
+      "name": "join-disconnect-registry-access",
+      "regex": "registryAccessSupplier",
+      "doc": "docs/join-disconnect.md"
+    },
+    {
+      "name": "chunksmith-worldgen-fault",
+      "regex": "Chunksmith: worldgen fault diagnostic active|config/chunksmith/worldgen-faults\\.txt",
+      "doc": "docs/performance.md"
+    },
+    {
+      "name": "kubejs-recipe-parse",
+      "regex": "Failed to parse recipe",
+      "doc": "docs/performance.md"
+    },
+    {
+      "name": "missing-mandatory-dependency",
+      "regex": "Missing or unsupported mandatory dependencies|Mod ID: '.*', Requested by: '.*', Expected range:",
+      "doc": "docs/tooling.md"
+    },
+    {
+      "name": "mod-loading-failed",
+      "regex": "Mod Loading has failed|ModLoadingException|Failed to start the minecraft server",
+      "doc": "docs/tooling.md"
+    },
+    {
+      "name": "mixin-error",
+      "regex": "\\[mixin/(ERROR|FATAL)\\]|Mixin apply failed|MixinTransformerError|InvalidInjectionException",
+      "doc": "docs/performance.md"
+    },
+    {
+      "name": "eventbus-exception",
+      "regex": "EventBus: Exception caught during firing event",
+      "doc": "docs/performance.md"
+    },
+    {
+      "name": "distant-horizons-error",
+      "regex": "\\[DistantHorizons/ERROR\\]",
+      "doc": "docs/performance.md"
+    }
+  ]
+}

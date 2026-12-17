@@ -61,6 +61,9 @@ the source.
 # read-only drift check between the pack and the Prism instance
 .\scripts\check-instance.ps1
 
+# scan the Prism client latest.log for known pack failure patterns
+.\scripts\check-client-log.ps1
+
 # "connection lost" on world join: build and attach the payload probe
 .\scripts\payload-probe.ps1 -Install
 .\scripts\payload-probe.ps1 -Remove
