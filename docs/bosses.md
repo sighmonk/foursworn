@@ -121,6 +121,46 @@ Cataclysm, Mowzie's and Born in Chaos bosses, BOMD has Brimstone Nectar, and
 Cataclysm bosses have their own respawners. The four optional bosses are the main
 safety margin if an eye is somehow lost.
 
+## Summon items
+
+Every Eye Hunt boss except the Wither has a craftable summon item, so a boss can
+be called without finding its structure. The Wither is deliberately left out: it
+is still built on the skull altar in the Wither Mausoleum. The items live in
+`kubejs/startup_scripts/sighmonk_summon_items.js`, the right-click handler in
+`kubejs/server_scripts/sighmonk_summon.js` and the recipes in
+`kubejs/server_scripts/sighmonk_summon_recipes.js`.
+
+| Boss | Item | Recipe (plus an Eye of Ender in the centre) |
+| --- | --- | --- |
+| Ferrous Wroughtnaut | `sighmonk:summon_wroughtnaut` | 4 netherite ingot, 4 iron block |
+| Night Lich | `sighmonk:summon_night_lich` | 4 bone block, 2 wither skeleton skull, 2 soul lantern |
+| The Dead King | `sighmonk:summon_dead_king` | 4 gold block, 4 amethyst shard |
+| Umvuthi, the Sunbird | `sighmonk:summon_umvuthi` | 4 gold block, 4 blaze rod |
+| Frostmaw | `sighmonk:summon_frostmaw` | 4 netherite ingot, 4 blue ice |
+| Tongbi, the Sculptor | `sighmonk:summon_sculptor` | 4 diamond block, 4 amethyst shard |
+| Invoker | `sighmonk:summon_invoker` | 4 emerald block, 4 lapis block |
+| Netherite Monstrosity | `sighmonk:summon_netherite_monstrosity` | 4 netherite ingot, 4 ancient debris |
+| Ignis | `sighmonk:summon_ignis` | 4 magma cream, 4 blaze rod |
+| The Harbinger | `sighmonk:summon_harbinger` | 4 netherite ingot, 2 crying obsidian, 2 nether star |
+| Ancient Remnant | `sighmonk:summon_ancient_remnant` | 4 gold block, 4 diamond block |
+| Luxtructosaurus | `sighmonk:summon_luxtructosaurus` | 4 fire charge, 4 Ignitium Ingot |
+| Maledictus | `sighmonk:summon_maledictus` | 4 netherite ingot, 4 packed ice |
+| Scylla | `sighmonk:summon_scylla` | 4 netherite ingot, 4 prismarine bricks |
+| The Leviathan | `sighmonk:summon_leviathan` | 4 netherite ingot, 4 prismarine shard |
+
+Right-click consumes one item and spawns the boss at the player. The handler
+refuses to spawn a second copy of the same boss within 128 blocks, so the item is
+not consumed while one is alive. The eye still drops only from the kill, one per
+boss, so the summon never bypasses the eye gate. The Harbinger still needs its
+Nether Star wake after it spawns.
+
+The four Dragon Crystal bosses have separate summon items,
+`sighmonk:summon_apocalypse_red`, `_green`, `_blue` and `_purple`. They are staged
+in `wip/` with the bosses and their sigils: each recipe takes 4 netherite ingots,
+4 of the colour's Cataclysm trophy (Ignitium Ingot, Cursium Ingot, Essence of the
+Storm, Gauntlet of Guard) and an Eye of Ender, and Fiw Bosses handles the
+right-click summon through each boss's `summon` list.
+
 ## After the first dragon
 
 The first Ender Dragon is the EDF Remastered fight: 500 HP, the Mad phase and the
@@ -599,6 +639,11 @@ described in [playtest.md](playtest.md) instead.
    single skull and the two snapped-off necks; details in
    [boss-arenas.md](boss-arenas.md).
 13. Run `/sighmonk locate` and confirm all sixteen structures are found.
+14. Craft a `sighmonk:summon_*` item, right-click it: the boss spawns and the item
+    is consumed. Right-click a second copy while the first boss is alive: the
+    second item is not consumed and the boss is not duplicated. In the non-playtest
+    state craft one `sighmonk:summon_apocalypse_<colour>` item and confirm Fiw
+    Bosses spawns the matching apocalypse boss.
 
 
 

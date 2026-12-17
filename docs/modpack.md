@@ -128,10 +128,10 @@ Two consequences for players:
   Enchanting, Loot, Ores, Professions and Emiffect addons, Polymorph with
   MezzConfig, Roughly Enough Resources, Jade with JadeAddons, Controlling,
   Searchables, Mouse Tweaks,
-  AppleSkin, Chat Heads, Better Third Person, Explorer's
-  Compass, Nature's Compass, Xaero's Minimap and World Map, damage indicators,
-  better mods button, smart completion, villager names, Ping Wheel and No Chat
-  Reports, plus YUNG's Menu Tweaks for the title and settings screens.
+  AppleSkin, Chat Heads, Better Third Person, Xaero's Minimap and World Map,
+  damage indicators, better mods button, smart completion, villager names, Ping
+  Wheel and No Chat Reports, plus YUNG's Menu Tweaks for the title and settings
+  screens.
 - **Performance and rendering**: Sodium 0.6.13, spark, Lithium, c2me,
   FerriteCore, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
   AllTheLeaks, OBE, CreateBetterFps, Distant Horizons 3.3.3 with SeedGen,

@@ -10,7 +10,8 @@ The unfinished custom endgame is staged in `wip/`, but the ritual still works wi
 a different final boss:
 
 - the four custom apocalypse bosses (`sighmonk_apocalypse_red`, `_green`, `_blue`
-  and `_purple`), their sigils and their cores are **not shipped**;
+  and `_purple`), their sigils, their separate summon items and their cores are
+  **not shipped**;
 - the custom **Ender Dragon Reborn** (`sighmonk_ender_dragon_reborn`) is **not
   shipped**; the four-crystal ritual instead raises a **real, buffed Ender
   Dragon** (EDF Remastered) whose health, damage, size and speed grow with every

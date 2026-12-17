@@ -39,6 +39,11 @@
       "item": "kubejs:apocalypse_sigil_red",
       "consume": true,
       "message": "&c{player}&7 breaks the crimson sigil. {boss}&7 takes the field!"
+    },
+    {
+      "item": "sighmonk:summon_apocalypse_red",
+      "consume": true,
+      "message": "&c{player}&7 lights the crimson summon. {boss}&7 takes the field!"
     }
   ],
   "spawnLimits": {

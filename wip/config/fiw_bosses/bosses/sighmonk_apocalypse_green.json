@@ -39,6 +39,11 @@
       "item": "kubejs:apocalypse_sigil_green",
       "consume": true,
       "message": "&a{player}&7 breaks the verdant sigil. {boss}&7 rises from the field!"
+    },
+    {
+      "item": "sighmonk:summon_apocalypse_green",
+      "consume": true,
+      "message": "&a{player}&7 lights the verdant summon. {boss}&7 rises from the field!"
     }
   ],
   "spawnLimits": {
