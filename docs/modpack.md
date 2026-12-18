@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-265 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+267 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -121,7 +121,8 @@ Two consequences for players:
 
 - **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
   for Raids: Enhanced, Ageing Spawners, Born In Configuration and Explosive
-  Enhancement; Leaf Me Alone lets mounts ride through leaves and Custom Villager
+  Enhancement; Leaf Me Alone lets mounts ride through leaves, Faster Ladder
+  Climbing speeds up ladder climbing and Custom Villager
   Trades reads the trade JSON under `config/custom villager trades/` (no trade
   files are shipped yet; the economy rebalance adds them).
 - **Recipe viewers and UI**: EMI with the
@@ -130,13 +131,15 @@ Two consequences for players:
   Searchables, Mouse Tweaks,
   AppleSkin, Chat Heads, Better Third Person, Xaero's Minimap and World Map,
   damage indicators, better mods button, smart completion, villager names, Ping
-  Wheel and No Chat Reports, plus YUNG's Menu Tweaks for the title and settings
-  screens.
+  Wheel, No Chat Reports, Cherished Worlds for bookmarking favourite saves and
+  Chat Animation for smooth chat text, plus YUNG's Menu Tweaks for the title and
+  settings screens.
 - **Performance and rendering**: Sodium 0.6.13, spark, Lithium, c2me,
   FerriteCore, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
   AllTheLeaks, OBE, CreateBetterFps, Distant Horizons 3.3.3 with SeedGen,
-  LambDynamicLights, Sound Physics, Cubes Without Borders and Not Enough
-  Animations; KubeJS, Rhino and Architectury for scripts.
+  LambDynamicLights, Sound Physics, Cubes Without Borders, Not Enough
+  Animations and 3D Skin Layers; KubeJS, Rhino and
+  Architectury for scripts.
 
 The raid content is Illager Invasion 21.1.6 and Raids: Enhanced 1.0.2, both
 `side = "both"`. Their configs are in [config.md](config.md#raids-and-illagers).
