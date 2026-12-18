@@ -62,7 +62,7 @@ hash = "9f136b36f13fb0f7d0de277ecf6d933914c7dcc3f646136cd09a68e904659109"
 
 [[files]]
 file = "config/betterdays-common.toml"
-hash = "54ad24ea23ab35b54982f69c78092aa1c87e6627ad8d9ff2abf85ef186424d50"
+hash = "b07e66ff24f55dd9a50e42d7d7cfb2d5723bd7a2f30763fecb036ef368f64907"
 
 [[files]]
 file = "config/boss_checklist/boss_checklist-client.json"
