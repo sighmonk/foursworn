@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 263 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 267 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -14,6 +14,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | --- | --- | --- | --- |
 | [EMF] Entity Model Features | Traben | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/entity-model-features) |
 | [ETF] Entity Texture Features | Traben | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/entitytexturefeatures) |
+| 3D Skin Layers | tr7zw | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/3dskinlayers) |
 | Ace's Spell Utils | AceTheEldritchKing | MIT License | [Modrinth](https://modrinth.com/mod/aces-spell-utils) |
 | Advancements Reloaded (AdvancementInfo) | 42atomys | MIT License | [Modrinth](https://modrinth.com/mod/advancements-reloaded) |
 | Ageing Spawners | Mrbysco | MIT License | [Modrinth](https://modrinth.com/mod/ageing-spawners) |
@@ -30,7 +31,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Apothic-Enchanting | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apothic-enchanting) |
 | Apothic-Spawners | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apothic-spawners) |
 | AppleSkin | squeek502 | The Unlicense | [Modrinth](https://modrinth.com/mod/appleskin) |
-| Architectury API | shedaniel | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/architectury-api) |
+| Architectury API | Juuz, MaxNeedsSnacks | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/architectury-api) |
 | Artifacts | ochotonida, florens | MIT License | [Modrinth](https://modrinth.com/mod/artifacts) |
 | AttributeFix | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/attributefix) |
 | Axes Are Weapons | Fourmisain | MIT License | [Modrinth](https://modrinth.com/mod/axes-are-weapons) |
@@ -59,8 +60,10 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | CERBON's API | CerbonXD | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cerbons-api) |
 | CERBON's Better Beacons | CerbonXD | CC BY NC SA 3.0 | [Modrinth](https://modrinth.com/mod/cerbons-better-beacons) |
 | Charm of Undying | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/charm-of-undying) |
+| Chat Animation [Smooth Chat] | Ezzenix | MIT License | [Modrinth](https://modrinth.com/mod/chatanimation) |
 | Chat Heads | dzwdz, Fourmisain | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/chat-heads) |
 | Chef's Delight - Farmer's Delight Villagers | redstonegamesb | MIT License | [Modrinth](https://modrinth.com/mod/chefs-delight) |
+| Cherished Worlds | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/cherished-worlds) |
 | Chested Companions | Khajiitos | MIT License | [Modrinth](https://modrinth.com/mod/chested-companions) |
 | ChoiceTheorem's Overhauled Village | ChoiceTheorem | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/ct-overhaul-village) |
 | Chunksmith | Kishku7 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/chunksmith) |
@@ -119,6 +122,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Fancy Toasts \| Better Advancements | Bivrik | MIT License | [Modrinth](https://modrinth.com/mod/fancy-toasts) |
 | FancyMenu | Keksuccino | DSMSLv3.1 | [Modrinth](https://modrinth.com/mod/fancymenu) |
 | Farmer's Delight | vectorwing | MIT License | [Modrinth](https://modrinth.com/mod/farmers-delight) |
+| Faster Ladder Climbing | forkbomb | Creative Commons Attribution Non Commercial Share Alike 4.0 International | [Modrinth](https://modrinth.com/mod/faster-ladder-climbing) |
 | FDLib | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/fdlib) |
 | FerriteCore | malte0811 | MIT License | [Modrinth](https://modrinth.com/mod/ferrite-core) |
 | Fiw Bosses | Fi3w0 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/fiw-bosses) |
@@ -249,7 +253,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Twigs | Ninni, Orcinus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/twigs) |
 | Universal Bone Meal | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/universal-bone-meal) |
 | Village Spawn Point | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/village-spawn-point) |
-| Villager Heal Golem | Nat_68 | Creative Commons Attribution 4.0 International | [Modrinth](https://modrinth.com/mod/villager-heal-golem) |
+| Villager Heal Golem | Nat_68 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/villager-heal-golem) |
 | Villager Names | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/villager-names-serilum) |
 | Visual Workbench | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/visual-workbench) |
 | Waystones | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/waystones) |
