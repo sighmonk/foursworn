@@ -177,6 +177,16 @@ Better Days runs in `MINUTES` mode with `daySpeedMinutes = 15` and
 the vanilla twenty minutes. `RATIO` mode is unused; if you switch back to it, the
 `*Speed` fields win and the minute values are ignored.
 
+Sleeping accelerates time only once at least half of the Overworld's active
+(non-spectator) players are in bed (`ratioPlayersForSleep = 0.5`); below that
+threshold the night runs at its normal speed. Once the threshold is met, time speed
+climbs from `sleepSpeedMin = 1.0` to `sleepSpeedMax = 30.0` along the
+`sleepSpeedCurve = 0.3` sigmoid, so 50% sleeping takes about 85 seconds to reach
+morning, 75% about 48 seconds and 90% about 34 seconds. When every active player is
+sleeping (`sleepSpeedAll = 110.0`, including single-player) the night finishes in
+about 8 seconds, close to vanilla. Players in other dimensions do not count toward
+the Overworld ratio.
+
 Weather progress, random ticks and potion timers are deliberately not scaled
 (`effects.weatherEffect = "SLEEPING"`, the rest `NEVER`), so a longer day does not
 speed up crops or buffs.
