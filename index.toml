@@ -126,7 +126,7 @@ hash = "1ace94adafe2e95c53867e483e2db81c800fc02868db75cba7b7011a258f9f56"
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "8902ddb6e9cf51673ee72a5c5a282b88e1cd4fefca41257fd3ab6b8dfb3a68b5"
+hash = "81d23cbc7309058bbd0b0d0c58ae6ecd866c230315a79813b72b62ef2f312d1d"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
