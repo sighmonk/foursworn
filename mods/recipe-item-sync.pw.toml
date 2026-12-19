@@ -1,0 +1,13 @@
+name = "Recipe Item Sync"
+filename = "recipeitemsync-1.21.1-3.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/jQbAVNQr/versions/c9qk3gzB/recipeitemsync-1.21.1-3.3.jar"
+hash-format = "sha512"
+hash = "49b60a2ab499cd63ce595f53b3d3e5a87b93cdd56e24ad1fd98a7020ba238d4e0061ca193cce220e82307209888193a65d9035bb5e328bc7bbf45b76af50ce80"
+
+[update]
+[update.modrinth]
+mod-id = "jQbAVNQr"
+version = "c9qk3gzB"

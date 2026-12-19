@@ -1413,6 +1413,10 @@ file = "config/raidsenhanced/raidsenhanced.json"
 hash = "968c5dafa23eca5a0fc6f76b1ef6f1bf3fc6b786c0a0d0bd4411ffd7319c3928"
 
 [[files]]
+file = "config/recipeitemsync/server/recipeitemsync.json"
+hash = "8e30fbda3e971770173639668c3855286f5f478cf526992a32a60e05f77b73ad"
+
+[[files]]
 file = "config/regions_unexplored/common.json"
 hash = "526b2a71bb6d1c94bd4ddd292af1fce3fb4c0e036b061c5771e3ad1489a7c12c"
 
@@ -2598,6 +2602,11 @@ metafile = true
 [[files]]
 file = "mods/raidsenhanced.pw.toml"
 hash = "3ed916cae5f62882fc2cadb4ef8352edd3968dd4a0fb74bc904bec12b1849b96"
+metafile = true
+
+[[files]]
+file = "mods/recipe-item-sync.pw.toml"
+hash = "c88debb08d40a808763d5bcb0cf18b0aeefa984be92009f0060d88f141fe0eef"
 metafile = true
 
 [[files]]

@@ -38,6 +38,7 @@ because the next sync overwrites them.
 | `config/stylisheffects-client.toml` | moves the status-effect icons from the top-right minimap corner to the top-left, keeping the vanilla 24 px size |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/jade/hide-entities.json` | entity types Jade never shows a tooltip for |
+| `config/recipeitemsync/server/recipeitemsync.json` | limits Recipe Item Sync's virtual EMI entries to the `jbt` namespace (Jake's Build Tools), see [Recipe Item Sync](#recipe-item-sync) |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat; the `endfight:load` override keeps the full EDF 5.0.2 setup minus the `tellraw` lines |
@@ -1028,6 +1029,50 @@ so none of them adds a panel to the inventory and none is disabled here:
 None of these can be switched off from `emi.css`; removing one is a
 `mods/*.pw.toml` change plus a `CREDITS.md` regeneration, so it belongs in its own
 change, not in this config.
+
+## Recipe Item Sync
+
+Jake's Build Tools registers no items: its tools are vanilla carriers with
+`custom_name`, `custom_model_data` and `custom_data` components applied by the
+crafting recipe. EMI indexes registered items and cannot list those component
+stacks by name, so Recipe Item Sync 3.3 publishes the recipe outputs as virtual
+`ris:jbt/...` entries in EMI. The pack ships
+`config/recipeitemsync/server/recipeitemsync.json`:
+
+```json
+{
+  "scanRecipeManager": true,
+  "scanLootTables": false,
+  "scanFallbackRecipes": false,
+  "scanFunctionRecipes": false,
+  "scanLootReferences": false,
+  "maxVirtualItems": 0,
+  "maxVirtualRecipes": 0,
+  "namespaces": [
+    "jbt"
+  ],
+  "manualVirtualItems": []
+}
+```
+
+- `namespaces: ["jbt"]` keeps only virtual ids whose first path segment is the
+  `jbt` datapack namespace: the Iron Trowel, for example, becomes
+  `ris:jbt/recipe/iron_trowel/minecraft/warped_fungus_on_a_stick/<hash>`. An
+  empty list would index every custom-component recipe output in the pack, not
+  just Jake's Build Tools; add another namespace here only when that datapack's
+  items should also be searchable in EMI.
+- `scanRecipeManager` is the only scan the pack needs, because all 15 tools come
+  from shaped recipes in `data/jbt/recipe/`. The loot-table, function-recipe,
+  fallback-recipe and loot-reference scanners are off to keep collection fast
+  and free of game-rule items that are not tools.
+- `maxVirtualItems` and `maxVirtualRecipes` stay at `0`, the mod's unlimited
+  default.
+
+The client file `config/recipeitemsync/recipeitemsync.json` is generated on first
+launch and is not shipped; its default `viewerPreference: "auto"` picks EMI. The
+virtual entries are display-only: they register no items and change no crafting.
+The player still crafts the vanilla carrier with its components, and the creative
+search still lists only the carrier.
 
 ## Incendium biome names
 
