@@ -50,9 +50,10 @@ ItemEvents.modifyTooltips(event => {
   ])
 
   // The four apocalypse summon items are staged in wip/ with their bosses, so
-  // skip any id that is not registered in the active pack state.
+  // skip any id that is not registered in the active pack state. Item.of throws
+  // for an unknown id, so ask the registry instead.
   SIGHMONK_SUMMON_TOOLTIPS.forEach(([id, boss]) => {
-    if (Item.of(id).isEmpty()) return
+    if (!Item.exists(id)) return
     event.add(id, [
       Text.gray(`Right-click to summon ${boss}`),
       Text.darkGray('Consumed on use')
