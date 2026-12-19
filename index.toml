@@ -174,7 +174,7 @@ hash = "7865daf512ae208adf4d40113a4737d9a1e8f6716dfe45381c9ff3e09e3fdc20"
 
 [[files]]
 file = "config/heracles/quests/advancements/adv_cycle.json"
-hash = "de08328d2279073c6106b1f753d7b3b8378402f613b6c64a118900c432824f97"
+hash = "708d3913b1b23b4443c070f783f35ee6684f310be307538dc101cbd06b0902d8"
 
 [[files]]
 file = "config/heracles/quests/awakening/awakening_claim.json"

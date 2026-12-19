@@ -612,8 +612,10 @@ advancement event was ever missed.
 The `Advancements` chapter has one repeatable quest, `adv_cycle`, with no
 dependencies. Each card asks for 25 displayed advancements, shows `current/target`,
 and grants two skill tokens; claiming it moves the baseline up by one block, so the
-next 25 count from there. The old fixed chain `adv_01`-`adv_20` is retired and its
-ids stay unused. After removing Simply Swords the pack has 1006 advancement files
+next 25 count from there. The quest sets `individual_progress: true`, so each player
+keeps their own counter and cycle rather than sharing them with party members. The
+old fixed chain `adv_01`-`adv_20` is retired and its ids stay unused. After removing
+Simply Swords the pack has 1006 advancement files
 without recipes, 879 of them displayed, so the 25-step cycle never runs out.
 
 ## Boss progression

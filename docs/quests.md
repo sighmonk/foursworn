@@ -359,6 +359,11 @@ The task is a `heracles:stat` on `sighmonk_advancements:advancement_cycle`, with
 `target` 25. Heracles formats a stat task as `current/target`, so the card reads
 `3/25` instead of a lifetime total.
 
+The quest sets `individual_progress: true`, so Heracles keeps its task progress per
+player instead of syncing or copying it to party members. The counter's persistent
+data and the published custom stat are already stored per UUID, so every player has
+their own counter and cycle.
+
 The stat and the counter live in `sighmonk-advancements` (`ModStats`,
 `AdvancementCounter`), not in a script. The mod registers the id in
 `minecraft:custom_stat` with a `DeferredRegister`, increments the count on every
@@ -410,8 +415,8 @@ dependencies stay honest. `sighmonk_quests.js` keeps a per-player counter for bl
 rods and andesite alloy in `persistentData`, so the two counting quests are not
 limited to a full stack in the inventory at one moment. The advancement counter is
 not a script any more: `sighmonk-advancements` keeps it and publishes the
-`sighmonk_advancements:advancements` stat, which the chain reads as a numeric
-`current/target` (see the advancement chain above).
+`sighmonk_advancements:advancements` stat, which the cycle reads as a numeric
+`current/target` (see the advancement cycle above).
 
 | Value | Source | Quest |
 | --- | --- | --- |

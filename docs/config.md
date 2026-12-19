@@ -112,9 +112,11 @@ dependency and is safe on a dedicated server.
 that lives in a mod rather than a script. It counts displayed advancements, ignores
 recipe advancements, seeds the counter from the player's existing advancements on first
 join, and publishes the total to the `sighmonk_advancements:advancements` custom stat
-registered by `ModStats`. The `Advancements` chapter reads that stat through
-`heracles:stat`, which is why every hunter card shows real `current / target` progress
-instead of flipping from `0/1`.
+registered by `ModStats`. The counter in `player.persistentData` and the custom stat are
+both per player, and `adv_cycle` sets `individual_progress: true`, so Heracles never
+shares the repeatable cycle between players. The `Advancements` chapter reads that stat
+through `heracles:stat`, which is why every hunter card shows real `current / target`
+progress instead of flipping from `0/1`.
 
 `kubejs/server_scripts/sighmonk_migration.js` performs a one-time progression
 migration per player: it erases the class and subclass pools bottom-up, resets
