@@ -74,7 +74,7 @@ hash = "9b244cf61e462f3f60bcd92de5ed37568a3a49a791b2db6a38d7cb799451cbcc"
 
 [[files]]
 file = "config/c2me.toml"
-hash = "a8ac4fdb4dbc21b26d182f430d593f8a35557bc19ffb8b4cb3e0087e4d17c9af"
+hash = "d23f6ab9a71091a6b2ddfcfc1eeedf4389873065a3dc4570cd48def763bc5c38"
 
 [[files]]
 file = "config/cataclysm-client.toml"
