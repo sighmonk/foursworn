@@ -24,6 +24,10 @@ $resourcepacks = @(
     @{ name = 'Glowing Ender Dragon'; author = 'Eianex'; license = 'MIT'; path = 'config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/'; link = '[Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon)' }
     @{ name = "Iron's Spells 'n Spellbooks Reimagined"; author = 'Waffy'; license = 'All Rights Reserved, modpack use allowed'; path = 'config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/'; link = '[Modrinth](https://modrinth.com/resourcepack/irons-spells-n-spellbooks-reimagined)' }
     @{ name = "Motschen's Better Leaves"; author = 'Motschen'; license = 'MIT'; path = 'config/paxi/resourcepacks/sighmonk-better-leaves.zip'; link = '[Modrinth](https://modrinth.com/resourcepack/better-leaves)' }
+    @{ name = 'Stay True'; author = 'haimcyfly'; license = 'All Rights Reserved, modpack use allowed with credit'; path = 'config/paxi/resourcepacks/sighmonk-stay-true.zip'; link = '[CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true)' }
+    @{ name = 'Stay True Compats Reforged'; author = 'MoCreaturesRemade'; license = 'MIT'; path = 'config/paxi/resourcepacks/sighmonk-stay-true-compats.zip'; link = '[CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true-compats)' }
+    @{ name = 'Colourful Containers GUI'; author = 'Kingybu'; license = 'All Rights Reserved, modpack use allowed with credit'; path = 'config/paxi/resourcepacks/sighmonk-colourful-containers.zip'; link = '[CurseForge](https://www.curseforge.com/minecraft/texture-packs/colourful-containers-gui)' }
+    @{ name = 'Colourful Containers: Modded GUI Compat'; author = 'Nolyoly'; license = 'All Rights Reserved, modpack use allowed'; path = 'config/paxi/resourcepacks/sighmonk-colourful-containers-compat.zip'; link = '[Modrinth](https://modrinth.com/resourcepack/colourful-containers-modded-gui-compat)' }
 )
 
 $root = Split-Path -Parent $PSScriptRoot

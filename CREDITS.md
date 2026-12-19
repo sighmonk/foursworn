@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 268 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 267 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -166,7 +166,6 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Luki's Strongholds | lukidonu | All Rights Reserved | [Modrinth](https://modrinth.com/mod/lukis-strongholds) |
 | Melody | Keksuccino | MIT License | [Modrinth](https://modrinth.com/mod/melody) |
 | MezzConfig | mezz | MIT License | [Modrinth](https://modrinth.com/mod/mezzconfig) |
-| Mindful Darkness | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/mindful-darkness) |
 | MmmMmmMmmMmm | MehVahdJukaar, Plantkillable | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/mmmmmmmmmmmm) |
 | ModernFix | embeddedt | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/modernfix) |
 | Modonomicon | klikli-dev | MIT License, Creative Commons Attribution 4.0 International | [Modrinth](https://modrinth.com/mod/modonomicon) |
@@ -266,7 +265,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Xaero's World Map | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-world-map) |
 | YDM's Weapon Master | YourDailyModder | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/weaponmaster) |
 | YetAnotherConfigLib (YACL) | isxander | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/yacl) |
-| YUNG's API | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-api) |
+| YUNG's API | YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-api) |
 | YUNG's Better Desert Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-desert-temples) |
 | YUNG's Better Dungeons | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-dungeons) |
 | YUNG's Better End Island | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-end-island) |
@@ -293,7 +292,11 @@ These jars are copied unmodified into `overrides/mods/` of both `.mrpack` files:
 
 These packs are copied unmodified into `config/paxi/resourcepacks/` and loaded by Paxi:
 
+- Colourful Containers GUI by Kingybu - All Rights Reserved, modpack use allowed with credit - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/colourful-containers-gui) - shipped as `config/paxi/resourcepacks/sighmonk-colourful-containers.zip`
+- Colourful Containers: Modded GUI Compat by Nolyoly - All Rights Reserved, modpack use allowed - [Modrinth](https://modrinth.com/resourcepack/colourful-containers-modded-gui-compat) - shipped as `config/paxi/resourcepacks/sighmonk-colourful-containers-compat.zip`
 - Glowing Ender Dragon by Eianex - MIT - [Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon) - shipped as `config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/`
 - Iron's Spells 'n Spellbooks Reimagined by Waffy - All Rights Reserved, modpack use allowed - [Modrinth](https://modrinth.com/resourcepack/irons-spells-n-spellbooks-reimagined) - shipped as `config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/`
 - Motschen's Better Leaves by Motschen - MIT - [Modrinth](https://modrinth.com/resourcepack/better-leaves) - shipped as `config/paxi/resourcepacks/sighmonk-better-leaves.zip`
+- Stay True by haimcyfly - All Rights Reserved, modpack use allowed with credit - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true) - shipped as `config/paxi/resourcepacks/sighmonk-stay-true.zip`
+- Stay True Compats Reforged by MoCreaturesRemade - MIT - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true-compats) - shipped as `config/paxi/resourcepacks/sighmonk-stay-true-compats.zip`
 

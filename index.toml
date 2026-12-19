@@ -477,10 +477,6 @@ file = "config/jade/plugins.json"
 hash = "be9bccb67187cbd8c13471769f9070bf66f361b93ed52a83e680e7594a41eed9"
 
 [[files]]
-file = "config/mindfuldarkness-client.toml"
-hash = "bd8ac51bc0ad98a7eb0576492776cf698b5adeb1efaa438cea7a405205cb803a"
-
-[[files]]
 file = "config/neoforge-client.toml"
 hash = "a5f0eb38f8daf8574f7672a8393a0ab5c668d6ec6e7ae43fc8669e928786929d"
 
@@ -746,11 +742,19 @@ hash = "099f9195accce4aaa9f53a67c06262bfa29236f0e77a371cd99339c09d30e9ce"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "309f41ca608bd6b40ebea59f39fcc5399a3f20d84832ea1a335f18667e732de8"
+hash = "21a49abb55067f381718eb0422d52e4dae72d6e4c9cffd4878eedd1a68657e0d"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-better-leaves.zip"
 hash = "cbeeccd774f910ed270dbe9651d789a8f785d055499f846e466d86f9cae91e90"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-colourful-containers-compat.zip"
+hash = "790ed40150f27989f6343c356ffc8bc1f0ccb3d8b9ff4855f00235f949333928"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-colourful-containers.zip"
+hash = "7c0cfd84dc97f6b299523af149b047b4254ff4d0202e9920d3f8abb57d46cabf"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/assets/minecraft/textures/entity/enderdragon/dragon.png"
@@ -1175,6 +1179,14 @@ hash = "8af8a55d1f227607a2908d60160273655b09e54b8e284b0e52e0c3122a23bf03"
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/pack.mcmeta"
 hash = "6b9b8fd22ba693bae9f519cb78e1f75440867506fef7409043051bc1bf67a83d"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-stay-true-compats.zip"
+hash = "6a38b72e650caed590b684c39e719d788b470ab1a95e446b1b90677a2b7478e0"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-stay-true.zip"
+hash = "4ba60e5e757d90386f94a37964fef50b1d02bc4987d8cbeb77f47c0f1eeadf4c"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/category.json"
@@ -2436,11 +2448,6 @@ metafile = true
 [[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "f1fecbcbee6806a14efb3bd38ccf10166b48004967fbe72b6c31224e5e9fc5ea"
-metafile = true
-
-[[files]]
-file = "mods/mindful-darkness.pw.toml"
-hash = "5caec0b7a1e4e4caf887e321d86146269267763232722d71a5c5ba13c145ebee"
 metafile = true
 
 [[files]]
