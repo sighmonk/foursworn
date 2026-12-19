@@ -1851,8 +1851,18 @@ hash = "a474d0acc305edf8d4db9bc517ba11c7ec0ffd9636cbc32901372896ae00b9ab"
 metafile = true
 
 [[files]]
+file = "mods/blueprint.pw.toml"
+hash = "4f335f04d67f9792efb4bd5aa16dae10e00901935922916f69a0cbc11737cb72"
+metafile = true
+
+[[files]]
 file = "mods/boat-item-view.pw.toml"
 hash = "ba58df8c82fc920a316a3ad2f8d52e985e34cd09713487ccbb5ea778b6168c2d"
+metafile = true
+
+[[files]]
+file = "mods/boatload.pw.toml"
+hash = "b5148d51bd2acb61ebd8402c002882253fcff1759e99417c142e9095df029604"
 metafile = true
 
 [[files]]
@@ -2073,6 +2083,11 @@ metafile = true
 [[files]]
 file = "mods/custom-villager-trades.pw.toml"
 hash = "00e3d4fe49418e0d3e50d91a3a91388416facf8b7d8ce91a8988379eddd9411c"
+metafile = true
+
+[[files]]
+file = "mods/darcenos-minecarts.pw.toml"
+hash = "ef1a4641fcc0794c2b3241dc3fa5cdb9b5de3b4a94c9b73fc7e257abebc6e01d"
 metafile = true
 
 [[files]]
@@ -2368,6 +2383,11 @@ metafile = true
 [[files]]
 file = "mods/jinxedlib.pw.toml"
 hash = "3e554dc66addcfd71cb63622490742566a640ff0ed45366814aa901945bb4ebc"
+metafile = true
+
+[[files]]
+file = "mods/jumpy-boats.pw.toml"
+hash = "81828c5eed16d801147c4d47146f5c56d2ccacec0ce00760cbeb8ff03c27b032"
 metafile = true
 
 [[files]]
