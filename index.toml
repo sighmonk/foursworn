@@ -1502,7 +1502,7 @@ hash = "c41266586a86ee9b09c9378803aa28eef8bbf58b0d2e892041d1881eec953610"
 
 [[files]]
 file = "kubejs/client_scripts/sighmonk_tooltips.js"
-hash = "d4ccb41379573cdc941f05a64f0fcf55dae266903309c48e1c0385d062a2995d"
+hash = "7aefb69a276830b8d7b4a647423dbe1be1095b319d46ea278f7ed78d970dd78a"
 
 [[files]]
 file = "kubejs/data/create/recipe/crushing/deepslate_tin_ore.json"
