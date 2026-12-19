@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-272 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+274 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -56,12 +56,14 @@ that directory is the authoritative list. The pieces that matter:
   Eye Hunt, see [bosses.md](bosses.md).
 - **World generation**: Terralith, Tectonic, Regions Unexplored with Apollib,
   Ecologics, Twigs, Incendium, Structory,
-  Structory: Towers and Lithostitched; YUNG's Better End Island rebuilds the
-  central End island and its tower; the structure overhauls: YUNG's Better
-  Dungeons, Desert Temples, Jungle Temples, Mineshafts, Nether Fortresses, Ocean
-  Monuments and Witch Huts, YUNG's Bridges and Extras, Cataclysm x YUNG's Better
-  Nether Fortresses, Luki's Strongholds, Tax' Tree Giant and Create: Structures
-  Arise.
+  Structory: Towers and Lithostitched; Subterrous with NexusLib adds the Redstone
+  Caves and Rootwood Thicket cave biomes, Citrine geodes, Lush Caves flora,
+  Wolfram gear and two cave structure sets (see [Subterrous](#subterrous)); YUNG's
+  Better End Island rebuilds the central End island and its tower; the structure
+  overhauls: YUNG's Better Dungeons, Desert Temples, Jungle Temples, Mineshafts,
+  Nether Fortresses, Ocean Monuments and Witch Huts, YUNG's Bridges and Extras,
+  Cataclysm x YUNG's Better Nether Fortresses, Luki's Strongholds, Tax' Tree Giant
+  and Create: Structures Arise.
 - **Creatures and content**: Alex's Mobs and Alex's Caves (Continued) with
   CodxLib, the Apotheosis suite, Mowzie's Mobs and Cataclysm, Boss Checklist and
   its Incendium addon, Gateways to Eternity, Heracles, End Remastered with its
@@ -187,6 +189,23 @@ If the full speed is too fast for the pack, version `8Zp7Z4hj` ("Slower 1.4")
 is the same mod with the teleport step halved; the pinned `Vx25K329` adds one
 block per tick on straight rails, roughly elytra speed.
 
+### Subterrous
+
+Subterrous 1.0.0 expands the underground Overworld: the Redstone Caves and
+Rootwood Thicket biomes are injected into the Overworld by Lithostitched
+`biome_injector` entries, and the mod adds Citrine geodes, an amethyst expansion,
+Lush Caves flora, Wolfram tools and armour, building blocks, three cave mobs,
+six music tracks and two structure sets (`subterrous:cave_dwellings` and
+`subterrous:st_mineshafts`). It requires Lithostitched 1.8.1+ and NexusLib 1.2.3+;
+the pack already ships Lithostitched 1.8.1 and pins NexusLib 1.2.3. Both entries
+are `side = "both"` because Modrinth marks the mod and its library required on
+client and server. No generated Subterrous config is shipped, so the mod runs
+its defaults.
+
+Subterrous is All Rights Reserved and stays a Modrinth link, never a bundled
+jar. Its Modrinth FAQ allows use in modpacks distributed through Modrinth or
+CurseForge and asks to contact the author before distributing elsewhere.
+
 ### Pins that must not drift
 
 - **Structory: Towers 1.0.16** - the 1.0.17 NeoForge build has no `modLoader` in
@@ -259,6 +278,9 @@ ModernFix and Sodium have drifted apart again.
   without it.
 - **Boatload 6.1.4 needs Blueprint 8.2.4 or newer** (and NeoForge 21.1.222+),
   so bump the pair together; Blueprint 8.2.5 is the pinned build.
+- **Subterrous 1.0.0 needs Lithostitched 1.8.1 or newer and NexusLib 1.2.3 or
+  newer** (and NeoForge 21.1.268+), so bump them together; Lithostitched 1.8.1
+  and NexusLib 1.2.3 are the pinned builds.
 
 ## Resource packs
 

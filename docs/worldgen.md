@@ -1,6 +1,6 @@
 # World generation inventory
 
-The pack loads 25 worldgen and structure mods, and nothing coordinates their
+The pack loads 26 worldgen and structure mods, and nothing coordinates their
 spacing. This page records what is actually placed, which sets overlap, and the
 density budget the pack aims for. The numbers come from the pinned jars
 (`data/<namespace>/worldgen/structure_set/*.json` and the `biomes` tag of each
@@ -50,15 +50,17 @@ for when it does.
 | Dungeon | YUNG's Better Dungeons / Fortresses / Mineshafts / Monuments / Temples | Overworld, Nether | 10 | 1-50 |
 | Dungeon | Iron's Spells (evoker fort, towers, dens, battleground) | Overworld, Nether | 5 | 35-85 |
 | Dungeon | Cataclysm abandoned structures, Apotheosis towers, Terralith dungeons | Overworld | 4 | 9-36 |
+| Dungeon | Subterrous cave dwellings, rootwood mineshafts | Overworld | 2 | 1-4 |
 | Village | Terralith, Structory, Create: Structures Arise, Incendium | Overworld, Nether | 5 | 20-120 |
 | Landmark | Structory, Structory Towers, Terralith, TaxTreeGiant, Alex's Caves | All three | 31 | 2-82 |
 | Landmark | Born in Chaos, Create: Structures Arise | Overworld, Nether | 34 | 36-200 |
 | Small decor | Born in Chaos graves, Ecologics, Twigs, Create: Structures Arise | Overworld, Nether | 31 | 20-120 |
 
 The dense entries are cave-biome sets (Alex's Caves at 2-21 chunks, YUNG's
-mineshafts at 1); `bettermineshafts:mineshafts` is a map-wide special case, not a
-grid. The Overworld sets worth watching are `mowziesmobs:wrought_chambers` (15)
-and `illagerinvasion:sorcerer_hut` (18), both already exempt from the global
+mineshafts at 1, Subterrous cave dwellings at 4 and its rootwood mineshafts at
+1); `bettermineshafts:mineshafts` is a map-wide special case, not a grid. The
+Overworld sets worth watching are `mowziesmobs:wrought_chambers` (15) and
+`illagerinvasion:sorcerer_hut` (18), both already exempt from the global
 multiplier or close to spawn by design.
 
 ## Cross-family biome overlaps
