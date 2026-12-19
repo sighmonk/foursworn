@@ -468,18 +468,23 @@ clears the unmatched remainder into containers assigned with `Z` + right click.
 `kubejs/server_scripts/sighmonk_backpack_weight.js` counts every Sophisticated
 Backpack the player carries: inventory, offhand, the Curios `back` slot and
 backpacks nested inside another backpack with Inception. One backpack is free;
-carrying more applies hidden `minecraft:slowness` every 10 ticks:
+each extra backpack adds three levels of hidden `minecraft:slowness`, and from
+four backpacks on the same refresh also applies hidden `minecraft:weakness` III
+and `minecraft:mining_fatigue` I every 10 ticks:
 
-| Backpacks | Slowness | Effect |
+| Backpacks | Slowness | Extra |
 | --- | --- | --- |
 | 0-1 | none | normal movement |
 | 2 | IV (-60%) | heavy slow |
 | 3 | VII (-105%) | cannot walk without a speed buff |
-| 4+ | X (-150%) | cannot walk, even with Speed II |
+| 4 | X (-150%) | Weakness III, Mining Fatigue I |
+| 5+ | +3 levels per extra backpack (5 = XIII, 6 = XVI, ...) | Weakness III, Mining Fatigue I |
 
-Creative and spectator players are exempt. The effect is refreshed with a
-20-tick duration, so it fades within a second after dropping back to one
-backpack. The tutorial quest description also warns about the penalty.
+The count stops at 16 backpacks, where Slowness XLVI (-690%) outpaces any
+survival Speed buff. Creative and spectator players are exempt. The effects are
+refreshed with a 20-tick duration, so they fade within a second after dropping
+back to one backpack. The tutorial quest description also warns about the
+penalty.
 
 ## Maps: Xaero's minimap and world map
 
