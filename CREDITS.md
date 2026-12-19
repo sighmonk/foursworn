@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 267 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 271 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -46,7 +46,9 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Better Enchantment Bookshelf Placement Mod | codenamemeleon | All Rights Reserved | [Modrinth](https://modrinth.com/mod/bebpm) |
 | Better Mods Button | Fuzs, LunaPixelStudios, SHXRKIE | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/better-mods-button) |
 | Better Third Person | Socolio | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-third-person) |
+| Blueprint | TeamAbnormals | Abnormals License | [Modrinth](https://modrinth.com/mod/blueprint) |
 | Boat Item View | 50ap5ud5 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/boat-item-view) |
+| Boatload | bagel, martianarchitecture | Abnormals License | [Modrinth](https://modrinth.com/mod/boatload) |
 | Bookshelf | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/bookshelf-lib) |
 | Born in Chaos | Mongoose_artist | All Rights Reserved | [Modrinth](https://modrinth.com/mod/borninchaos) |
 | Born In Configuration | CrimsonCrips | MIT License | [Modrinth](https://modrinth.com/mod/born-in-configuration) |
@@ -91,6 +93,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Cubes Without Borders | Kira-NT | MIT License | [Modrinth](https://modrinth.com/mod/cubes-without-borders) |
 | Curios API | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/curios) |
 | Custom Villager Trades | SpaceCat97 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/custom-villager-trades) |
+| Darceno's Minecarts | darceno | MIT License | [Modrinth](https://modrinth.com/mod/darcenos-minecarts) |
 | Dark Doppelganger - Irons Spells And Spellbooks Addon | Bandit-bytes, Alshanex | All Rights Reserved | [Modrinth](https://modrinth.com/mod/dark-doppelganger) |
 | Default Options | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/default-options) |
 | Diagonal Fences | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-fences) |
@@ -129,7 +132,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Fragmentum | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/fragmentum) |
 | Fzzy Config | fzzyhmstrs | TDL M | [Modrinth](https://modrinth.com/mod/fzzy-config) |
 | Gateways to Eternity | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/gateways-to-eternity) |
-| Geckolib | Gecko, DerToaster98, KyoSleep, mchorse, Tslat, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/geckolib) |
+| Geckolib | Gecko | MIT License | [Modrinth](https://modrinth.com/mod/geckolib) |
 | GlitchCore | Adubbz | All Rights Reserved | [Modrinth](https://modrinth.com/mod/glitchcore) |
 | Golem Spawn Fix | bo_bo | All Rights Reserved | [Modrinth](https://modrinth.com/mod/golem-spawn-fix) |
 | Guard Villagers | seymourimadeit | Custom | [Modrinth](https://modrinth.com/mod/guard-villagers) |
@@ -149,6 +152,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Jake's Build Tools | maybejake, Psydoux | JBT License | [Modrinth](https://modrinth.com/mod/jakes-build-tools) |
 | JeremySeq's Damage Indicator | JeremySeq | MIT License | [Modrinth](https://modrinth.com/mod/jeremyseqs-damage-indicator) |
 | JinxedLib | KekeCreations | KekeCreations License Version 1.0 January 2025 | [Modrinth](https://modrinth.com/mod/jinxedlib) |
+| Jumpy Boats | LobsterJonn | All Rights Reserved | [Modrinth](https://modrinth.com/mod/jumpy-boats) |
 | Kiwi 🥝 | Snownee, settingdust | MIT License | [Modrinth](https://modrinth.com/mod/kiwi) |
 | Konkrete | Keksuccino | Apache License 2.0 | [Modrinth](https://modrinth.com/mod/konkrete) |
 | Kotlin for Forge | thedarkcolour | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/kotlin-for-forge) |
@@ -265,7 +269,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Xaero's World Map | thexaero | All Rights Reserved | [Modrinth](https://modrinth.com/mod/xaeros-world-map) |
 | YDM's Weapon Master | YourDailyModder | Creative Commons Zero v1.0 Universal | [Modrinth](https://modrinth.com/mod/weaponmaster) |
 | YetAnotherConfigLib (YACL) | isxander | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/yacl) |
-| YUNG's API | YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-api) |
+| YUNG's API | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-api) |
 | YUNG's Better Desert Temples | Drullkus, TeraBuildsStuff, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-desert-temples) |
 | YUNG's Better Dungeons | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-dungeons) |
 | YUNG's Better End Island | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-better-end-island) |
