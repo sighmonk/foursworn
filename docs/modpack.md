@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-268 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+267 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -225,13 +225,18 @@ ModernFix and Sodium have drifted apart again.
 ## Resource packs
 
 Visual packs are not mods. The packs the pack authors itself, and the third-party
-packs whose licence allows redistribution, live under
-`config/paxi/resourcepacks/` and are loaded by Paxi in the order listed in
+packs whose licence allows redistribution or whose author grants modpack use, live
+under `config/paxi/resourcepacks/` and are loaded by Paxi in the order listed in
 `config/paxi/resourcepack_load_order.json`. Paxi loads both folders and `.zip`
 files, so a pack ships as a zip when extracting it would add thousands of files to
 the repository for no benefit. Only packs whose licence permits bundling or whose
 author grants modpack use are shipped; everything else is a manual install
 documented below.
+
+Paxi places each `loadOrder` entry above the entries before it, so the JSON array
+is bottom-to-top: the last entry is the highest-priority pack and the top of the
+in-game list. `sighmonk-resources` stays last so pack-owned overrides win, and each
+compatibility add-on comes after the pack it patches.
 
 ### Shipped
 
@@ -240,13 +245,41 @@ documented below.
 | Glowing Ender Dragon (Eianex) | `sighmonk-glowing-ender-dragon/` | MIT, author allows modpack use | dragon, eyes, fireball and death textures |
 | Iron's Spells 'n Spellbooks Reimagined 1.8 (Waffy) | `sighmonk-irons-spells-reimagined/` | All Rights Reserved, author states "you can use this resource pack in your modpacks" | 3D models and GUI icons for the Iron's Spells weapons, staves and wands |
 | Motschen's Better Leaves 9.6 | `sighmonk-better-leaves.zip` | MIT | bushy leaf block models, with generated textures for vanilla and the supported mods |
+| Stay True 1.21 (haimcyfly) | `sighmonk-stay-true.zip` | All Rights Reserved, author grants modpack use with credit | vanilla+ remaster of blocks, items and GUI widgets, with OptiFine connected-texture and leaf-colour extras |
+| Stay True Compats Reforged 1.21.1 hotfix (MoCreaturesRemade) | `sighmonk-stay-true-compats.zip` | MIT | Stay True compatibility for Create, Farmer's Delight, Biomes O' Plenty and Quark |
+| Colourful Containers GUI 26.2 (Kingybu) | `sighmonk-colourful-containers.zip` | All Rights Reserved, modpack use allowed with credit | block-themed container GUIs, inventory, recipe book and creative tabs |
+| Colourful Containers: Modded GUI Compat 6 (Nolyoly) | `sighmonk-colourful-containers-compat.zip` | All Rights Reserved, modpack use allowed | matching container GUIs for supported mods, including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated Core and Relics |
 
-The files are the authors', byte for byte: Glowing Ender Dragon's `pack_format` 9 with
-`supported_formats` up to 999 and Better Leaves' `pack_format` 15..255 are both
-accepted by 1.21.1 as they are. The reborn dragon renders as
-`minecraft:ender_dragon`, so the vanilla dragon textures apply to it. Better Leaves
-ships as a zip because the 9.x line generates a texture per leaf for every supported
-mod; extracted it would add thousands of files for content the pack never loads.
+The files are the authors', byte for byte. Stay True and Stay True Compats Reforged
+are `pack_format` 34; Colourful Containers is `pack_format` 15 with
+`supported_formats` 0..99, its compat pack 15 with `supported_formats` 30..99, and
+Glowing Ender Dragon's `pack_format` 9 with `supported_formats` up to 999 and Better
+Leaves' `pack_format` 15..255 are all accepted by 1.21.1 as they are. The reborn
+dragon renders as `minecraft:ender_dragon`, so the vanilla dragon textures apply to
+it. Better Leaves, Stay True (4,010 entries), its compat pack (1,202 entries) and the
+two Colourful Containers zips (566 and 823 entries) ship as zips because extracting
+them would add thousands of files to the repository for content the pack never
+loads, or for per-leaf textures generated per supported mod.
+
+Stay True is the build for 1.21 (`Stay_True_1.21.zip`, file 5493450). It contains only
+`assets/minecraft` assets; its OptiFine CTM rules and colormaps stay inert without
+OptiFine or a connected-textures mod (Continuity is not shipped). Stay True Compats
+Reforged's 1.21.1 file (`hotfix_staytrue1.21.1.zip`, file 9836815) adds Create,
+Farmer's Delight, Biomes O' Plenty and Quark compatibility. Only Create and Farmer's
+Delight are installed, so the Biomes O' Plenty and Quark namespaces are unused. Its
+add-on must load above Stay True, and Better Leaves must load above both so the
+bushy leaf models win.
+
+Colourful Containers gives each vanilla container its block-themed frame (crafting
+table, furnace, enchanting table, anvil, smithing table, loom and the rest), plus
+the survival inventory, recipe book and creative tabs. Its `pack.mcmeta` declares
+the custom language files `en_us-mod`, `en_us-showtext` and `en_us-hidetext`: the
+default English file hides the container headings, and **Options -> Language**
+switches to a variant that shows them. The chest, dropper, shulker, villager and
+chest-boat layouts live in `assets/optigui/` and need OptiGUI, which is not shipped;
+the in-game pack toggles need ResPackOpts, also not shipped. The container screens
+work without either. The compat zip targets more than 50 mod namespaces and must
+load above the base zip.
 
 Iron's Spells Reimagined is the build that matches the pinned Iron's Spells 3.16.4 -
 it is `pack_format` 34, overrides only `assets/irons_spellbooks/{models,textures}`
@@ -278,7 +311,7 @@ though the player can download it for free.
 | Magex's Better Ender Dragon 1.21X | All Rights Reserved | no grant to redistribute | EMF (`.jem` dragon model) and ETF (emissive `dragon_e.png`) |
 | Low On Fire 1.4 | All Rights Reserved | no grant to redistribute | nothing |
 | Enhanced Boss Bars 1.6 | All Rights Reserved | no grant to redistribute | nothing |
-| Reimagined GUI - Dark 1.10 | All Rights Reserved | grant covers public modpacks on Modrinth/CurseForge only, and forbids distributing the assets on other platforms | nothing |
+| Reimagined GUI - Dark 1.10 | All Rights Reserved | grant covers public modpacks on Modrinth/CurseForge only, and forbids distributing the assets on other platforms; also replaces the shipped GUI pack rather than stacking | nothing |
 
 To install one, drop it into the instance `resourcepacks/` folder and enable it in
 **Options -> Resource Packs**; do not copy it into `config/paxi/resourcepacks/`,
@@ -290,24 +323,49 @@ covers the boss bar textures that [bosses.md](bosses.md) and issue #262 ask for,
 at the cost of overriding every modded bar back to the vanilla frame; install it
 when that uniform look is wanted.
 
-### GUI slot: one winner, and it stays manual
+Reimagined GUI - Dark is the dark alternative for the GUI slot: it replaces the same
+container textures as the bundled Colourful Containers packs, so remove
+`sighmonk-colourful-containers.zip` and `sighmonk-colourful-containers-compat.zip`
+(and their load-order entries) before enabling it.
 
-Reimagined GUI - Dark is the only 1.21.1 pack found that restyles both the EMI and
-the Curios screens instead of the vanilla containers alone, so it is the pick for
-that slot. Its terms allow use in public modpacks on Modrinth and CurseForge only
-and forbid distributing the assets anywhere else, and Foursworn is published from
-GitHub, so it cannot be bundled and stays in the manual list above.
+### GUI slot: Colourful Containers, one winner
 
-The alternatives were rejected rather than shipped as a substitute:
+`Colourful Containers GUI 26.2` with `Colourful Containers: Modded GUI Compat 6`
+is the shipped GUI slot. Every vanilla container takes its look from the block it
+belongs to - the crafting table GUI is a crafting table, the enchanting table opens
+a book, the furnace glows - while the inventory grid, slots and text stay plain and
+readable. The compat pack extends that to modded containers the pack actually uses,
+including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated
+Core and Relics. Both authors allow modpack use with credit (Colourful Containers on
+its CurseForge terms, the compat pack in its Modrinth description), so both are
+bundled. Credit Kingybu and Nolyoly, and list both as dependencies when Foursworn is
+published on CurseForge or Modrinth.
 
-- **Default Dark Mode** - CC-BY-NC-SA-4.0, so it could be bundled, but its mod
-  support covers EMI and not Curios, and it would fight any container pack the
-  player adds.
-- **Dark Smooth GUI** - GPL-2.0, EMI supported, no Curios.
+EMI's recipe browser draws its own screen and no file in either pack targets the
+`emi` namespace, so it keeps its normal look; screens outside the support list keep
+their vanilla or mod-provided textures. That is why the GUI slot restyles containers
+without breaking mod menus.
 
-Nothing ships for the GUI slot, so no two packs override the same container
-textures. If a permissively licensed pack covering EMI and Curios appears, bundle
-it here instead of stacking it on top of a manual install.
+Shrimp's Immersive Interfaces was considered and rejected: its pixel-art scenes are
+busy, sit over the container area and make dense modded screens hard to read. The
+alternatives were rejected for the same slot:
+
+- **Reimagined GUI - Dark 1.10** - clean and covers EMI and Curios, but All Rights
+  Reserved with a grant limited to public Modrinth/CurseForge modpacks and a ban on
+  redistribution elsewhere; it stays in the manual list above as a replacement for
+  Colourful Containers.
+- **Mandala's GUI - Dark mode** and its **Unofficial Mod Compatibility** add-on -
+  both All Rights Reserved, and the compat list is unofficial; manual only.
+- **Default Dark Mode** - CC-BY-NC-SA-4.0 (so bundleable), but it darkens the vanilla
+  theme instead of giving containers their block identities, and its list covers
+  older versions and not Curios.
+- **Dark Smooth GUI** - GPL-2.0, flat dark style with EMI support but no Curios.
+- **GUI Revision 2.2.0** / **GUI Revision Dark 6.3.0** - the base is
+  CC-BY-NC-SA-4.0, but the fork with mod support is All Rights Reserved.
+
+Only one GUI pack ships, so no two packs override the same container textures. The
+compat zip must stay above the base zip in the in-game list, so it comes after the
+base entry in `resourcepack_load_order.json`.
 
 ## Adding, bumping, removing
 
@@ -326,6 +384,10 @@ tools\packwiz.exe update --all
 # remove
 tools\packwiz.exe remove <name>
 ```
+
+Resource packs are not packwiz mods: replace the zip in
+`config/paxi/resourcepacks/`, keep its entry in `resourcepack_load_order.json`,
+update `CREDITS.md` and run `.\scripts\validate.ps1`.
 
 CurseForge slug lookup can resolve an old project id. When `add` reports a `404`
 for the file, or `not available for the configured Minecraft version`, pass the

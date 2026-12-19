@@ -34,7 +34,6 @@ because the next sync overwrites them.
 | `config/xaero/world-map/profiles/default.cfg` | what the world map may reveal, and its zoom limits |
 | `config/xaerohud.txt` | Xaero HUD layout: the minimap is pinned to the top-right corner |
 | `config/obscuria/loot_journal-client.toml` | pickup notifier anchored bottom-right so it sits beside the hotbar and clears the subtitle box |
-| `config/mindfuldarkness-client.toml` | dark theme and the screens excluded from text recoloring |
 | `config/stylisheffects-client.toml` | moves the status-effect icons from the top-right minimap corner to the top-left, keeping the vanilla 24 px size |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/jade/hide-entities.json` | entity types Jade never shows a tooltip for |
@@ -49,6 +48,7 @@ because the next sync overwrites them.
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors, see [worldgen.md](worldgen.md) |
 | `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: advancement tab background, skill tree tiles and the overlapping-name fixes, see [Overlapping names](#overlapping-names) |
+| `config/paxi/resourcepacks/*.zip` | bundled third-party texture and GUI packs, see [modpack.md](modpack.md#resource-packs) |
 | `config/regions_unexplored/common.json` | which Regions Unexplored biomes may generate; disables the three that share a name with a Terralith biome |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree; subclasses have a 29-point limit for 29 nodes, so they can be filled completely, see [progression.md](progression.md) |
 | `config/sighmonk_tokens.json` | which trees each token menu lists (`always_listed`, `hidden`, `dragon_token_listed`) and which tags unlock the rest, see [progression.md](progression.md) |
@@ -789,24 +789,6 @@ behavioural config here is the summon setup that makes the Summoner class readab
 Mobility comes from Iron's Spells (dash and blink spells) and the spellbook, not
 from a separate dodge mod, so `combat_roll` is not shipped.
 
-## Mindful Darkness
-
-`config/mindfuldarkness-client.toml` ships `dark_theme = true` (its own config
-screens) with `texture_darkness = 0.5` and `hide_in_game_switcher = true`, so the
-dark/light switch does not sit on top of every container, including the inventory.
-The switch state is not persisted by the mod, so there is no file that pre-selects
-dark for every container: each screen remembers nothing across restarts and the
-shipped value only covers the mod's own UI. The title and pause screen toggles stay
-available through `dark_mode_toggle_screens = "BOTH"`.
-
-The wolf bed and wolf food bowl screens from Cozy's Improved Wolves are listed in
-`font_color_blacklist` as `menu.cozys-improved-wolves.wolf_bed` and
-`menu.cozys-improved-wolves.wolf_food_bowl`. Their panels are drawn with solid
-fills (`WolfMenuDrawing.panel`), not darkened GUI textures, so the recolored light
-text had poor contrast on the light panel. The blacklist restores the vanilla text
-colors on those screens; the mod has no per-screen switch that turns the whole dark
-theme off.
-
 ## Advancement backgrounds
 
 Cozy's Improved Wolves 2.3 and Cozy's Improved Cats 2.3 both point their advancement
@@ -819,16 +801,18 @@ shipped at either path, so both tabs rendered as blank holes.
 
 `config/paxi/resourcepacks/sighmonk-resources/` ships exactly that path:
 a PNG with no file extension, because the lookup has none to add. The texture is the
-vanilla stone background darkened to 50%, the value Mindful Darkness uses for the
-vanilla GUI textures, so the tabs match the dark theme instead of glaring. Both mods
-use the same id, so one texture covers both tabs.
+vanilla stone background darkened to 50%, matching the muted skill tree tiles. Both
+mods use the same id, so one texture covers both tabs.
 
 The same pack is the Paxi mechanism for the skill trees: thirteen 16x16 noisy tiles
 under `assets/sighmonk/textures/gui/skills/` (the `dragon` tab reuses `base.png`),
 referenced by `category.json` as `sighmonk:textures/gui/skills/<id>.png`. The
 Arcanist, Spellslinger and Archmage tiles are muted indigo, slate and plum instead
-of the old bright gradients. It is listed first in `resourcepack_load_order.json`,
-above the third-party packs.
+of the old bright gradients. It is the last entry in `resourcepack_load_order.json`,
+which makes it the highest-priority pack: Paxi applies the array in order and places
+each later entry above the previous one, so the last entry is the top of the in-game
+list. The bundled third-party packs and their relative order are documented in
+[modpack.md](modpack.md#resource-packs).
 
 Paxi force-loads every pack in `config/paxi/resourcepacks`, so no `options.txt` entry
 and no manual pack selection is involved; `config/paxi/resourcepack_load_order.json`
@@ -846,8 +830,9 @@ The ownership rule:
 - Every third-party pack or texture that stays has an entry in
   [CREDITS.md](../CREDITS.md) with its licence; nothing is copied in without a
   redistribution answer.
-- Every folder in `resourcepacks/` must appear in `resourcepack_load_order.json` and
-  vice versa; `scripts/validate.ps1` fails the build otherwise.
+- Every pack in `resourcepacks/` (folder or `.zip`) must appear in
+  `resourcepack_load_order.json` and vice versa; `scripts/validate.ps1` fails the
+  build otherwise.
 
 
 ## Overlapping names
