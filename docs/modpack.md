@@ -200,7 +200,11 @@ six music tracks and two structure sets (`subterrous:cave_dwellings` and
 the pack already ships Lithostitched 1.8.1 and pins NexusLib 1.2.3. Both entries
 are `side = "both"` because Modrinth marks the mod and its library required on
 client and server. No generated Subterrous config is shipped, so the mod runs
-its defaults.
+its defaults. Its `BeardifierMixin` cannot inject into `Beardifier.compute` when
+C2ME's StructureWeightSampler optimization merges that method first, which aborts
+chunk generation with `Failed to load chunk`; `config/c2me.toml` disables that one
+optimization with `vanillaWorldGenOptimizations.optimizeStructureWeightSampler =
+false` and keeps the rest of C2ME running (`Heccology/Subterrous#1`).
 
 Subterrous is All Rights Reserved and stays a Modrinth link, never a bundled
 jar. Its Modrinth FAQ allows use in modpacks distributed through Modrinth or
