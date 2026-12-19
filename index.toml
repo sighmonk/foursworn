@@ -742,7 +742,7 @@ hash = "099f9195accce4aaa9f53a67c06262bfa29236f0e77a371cd99339c09d30e9ce"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "98b33a697902269a39ad588fa85000e22eb7b5c14d1185d732491219d9c6925b"
+hash = "e3cfe01d9d3ec07b2dad1f46da83a3c336da659563d0d1aa509cd8676ba40a1b"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-colourful-containers-dark-compat.zip"
@@ -1191,6 +1191,10 @@ hash = "6a38b72e650caed590b684c39e719d788b470ab1a95e446b1b90677a2b7478e0"
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-stay-true.zip"
 hash = "4ba60e5e757d90386f94a37964fef50b1d02bc4987d8cbeb77f47c0f1eeadf4c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-vanilla-tweaks.zip"
+hash = "eef536780e66120569c22c8fe39fbde32c4ae175da6fb6c47a449bf080c835fa"
 
 [[files]]
 file = "config/puffish_skills/categories/arcanist/category.json"

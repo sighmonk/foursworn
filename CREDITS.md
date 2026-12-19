@@ -305,4 +305,5 @@ These packs are copied unmodified into `config/paxi/resourcepacks/` and loaded b
 - Mandala's GUI - Dark mode by CesarZorak - Apache License 2.0, modpack use allowed with credit - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/mandalas-gui-dark-mode) - shipped as `config/paxi/resourcepacks/sighmonk-mandalas-gui.zip`
 - Stay True by haimcyfly - All Rights Reserved, modpack use allowed with credit - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true) - shipped as `config/paxi/resourcepacks/sighmonk-stay-true.zip`
 - Stay True Compats Reforged by MoCreaturesRemade - MIT - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true-compats) - shipped as `config/paxi/resourcepacks/sighmonk-stay-true-compats.zip`
+- Vanilla Tweaks (1.21 selection) by Vanilla Tweaks - Vanilla Tweaks terms, modpack use allowed with credit - [vanillatweaks.net](https://vanillatweaks.net/) - shipped as `config/paxi/resourcepacks/sighmonk-vanilla-tweaks.zip`
 
