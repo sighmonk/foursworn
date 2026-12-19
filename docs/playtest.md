@@ -218,6 +218,9 @@ that the screen opened.
       total; relog and confirm the number is unchanged.
 - [ ] Bank 25 advancements and claim `adv_cycle`: the card resets to `0/25`, the
       reward pays, and `/advancement` history is untouched.
+- [ ] With two players online, each earns one advancement: `adv_cycle` shows each
+      player their own `n/25`, and claiming on one leaves the other player's counter
+      and card unchanged.
 - [ ] Confirm the advancement counter is published by `sighmonk-advancements`
       (`sighmonk_advancements:advancement_cycle` in F3 or `/scoreboard`), and that
       no `sighmonk:advancements` stat remains.
