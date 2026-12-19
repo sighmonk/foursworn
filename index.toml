@@ -2781,7 +2781,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-bosses.pw.toml"
-hash = "3091e67232e8a6d635a6415c06ea3f2193eaa3ac6a66943a67d2183bb3810924"
+hash = "247a7877540361625d6293f4a1bace6565ab0da908661da0309658d34be23b94"
 metafile = true
 
 [[files]]
@@ -2791,7 +2791,7 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-spells-gear.pw.toml"
-hash = "b8583525f6d14825597b1feb7997843f3e4261ba8923aa4c137b5f01358ef382"
+hash = "169a4bdbd5754cb02f8c1523c78441238fab1c5524c66e5155f639667e4114e1"
 metafile = true
 
 [[files]]

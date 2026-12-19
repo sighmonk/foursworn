@@ -1,8 +1,8 @@
 name = "sighmonk's Spells & Gear"
-filename = "sighmonk_spells_gear-1.2.1.jar"
+filename = "sighmonk_spells_gear-1.2.2.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.31.0/sighmonk_spells_gear-1.2.1.jar"
+url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.32.0/sighmonk_spells_gear-1.2.2.jar"
 hash-format = "sha256"
-hash = "4a09e505333a1b19b79eb1322daf5d15d55012ed3ab4839d6bc960c6f45d80bf"
+hash = "c526959a68f6851781c6dcbdc8d1520055df01df0c0ce9e22106b85d6f6563c0"
