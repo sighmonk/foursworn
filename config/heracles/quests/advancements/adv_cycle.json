@@ -23,7 +23,7 @@
     }
   },
   "settings": {
-    "individual_progress": false,
+    "individual_progress": true,
     "hidden": "LOCKED",
     "unlockNotification": true,
     "showDependencyArrow": true,
