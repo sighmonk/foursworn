@@ -21,7 +21,7 @@
   "throttleLodDrainTo": 0,
   "dispatchMaxConcurrent": 200,
   "lodDhOverride": false,
-  "lodFromExploredChunks": true,
+  "lodFromExploredChunks": false,
   "lodBackgroundSend": true,
   "lodBackchannelPort": 0,
   "lodIndexBudgetMb": 2048,

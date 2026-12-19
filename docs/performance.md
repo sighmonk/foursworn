@@ -171,8 +171,31 @@ no single busy loop. Shares of the Server thread samples:
 The largest pack-side cost is Chunksmith converting saved and unloaded chunk sections to
 LOD data on the Server thread; `lodFromExploredChunks` in `config/chunksmith/config.json`
 is the switch for that extraction. Villager AI and chunk spawning are vanilla costs that
-scale with the loaded village and chunk count. Start the capture **before** the lag and
-let spark stop and upload it:
+scale with the loaded village and chunk count.
+
+The 2026-12-19 profile ([spark.lucko.me/U31F36Jgur](https://spark.lucko.me/U31F36Jgur),
+120 s while flying in spectator over new Overworld chunks) has 1882 ticks, about 15.7 TPS
+across the capture, median MSPT 11.6-13.2 ms, a 959 ms maximum and `Can't keep up!
+Running 18008ms or 360 ticks behind` in the log. Server-thread shares:
+
+| Hotspot | Share | Detail |
+| --- | --- | --- |
+| Entity ticking (`EntityTickList.forEach`) | 20.7 % | vanilla AI, movement and Alex's Mobs (seal and seagull ticks in the new ocean chunks); `LookControl` is only 0.14 s |
+| Blocking chunk loads on player movement (`getChunkBlocking`) | 17.7 % | two `ServerboundMovePlayerPacket` moves waiting on chunk generation, almost all in the 60 s middle window |
+| Chunksmith explored-LOD extraction (`CsLodExtractor.extractSection`) | 16.9 % | 12.74 s from `onSave` and 7.59 s from `onUnload`; 88 % of chunk-save time |
+| Datapack tick functions (`executeTagFunctions` and scheduled `TimerQueue`) | 7.3 % | EDF Remastered `endfight:tick` and Darceno's Minecarts `vanillapluscarts:tick` scanning every tick while idle |
+| `ServerChunkCache.tick` | 5.1 % | spawning and chunk ticking |
+| Scheduled block and fluid ticks | 3.8 % | fresh terrain: FallingBlock, MossableBlock, leaves and flowing fluid |
+| Custom `sighmonk-*` tick listeners (`DragonRitual.poll`, `SpellTargetIndicator`) | 3.7 % | blocking End and chunk loads while the player was in the Overworld; tracked in [sighmonk-mods#221](https://github.com/sighmonk/sighmonk-mods/issues/221) |
+
+The pack side changes from this profile are `lodFromExploredChunks = false` in
+`config/chunksmith/config.json` (see [config.md](config.md#chunksmith)) and the
+`sighmonk-tick-guards` Paxi datapack, which skips the `endfight:tick` and
+`vanillapluscarts:tick` bodies while no dragon, miniboss or minecart exists (see
+[config.md](config.md#idle-datapack-ticks)). The remaining chunk-load spike is
+exploration cost: spectator flight over new terrain outruns chunk generation.
+
+Start the capture **before** the lag and let spark stop and upload it:
 
 ```text
 /spark profiler --timeout 120
