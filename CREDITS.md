@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 272 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 274 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -184,6 +184,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Multiplayer Bosses | perl | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/multiplayerbosses) |
 | Mutant Monsters | Fuzs | GNU Affero General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/mutant-monsters) |
 | NetherPortalFix | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/netherportalfix) |
+| NexusLib | Artyrian, Hecco | Custom | [Modrinth](https://modrinth.com/mod/nexuslib) |
 | No Chat Reports | Aizistral, robotkoer | Do What The F*ck You Want To Public License | [Modrinth](https://modrinth.com/mod/no-chat-reports) |
 | Not Enough Animations | tr7zw | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/not-enough-animations) |
 | Not Enough Crashes | natanfudge | MIT License | [Modrinth](https://modrinth.com/mod/notenoughcrashes) |
@@ -251,6 +252,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Structory | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory) |
 | Structory: Towers | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory-towers) |
 | Stylish Effects | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/stylish-effects) |
+| Subterrous | Artyrian, Hecco, SirPancakes, Yirmiri | All Rights Reserved | [Modrinth](https://modrinth.com/mod/subterrous) |
 | Tax' Tree Giant | Taknax, Leonxkingx | All Rights Reserved, modpacks allowed | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tax-tree-giant) |
 | Tectonic | Apollo, DawnKiro | MIT License | [Modrinth](https://modrinth.com/mod/tectonic) |
 | Terralith | Apollo, catter1, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/terralith) |
