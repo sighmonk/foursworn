@@ -1,0 +1,13 @@
+name = "Boatload"
+filename = "boatload-1.21.1-6.1.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hevpK888/versions/pblhbLM3/boatload-1.21.1-6.1.4.jar"
+hash-format = "sha512"
+hash = "c7753f5c20e1ab97d0713edb06451b688e870eedb49f433a4ba20552f9bf7ed011c9af8f33780e54ae8f0f63a12b9ce1b61d36332533d203a923fce9a66408f1"
+
+[update]
+[update.modrinth]
+mod-id = "hevpK888"
+version = "pblhbLM3"

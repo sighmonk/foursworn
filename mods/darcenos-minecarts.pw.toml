@@ -1,0 +1,13 @@
+name = "Darceno's Minecarts"
+filename = "darcenos-minecarts-1.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/RZw0JtqY/versions/Vx25K329/darcenos-minecarts-1.4.jar"
+hash-format = "sha512"
+hash = "10b001ef9e442c67203947c54144ec4c681fa447a8e14016c5149b44e2bc9ae21ee82f4e90f6ef7f56a4191ca3ed33d9f963d0345ad3b4c78057b2bc01e27904"
+
+[update]
+[update.modrinth]
+mod-id = "RZw0JtqY"
+version = "Vx25K329"
