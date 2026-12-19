@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-271 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+272 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -282,42 +282,64 @@ compatibility add-on comes after the pack it patches.
 | --- | --- | --- | --- |
 | Glowing Ender Dragon (Eianex) | `sighmonk-glowing-ender-dragon/` | MIT, author allows modpack use | dragon, eyes, fireball and death textures |
 | Iron's Spells 'n Spellbooks Reimagined 1.8 (Waffy) | `sighmonk-irons-spells-reimagined/` | All Rights Reserved, author states "you can use this resource pack in your modpacks" | 3D models and GUI icons for the Iron's Spells weapons, staves and wands |
-| Motschen's Better Leaves 9.6 | `sighmonk-better-leaves.zip` | MIT | bushy leaf block models, with generated textures for vanilla and the supported mods |
-| Stay True 1.21 (haimcyfly) | `sighmonk-stay-true.zip` | All Rights Reserved, author grants modpack use with credit | vanilla+ remaster of blocks, items and GUI widgets, with OptiFine connected-texture and leaf-colour extras |
+| Stay True 1.21 (haimcyfly) | `sighmonk-stay-true.zip` | All Rights Reserved, author grants modpack use with credit | vanilla+ remaster of blocks, items and GUI widgets, with OptiFine connected-texture and leaf-colour extras, including its own bushy leaf models |
 | Stay True Compats Reforged 1.21.1 hotfix (MoCreaturesRemade) | `sighmonk-stay-true-compats.zip` | MIT | Stay True compatibility for Create, Farmer's Delight, Biomes O' Plenty and Quark |
-| Colourful Containers GUI 26.2 (Kingybu) | `sighmonk-colourful-containers.zip` | All Rights Reserved, modpack use allowed with credit | block-themed container GUIs, inventory, recipe book and creative tabs |
-| Colourful Containers: Modded GUI Compat 6 (Nolyoly) | `sighmonk-colourful-containers-compat.zip` | All Rights Reserved, modpack use allowed | matching container GUIs for supported mods, including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated Core and Relics |
+| Mandala's GUI - Dark mode 3.1 (CesarZorak) | `sighmonk-mandalas-gui.zip` | Apache License 2.0, modpack use allowed with credit | dark UI for the HUD (hotbar, hearts, armour, food, air, crosshair, XP bar), widgets, chat, books, advancements and the rest of the vanilla screens |
+| Colourful Containers Dark Mode GUI 26.2 (Kingybu) | `sighmonk-colourful-containers-dark.zip` | All Rights Reserved, modpack use allowed with credit | dark block-themed container GUIs, inventory, recipe book and creative tabs |
+| Colourful Containers - Modded Dark Mode GUI Compat 6 (Nolyoly) | `sighmonk-colourful-containers-dark-compat.zip` | All Rights Reserved, modpack use allowed | matching dark container GUIs for supported mods, including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated Core and Relics |
+| Low On Fire 1.4 (Haikis) | `sighmonk-low-on-fire.zip` | All Rights Reserved, modpack use allowed | lowers the first-person fire overlay without touching fire on the ground |
 
 The files are the authors', byte for byte. Stay True and Stay True Compats Reforged
-are `pack_format` 34; Colourful Containers is `pack_format` 15 with
-`supported_formats` 0..99, its compat pack 15 with `supported_formats` 30..99, and
-Glowing Ender Dragon's `pack_format` 9 with `supported_formats` up to 999 and Better
-Leaves' `pack_format` 15..255 are all accepted by 1.21.1 as they are. The reborn
-dragon renders as `minecraft:ender_dragon`, so the vanilla dragon textures apply to
-it. Better Leaves, Stay True (4,010 entries), its compat pack (1,202 entries) and the
-two Colourful Containers zips (566 and 823 entries) ship as zips because extracting
-them would add thousands of files to the repository for content the pack never
-loads, or for per-leaf textures generated per supported mod.
+are `pack_format` 34; Mandala's GUI is `pack_format` 15 with `supported_formats`
+15..99; Colourful Containers Dark Mode is `pack_format` 15 with `supported_formats`
+0..99 and its compat pack 15 with `supported_formats` 30..99; Low On Fire is
+`pack_format` 34 with `supported_formats` 0..99; Glowing Ender Dragon's
+`pack_format` 9 with `supported_formats` up to 999 is accepted by 1.21.1 as it is.
+The reborn dragon renders as `minecraft:ender_dragon`, so the vanilla dragon
+textures apply to it. Stay True, its compat pack, Mandala's GUI, the two Colourful
+Containers zips and Low On Fire ship as zips because extracting them would add
+thousands of files to the repository for content the pack never loads.
 
 Stay True is the build for 1.21 (`Stay_True_1.21.zip`, file 5493450). It contains only
 `assets/minecraft` assets; its OptiFine CTM rules and colormaps stay inert without
-OptiFine or a connected-textures mod (Continuity is not shipped). Stay True Compats
-Reforged's 1.21.1 file (`hotfix_staytrue1.21.1.zip`, file 9836815) adds Create,
-Farmer's Delight, Biomes O' Plenty and Quark compatibility. Only Create and Farmer's
-Delight are installed, so the Biomes O' Plenty and Quark namespaces are unused. Its
-add-on must load above Stay True, and Better Leaves must load above both so the
-bushy leaf models win.
+OptiFine or a connected-textures mod (Continuity is not shipped). Stay True already
+ships its own bushy leaf models and `_bushy` textures, so Motschen's Better Leaves is
+not shipped: it overlapped Stay True on 43 leaf files and only added per-mod leaf
+models the pack does not need. Stay True Compats Reforged's 1.21.1 file
+(`hotfix_staytrue1.21.1.zip`, file 9836815) adds Create, Farmer's Delight, Biomes O'
+Plenty and Quark compatibility. Only Create and Farmer's Delight are installed, so the
+Biomes O' Plenty and Quark namespaces are unused. The add-on must load above Stay
+True.
 
-Colourful Containers gives each vanilla container its block-themed frame (crafting
-table, furnace, enchanting table, anvil, smithing table, loom and the rest), plus
-the survival inventory, recipe book and creative tabs. Its `pack.mcmeta` declares
-the custom language files `en_us-mod`, `en_us-showtext` and `en_us-hidetext`: the
-default English file hides the container headings, and **Options -> Language**
-switches to a variant that shows them. The chest, dropper, shulker, villager and
-chest-boat layouts live in `assets/optigui/` and need OptiGUI, which is not shipped;
-the in-game pack toggles need ResPackOpts, also not shipped. The container screens
-work without either. The compat zip targets more than 50 mod namespaces and must
-load above the base zip.
+Colourful Containers Dark Mode gives each vanilla container its block-themed frame
+(crafting table, furnace, enchanting table, anvil, smithing table, loom and the
+rest), plus the survival inventory, recipe book and creative tabs, in the dark
+palette. Its `pack.mcmeta` declares the custom language files `en_us-mod`,
+`en_us-showtext` and `en_us-hidetext`: the default English file hides the container
+headings, and **Options -> Language** switches to a variant that shows them. The
+chest, dropper, shulker, villager and chest-boat layouts live in `assets/optigui/`
+and need OptiGUI, which is not shipped; the in-game pack toggles need ResPackOpts,
+also not shipped. The container screens work without either. The compat zip targets
+more than 50 mod namespaces and must load above the base zip.
+
+Mandala's GUI - Dark mode supplies the hotbar, hearts, armour, food, air, crosshair
+and XP bar (the `sprites/hud/` files), the widgets, chat, books, advancements and the
+rest of the vanilla UI that Colourful Containers leaves alone. Its `License.txt`
+allows modpacks, servers and other content creators to use the pack unmodified with
+credit to CesarZorak, and allows add-ons that add mod compatibility. Load it below
+Colourful Containers Dark Mode: both packs override container, recipe book and
+widget files, and the later entry wins, so Colourful Containers keeps the container
+screens while Mandala's GUI keeps the HUD and the screens Colourful Containers does
+not touch. Colourful Containers draws nothing in
+`assets/minecraft/textures/gui/sprites/hud/`, so Mandala's hotbar, hearts, food and
+XP bar win over Stay True's `widgets.png` and `icons.png` without being overridden.
+The companion Utopia extension is not shipped because its 1.21.1 file is All Rights
+Reserved with no modpack grant; it waits in issue #469.
+
+Low On Fire 1.4 (`LowOnFire 1.21.3.zip`, the 1.21.1-compatible release) replaces the
+first-person fire overlay frames and the fire block models so flames cover only the
+bottom of the screen; fire on the ground is unchanged and the pack needs no
+OptiFine. It conflicts with no other shipped pack.
 
 Iron's Spells Reimagined is the build that matches the pinned Iron's Spells 3.16.4 -
 it is `pack_format` 34, overrides only `assets/irons_spellbooks/{models,textures}`
@@ -347,63 +369,86 @@ though the player can download it for free.
 | Pack | Licence | Why it stays manual | Needs |
 | --- | --- | --- | --- |
 | Magex's Better Ender Dragon 1.21X | All Rights Reserved | no grant to redistribute | EMF (`.jem` dragon model) and ETF (emissive `dragon_e.png`) |
-| Low On Fire 1.4 | All Rights Reserved | no grant to redistribute | nothing |
-| Enhanced Boss Bars 1.6 | All Rights Reserved | no grant to redistribute | nothing |
-| Reimagined GUI - Dark 1.10 | All Rights Reserved | grant covers public modpacks on Modrinth/CurseForge only, and forbids distributing the assets on other platforms; also replaces the shipped GUI pack rather than stacking | nothing |
+| Reimagined GUI - Dark 1.10 | All Rights Reserved | grant covers public modpacks on Modrinth/CurseForge only, and forbids distributing the assets on other platforms; also replaces the shipped GUI packs rather than stacking | nothing |
+| Mandala's GUI - Dark mode - Utopia extension | All Rights Reserved | no modpack grant found; waiting for author permission in issue #469 | nothing |
+| 3D crops Revamped | All Rights Reserved | no modpack grant found; waiting for author permission in issue #469 | nothing |
+| BetterVanillaBuilding | All Rights Reserved | no modpack grant found; waiting for author permission in issue #469 | nothing |
 
 To install one, drop it into the instance `resourcepacks/` folder and enable it in
 **Options -> Resource Packs**; do not copy it into `config/paxi/resourcepacks/`,
 because that folder is replaced on every sync. Magex's pack replaces the same
 `dragon.png` as the shipped Glowing Ender Dragon, so keep the model pack above it
 in the list, or delete `sighmonk-glowing-ender-dragon` from
-`config/paxi/resourcepacks/` if the glowing eyes win instead. Enhanced Boss Bars
-covers the boss bar textures that [bosses.md](bosses.md) and issue #262 ask for,
-at the cost of overriding every modded bar back to the vanilla frame; install it
-when that uniform look is wanted.
+`config/paxi/resourcepacks/` if the glowing eyes win instead.
+
+Enhanced Boss Bars is shipped as its author's client-side mod
+(`enhanced-boss-bars-mod` 1.1.3-1.21.1-neoforge from Modrinth), not as the resource
+pack: the 1.6 resource pack is All Rights Reserved with no modpack grant, while the
+mod is linked by packwiz like any other mod and needs only Cloth Config, which the
+pack already pins. The mod replaces the vanilla and modded boss bars with its own
+designer bars - Ender Dragon, Wither, Mowzie's Mobs, Bosses of Mass Destruction,
+Alex's Mobs, L_Ender's Cataclysm and more - and covers the boss bar work that
+[bosses.md](bosses.md) and issue #262 ask for. It is client-only and has no world
+data.
 
 Reimagined GUI - Dark is the dark alternative for the GUI slot: it replaces the same
-container textures as the bundled Colourful Containers packs, so remove
-`sighmonk-colourful-containers.zip` and `sighmonk-colourful-containers-compat.zip`
+container textures as Colourful Containers Dark Mode plus the HUD and hotbar that
+Mandala's GUI supplies, so remove `sighmonk-colourful-containers-dark.zip`,
+`sighmonk-colourful-containers-dark-compat.zip` and `sighmonk-mandalas-gui.zip`
 (and their load-order entries) before enabling it.
 
-### GUI slot: Colourful Containers, one winner
+### GUI slot: Mandala's GUI for the HUD, Colourful Containers Dark for containers
 
-`Colourful Containers GUI 26.2` with `Colourful Containers: Modded GUI Compat 6`
-is the shipped GUI slot. Every vanilla container takes its look from the block it
-belongs to - the crafting table GUI is a crafting table, the enchanting table opens
-a book, the furnace glows - while the inventory grid, slots and text stay plain and
+Two GUI packs ship because each owns a different part of the screen.
+`Colourful Containers Dark Mode GUI 26.2` with `Colourful Containers - Modded Dark
+Mode GUI Compat 6` keeps every vanilla container's block identity - the crafting
+table GUI is a crafting table, the enchanting table opens a book, the furnace glows
+- in a dark palette, while the inventory grid, slots and text stay plain and
 readable. The compat pack extends that to modded containers the pack actually uses,
 including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated
-Core and Relics. Both authors allow modpack use with credit (Colourful Containers on
-its CurseForge terms, the compat pack in its Modrinth description), so both are
-bundled. Credit Kingybu and Nolyoly, and list both as dependencies when Foursworn is
-published on CurseForge or Modrinth.
+Core and Relics. `Mandala's GUI - Dark mode 3.1` supplies the HUD (hotbar, hearts,
+armour, food, air, crosshair, XP bar) and the rest of the vanilla UI in its dark
+blue-grey style.
 
-EMI's recipe browser draws its own screen and no file in either pack targets the
-`emi` namespace, so it keeps its normal look; screens outside the support list keep
-their vanilla or mod-provided textures. That is why the GUI slot restyles containers
-without breaking mod menus.
+Both authors allow modpack use with credit: Colourful Containers through the
+CurseForge terms ("include this resource pack in your mod pack", credit Kingybu)
+and the compat pack through its Modrinth description ("Feel free to use this in
+your modpacks"); Mandala's GUI through its bundled `License.txt` ("Content creators
+in general (Modpacks, Servers, ...) may use this texture pack ... giving due credit
+to the creator of this Resource Pack"). Credit Kingybu, Nolyoly and CesarZorak, and
+list both Colourful Containers packs as dependencies when Foursworn is published on
+CurseForge or Modrinth.
+
+The load order is what keeps them from fighting. Colourful Containers Dark Mode
+ships no HUD or hotbar sprites, so Mandala's GUI wins those even though Colourful
+Containers loads above it. Colourful Containers does override container, recipe
+book and widget files that Mandala's GUI also defines, so Mandala's GUI sits after
+Stay True and before Colourful Containers Dark Mode in
+`resourcepack_load_order.json`; the later entry is higher priority. The compat zip
+must stay above the base zip, so it comes after it.
+
+EMI's recipe browser draws its own screen and no file in either Colourful
+Containers pack targets the `emi` namespace, so it keeps its normal look; screens
+outside the support list keep their vanilla or mod-provided textures. That is why
+the GUI slot restyles containers without breaking mod menus.
 
 Shrimp's Immersive Interfaces was considered and rejected: its pixel-art scenes are
 busy, sit over the container area and make dense modded screens hard to read. The
-alternatives were rejected for the same slot:
+other alternatives were rejected for the same slots:
 
-- **Reimagined GUI - Dark 1.10** - clean and covers EMI and Curios, but All Rights
-  Reserved with a grant limited to public Modrinth/CurseForge modpacks and a ban on
-  redistribution elsewhere; it stays in the manual list above as a replacement for
-  Colourful Containers.
-- **Mandala's GUI - Dark mode** and its **Unofficial Mod Compatibility** add-on -
-  both All Rights Reserved, and the compat list is unofficial; manual only.
+- **Reimagined GUI - Dark 1.10** - clean, dark and covers EMI and Curios, but All
+  Rights Reserved with a grant limited to public Modrinth/CurseForge modpacks and a
+  ban on redistribution elsewhere; it stays in the manual list above as a full
+  replacement for the shipped GUI packs.
+- **Mandala's GUI - Dark mode - Utopia extension** - 110 modded screens in the
+  Mandala style, but All Rights Reserved with no modpack grant; waiting for
+  permission in issue #469.
 - **Default Dark Mode** - CC-BY-NC-SA-4.0 (so bundleable), but it darkens the vanilla
   theme instead of giving containers their block identities, and its list covers
   older versions and not Curios.
 - **Dark Smooth GUI** - GPL-2.0, flat dark style with EMI support but no Curios.
 - **GUI Revision 2.2.0** / **GUI Revision Dark 6.3.0** - the base is
   CC-BY-NC-SA-4.0, but the fork with mod support is All Rights Reserved.
-
-Only one GUI pack ships, so no two packs override the same container textures. The
-compat zip must stay above the base zip in the in-game list, so it comes after the
-base entry in `resourcepack_load_order.json`.
 
 ## Adding, bumping, removing
 

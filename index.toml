@@ -742,19 +742,15 @@ hash = "099f9195accce4aaa9f53a67c06262bfa29236f0e77a371cd99339c09d30e9ce"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "21a49abb55067f381718eb0422d52e4dae72d6e4c9cffd4878eedd1a68657e0d"
+hash = "98b33a697902269a39ad588fa85000e22eb7b5c14d1185d732491219d9c6925b"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-better-leaves.zip"
-hash = "cbeeccd774f910ed270dbe9651d789a8f785d055499f846e466d86f9cae91e90"
+file = "config/paxi/resourcepacks/sighmonk-colourful-containers-dark-compat.zip"
+hash = "b65feaa2cbd9a7168bb13385ca85fa275c653435060abcf6f8cc65aee2067919"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-colourful-containers-compat.zip"
-hash = "790ed40150f27989f6343c356ffc8bc1f0ccb3d8b9ff4855f00235f949333928"
-
-[[files]]
-file = "config/paxi/resourcepacks/sighmonk-colourful-containers.zip"
-hash = "7c0cfd84dc97f6b299523af149b047b4254ff4d0202e9920d3f8abb57d46cabf"
+file = "config/paxi/resourcepacks/sighmonk-colourful-containers-dark.zip"
+hash = "c828063ee8261503914cad4d135f9a124192614e71e06e5876d6329fce7543f1"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/assets/minecraft/textures/entity/enderdragon/dragon.png"
@@ -1111,6 +1107,14 @@ hash = "1d2ebc1879504fb46b36b02878c266099b5668814b45b91dde841a7fab2bda0b"
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/pack.png"
 hash = "5bb7bb7f86cc8a7e019964bfb7e51874c2b16a785831b474eafd90cf98ab24f8"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-low-on-fire.zip"
+hash = "55ab1c3595da0d8174efe28c2ef9a35e49997a371c67bb7664e841d26954dc15"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-mandalas-gui.zip"
+hash = "b57faea29a041b660cd495c66007eff08145a2fe94d53d4b12085fdb8f3c3a00"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/gui/advancements/backgrounds/adventure"
@@ -2198,6 +2202,11 @@ metafile = true
 [[files]]
 file = "mods/endremastered-eye-config.pw.toml"
 hash = "e3aebda516ca37c98717d9edb0abdd9c190434d0ac7d61301147ae344029be19"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-boss-bars-mod.pw.toml"
+hash = "7cfeb8bfb620c6cf5597e584c3639981e180334bba91ddb285022d04f11a3c45"
 metafile = true
 
 [[files]]

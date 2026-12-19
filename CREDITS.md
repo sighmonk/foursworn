@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 271 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 272 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -46,7 +46,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Better Enchantment Bookshelf Placement Mod | codenamemeleon | All Rights Reserved | [Modrinth](https://modrinth.com/mod/bebpm) |
 | Better Mods Button | Fuzs, LunaPixelStudios, SHXRKIE | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/better-mods-button) |
 | Better Third Person | Socolio | All Rights Reserved | [Modrinth](https://modrinth.com/mod/better-third-person) |
-| Blueprint | TeamAbnormals | Abnormals License | [Modrinth](https://modrinth.com/mod/blueprint) |
+| Blueprint | bagel, SmellyModder | Abnormals License | [Modrinth](https://modrinth.com/mod/blueprint) |
 | Boat Item View | 50ap5ud5 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/boat-item-view) |
 | Boatload | bagel, martianarchitecture | Abnormals License | [Modrinth](https://modrinth.com/mod/boatload) |
 | Bookshelf | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/bookshelf-lib) |
@@ -117,6 +117,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Ender Dragon Fight Remastered | MrGenie151 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/edf-remastered) |
 | Enderman Overhaul | Joo5h, AlexNijjar, HellionGames, Tenebris_Mors | All Rights Reserved | [Modrinth](https://modrinth.com/mod/enderman-overhaul) |
 | EndRemastered Eye Config | od105 | MIT | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/endremastered-eye-config) |
+| Enhanced Boss Bars (Fabric/Forge/Neoforge) | Naku | All Rights Reserved | [Modrinth](https://modrinth.com/mod/enhanced-boss-bars-mod) |
 | Entity Culling | tr7zw, Pelotrio, vicisacat | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/entityculling) |
 | Eternal Hunts [Cataclysm & Mowzie's Mobs & Born in Chaos] | ringoway | All Rights Reserved | [Modrinth](https://modrinth.com/mod/eternal-hunts) |
 | Every Compat (Wood Good) | MehVahdJukaar, Plantkillable, xelbayria | All Rights Reserved | [Modrinth](https://modrinth.com/mod/every-compat) |
@@ -132,7 +133,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Fragmentum | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/fragmentum) |
 | Fzzy Config | fzzyhmstrs | TDL M | [Modrinth](https://modrinth.com/mod/fzzy-config) |
 | Gateways to Eternity | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/gateways-to-eternity) |
-| Geckolib | Gecko | MIT License | [Modrinth](https://modrinth.com/mod/geckolib) |
+| Geckolib | Gecko, DerToaster98, KyoSleep, mchorse, Tslat, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/geckolib) |
 | GlitchCore | Adubbz | All Rights Reserved | [Modrinth](https://modrinth.com/mod/glitchcore) |
 | Golem Spawn Fix | bo_bo | All Rights Reserved | [Modrinth](https://modrinth.com/mod/golem-spawn-fix) |
 | Guard Villagers | seymourimadeit | Custom | [Modrinth](https://modrinth.com/mod/guard-villagers) |
@@ -296,11 +297,12 @@ These jars are copied unmodified into `overrides/mods/` of both `.mrpack` files:
 
 These packs are copied unmodified into `config/paxi/resourcepacks/` and loaded by Paxi:
 
-- Colourful Containers GUI by Kingybu - All Rights Reserved, modpack use allowed with credit - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/colourful-containers-gui) - shipped as `config/paxi/resourcepacks/sighmonk-colourful-containers.zip`
-- Colourful Containers: Modded GUI Compat by Nolyoly - All Rights Reserved, modpack use allowed - [Modrinth](https://modrinth.com/resourcepack/colourful-containers-modded-gui-compat) - shipped as `config/paxi/resourcepacks/sighmonk-colourful-containers-compat.zip`
+- Colourful Containers - Modded Dark Mode GUI Compat by Nolyoly - All Rights Reserved, modpack use allowed - [Modrinth](https://modrinth.com/resourcepack/colourful-containers-modded-dark-mode-gui-compat) - shipped as `config/paxi/resourcepacks/sighmonk-colourful-containers-dark-compat.zip`
+- Colourful Containers Dark Mode GUI by Kingybu - All Rights Reserved, modpack use allowed with credit - [Modrinth](https://modrinth.com/resourcepack/colourful-containers-dark-mode-gui) - shipped as `config/paxi/resourcepacks/sighmonk-colourful-containers-dark.zip`
 - Glowing Ender Dragon by Eianex - MIT - [Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon) - shipped as `config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/`
 - Iron's Spells 'n Spellbooks Reimagined by Waffy - All Rights Reserved, modpack use allowed - [Modrinth](https://modrinth.com/resourcepack/irons-spells-n-spellbooks-reimagined) - shipped as `config/paxi/resourcepacks/sighmonk-irons-spells-reimagined/`
-- Motschen's Better Leaves by Motschen - MIT - [Modrinth](https://modrinth.com/resourcepack/better-leaves) - shipped as `config/paxi/resourcepacks/sighmonk-better-leaves.zip`
+- Low On Fire by Haikis - All Rights Reserved, modpack use allowed - [Modrinth](https://modrinth.com/resourcepack/low-on-fire) - shipped as `config/paxi/resourcepacks/sighmonk-low-on-fire.zip`
+- Mandala's GUI - Dark mode by CesarZorak - Apache License 2.0, modpack use allowed with credit - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/mandalas-gui-dark-mode) - shipped as `config/paxi/resourcepacks/sighmonk-mandalas-gui.zip`
 - Stay True by haimcyfly - All Rights Reserved, modpack use allowed with credit - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true) - shipped as `config/paxi/resourcepacks/sighmonk-stay-true.zip`
 - Stay True Compats Reforged by MoCreaturesRemade - MIT - [CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true-compats) - shipped as `config/paxi/resourcepacks/sighmonk-stay-true-compats.zip`
 
