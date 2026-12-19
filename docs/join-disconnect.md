@@ -318,13 +318,14 @@ before saying it is fixed.
 - `ThreadLocalRandom accessed from a different thread` from C2ME aborts **world
   creation** when FamiliarsLib rebuilds its compendium during the tag reload; it is
   fixed by `config/c2me.toml` with `enforceSafeWorldRandomAccess = false`.
-- `Failed to load chunk` with `InvalidInjectionException` on
+- `Error upgrading chunk ... to "minecraft:biomes"` or `Failed to load chunk` with
+  `InvalidInjectionException` on
   `Beardifier::subterrous$modifyTerrainAdjustment ... cannot inject into ... merged
-  by c2me ... MixinStructureWeightSampler` aborts chunk generation and writes
-  `debug/chunk-<world>-*.txt` reports. Subterrous 1.0.0's `BeardifierMixin`
-  conflicts with C2ME's StructureWeightSampler optimization
-  (`Heccology/Subterrous#1`); the pack keeps the optimization enabled, and the
-  workaround if it appears is `config/c2me.toml` with
+  by c2me ... MixinStructureWeightSampler` aborts chunk generation: a new world
+  freezes at 0% on the generation screen, and an existing world shows "Failed to
+  load chunk" and writes `debug/chunk-<world>-*.txt` reports. Subterrous 1.0.0's
+  `BeardifierMixin` conflicts with C2ME's StructureWeightSampler optimization
+  (`Heccology/Subterrous#1`); it is fixed by `config/c2me.toml` with
   `[vanillaWorldGenOptimizations] optimizeStructureWeightSampler = false`, which
   keeps the rest of C2ME enabled.
 - `Failed to load function h-nigh:ref/tick/...creeper_overhaul` and the
