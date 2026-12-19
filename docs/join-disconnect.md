@@ -318,6 +318,14 @@ before saying it is fixed.
 - `ThreadLocalRandom accessed from a different thread` from C2ME aborts **world
   creation** when FamiliarsLib rebuilds its compendium during the tag reload; it is
   fixed by `config/c2me.toml` with `enforceSafeWorldRandomAccess = false`.
+- `Failed to load chunk` with `InvalidInjectionException` on
+  `Beardifier::subterrous$modifyTerrainAdjustment ... cannot inject into ... merged
+  by c2me ... MixinStructureWeightSampler` aborts chunk generation (the game also
+  writes `debug/chunk-<world>-*.txt` reports and shows the "Failed to load chunk"
+  notification). Subterrous 1.0.0's `BeardifierMixin` conflicts with C2ME's
+  StructureWeightSampler optimization (`Heccology/Subterrous#1`); it is fixed by
+  `config/c2me.toml` with `[vanillaWorldGenOptimizations]
+  optimizeStructureWeightSampler = false`, which keeps the rest of C2ME enabled.
 - `Failed to load function h-nigh:ref/tick/...creeper_overhaul` and the
   `create_ironworks` / `cataclysm_spellbooks` recipe parse errors are data packs
   referencing content their mods dropped. They log errors but never disconnect.
