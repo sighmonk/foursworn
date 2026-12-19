@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-267 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+268 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -107,17 +107,23 @@ a mod jar: every tool is an existing vanilla item handed out by a recipe with it
 own `custom_model_data`, `custom_name` and `custom_data`. An Iron Trowel, for
 example, is a `minecraft:warped_fungus_on_a_stick` with model data `102201`.
 
-Two consequences for players:
+Recipe Item Sync indexes those component stacks in EMI as virtual `ris:jbt/...`
+items with their custom names, models and tool components preserved, so
+searching "trowel", "chisel", "mob bag" or "hammer" in EMI finds each tool and
+opens its shaped recipe. `config/recipeitemsync/server/recipeitemsync.json`
+limits the scan to the `jbt` namespace so other datapacks are not indexed; see
+[config.md](config.md#recipe-item-sync).
 
-- EMI and the creative search find nothing under "trowel", "chisel" or "hammer",
-  because the recipe index lists the carrier item. The carriers are
-  `minecraft:warped_fungus_on_a_stick` (trowels, chisels, mob bag, wrenches and
-  most handheld tools), `minecraft:iron_pickaxe` (hammer), `minecraft:rabbit_foot`
-  (item magnet) and a handful of others; search for the carrier or simply craft
-  the tool at a crafting table.
-- The tools do not appear as separate entries in any creative tab. In survival
-  this changes nothing: the recipes are normal shaped recipes with vanilla
-  ingredients.
+The tools still have no registered ids, so the creative search only shows the
+vanilla carrier (`minecraft:warped_fungus_on_a_stick` for trowels, chisels, the
+mob bag, tape measure, wrench and other handheld tools, `minecraft:iron_pickaxe`
+for the hammer, `minecraft:carved_pumpkin` for the hardhat, `minecraft:rabbit_foot`
+for the item magnet, `minecraft:ladder` for the rope ladder and `minecraft:bundle`
+for the void bundle), and no creative tab lists the tools. In survival that
+changes nothing: the tools are normal shaped recipes with vanilla ingredients,
+crafted into the carrier with the tool components applied. The mod grants 14 of
+its 15 recipes to the recipe book on join; the Block Wrench recipe is omitted by
+its own unlock function but still appears in EMI and crafts normally.
 
 - **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
   for Raids: Enhanced, Ageing Spawners, Born In Configuration and Explosive
@@ -126,9 +132,10 @@ Two consequences for players:
   Trades reads the trade JSON under `config/custom villager trades/` (no trade
   files are shipped yet; the economy rebalance adds them).
 - **Recipe viewers and UI**: EMI with the
-  Enchanting, Loot, Ores, Professions and Emiffect addons, Polymorph with
-  MezzConfig, Roughly Enough Resources, Jade with JadeAddons, Controlling,
-  Searchables, Mouse Tweaks,
+  Enchanting, Loot, Ores, Professions and Emiffect addons, Recipe Item Sync for
+  datapack recipe outputs (see [Jake's Build Tools](#jakes-build-tools)),
+  Polymorph with MezzConfig, Roughly Enough Resources, Jade with JadeAddons,
+  Controlling, Searchables, Mouse Tweaks,
   AppleSkin, Chat Heads, Better Third Person, Xaero's Minimap and World Map,
   damage indicators, better mods button, smart completion, villager names, Ping
   Wheel, No Chat Reports, Cherished Worlds for bookmarking favourite saves and

@@ -1,0 +1,13 @@
+{
+  "scanRecipeManager": true,
+  "scanLootTables": false,
+  "scanFallbackRecipes": false,
+  "scanFunctionRecipes": false,
+  "scanLootReferences": false,
+  "maxVirtualItems": 0,
+  "maxVirtualRecipes": 0,
+  "namespaces": [
+    "jbt"
+  ],
+  "manualVirtualItems": []
+}

@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 267 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 268 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -202,6 +202,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Puzzles Lib | Fuzs | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/puzzles-lib) |
 | Quick Stack Inventory | TickingClockWork | MIT License | [Modrinth](https://modrinth.com/mod/quick-stack-inventory) |
 | Raids:Enhanced | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/raidsenhanced) |
+| Recipe Item Sync | LevelsFR | All Rights Reserved | [Modrinth](https://modrinth.com/mod/recipe-item-sync) |
 | Reconnectible Chains | evanbones | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/reconnectible-chains) |
 | Regions Unexplored | Apollo, KirboSoftware, MianReplicate, UHQ-GAMES | MIT License | [Modrinth](https://modrinth.com/mod/regions-unexplored) |
 | Reliable Requiem | evanbones | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/reliable-requiem) |
