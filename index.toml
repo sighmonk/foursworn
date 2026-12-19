@@ -86,7 +86,7 @@ hash = "31dc938bcb1455ad20589f3083ed03dc74b0df260d1fa61d451407c9ff97dce6"
 
 [[files]]
 file = "config/chunksmith/config.json"
-hash = "091986f22fc9bdd05cd48802e7560830141850e367ae4b5ecb3a0f880d096db5"
+hash = "6a57758cbc12398831535c093fc462c14136ecf757bd68d2f84ba79a52f7b511"
 
 [[files]]
 file = "config/ctov-common.toml"
@@ -490,7 +490,7 @@ hash = "f1e4349dbdb404ad09ea08343a0cf4240ad3f6673ae138ea6f47f6a4dbf636b4"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "cb385fe0087d3db975f9575a249c329da3f3286c7e24b7aa6e4f160255e3c975"
+hash = "053d7991953d6c3fbb7c01373114dae06010c612ade94994fc0a32a9e57d6607"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-apotheosis-balance/data/apotheosis/rarities/common.json"
@@ -739,6 +739,42 @@ hash = "dc37b20cafdd00ac860b584b53b9755a967d77c9be095df7181cec6723fd9ac7"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/pack.mcmeta"
 hash = "099f9195accce4aaa9f53a67c06262bfa29236f0e77a371cd99339c09d30e9ce"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/endfight/function/tick.mcfunction"
+hash = "913010d31da9afe449592c7731e67ddddd25a7d2b171fa9f074c8757d6efad30"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/minecraft/tags/function/load.json"
+hash = "2247d271d18a2a3e7f6a978d9167ea148b8a22b11453a032e3bb298611c17ee0"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/sighmonk/function/edf_tick_active.mcfunction"
+hash = "a498f1c7bbf56be084bf65a998c90ed01c546ddb3b7a84af25d2e735ec5c8b2b"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/sighmonk/function/edf_tick_cleanup.mcfunction"
+hash = "251a08f01fd31b1ba7be0ce17de415fa0a67b112ca144127289c60ca09f205a5"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/sighmonk/function/edf_tick_live.mcfunction"
+hash = "8d149f37711a921f295660603405b64692aa25f4d8b79b670d9cc2c31aa706ff"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/sighmonk/function/tick_guards_load.mcfunction"
+hash = "e4414f56674fa6cd479a11c9629c9dd974eb7950b51f283b95695a7243f2bd30"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/vanillapluscarts/function/tick.mcfunction"
+hash = "f3abeeb4cc2470f4d768b0adbd72002930429e186f9624171da3f4df195ed776"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/vanillapluscarts/function/tick_carts.mcfunction"
+hash = "12ea1fe410d6d77c4e479da89b201fb601cd15fb6bffffbf3a91c243700fcfc2"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/pack.mcmeta"
+hash = "1f020bc92d44f27c031eb80982f17d9d11098fd3c71582dbeb5491e961d3d6fe"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"

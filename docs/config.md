@@ -26,7 +26,7 @@ because the next sync overwrites them.
 | `config/artifacts/**` | captured Artifacts defaults: supply rates, campsite density and the per-item loot flags |
 | `config/guardvillagers-*.toml`, `config/ctov-common.toml` | captured Guard Villagers and CTOV defaults, so their AI and village toggles are reviewable; trades are still vanilla |
 | `config/relics.yaml` | Relics base config: the Hunting Belt revival blacklist and the Ring of the Seven Deadly Sins attribute blacklist; extended per-relic configs stay off until generated in a world |
-| `config/chunksmith/config.json` | whether joining a world starts Chunksmith's chunk pregeneration |
+| `config/chunksmith/config.json` | whether joining a world starts Chunksmith's chunk pregeneration, and whether explored chunks feed its LOD store |
 | `config/irons_spellbooks-server.toml` | Iron's Spells server rules, including whether a player can hit their own summons |
 | `config/irons_spellbooks_spell_config/irons_spellbooks/spectral_hammer.json` | Spectral Hammer balance: a 120 s cooldown at every level and a 6.0 mana multiplier, so the large prism costs 90-210 mana instead of 15-35 and cannot be spammed |
 | `config/xaero/minimap/profiles/default.cfg` | what the minimap may reveal |
@@ -41,6 +41,7 @@ because the next sync overwrites them.
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat; the `endfight:load` override keeps the full EDF 5.0.2 setup minus the `tellraw` lines |
+| `config/paxi/datapacks/sighmonk-tick-guards/` | skips the EDF Remastered and Darceno's Minecarts tick bodies while no dragon, miniboss or minecart exists, see [Idle datapack ticks](#idle-datapack-ticks) |
 | `config/paxi/datapacks/sighmonk-dragon-minions/` | replaces EDF Remastered's four vanilla End Zombies with Endermaptera, an End Islands Enderman, an Iron's Spells necromancer and a Born in Chaos bone imp |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
@@ -436,10 +437,23 @@ it runs. The log line `world-enter pregen started` should not appear any more;
 manual pregen commands still work.
 
 `worldEnterLod` only decides whether LOD is built during that world-enter run,
-so it has no effect while `worldEnterPregen` is off. The rest of the generated
-config (I/O throttle, auto-pause, LOD settings) stays at the values Chunksmith
-wrote. Per-world `tasks/` and `chunksmith-lod.properties` are runtime state and
-are not shipped.
+so it has no effect while `worldEnterPregen` is off.
+
+The second switch the pack pins is `lodFromExploredChunks = false`. With the
+default `true`, Chunksmith 4.9.0 converts every saved and unloaded chunk section
+into its own LOD store on the Server thread (`ExploredLodGuard.onSave` and
+`onUnload` -> `CsLodExtractor.extractSection`). That extraction took 20.25 s,
+16.9 % of the 120 s capture from 2026-12-19 (see
+[performance.md](performance.md#locating-a-tick-lag-source)), mostly in
+`BlockStateParser.serialize` and palette lookups; it was 88 % of chunk-save time.
+`ExploredLodGuard.take()` returns immediately when the switch is `false`, so
+saved chunks only pay vanilla serialisation again. Chunksmith's manual pregen and
+`/cs` commands stay available, but the explored-chunk LOD store is no longer fed
+from saves and unloads, so its in-band LOD transfer only has chunks from the
+other paths. Distant Horizons keeps building its own LODs. The rest of the
+generated config (I/O throttle, auto-pause, LOD settings) stays at the values
+Chunksmith wrote. Per-world `tasks/` and `chunksmith-lod.properties` are runtime
+state and are not shipped.
 
 ## Storage: quick stack
 
@@ -707,6 +721,32 @@ biomes are placed with continentalness and depth noise that Tectonic remaps. The
 pack only hides that message; if Alex's Caves biomes never show up in a world, the
 fix is the placement ranges in `config/alexscaves_biome_generation/*.json`, not this
 toggle.
+
+## Idle datapack ticks
+
+Two datapack-style mods run their whole tick body every `minecraft:tick` even when
+the entities they manage do not exist. The 2026-12-19 profile measured datapack
+tick functions at 8.80 s, 7.3 % of the Server thread, mostly world-wide entity
+selectors that matched nothing while the player was exploring the Overworld.
+`config/paxi/datapacks/sighmonk-tick-guards/` is listed last in
+`config/paxi/datapack_load_order.json`, so it wins over the mod datapacks, and
+overrides two functions without removing gameplay:
+
+| Function | Override |
+| --- | --- |
+| `endfight:tick` | runs the full EDF Remastered 5.0.2 body (`sighmonk:edf_tick_live`) only while an Ender Dragon or the EDF miniboss is loaded, and runs the dead-dragon cleanup (`sighmonk:edf_tick_cleanup`) once when both are gone; the monument-marker settle still runs every tick |
+| `vanillapluscarts:tick` | keeps `forceload remove all` every tick, then runs the speed and forceload body (`vanillapluscarts:tick_carts`) only while a `minecraft:minecart` or `minecraft:chest_minecart` is loaded in any dimension |
+
+The `endfight:tick` guard keeps its state in the `sighmonk_tick` scoreboard
+objective created by `sighmonk:tick_guards_load` (added through the
+`minecraft:load` function tag); the load function starts its `#live` flag at 1,
+so the first tick after a load runs the cleanup once and releases the flag when
+no dragon or miniboss is loaded. The guard still calls the upstream functions
+(`endfight:dragon_init`, `endfight:dragon`, the music and bossbar logic)
+unchanged. The `vanillapluscarts:tick` override leaves with `return fail` while
+no cart exists, so `tick_carts` never runs twice. Horde Nights and the Incendium
+clocks are left untouched because they are active gameplay systems. Details of
+the profile are in [performance.md](performance.md#locating-a-tick-lag-source).
 
 ## Bosses and the Eye Hunt
 
