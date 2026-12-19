@@ -320,13 +320,13 @@ before saying it is fixed.
   fixed by `config/c2me.toml` with `enforceSafeWorldRandomAccess = false`.
 - `Failed to load chunk` with `InvalidInjectionException` on
   `Beardifier::subterrous$modifyTerrainAdjustment ... cannot inject into ... merged
-  by c2me ... MixinStructureWeightSampler` aborts chunk generation and writes
-  `debug/chunk-<world>-*.txt` reports. Subterrous 1.0.0's `BeardifierMixin`
-  conflicts with C2ME's StructureWeightSampler optimization
-  (`Heccology/Subterrous#1`); the pack keeps the optimization enabled, and the
-  workaround if it appears is `config/c2me.toml` with
-  `[vanillaWorldGenOptimizations] optimizeStructureWeightSampler = false`, which
-  keeps the rest of C2ME enabled.
+  by c2me ... MixinStructureWeightSampler` aborts chunk generation (and writes
+  `debug/chunk-<world>-*.txt` reports), blocking new worlds too. Subterrous 1.0.0's
+  `BeardifierMixin` conflicts with C2ME's StructureWeightSampler optimization
+  (`Heccology/Subterrous#1`); `config/c2me.toml` disables that one optimization
+  with `[vanillaWorldGenOptimizations] optimizeStructureWeightSampler = false`,
+  which keeps the rest of C2ME enabled. Re-enabling it reproduced the failure on
+  a new world in v0.4.59 (#487).
 - `Failed to load function h-nigh:ref/tick/...creeper_overhaul` and the
   `create_ironworks` / `cataclysm_spellbooks` recipe parse errors are data packs
   referencing content their mods dropped. They log errors but never disconnect.
