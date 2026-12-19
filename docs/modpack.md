@@ -306,7 +306,7 @@ compatibility add-on comes after the pack it patches.
 | Iron's Spells 'n Spellbooks Reimagined 1.8 (Waffy) | `sighmonk-irons-spells-reimagined/` | All Rights Reserved, author states "you can use this resource pack in your modpacks" | 3D models and GUI icons for the Iron's Spells weapons, staves and wands |
 | Stay True 1.21 (haimcyfly) | `sighmonk-stay-true.zip` | All Rights Reserved, author grants modpack use with credit | vanilla+ remaster of blocks, items and GUI widgets, with OptiFine connected-texture and leaf-colour extras, including its own bushy leaf models |
 | Stay True Compats Reforged 1.21.1 hotfix (MoCreaturesRemade) | `sighmonk-stay-true-compats.zip` | MIT | Stay True compatibility for Create, Farmer's Delight, Biomes O' Plenty and Quark |
-| Vanilla Tweaks 1.21 selection (vanillatweaks.net) | `sighmonk-vanilla-tweaks.zip` | Vanilla Tweaks terms, modpack use allowed with credit | 44 selected modules: 3D models for bookshelves, chains, ladders, rails, iron bars, dripstone, amethyst, sugarcane, redstone, tiles, mace, mushrooms, vines, lily pads, stonecutters, sculk veins and glow lichen; utility, unobtrusive, particle, terrain, villager, portal-sound and GUI tweaks |
+| Vanilla Tweaks 1.21 selection (vanillatweaks.net) | `sighmonk-vanilla-tweaks.zip` | Vanilla Tweaks terms, modpack use allowed with credit | 40 selected modules: 3D models for bookshelves, chains, ladders, rails, iron bars, dripstone, amethyst, sugarcane, redstone, tiles, mace, mushrooms, vines, lily pads, stonecutters, sculk veins and glow lichen; utility, unobtrusive, particle, terrain, villager, item-hold and portal-sound tweaks |
 | Mandala's GUI - Dark mode 3.1 (CesarZorak) | `sighmonk-mandalas-gui.zip` | Apache License 2.0, modpack use allowed with credit | dark UI for the HUD (hotbar, hearts, armour, food, air, crosshair, XP bar), widgets, chat, books, advancements and the rest of the vanilla screens |
 | Colourful Containers Dark Mode GUI 26.2 (Kingybu) | `sighmonk-colourful-containers-dark.zip` | All Rights Reserved, modpack use allowed with credit | dark block-themed container GUIs, inventory, recipe book and creative tabs |
 | Colourful Containers - Modded Dark Mode GUI Compat 6 (Nolyoly) | `sighmonk-colourful-containers-dark-compat.zip` | All Rights Reserved, modpack use allowed | matching dark container GUIs for supported mods, including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated Core and Relics |
@@ -335,34 +335,36 @@ Plenty and Quark compatibility. Only Create and Farmer's Delight are installed, 
 Biomes O' Plenty and Quark namespaces are unused. The add-on must load above Stay
 True.
 
-Vanilla Tweaks is the picker's 1.21 build (`VanillaTweaks_r192145_MC1.21.x.zip`)
-for a 44-module selection: 12 utility modules (StickyPistonSides,
+Vanilla Tweaks is the picker's 1.21 build (`VanillaTweaks_r278633_MC1.21.x.zip`)
+for a 40-module selection: 12 utility modules (StickyPistonSides,
 DiminishingTools, Age25Kelp, BetterObservers, DirectionalDispensersDroppers,
 DirectionalHoppers, GroovyLevers, CompassLodestone, VisualHoney,
-VisualCauldronStages, VisualComposterStages, NoteblockBanners), 5 unobtrusive ones
-(SmallerUtilities, UnobtrusiveScaffolding, AlternateEnchantGlint, LowerFire,
+VisualCauldronStages, VisualComposterStages, NoteblockBanners), 4 unobtrusive ones
+(SmallerUtilities, UnobtrusiveScaffolding, AlternateEnchantGlint,
 TransparentPumpkin), 18 3D remodels (3DBookshelves and 3DChiseledBookshelves,
 3DSugarcane, 3DRedstoneWire, 3DAmethyst, 3DPointedDripstone, 3DIronBars, 3DRails,
 3DLadders, 3DChains, 3DTiles, 3DMace, 3DMushrooms, 3DVines, 3DLilyPads,
-3DStonecutters, 3DSculkVein, 3DGlowLichen), and single modules for aesthetics,
-terrain, villagers, nether portal sounds, item holding and the GUI. The original
-download was the 26.4 picker file, whose `min_format` 84 does not load on 1.21.1;
-the bundled zip is the same selection rebuilt with the picker's `1.21` version
-(`/assets/server/zipresourcepacks.php`, version `1.21`). Its `Selected Packs.txt`
-lists the modules and the `pack.mcmeta` carries `pack_format` 34.
+3DStonecutters, 3DSculkVein, 3DGlowLichen), and single modules for aesthetics
+(BetterParticles, MossCarpetOverhang), terrain (FancySunflowers), villagers
+(VariatedVillagers), nether portal sounds (QuieterNetherPortals) and item holding
+(ItemHoldFix). The original download was the 26.4 picker file, whose `min_format`
+84 does not load on 1.21.1; the bundled zip is the selection rebuilt with the
+picker's `1.21` version (`/assets/server/zipresourcepacks.php`, version `1.21`) and
+trimmed to those 40 modules for #475. The trim dropped `LowerFire`, which duplicated
+Low On Fire, and the whole GUI category (`NumberedHotbar`, `WitherHearts`,
+`PingColorIndicator`), which was shadowed by Mandala's GUI; the resulting zip no
+longer touches fire overlays, container textures, the hotbar, hearts or ping icons.
+Its `Selected Packs.txt` lists the 40 modules and the `pack.mcmeta` carries
+`pack_format` 34.
 
 It loads above Stay True and Stay True Compats Reforged so its 3D models and block
 tweaks override Stay True on the 29 files they share (bookshelves, chiseled
 bookshelves, mushrooms, lily pads, levers, sunflowers, glow lichen and the rest),
-and below Mandala's GUI, Colourful Containers Dark and Low On Fire so the GUI and
-fire choices from issue #468 stay in charge. Two consequences of the selection:
-`LowerFire` overlaps Low On Fire (which loads above it, so Low On Fire's fire
-overlay wins and the selection's `LowerFire` only survives on soul fire); and its
-three GUI modules, `NumberedHotbar`, `WitherHearts` and `PingColorIndicator`, are
-shadowed by Mandala's hotbar, hearts and ping sprites. Remove `sighmonk-vanilla-tweaks.zip`
-from the load order or move it above Mandala's GUI if the numbered hotbar should win
-instead of Mandala's HUD. Vanilla Tweaks' terms allow distribution in a free project
-with modifications or additions and require the credit text in a `credits.txt`
+and below Mandala's GUI, Colourful Containers Dark and Low On Fire so the dark GUI
+and fire choices from issue #468 stay in charge. With the fire and GUI modules
+removed it shares no assets with those packs apart from `pack.png` and
+`pack.mcmeta`. Vanilla Tweaks' terms allow distribution in a free project with
+modifications or additions and require the credit text in a `credits.txt`
 (`Vanilla Tweaks: https://vanillatweaks.net/`), which is kept repository-side at
 the root; the project also has additions and modifications of its own.
 
@@ -478,12 +480,9 @@ The load order is what keeps them from fighting. Colourful Containers Dark Mode
 ships no HUD or hotbar sprites, so Mandala's GUI wins those even though Colourful
 Containers loads above it. Colourful Containers does override container, recipe
 book and widget files that Mandala's GUI also defines, so Mandala's GUI sits after
-Stay True and Vanilla Tweaks and before Colourful Containers Dark Mode in
+Stay True and before Colourful Containers Dark Mode in
 `resourcepack_load_order.json`; the later entry is higher priority. The compat zip
-must stay above the base zip, so it comes after it. Vanilla Tweaks' `NumberedHotbar`,
-`WitherHearts` and `PingColorIndicator` sit below Mandala's GUI for the same reason,
-so Mandala's hotbar, hearts and ping sprites win; its container textures would
-otherwise replace the Colourful Containers frames.
+must stay above the base zip, so it comes after it.
 
 EMI's recipe browser draws its own screen and no file in either Colourful
 Containers pack targets the `emi` namespace, so it keeps its normal look; screens
