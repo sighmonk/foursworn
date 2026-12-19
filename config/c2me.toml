@@ -4,9 +4,3 @@ version = 3
 # FamiliarsLib spawns familiar entities during the tag reload, which trips C2ME's
 # hard failure on off-thread world random access and aborts world creation.
 enforceSafeWorldRandomAccess = false
-
-[vanillaWorldGenOptimizations]
-# Subterrous 1.0.0's BeardifierMixin cannot apply to Beardifier.compute after
-# C2ME's StructureWeightSampler optimization merges into it, which aborts chunk
-# generation ("Failed to load chunk"); see Heccology/Subterrous#1.
-optimizeStructureWeightSampler = false
