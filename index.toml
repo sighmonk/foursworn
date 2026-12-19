@@ -2549,6 +2549,11 @@ hash = "5dc059422613b5645cb00e32d3bfd53de428c4939113d11ce2c844cb54165da6"
 metafile = true
 
 [[files]]
+file = "mods/nexuslib.pw.toml"
+hash = "e24020e34416dcfc9ccb39d2a221f3b122289a7baea8c858cbffcbf0ed663992"
+metafile = true
+
+[[files]]
 file = "mods/no-chat-reports.pw.toml"
 hash = "5da18814472be5dc93a21886983646da3a7236413800075ac75229be82d114fa"
 metafile = true
@@ -2871,6 +2876,11 @@ metafile = true
 [[files]]
 file = "mods/stylish-effects.pw.toml"
 hash = "bb1a2b476e6ebd3b6deef2047f7a4ae3a0b8dfcd967bff710dede2803bd9b5bd"
+metafile = true
+
+[[files]]
+file = "mods/subterrous.pw.toml"
+hash = "e5e9d731d240f762949217684603c41e21a5ce579d8908de425a12ce5f06ccc4"
 metafile = true
 
 [[files]]
