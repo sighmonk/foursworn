@@ -1,8 +1,12 @@
 {
   "loadOrder": [
-    "sighmonk-resources",
-    "sighmonk-glowing-ender-dragon",
+    "sighmonk-stay-true.zip",
+    "sighmonk-stay-true-compats.zip",
+    "sighmonk-colourful-containers.zip",
+    "sighmonk-colourful-containers-compat.zip",
     "sighmonk-better-leaves.zip",
-    "sighmonk-irons-spells-reimagined"
+    "sighmonk-glowing-ender-dragon",
+    "sighmonk-irons-spells-reimagined",
+    "sighmonk-resources"
   ]
 }
