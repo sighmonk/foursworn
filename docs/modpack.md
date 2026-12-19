@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-267 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+271 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -99,6 +99,14 @@ that directory is the authoritative list. The pieces that matter:
   Bridging Mod for Bedrock-style reacharound placement and bridging forward and
   Jake's Build Tools. Storage convenience lives in Quick Stack Inventory and
   Sophisticated Inventory Interactions, see [config.md](config.md).
+- **Transport**: Boatload with Blueprint adds large boats, furnace boats,
+  crimson and warped boats, and chest, barrel, furnace, banner and cushion
+  support for boats and minecarts, including Farmer's Delight cutting board
+  salvage. Jumpy Boats lets a ridden boat hop out of water and up small slopes.
+  Darceno's Minecarts speeds up occupied and chest minecarts on straight rails,
+  chunk-loads them while they travel and crafts 12 powered rails per recipe;
+  empty carts, hopper carts and abandoned-mineshaft loot carts keep vanilla
+  behaviour.
 
 ### Jake's Build Tools
 
@@ -157,7 +165,27 @@ CodxLib and Lithostitched report server-only upstream, but Alex's Mobs and
 Terralith declare them as `side=BOTH` dependencies, so they stay in the client
 pack. Zombie Awareness is the same case: its awareness logic runs on the server,
 but it registers the `zombieawareness:scent` entity and ships a client renderer
-and a client config, so it stays `both` rather than `server`.
+and a client config, so it stays `both` rather than `server`. Darceno's
+Minecarts is server-side logic too and works without the client jar, but it
+stays `both` so the client `.mrpack` keeps it for singleplayer.
+
+### Transport
+
+Boatload 6.1.4 and Jumpy Boats 1.21.0-1.0.5 leave their generated configs
+(`config/boatload-common.toml`, `config/jumpboat-server.toml`) at the mod
+defaults, so the pack ships neither file. Boatload's defaults enable large,
+furnace, banner and cushion boats and leave `Boat fall damage` off; Jumpy Boats
+defaults to a 0.4 jump modifier in water and 0.3 on land, and its server config
+is synced to joining clients.
+
+Darceno's Minecarts runs a datapack tick function that calls `forceload remove
+all` every tick before re-adding the chunks around occupied or chest minecarts
+on rails. Do not combine it with command-block `/forceload` areas, and expect a
+stationary chest or mob minecart on a rail to keep its chunk loaded until it is
+removed. Releasing it from an existing world needs `/forceload remove all` once.
+If the full speed is too fast for the pack, version `8Zp7Z4hj` ("Slower 1.4")
+is the same mod with the teleport step halved; the pinned `Vx25K329` adds one
+block per tick on straight rails, roughly elytra speed.
 
 ### Pins that must not drift
 
@@ -221,6 +249,16 @@ ModernFix and Sodium have drifted apart again.
   screen) and Fancy Toasts (toast styling) take over from Better Advancements.
   Re-add any of them only after the author agrees in writing, and add the project
   back to the `$curseforge` table in `scripts/generate-credits.ps1`.
+- **Boat Break Fix is not shipped** - Modrinth tags 1.0.2 (`Uf9jCC3m`) as
+  NeoForge 1.21.1, but the universal jar only has `META-INF/mods.toml` and
+  `fabric.mod.json`, no `META-INF/neoforge.mods.toml`, and its Forge entrypoint
+  references `net.minecraftforge.common.MinecraftForge`. NeoForge 21.1.268
+  (FML 4.0.45) skips the jar with `Skipping jar ... is for Minecraft Forge or an
+  older version of NeoForge, and cannot be loaded`. Re-add it only when the
+  author ships a real NeoForge build; do not add its Necronomicon API dependency
+  without it.
+- **Boatload 6.1.4 needs Blueprint 8.2.4 or newer** (and NeoForge 21.1.222+),
+  so bump the pair together; Blueprint 8.2.5 is the pinned build.
 
 ## Resource packs
 
