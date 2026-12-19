@@ -72,6 +72,7 @@ because the next sync overwrites them.
 | `kubejs/server_scripts/sighmonk_summon_recipes.js` | the demanding 3x3 recipes for the 15 Eye Hunt summon items |
 | `kubejs/server_scripts/sighmonk_recipes.js` | the Echo of Rebirth recipe, registered only when `config/sighmonk.json` enables it |
 | `kubejs/server_scripts/sighmonk_respec.js` | bottom-up skill reset for the respec item, including the dragon gate tree, behind the same switch |
+| `kubejs/server_scripts/sighmonk_backpack_weight.js` | slows players who carry more than one Sophisticated Backpack, see [Backpack weight](#backpack-weight) |
 | `mods/sighmonk-advancements.pw.toml` | advancement announcements and the advancement counter the hunter quests read |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
 | `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe |
@@ -461,6 +462,24 @@ foot `Z` is otherwise unused; riding an Icy's horse the gear-down action is on
 `Ctrl+Z`, so the two no longer collide, but the `QS` button in the inventory screen
 is still the cleaner option in the saddle. The dump modifier stays `Left Shift` and
 clears the unmatched remainder into containers assigned with `Z` + right click.
+
+## Backpack weight
+
+`kubejs/server_scripts/sighmonk_backpack_weight.js` counts every Sophisticated
+Backpack the player carries: inventory, offhand, the Curios `back` slot and
+backpacks nested inside another backpack with Inception. One backpack is free;
+carrying more applies hidden `minecraft:slowness` every 10 ticks:
+
+| Backpacks | Slowness | Effect |
+| --- | --- | --- |
+| 0-1 | none | normal movement |
+| 2 | IV (-60%) | heavy slow |
+| 3 | VII (-105%) | cannot walk without a speed buff |
+| 4+ | X (-150%) | cannot walk, even with Speed II |
+
+Creative and spectator players are exempt. The effect is refreshed with a
+20-tick duration, so it fades within a second after dropping back to one
+backpack. The tutorial quest description also warns about the penalty.
 
 ## Maps: Xaero's minimap and world map
 
