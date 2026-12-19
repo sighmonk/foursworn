@@ -11,7 +11,7 @@ const BACKPACK_WEIGHT_IDS = new Set([
 ])
 const BACKPACK_WEIGHT_CHECK_INTERVAL = 10
 const BACKPACK_WEIGHT_EFFECT_DURATION = 20
-const BACKPACK_WEIGHT_MAX_COUNT = 4
+const BACKPACK_WEIGHT_MAX_COUNT = 16
 const BACKPACK_WEIGHT_MAX_DEPTH = 4
 
 let backpackWeightCuriosApi
@@ -23,10 +23,7 @@ function backpackWeightIsBackpack(id) {
 }
 
 function backpackWeightAmplifier(count) {
-  if (count >= 4) return 9
-  if (count === 3) return 6
-  if (count === 2) return 3
-  return -1
+  return count >= 2 ? 3 * (count - 1) : -1
 }
 
 function backpackWeightWarn(error) {
@@ -107,9 +104,15 @@ function backpackWeightCount(player) {
 
 function backpackWeightApply(player) {
   if (player.isCreative() || player.isSpectator()) return
-  const amplifier = backpackWeightAmplifier(backpackWeightCount(player))
+  const count = backpackWeightCount(player)
+  const amplifier = backpackWeightAmplifier(count)
   if (amplifier < 0) return
-  player.potionEffects.add('minecraft:slowness', BACKPACK_WEIGHT_EFFECT_DURATION, amplifier, false, false)
+  const duration = BACKPACK_WEIGHT_EFFECT_DURATION
+  player.potionEffects.add('minecraft:slowness', duration, amplifier, false, false)
+  if (count >= 4) {
+    player.potionEffects.add('minecraft:weakness', duration, 2, false, false)
+    player.potionEffects.add('minecraft:mining_fatigue', duration, 0, false, false)
+  }
 }
 
 let backpackWeightTicks = 0

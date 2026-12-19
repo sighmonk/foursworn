@@ -426,7 +426,7 @@ hash = "b361e1f8fb86b0415e06b0319080fa463e7edc4d8f405ad2021c3ebcaad70403"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_backpack.json"
-hash = "52347ffb2983684e71e1e34ebe227c96dcd70b534660f5ece59269150ce52bb3"
+hash = "2ae54e4bc552d2a07a8a675208d6e02638396871412133ab4a5c9566c5ed1486"
 
 [[files]]
 file = "config/heracles/quests/tutorials/tutorial_curios.json"
@@ -1618,7 +1618,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_backpack_weight.js"
-hash = "f5dae69ed46158cce9f87a0a2435cda13d9992bf6a22f8f72b4fb92e74b19e04"
+hash = "f718f51d608850f6ae5e5b6015c4858640b30ae7a2bc918909f4ebc5e25db957"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"
