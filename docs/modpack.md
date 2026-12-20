@@ -312,23 +312,27 @@ compatibility add-on comes after the pack it patches.
 | Iron's Spells 'n Spellbooks Reimagined 1.8 (Waffy) | `sighmonk-irons-spells-reimagined/` | All Rights Reserved, author states "you can use this resource pack in your modpacks" | 3D models and GUI icons for the Iron's Spells weapons, staves and wands |
 | Stay True 1.21 (haimcyfly) | `sighmonk-stay-true.zip` | All Rights Reserved, author grants modpack use with credit | vanilla+ remaster of blocks, items and GUI widgets, with OptiFine connected-texture and leaf-colour extras, including its own bushy leaf models |
 | Stay True Compats Reforged 1.21.1 hotfix (MoCreaturesRemade) | `sighmonk-stay-true-compats.zip` | MIT | Stay True compatibility for Create, Farmer's Delight, Biomes O' Plenty and Quark |
+| BetterVanillaBuilding beta5 (StefanJ2_) | `sighmonk-better-vanilla-building.zip` | All Rights Reserved, author granted modpack permission | vanilla+ retextures and models for wood families (planks, logs, doors, trapdoors, signs, pressure plates, buttons, fences and gates), bookshelves, sandstones, stone, terracotta, deepslate, mycelium, podzol, 3D rails and ladders, chests, boats and many item textures |
 | Vanilla Tweaks 1.21 selection (vanillatweaks.net) | `sighmonk-vanilla-tweaks.zip` | Vanilla Tweaks terms, modpack use allowed with credit | 40 selected modules: 3D models for bookshelves, chains, ladders, rails, iron bars, dripstone, amethyst, sugarcane, redstone, tiles, mace, mushrooms, vines, lily pads, stonecutters, sculk veins and glow lichen; utility, unobtrusive, particle, terrain, villager, item-hold and portal-sound tweaks |
 | Mandala's GUI - Dark mode 3.1 (CesarZorak) | `sighmonk-mandalas-gui.zip` | Apache License 2.0, modpack use allowed with credit | dark UI for the HUD (hotbar, hearts, armour, food, air, crosshair, XP bar), widgets, chat, books, advancements and the rest of the vanilla screens |
 | Colourful Containers Dark Mode GUI 26.2 (Kingybu) | `sighmonk-colourful-containers-dark.zip` | All Rights Reserved, modpack use allowed with credit | dark block-themed container GUIs, inventory, recipe book and creative tabs |
 | Colourful Containers - Modded Dark Mode GUI Compat 6 (Nolyoly) | `sighmonk-colourful-containers-dark-compat.zip` | All Rights Reserved, modpack use allowed | matching dark container GUIs for supported mods, including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated Core and Relics |
 | Low On Fire 1.4 (Haikis) | `sighmonk-low-on-fire.zip` | All Rights Reserved, modpack use allowed | lowers the first-person fire overlay without touching fire on the ground |
 
-The files are the authors', byte for byte. Stay True, Stay True Compats Reforged and
-Vanilla Tweaks are `pack_format` 34 (Vanilla Tweaks declares `supported_formats`
-34..75); Mandala's GUI is `pack_format` 15 with `supported_formats` 15..99;
+The files are the authors', byte for byte. Stay True, Stay True Compats Reforged,
+BetterVanillaBuilding and Vanilla Tweaks are `pack_format` 34 (Vanilla Tweaks
+declares `supported_formats` 34..75; BetterVanillaBuilding declares
+`supported_formats` 34..1000 with matching `min_format` and `max_format`);
+Mandala's GUI is `pack_format` 15 with `supported_formats` 15..99;
 Colourful Containers Dark Mode is `pack_format` 15 with `supported_formats` 0..99
 and its compat pack 15 with `supported_formats` 30..99; Low On Fire is `pack_format`
 34 with `supported_formats` 0..99; Glowing Ender Dragon's `pack_format` 9 with
 `supported_formats` up to 999 is accepted by 1.21.1 as it is. The reborn dragon
 renders as `minecraft:ender_dragon`, so the vanilla dragon textures apply to it.
-Stay True, its compat pack, Vanilla Tweaks, Mandala's GUI, the two Colourful
-Containers zips and Low On Fire ship as zips because extracting them would add
-thousands of files to the repository for content the pack never loads.
+Stay True, its compat pack, BetterVanillaBuilding, Vanilla Tweaks, Mandala's GUI,
+the two Colourful Containers zips and Low On Fire ship as zips because extracting
+them would add thousands of files to the repository for content the pack never
+loads.
 
 Stay True is the build for 1.21 (`Stay_True_1.21.zip`, file 5493450). It contains only
 `assets/minecraft` assets; its OptiFine CTM rules and colormaps stay inert without
@@ -340,6 +344,16 @@ models the pack does not need. Stay True Compats Reforged's 1.21.1 file
 Plenty and Quark compatibility. Only Create and Farmer's Delight are installed, so the
 Biomes O' Plenty and Quark namespaces are unused. The add-on must load above Stay
 True.
+
+BetterVanillaBuilding is beta5 (`BetterVanillaBuildingRemakeBeta5.zip`, Modrinth
+version `AZnBclmz`) with the author's permission for modpack use recorded in issue
+#469, `CREDITS.md` and `credits.txt`; its own terms stay All Rights Reserved.
+It overlaps Stay True on 225 assets and Stay True Compats Reforged on 21
+(log tops, red sandstone models and the mangrove fence post), so it loads above
+both to keep its retextures intact and lets Stay True fill the rest. It sits below
+Vanilla Tweaks: they share 39 assets (rails, bookshelf, ladder, sticky piston,
+hanging signs, bee nest and rabbit stew), and Vanilla Tweaks keeps winning those
+because its 3D modules are the selected generation of those blocks.
 
 Vanilla Tweaks is the picker's 1.21 build (`VanillaTweaks_r278633_MC1.21.x.zip`)
 for a 40-module selection: 12 utility modules (StickyPistonSides,
@@ -363,16 +377,20 @@ longer touches fire overlays, container textures, the hotbar, hearts or ping ico
 Its `Selected Packs.txt` lists the 40 modules and the `pack.mcmeta` carries
 `pack_format` 34.
 
-It loads above Stay True and Stay True Compats Reforged so its 3D models and block
-tweaks override Stay True on the 29 files they share (bookshelves, chiseled
-bookshelves, mushrooms, lily pads, levers, sunflowers, glow lichen and the rest),
-and below Mandala's GUI, Colourful Containers Dark and Low On Fire so the dark GUI
-and fire choices from issue #468 stay in charge. With the fire and GUI modules
-removed it shares no assets with those packs apart from `pack.png` and
-`pack.mcmeta`. Vanilla Tweaks' terms allow distribution in a free project with
-modifications or additions and require the credit text in a `credits.txt`
-(`Vanilla Tweaks: https://vanillatweaks.net/`), which is kept repository-side at
-the root; the project also has additions and modifications of its own.
+It loads above Stay True, Stay True Compats Reforged and BetterVanillaBuilding so
+its 3D models and block tweaks override Stay True on the 29 files they share
+(27 assets plus `pack.mcmeta` and `pack.png`: bookshelves, chiseled bookshelves,
+mushrooms, lily pads, levers, sunflowers, glow lichen and the rest) and
+BetterVanillaBuilding on 39 assets (rails, bookshelf, ladder, sticky piston,
+hanging signs, bee nest and rabbit stew), and below Mandala's GUI, Colourful
+Containers Dark and Low On Fire so the dark GUI and fire choices from issue #468
+stay in charge. With the fire and GUI modules removed it shares no assets with
+those packs apart from `pack.png` and `pack.mcmeta`. Vanilla Tweaks' terms allow
+distribution in a free project with modifications or additions and require the
+credit text in a `credits.txt` (`Vanilla Tweaks: https://vanillatweaks.net/`),
+which is kept repository-side at the root; the project also has additions and
+modifications of its own. BetterVanillaBuilding's credit is recorded in the same
+file.
 
 Colourful Containers Dark Mode gives each vanilla container its block-themed frame
 (crafting table, furnace, enchanting table, anvil, smithing table, loom and the
@@ -435,7 +453,6 @@ though the player can download it for free.
 | Reimagined GUI - Dark 1.10 | All Rights Reserved | grant covers public modpacks on Modrinth/CurseForge only, and forbids distributing the assets on other platforms; also replaces the shipped GUI packs rather than stacking | nothing |
 | Mandala's GUI - Dark mode - Utopia extension | All Rights Reserved | no modpack grant found; waiting for author permission in issue #469 | nothing |
 | 3D crops Revamped | All Rights Reserved | no modpack grant found; waiting for author permission in issue #469 | nothing |
-| BetterVanillaBuilding | All Rights Reserved | no modpack grant found; waiting for author permission in issue #469 | nothing |
 
 To install one, drop it into the instance `resourcepacks/` folder and enable it in
 **Options -> Resource Packs**; do not copy it into `config/paxi/resourcepacks/`,
@@ -486,8 +503,9 @@ The load order is what keeps them from fighting. Colourful Containers Dark Mode
 ships no HUD or hotbar sprites, so Mandala's GUI wins those even though Colourful
 Containers loads above it. Colourful Containers does override container, recipe
 book and widget files that Mandala's GUI also defines, so Mandala's GUI sits after
-Stay True and before Colourful Containers Dark Mode in
-`resourcepack_load_order.json`; the later entry is higher priority. The compat zip
+Stay True, BetterVanillaBuilding and Vanilla Tweaks and before Colourful Containers
+Dark Mode in `resourcepack_load_order.json`; the later entry is higher priority.
+The compat zip
 must stay above the base zip, so it comes after it.
 
 EMI's recipe browser draws its own screen and no file in either Colourful
