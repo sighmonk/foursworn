@@ -778,7 +778,11 @@ hash = "1f020bc92d44f27c031eb80982f17d9d11098fd3c71582dbeb5491e961d3d6fe"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "e3cfe01d9d3ec07b2dad1f46da83a3c336da659563d0d1aa509cd8676ba40a1b"
+hash = "54876028bfafc27b3e8166c60c5ec06496068f54fde772c8c21aeeb40325496f"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-better-vanilla-building.zip"
+hash = "c183c4d73ddb9744b347e080d5b95c63ffe84e6d56bd51be60a0d7154ed98b00"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-colourful-containers-dark-compat.zip"

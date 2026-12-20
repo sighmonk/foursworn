@@ -299,6 +299,7 @@ These jars are copied unmodified into `overrides/mods/` of both `.mrpack` files:
 
 These packs are copied unmodified into `config/paxi/resourcepacks/` and loaded by Paxi:
 
+- BetterVanillaBuilding by StefanJ2_ - All Rights Reserved, author granted modpack permission - [Modrinth](https://modrinth.com/resourcepack/bettervanillabuilding) - shipped as `config/paxi/resourcepacks/sighmonk-better-vanilla-building.zip`
 - Colourful Containers - Modded Dark Mode GUI Compat by Nolyoly - All Rights Reserved, modpack use allowed - [Modrinth](https://modrinth.com/resourcepack/colourful-containers-modded-dark-mode-gui-compat) - shipped as `config/paxi/resourcepacks/sighmonk-colourful-containers-dark-compat.zip`
 - Colourful Containers Dark Mode GUI by Kingybu - All Rights Reserved, modpack use allowed with credit - [Modrinth](https://modrinth.com/resourcepack/colourful-containers-dark-mode-gui) - shipped as `config/paxi/resourcepacks/sighmonk-colourful-containers-dark.zip`
 - Glowing Ender Dragon by Eianex - MIT - [Modrinth](https://modrinth.com/resourcepack/glowing-ender-dragon) - shipped as `config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/`
