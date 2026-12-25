@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-277 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+280 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -81,6 +81,11 @@ that directory is the authoritative list. The pieces that matter:
 - **Menus**: FancyMenu with Melody and Konkrete ship the custom title screen
   and its "Report a bug" button. They are client-only; the pack keeps the vanilla
   menu fallback when FancyMenu is absent.
+- **Client performance UI**: Reese's Sodium Options reworks Sodium's options screen
+  and Sodium Extra adds toggleable extras (animations, particles, fog and similar
+  settings); Dynamic FPS lowers the frame rate while the window is unfocused. All
+  three are client-only; the first two are held at the Sodium 0.6.x builds, see
+  [Pins that must not drift](#pins-that-must-not-drift).
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration and Inventory Interactions, Quick Stack Inventory, Waystones with
@@ -225,6 +230,12 @@ CurseForge and asks to contact the author before distributing elsewhere.
   `MixinPreProcessorException` / `ClassNotFoundException`. `1.8.12` is the build
   that still works next to Sodium 0.6.13, so bumping Sodium to 0.8.x means
   bumping Iris in the same commit.
+- **Reese's Sodium Options 1.8.3 and Sodium Extra 0.6.0** - held at the Sodium
+  0.6.x generation. RSO 1.8.3 needs Sodium `[0.6.5,)` and Sodium Extra 0.6.0 needs
+  `[0.6.0,)`; current RSO 2.2.x and Sodium Extra 0.9.x releases require Sodium
+  0.8.15, so bump both only together with the Sodium/Iris pair above. RSO 1.8.3
+  declares Minecraft `[1.21,)` and 1.21.1-1.21.5 support; Sodium Extra 0.6.0 is
+  the 1.21.1 build.
 - **Distant Horizons 3.3.3** - SeedGen 0.9.1 needs DH `[3.2,)`, and DH 3.4.1
   changed `WorldGeneratorInjector.worldGeneratorByLevelWrapper` from `HashMap`
   to `ConcurrentHashMap`. SeedGen's `@Accessor` still expects `HashMap`, so the
