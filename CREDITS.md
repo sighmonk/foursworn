@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 274 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 277 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -75,6 +75,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Collective | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/collective) |
 | Comforts | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/comforts) |
 | Concurrent Chunk Management Engine (NeoForge) | ishland | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/c2me-neoforge) |
+| Continuity | Pepper_Bell | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/continuity) |
 | Controlling | jaredlll08 | MIT License | [Modrinth](https://modrinth.com/mod/controlling) |
 | CoroUtil | Corosus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/coroutil) |
 | Cozy's Improved Cats | cozycharm | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cozys-improved-cats) |
@@ -130,6 +131,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | FDLib | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/fdlib) |
 | FerriteCore | malte0811 | MIT License | [Modrinth](https://modrinth.com/mod/ferrite-core) |
 | Fiw Bosses | Fi3w0 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/fiw-bosses) |
+| Forgified Fabric API | Su5eD | Apache License 2.0 | [Modrinth](https://modrinth.com/mod/forgified-fabric-api) |
 | Fragmentum | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/fragmentum) |
 | Fzzy Config | fzzyhmstrs | TDL M | [Modrinth](https://modrinth.com/mod/fzzy-config) |
 | Gateways to Eternity | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/gateways-to-eternity) |
@@ -143,7 +145,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Illager Invasion | Fuzs, cowsha, L2, LunaPixelStudios, Safro, tamlighter, ZekeZ | MIT License | [Modrinth](https://modrinth.com/mod/illager-invasion) |
 | ImmediatelyFast | RaphiMC | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/immediatelyfast) |
 | Immersive Weathering: Renewed | QanoriaPorts | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/immersive-weather-renewed) |
-| Incendium Legacy | catter1, destroyer077, limesplatus, ReiTheGoat01, Rennen_Rig, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/incendium) |
+| Incendium Legacy | catter1, destroyer077, limesplatus, ReiTheGoat01, Rennen_Rig, Starmute | Stardust Labs License | [Modrinth](https://modrinth.com/mod/incendium-legacy) |
 | Iris Shaders | coderbot, IMS | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/iris) |
 | Iron's Arms 'n Artifice | iron431 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-artifice) |
 | Iron's Lib | iron431 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/irons-lib) |
@@ -193,7 +195,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Optimized Block Entities [OBE] | maDU59_ | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/obe) |
 | Overflowing Bars | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/overflowing-bars) |
 | Particle Rain | PigCart | MIT License | [Modrinth](https://modrinth.com/mod/particle-rain) |
-| Patchouli | Vazkii, Minecraftschurli, williewillus | Creative Commons Attribution Non Commercial Share Alike 3.0 Unported | [Modrinth](https://modrinth.com/mod/patchouli) |
+| Patchouli | Minecraftschurli, williewillus | Creative Commons Attribution Non Commercial Share Alike 3.0 Unported | [Modrinth](https://modrinth.com/mod/patchouli) |
 | Paxi | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/paxi) |
 | Ping Wheel | Luken, RXJpaw | MIT License | [Modrinth](https://modrinth.com/mod/ping-wheel) |
 | Placebo | Shadows-of-Fire | MIT License | [Modrinth](https://modrinth.com/mod/placebo) |
@@ -233,6 +235,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | sighmonk's Tokens | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | Simple Voice Chat | henkelmax, BreadLoaf, Stridey | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
 | Simply Tooltips | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-tooltips) |
+| Sinytra Connector | Su5eD | MIT License | [Modrinth](https://modrinth.com/mod/connector) |
 | Smart Completion | endorh | MIT License | [Modrinth](https://modrinth.com/mod/smart-completion) |
 | Smarter Farmers (farmers replant) | MehVahdJukaar | All Rights Reserved | [Modrinth](https://modrinth.com/mod/smarter-farmers-farmers-replant) |
 | Snow! Real Magic! ⛄ | Snownee, settingdust | MIT License | [Modrinth](https://modrinth.com/mod/snow-real-magic) |
@@ -284,7 +287,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | YUNG's Bridges | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-bridges) |
 | YUNG's Extras | Acarii, Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-extras) |
 | YUNG's Menu Tweaks | Drullkus, YUNGNICKYOUNG | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/yungs-menu-tweaks) |
-| Zeta | Vazkii, BrokenK3yboard, IThundxr, MehVahdJukaar, Partonetrain, quat, Siuolplex | Creative Commons Attribution Non Commercial Share Alike 3.0 Unported | [Modrinth](https://modrinth.com/mod/zeta) |
+| Zeta | BrokenK3yboard, IThundxr, MehVahdJukaar, Partonetrain, quat, Siuolplex | Creative Commons Attribution Non Commercial Share Alike 3.0 Unported | [Modrinth](https://modrinth.com/mod/zeta) |
 | Zombie Awareness | Corosus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/zombie-awareness) |
 
 ## Bundled files

@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-274 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+277 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -250,11 +250,12 @@ the layer (`Modules sodium and sodium_service export package ... to module
 modernfix`). With the stable 0.6.13 jar that clash does not exist, so
 ModernFix 5.28.0 ships again - if startup ever fails with that JPMS message,
 ModernFix and Sodium have drifted apart again.
-- **TxniLib is not shipped** - it bundles Sinytra's `forgified-fabric-api`,
-  whose `fabric-networking-api-v1` encoder is a stub that throws
-  `UnsupportedOperationException`; joining a world then dies encoding
+- **TxniLib is not shipped** - it bundled an old Sinytra `forgified-fabric-api`
+  0.115.6 whose `fabric-networking-api-v1` encoder stub threw
+  `UnsupportedOperationException`; joining a world then died encoding
   `fabric:accepted_attachments_v1`. `distraction-free-recipes` was its only
-  dependent, so both are gone.
+  dependent, so both are gone. Continuity ships the standalone Forgified Fabric API
+  pin below instead; see [Connected textures need Continuity](#connected-textures-need-continuity).
 - **Summon Guard is not shipped** - `sighmonk_summons` declares it `discouraged`
   because it rewrites every summon target each tick and conflicts with per-summon
   orders. All Sighmonk mods come from `sighmonk-mods` releases
@@ -335,10 +336,11 @@ them would add thousands of files to the repository for content the pack never
 loads.
 
 Stay True is the build for 1.21 (`Stay_True_1.21.zip`, file 5493450). It contains only
-`assets/minecraft` assets; its OptiFine CTM rules and colormaps stay inert without
-OptiFine or a connected-textures mod (Continuity is not shipped). Stay True already
-ships its own bushy leaf models and `_bushy` textures, so Motschen's Better Leaves is
-not shipped: it overlapped Stay True on 43 leaf files and only added per-mod leaf
+`assets/minecraft` assets; Continuity ships for its OptiFine CTM rules and colormaps
+(see [Connected textures need Continuity](#connected-textures-need-continuity)).
+Stay True already ships its own bushy leaf models and `_bushy` textures, so
+Motschen's Better Leaves is not shipped: it overlapped Stay True on 43 leaf files
+and only added per-mod leaf
 models the pack does not need. Stay True Compats Reforged's 1.21.1 file
 (`hotfix_staytrue1.21.1.zip`, file 9836815) adds Create, Farmer's Delight, Biomes O'
 Plenty and Quark compatibility. Only Create and Farmer's Delight are installed, so the
@@ -437,8 +439,29 @@ emissive texture through mods, so the pack pins both:
   and random textures. EMF requires it, so they are bumped together.
 
 Both are `side = "client"`, hold no world data and are inert until a pack supplies
-`.jem` or `_e` textures. They do not touch Sodium 0.6.13 or Iris 1.8.12; Continuity
-is not shipped.
+`.jem` or `_e` textures. They do not touch Sodium 0.6.13 or Iris 1.8.12. Connected
+textures use Continuity separately - see
+[Connected textures need Continuity](#connected-textures-need-continuity).
+
+### Connected textures need Continuity
+
+Stay True's OptiFine CTM rules need a connected-textures mod, so the pack ships
+Continuity's NeoForge build with the two libraries it requires:
+
+- **Continuity 3.0.0+1.21.neoforge** (`continuity`) - OptiFine connected textures,
+  emissive textures and custom block layers, plus its built-in Default Connected
+  Textures (glass, sandstone, bookshelves) and Glass Pane Culling Fix packs.
+- **Sinytra Connector 2.0.0-beta.17+1.21.1** (`connector`) - the translation layer
+  Continuity's NeoForge release is built against.
+- **Forgified Fabric API 0.116.15+2.3.6+1.21.1** (`fabric_api`) - the Fabric API
+  modules Connector exposes to the mod.
+
+All three are `side = "client"` and stay out of the dedicated-server export. The
+Continuity build is the only 1.21.1 NeoForge file on Modrinth, so it comes with
+Connector's 2.0.0 beta line; bump Connector and Forgified Fabric API together when
+moving Continuity. The standalone 2.3.6 FFAPI no longer carries the old
+`accepted_attachments_v1` payload path that broke world join with TxniLib's bundled
+0.115.6, but a fresh-instance world join is still the check that it stays that way.
 
 ### Player-optional, not bundled
 
