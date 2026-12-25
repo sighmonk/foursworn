@@ -63,7 +63,7 @@ foreach ($file in $nbtFiles) {
 }
 Write-Output "checked $($jsonFiles.Count) json files, $(@($nbtFiles).Count) nbt files and $($pwFiles.Count) mod metadata files"
 
-# The keybind page is generated from config/defaultoptions/options.txt. Failing here
+# The keybind page is generated from config/defaultoptions/keybindings.txt. Failing here
 # means a binding changed without running scripts/generate-keybind-map.ps1.
 $keybindMap = Join-Path $root 'scripts\generate-keybind-map.ps1'
 if (Test-Path -LiteralPath $keybindMap) {
