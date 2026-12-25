@@ -610,5 +610,5 @@
       <rect x="10" y="382" width="8" height="8" rx="2" fill="#475569"/>
       <text x="23" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">MB5 Ping location</text>
   </g>
-  <text x="24" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8">66 bindings on 45 keys, 1 colliding combinations. Generated from config/defaultoptions/options.txt - do not edit by hand.</text>
+  <text x="24" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94a3b8">66 bindings on 45 keys, 1 colliding combinations. Generated from config/defaultoptions/keybindings.txt - do not edit by hand.</text>
 </svg>
