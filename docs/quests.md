@@ -88,7 +88,7 @@ the `sighmonk_pick_class` dummy that the dragon tree sets on any class choice, a
 `tutorial_jade_emi` completes on the first item pickup through the quest bridge.
 Both are informational cards; neither gates anything.
 
-The quest text quotes keybinds from `config/defaultoptions/options.txt`; change the
+The quest text quotes keybinds from `config/defaultoptions/keybindings.txt`; change the
 binding there and the text has to change with it.
 
 ### 2. Hearth and Trade

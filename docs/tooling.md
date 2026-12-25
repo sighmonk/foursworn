@@ -42,7 +42,7 @@ Run this after every change to `config/`, `mods/` or `pack.toml`.
    so this step is what proves the index there.
 5. Runs `scripts/generate-keybind-map.ps1 -Check` and fails when
    `docs/keybinds.md` or `docs/keybinds.svg` no longer matches
-   `config/defaultoptions/options.txt`.
+   `config/defaultoptions/keybindings.txt`.
 6. Runs `scripts/generate-skill-trees.ps1 -Check` and fails when
    `docs/skills.html` no longer matches `config/puffish_skills`.
 7. Runs `scripts/validate-skills.ps1` and fails when a Pufferfish skill tree is
@@ -53,12 +53,12 @@ Run this after every change to `config/`, `mods/` or `pack.toml`.
 
 ## [generate-keybind-map.ps1](../scripts/generate-keybind-map.ps1)
 
-Turns the keybind section of `config/defaultoptions/options.txt` into the generated
+Turns the bindings in `config/defaultoptions/keybindings.txt` into the generated
 files under `docs/`:
 
 | Input | Output |
 | --- | --- |
-| `key_*` lines in `config/defaultoptions/options.txt` | `docs/keybinds.svg`, `docs/keybinds.md` and `docs/keybinds.html` |
+| `key_*` lines in `config/defaultoptions/keybindings.txt` | `docs/keybinds.svg`, `docs/keybinds.md` and `docs/keybinds.html` |
 | `scripts/keybind-map.json` | labels, groups, mod slugs and excluded actions |
 
 `keybinds.html` is the interactive view: it is generated from the same data and

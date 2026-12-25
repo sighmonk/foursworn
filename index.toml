@@ -105,8 +105,12 @@ file = "config/cwb.json"
 hash = "74507aec73c03e03619964e4a1f270232c5d167968b184b77048998e1a7db177"
 
 [[files]]
+file = "config/defaultoptions/keybindings.txt"
+hash = "f7ef8b5ec0c8d1926c50fbf7ab98f98d0dd35b1452b05e6c066ec313d0e807c9"
+
+[[files]]
 file = "config/defaultoptions/options.txt"
-hash = "abda6b8ded4cdc8bca40c52e57f52b9b9a05f1cd66d9b42f39779ee5f32d42ba"
+hash = "feeac4c345c084edff71847169c4f98dd0d6b1b77aaeb12cffe866bddfbffa4a"
 
 [[files]]
 file = "config/emi.css"

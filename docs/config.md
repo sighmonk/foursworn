@@ -8,7 +8,8 @@ because the next sync overwrites them.
 | Path | What it decides |
 | --- | --- |
 | `config/betterdays-common.toml` | day and night length |
-| `config/defaultoptions/options.txt` | graphics and keybinds a fresh install starts with |
+| `config/defaultoptions/options.txt` | non-key graphics options a fresh install starts with |
+| `config/defaultoptions/keybindings.txt` | keybinds Default Options applies on a fresh install |
 | `config/fancymenu/options.txt` | FancyMenu modpack mode: menu bar and hotkeys off, welcome screen off |
 | `config/fancymenu/customization/title_screen_layout.txt` | main menu background, FOURSWORN wordmark, version line and "Report a bug" button |
 | `config/fancymenu/customization/pause_screen_layout.txt` | "Report a bug" button in the Esc menu, bottom-left so it never covers the vanilla buttons |
@@ -473,7 +474,7 @@ counts as a target. Items move only into containers that already hold a matching
 item and only where there is room; the hotbar is never emptied.
 
 The mod default is `V`, but sighmonk's Summons owns that key, so
-`config/defaultoptions/options.txt` moves `key.quickstack.quick_stack` to `Z`. On
+`config/defaultoptions/keybindings.txt` moves `key.quickstack.quick_stack` to `Z`. On
 foot `Z` is otherwise unused; riding an Icy's horse the gear-down action is on
 `Ctrl+Z`, so the two no longer collide, but the `QS` button in the inventory screen
 is still the cleaner option in the saddle. The dump modifier stays `Left Shift` and
@@ -606,9 +607,12 @@ a sync; no mod rebuild is involved.
 
 ## Client defaults: graphics and keybinds
 
-`config/defaultoptions/options.txt` is a full `options.txt` handed to Default
-Options. It applies on a fresh install, or when a player runs
-`/defaultoptions load`; an existing instance keeps its own file.
+`config/defaultoptions/options.txt` is a full `options.txt` without key bindings,
+handed to Default Options; key bindings live in `config/defaultoptions/keybindings.txt`,
+which Default Options 21.1.8 reads instead of `key_` lines in `options.txt`. Both
+apply on a fresh install; an existing instance keeps its own files. The pinned
+version only ships the `save*` commands, so there is no `/defaultoptions load`; delete
+the instance `options.txt` to re-apply the defaults.
 
 Graphics baseline: `renderDistance 8`, `simulationDistance 8`, `maxFps 120`,
 `guiScale 5`, `bobView true`, fancy graphics with ambient occlusion on, vsync off,
