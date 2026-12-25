@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Name | Foursworn |
-| Pack version | bumped by the release workflow, see [pack.toml](../pack.toml) |
+| Pack version | derived from the `v*` tags by the release workflow and stamped into the `.mrpack`; [pack.toml](../pack.toml) holds the base version |
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.268 |
 | Java | 21 |

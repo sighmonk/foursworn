@@ -367,52 +367,57 @@ and a hosted install in agreement.
 [.github/workflows/release.yml](../.github/workflows/release.yml) runs on every
 push to `main` (and on manual dispatch):
 
-1. `scripts/set-next-version.ps1` bumps the patch of `pack.toml`, taking the
-   higher of the file's version and the latest `v*` tag: `0.1.0` -> `0.1.1`. When
+1. `scripts/get-next-version.ps1` computes the next patch from the higher of
+   `pack.toml`'s version and the latest `v*` tag: `0.1.0` -> `0.1.1`. When
    `pack.toml` is already ahead of the tags - a hand-written `0.2.0` - the script
    keeps that version instead of adding a patch.
 2. `scripts/validate.ps1` checks the pack.
-3. `scripts/export-mrpack.ps1` exports the pack twice, filtered by the `side`
-   field: `foursworn-v<version>-client.mrpack` for players and
-   `foursworn-v<version>-server.mrpack` for a dedicated server.
+3. `scripts/export-mrpack.ps1 -Version <version>` exports the pack twice,
+   filtered by the `side` field: `foursworn-v<version>-client.mrpack` for players
+   and `foursworn-v<version>-server.mrpack` for a dedicated server. The version
+   is stamped into `modrinth.index.json` and
+   `overrides/config/fancymenu/assets/version.txt` of each archive.
 4. `scripts/check-mrpack.ps1` compares every exported mod list, including
-   `overrides/mods/`, against `mods/*.pw.toml` and fails on a missing or extra
-   mod before anything is published.
-5. The bump is committed to `main`, tagged `v<version>`, and both files are
-   attached to a new release with generated notes. When `pack.toml` already
-   carries the release version there is nothing to commit, so the tag goes on the
-   merge commit instead.
+   `overrides/mods/`, against `mods/*.pw.toml`, checks the stamped version, and
+   fails on a missing or extra mod before anything is published.
+5. The release is tagged `v<version>` on the commit that triggered the run, and
+   both files are attached to a new release with generated notes. The workflow
+   never commits to `main`, so the branch history is the PR merges only and the
+   tag points at the merge commit.
 
 `main` is protected by a ruleset that requires a pull request and the `validate`
-check, so the version commit is pushed with a write-enabled deploy key (title
-`sighmonk release push`) stored as the `RELEASE_DEPLOY_KEY` secret and listed in
-the ruleset's bypass actors. A deploy-key push does trigger workflow runs, so the
-release job skips any commit whose message starts with `Release v` and does not
-release itself again. Merge a pull request and the release happens by itself.
+check. The release job only pushes a tag, so it uses the workflow token and needs
+no deploy key or bypass actor. Merge a pull request and the release happens by
+itself.
 
-If the secret is missing or the push is rejected, the job fails on the exit code
-instead of publishing a tag that never reached `main`.
+`pack.toml` and `config/fancymenu/assets/version.txt` keep the base version in
+the source tree; patch bumps live only in the release tag and inside the exported
+`.mrpack`. `scripts/validate.ps1` still checks that the two source files agree.
 
 To cut one by hand: Actions -> `release` -> Run workflow. To go to a minor or
-major version, set `version` in `pack.toml` before merging - for example `0.2.0` -
-and the script releases exactly that version instead of bumping a patch.
+major version, set `version` in `pack.toml` and
+`config/fancymenu/assets/version.txt` before merging, run `validate.ps1` to
+refresh `index.toml`, and the workflow releases exactly that version instead of
+adding a patch.
 
 Local export, the same artifacts the workflow builds:
 
 ```powershell
-.\scripts\export-mrpack.ps1 -Side client -Output dist\foursworn-v0.1.0-client.mrpack
-.\scripts\export-mrpack.ps1 -Side server -Output dist\foursworn-v0.1.0-server.mrpack
-.\scripts\check-mrpack.ps1 -Side client -Path dist\foursworn-v0.1.0-client.mrpack
-.\scripts\check-mrpack.ps1 -Side server -Path dist\foursworn-v0.1.0-server.mrpack
+New-Item -ItemType Directory -Force dist | Out-Null
+$version = .\scripts\get-next-version.ps1
+.\scripts\export-mrpack.ps1 -Side client -Version $version -Output "dist\foursworn-v$version-client.mrpack"
+.\scripts\export-mrpack.ps1 -Side server -Version $version -Output "dist\foursworn-v$version-server.mrpack"
+.\scripts\check-mrpack.ps1 -Side client -Version $version -Path "dist\foursworn-v$version-client.mrpack"
+.\scripts\check-mrpack.ps1 -Side server -Version $version -Path "dist\foursworn-v$version-server.mrpack"
 ```
 
-The script runs `packwiz modrinth export` and then drops every file whose
-`env.client` or `env.server` is `unsupported` from that export's
-`modrinth.index.json` (and from `overrides/` if present). With today's metadata
-that means the client file omits `netherportalfix` and the server file omits the
-49 client-only mods (`sodium`, `entityculling`, `immediatelyfast`, ...).
-`check-mrpack.ps1` is the guard that the exported list still matches the
-declared `side` of every mod.
+The script runs `packwiz modrinth export`, drops every file whose `env.client` or
+`env.server` is `unsupported` from that export's `modrinth.index.json` (and from
+`overrides/` if present), and when `-Version` is given rewrites the archive's
+version to that value. With today's metadata that means the client file omits
+`netherportalfix` and the server file omits the 49 client-only mods (`sodium`,
+`entityculling`, `immediatelyfast`, ...). `check-mrpack.ps1` is the guard that the
+exported list still matches the declared `side` of every mod.
 
 Modrinth-hosted mods and the Sighmonk GitHub releases stay as downloads in
 `modrinth.index.json`. Three CurseForge-only mods (`alltheleaks`,
