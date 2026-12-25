@@ -1,0 +1,57 @@
+name: Bug report
+description: Report something broken in the Foursworn modpack.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [docs/tooling.md](https://github.com/sighmonk/foursworn/blob/main/docs/tooling.md)
+        and [docs/install.md](https://github.com/sighmonk/foursworn/blob/main/docs/install.md)
+        before filing; they cover setup and common log noise. Report one bug per issue.
+  - type: input
+    id: version
+    attributes:
+      label: Pack version or commit
+      description: The release you installed or the commit SHA you tested.
+      placeholder: foursworn-v0.4.64-client.mrpack
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is broken?
+      description: Name the mod, config file, command or feature involved.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the world, seed, coordinates, commands and whether it happens on a fresh instance and new world.
+      placeholder: |
+        1. Create a new world with seed ...
+        2. Go to ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and evidence
+      description: Paste the real error or log lines and command output. Do not paste secrets or screenshots instead of logs.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Optional; what must be true when this is fixed. Use a checklist when you know the scope.
+      placeholder: |
+        - [ ] ...
