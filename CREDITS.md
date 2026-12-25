@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 277 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 280 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -102,6 +102,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Diagonal Windows | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/diagonal-windows) |
 | Distant Horizons | jeseibel, cola98765, coolGi, jckf, Karnatour, larvey, Morippi, Ran, s809, TomTheFurry, yeshi__ | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/distanthorizons) |
 | Distant Horizons SeedGen | mobiusmeansbusiness | All Rights Reserved | [Modrinth](https://modrinth.com/mod/distant-horizons-seedgen) |
+| Dynamic FPS | juliand665, LostLuma | MIT License | [Modrinth](https://modrinth.com/mod/dynamic-fps) |
 | Easy Anvils | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-anvils) |
 | Easy Magic | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-magic) |
 | Ecologics | samedifferent, Kitteh6660 | Multiple | [Modrinth](https://modrinth.com/mod/ecologics) |
@@ -211,6 +212,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Raids:Enhanced | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/raidsenhanced) |
 | Recipe Item Sync | LevelsFR | All Rights Reserved | [Modrinth](https://modrinth.com/mod/recipe-item-sync) |
 | Reconnectible Chains | evanbones | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/reconnectible-chains) |
+| Reese's Sodium Options | FlashyReese | MIT License | [Modrinth](https://modrinth.com/mod/reeses-sodium-options) |
 | Regions Unexplored | Apollo, KirboSoftware, MianReplicate, UHQ-GAMES | MIT License | [Modrinth](https://modrinth.com/mod/regions-unexplored) |
 | Reliable Requiem | evanbones | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/reliable-requiem) |
 | Relics | SSKirillSS, Jiffar, JuleWernVVP | All Rights Reserved | [Modrinth](https://modrinth.com/mod/relics-mod) |
@@ -240,6 +242,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Smarter Farmers (farmers replant) | MehVahdJukaar | All Rights Reserved | [Modrinth](https://modrinth.com/mod/smarter-farmers-farmers-replant) |
 | Snow! Real Magic! ⛄ | Snownee, settingdust | MIT License | [Modrinth](https://modrinth.com/mod/snow-real-magic) |
 | Sodium | douira, IMS, jellysquid3 | Polyform Shield 1.0.0 | [Modrinth](https://modrinth.com/mod/sodium) |
+| Sodium Extra | FlashyReese | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/sodium-extra) |
 | Sophisticated Backpacks | P3pp3rF1y | All Rights Reserved | [Modrinth](https://modrinth.com/mod/sophisticated-backpacks) |
 | Sophisticated Backpacks Create Integration | P3pp3rF1y | All Rights Reserved | [Modrinth](https://modrinth.com/mod/sophisticated-backpacks-create-integration) |
 | Sophisticated Core | P3pp3rF1y | All Rights Reserved | [Modrinth](https://modrinth.com/mod/sophisticated-core) |
