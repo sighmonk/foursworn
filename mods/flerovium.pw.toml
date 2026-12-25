@@ -1,0 +1,13 @@
+name = "Flerovium"
+filename = "flerovium-neoforge-1.21.1-1.0.12-all.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/4Rh1Mobu/versions/hOUt9RRg/flerovium-neoforge-1.21.1-1.0.12-all.jar"
+hash-format = "sha512"
+hash = "f23be8d849d9a31f2f976943d8e68982831cd7477ec6ee3fc3407d34c6200f0e40351e345d5884373918b0b4e152ab6277213fb95ad888ddc75eeddcd11ebb73"
+
+[update]
+[update.modrinth]
+mod-id = "4Rh1Mobu"
+version = "hOUt9RRg"

@@ -1788,6 +1788,11 @@ hash = "e4b1fbdd7e88dda5b637f52c3c42cf3f924893fc80d6ae5c862d71ffb76f1423"
 metafile = true
 
 [[files]]
+file = "mods/alternate-current.pw.toml"
+hash = "82a03261a6006cda13232610752623abf41552203e26309f4e899de8ad87ace4"
+metafile = true
+
+[[files]]
 file = "mods/apollib.pw.toml"
 hash = "3a079679da794ed5abe3f071772307748b8ef65e9ecda1edca3b67632d1ce8cf"
 metafile = true
@@ -1983,6 +1988,11 @@ hash = "5c92ca1ecca22abcb1c7dd8333042d2a5b5c5259fdcc44ebb497cd1859606460"
 metafile = true
 
 [[files]]
+file = "mods/cerulean-advancements.pw.toml"
+hash = "38fd158a6edc5fa536323c44ff587a1e34b0ad51a880b8459ac8c96155f6fb9b"
+metafile = true
+
+[[files]]
 file = "mods/charm-of-undying.pw.toml"
 hash = "bf0c5cf4279509496b9763b7f04449862fbc7277da2c7d368c8caa439c7c3e65"
 metafile = true
@@ -2025,6 +2035,11 @@ metafile = true
 [[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "75181b55e0407d1fca1e2f346c6501f919f5109545990ddfb66db9cd1b771f8a"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "2acaff560bbda5741538528a2967355ec86a8f7564adba0b2316989c66892374"
 metafile = true
 
 [[files]]
@@ -2345,6 +2360,16 @@ metafile = true
 [[files]]
 file = "mods/fiw-bosses.pw.toml"
 hash = "3f6a294c64609e723614889bce78f799228b90f4ce268ad9e7a09905f968276f"
+metafile = true
+
+[[files]]
+file = "mods/flerovium.pw.toml"
+hash = "645174df9fdcb79ad84656aaf2a956568e77ff5988ba3e4422753ba8b2bd392a"
+metafile = true
+
+[[files]]
+file = "mods/flw-vanillin.pw.toml"
+hash = "cbcaf4a18e45757f17d4a4f36469f879ae024a9fe58b8129d8a42d0faaeada22"
 metafile = true
 
 [[files]]
@@ -2948,6 +2973,11 @@ hash = "3c4da8a221086153d491104bba4fd8796dac92d5c3e0b2dc111a6c5d53b65484"
 metafile = true
 
 [[files]]
+file = "mods/structure-layout-optimizer.pw.toml"
+hash = "6ac3526951f73f981adca0948c49ca197cc65a313539c346c6ce43b4b49c694b"
+metafile = true
+
+[[files]]
 file = "mods/stylish-effects.pw.toml"
 hash = "bb1a2b476e6ebd3b6deef2047f7a4ae3a0b8dfcd967bff710dede2803bd9b5bd"
 metafile = true
@@ -3125,6 +3155,11 @@ metafile = true
 [[files]]
 file = "mods/zeta.pw.toml"
 hash = "4a7817ccda08202a8eeb61e696b4be8e6e9c5ea144c535940f78bade1032bb55"
+metafile = true
+
+[[files]]
+file = "mods/zfastnoise.pw.toml"
+hash = "b24c213b8727e80ca559670e97971c735c4dc4be1d1a4bd637c41450e7654c1e"
 metafile = true
 
 [[files]]
