@@ -31,7 +31,7 @@ reaches a player.
 - [config.md](config.md) - day length, death rules, terrain height, map and Jade
   fairness, load chatter, villager names: every behavioural file the pack ships.
 - [keybinds.md](keybinds.md) - generated keyboard map of every non-vanilla binding
-  in `config/defaultoptions/options.txt`, plus an interactive HTML view at
+  in `config/defaultoptions/keybindings.txt`, plus an interactive HTML view at
   [raw.githack.com/.../docs/keybinds.html](https://raw.githack.com/sighmonk/foursworn/main/docs/keybinds.html).
 - [quests.md](quests.md) - the quest outline: chapters, ids, objectives, rewards.
 - [progression.md](progression.md) - the Pufferfish Skills v3 trees, the Draconic

@@ -116,7 +116,7 @@ list.
 ## Controls
 
 The pack ships its own keybind layout through Default Options, so a fresh instance
-starts with these; `/defaultoptions load` brings them back after a reset.
+starts with these.
 
 | Key | Action |
 | --- | --- |
@@ -134,7 +134,7 @@ starts with these; `/defaultoptions load` brings them back after a reset.
 [Open the interactive
 keyboard](https://raw.githack.com/sighmonk/foursworn/main/docs/keybinds.html) to click
 through every binding, including the modifiers, or read [the full binding
-table](docs/keybinds.md). Both are generated from `config/defaultoptions/options.txt`,
+table](docs/keybinds.md). Both are generated from `config/defaultoptions/keybindings.txt`,
 so they cannot drift from the pack.
 
 ## Skill trees

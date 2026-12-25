@@ -38,7 +38,7 @@ the source.
 # JSON + mod metadata check, then packwiz refresh
 .\scripts\validate.ps1
 
-# regenerate the keybind map after editing config/defaultoptions/options.txt
+# regenerate the keybind map after editing config/defaultoptions/keybindings.txt
 .\scripts\generate-keybind-map.ps1
 
 # regenerate the rendered skill trees after editing config/puffish_skills
