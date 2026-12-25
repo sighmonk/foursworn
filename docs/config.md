@@ -20,7 +20,7 @@ because the next sync overwrites them.
 | `config/streamsreflowing.properties` | Streams Reflowing river tuning and its one-time chat notice |
 | `config/alexscaves-general.toml` | Alex's Caves world-generation warnings |
 | `config/alexscaves-client.toml` | Alex's Caves visuals that clash with Distant Horizons |
-| `config/DistantHorizons.toml` | Distant Horizons chat warnings, cave culling and file logging (`ERROR` global; world-gen/renderer/network categories off) |
+| `config/DistantHorizons.toml` | Distant Horizons LOD rendering off by default, chat warnings silenced, cave culling and file logging (`ERROR` global; world-gen/renderer/network categories off) |
 | `config/ageingspawners-common.toml` | how many spawns a spawner survives |
 | `config/apotheosis/**` | captured Apotheosis, Apothic Attributes and Apothic Enchanting defaults; later balance edits happen here so they are reviewable, instead of in the instance |
 | `config/artifacts/**` | captured Artifacts defaults: supply rates, campsite density and the per-item loot flags |
@@ -627,8 +627,9 @@ exclusively and alt-tab keeps working.
 Iris ships with the pack and `scripts/sync-instance.ps1` installs one pinned shader:
 it downloads `ComplementaryReimagined_r5.10.1.zip` from the official Modrinth CDN,
 verifies its SHA-512, and only then writes it to `<instance>/shaderpacks/`. It also
-sets `shaderPack=ComplementaryReimagined_r5.10.1.zip` and `enableShaders=true` in
-`<instance>/config/iris.properties`, creating the file if the instance has none.
+sets `shaderPack=ComplementaryReimagined_r5.10.1.zip` and `enableShaders=false` in
+`<instance>/config/iris.properties`, creating the file if the instance has none, so
+shaders are off by default.
 
 `config/iris.properties` is generated, not shipped: a packwiz override cannot carry
 the shader zip, and a properties file pointing at a missing pack would be worse than
@@ -637,10 +638,20 @@ Reimagined is distributed by its author under a custom licence; the sync links t
 the official file instead of redistributing it. `-DryRun` reports the download and
 the two keys without touching the instance.
 
-Turn shaders off with `F7`, through **Options -> Video Settings -> Shader Packs ->
-Off**, or by setting `enableShaders=false` in `config/iris.properties`.
-`maxShadowRenderDistance` stays at `16`, the value `config/iris.properties` ships
-with, so the Distant Horizons setup keeps its framerate.
+Turn shaders on with `F7`, through **Options -> Video Settings -> Shader Packs ->
+ComplementaryReimagined_r5.10.1.zip**, or by setting `enableShaders=true` in
+`config/iris.properties`. `maxShadowRenderDistance` stays at `16`, the value
+`config/iris.properties` ships with, so the Distant Horizons setup keeps its
+framerate.
+
+### Distant Horizons
+
+`config/DistantHorizons.toml` ships `rendererMode = "DISABLED"`, so Distant Horizons
+does not draw LODs on a fresh install. To enable it, open the Distant Horizons
+settings button in **Options -> Video Settings** and turn on **Enable Rendering**
+(or set `rendererMode = "DEFAULT"` in `config/DistantHorizons.toml`). The rest of
+the config is already tuned for the pack when a player opts in; see
+[Alex's Caves and Distant Horizons](#alexs-caves-and-distant-horizons).
 
 Keybinds are set to keep keyboard combinations unique. The mouse keeps its vanilla
 LMB/RMB/MMB actions, MB4 casts the spellbook spell and MB5 pings a location. The

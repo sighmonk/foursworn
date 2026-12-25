@@ -101,8 +101,11 @@ list.
 4. **Do not add a second LOD or pregeneration mod.** Distant Horizons and Chunksmith
    each keep their own chunk store and both are already installed - see
    [what they hold](docs/performance.md#what-distant-horizons-and-chunksmith-hold).
-5. **Shaders are optional.** Iris is installed and `F7` toggles a shader pack off; the
-   pack is tuned to run without one. The remaining
+5. **Shaders are optional and off by default.** Iris ships with Complementary
+   Reimagined selected; `F7` (or **Shader Packs**) turns it on, and the pack is
+   tuned to run without it. Distant Horizons is also installed with LOD rendering
+   off; enable it from its settings button in **Video Settings** only if your
+   hardware handles it. The remaining
    [practical steps](docs/performance.md#practical-steps) stack on top of this list.
 6. **Report it with data.** Send `logs/latest.log` from the affected session and, for a
    stutter, `/spark profiler start`, wait 30 s, `/spark profiler stop`. A report without
