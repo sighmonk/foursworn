@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-280 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+287 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -86,6 +86,15 @@ that directory is the authoritative list. The pieces that matter:
   settings); Dynamic FPS lowers the frame rate while the window is unfocused. All
   three are client-only; the first two are held at the Sodium 0.6.x builds, see
   [Pins that must not drift](#pins-that-must-not-drift).
+- **Optimization**: Fast Noise speeds up worldgen noise, Structure Layout Optimizer
+  accelerates jigsaw/NBT structure placement, Cerulean optimises advancement
+  checks, Alternate Current replaces redstone dust evaluation and Clumps merges XP
+  orbs; all five are `side = "both"`, so they also run on the integrated server.
+  Vanillin instanced-renders chests, shulkers, bells, minecarts and opt-in item
+  displays through Flywheel (Create 6.0.10 bundles Flywheel 1.0.6), and Flerovium
+  speeds item, particle and entity rendering; both are client-only. Vanillin with
+  shaders enabled needs Colorwheel, which is not shipped; shaders are off by
+  default.
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration and Inventory Interactions, Quick Stack Inventory, Waystones with
@@ -236,6 +245,10 @@ CurseForge and asks to contact the author before distributing elsewhere.
   0.8.15, so bump both only together with the Sodium/Iris pair above. RSO 1.8.3
   declares Minecraft `[1.21,)` and 1.21.1-1.21.5 support; Sodium Extra 0.6.0 is
   the 1.21.1 build.
+- **Flerovium 1.0.12** - the newest Flerovium that loads with Sodium 0.6.13
+  (`[0.6.9,)`); 1.0.13 and up reference `client/util/Int2` from newer Sodium
+  builds, and 1.1.3/1.2.x require Sodium 0.8.13+. Bump it only together with the
+  Sodium/Iris pair above.
 - **Distant Horizons 3.3.3** - SeedGen 0.9.1 needs DH `[3.2,)`, and DH 3.4.1
   changed `WorldGeneratorInjector.worldGeneratorByLevelWrapper` from `HashMap`
   to `ConcurrentHashMap`. SeedGen's `@Accessor` still expects `HashMap`, so the
