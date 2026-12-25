@@ -124,29 +124,38 @@ cd foursworn
 
 `sync-instance.ps1` overwrites the instance `mods/` and every file the pack ships.
 It does not touch saves, options or logs. It also installs the pinned shader and
-selects it in `config/iris.properties` - see [Shaders](#shaders).
+selects it in `config/iris.properties` with `enableShaders=false`, so shaders are
+off by default - see [Shaders](#shaders). Distant Horizons also ships with LOD
+rendering disabled until you enable it.
 
 ## Shaders
 
 `.\scripts\sync-instance.ps1` downloads the pinned Complementary Reimagined build
 from the official Modrinth CDN, verifies its SHA-512, puts it in
-`<instance>/shaderpacks/` and selects it in `<instance>/config/iris.properties`.
-Nothing is committed: the shader is not redistributed by this pack and never enters
-the `.mrpack`.
+`<instance>/shaderpacks/` and selects it in `<instance>/config/iris.properties` with
+`enableShaders=false` (off by default). Nothing is committed: the shader is not
+redistributed by this pack and never enters the `.mrpack`.
 
 - If the zip is already present with a matching hash, the download is skipped.
 - `-DryRun` prints what it would download and which keys it would set, without
   writing anything.
-- To turn shaders off, set `enableShaders=false` in `config/iris.properties` or use
-  **Options -> Video Settings -> Shader Packs -> Off**. `F7` toggles them in game.
+- To turn shaders on, set `enableShaders=true` in `config/iris.properties`, choose
+  Complementary Reimagined under **Options -> Video Settings -> Shader Packs**, or
+  press `F7` in game.
 - `.mrpack` players do not get the shader automatically: install Complementary
   Reimagined from Modrinth once, then select it on the same screen.
+
+Distant Horizons ships with LOD rendering off (`rendererMode = "DISABLED"` in
+`config/DistantHorizons.toml`). To enable it, use the Distant Horizons settings
+button in **Options -> Video Settings** and turn on **Enable Rendering**; leave it
+off if the first LOD pass makes your hardware struggle.
 
 
 ## First launch
 
-- The first start takes a few minutes: Distant Horizons builds its level-of-detail
-  cache and every mod writes its config once.
+- Every mod writes its config once; Distant Horizons and shaders are off by default
+  and can be enabled from their settings screens. If you turn on Distant Horizons,
+  its first level-of-detail pass takes a few minutes.
 - Start a new world. Terralith, Tectonic, Incendium and Nullscape only shape
   terrain that has not been generated yet, and an old world keeps its old terrain.
 - If something crashes, Not Enough Crashes returns to the title screen instead of

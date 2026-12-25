@@ -51,6 +51,11 @@ measured, and it only affects loading screens.
 
 ## What Distant Horizons and Chunksmith hold
 
+The pack ships `rendererMode = "DISABLED"` in `config/DistantHorizons.toml`, so
+Distant Horizons draws no LODs on a fresh install until the player turns on
+**Enable Rendering**. The measurements below describe sessions with DH rendering
+enabled.
+
 - Distant Horizons keeps LOD data for the world, not for the current render distance.
   `realTimeUpdateDistanceRadiusInChunks = 256` with generation requests out to 4096
   blocks is what makes flying reveal terrain ahead of the player.
