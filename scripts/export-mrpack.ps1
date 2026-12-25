@@ -1,12 +1,15 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Output,
-    [ValidateSet('client', 'server')][string]$Side = 'client'
+    [ValidateSet('client', 'server')][string]$Side = 'client',
+    [string]$Version
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+if ($Version -and $Version -notmatch '^\d+\.\d+\.\d+$') { throw "invalid version: $Version" }
 
 $root = Split-Path -Parent $PSScriptRoot
 $packwiz = Join-Path $root 'tools\packwiz.exe'
@@ -29,6 +32,13 @@ try {
             ForEach-Object { $_.path })
         $index.files = @($index.files | Where-Object { $_.env.$Side -ne 'unsupported' })
 
+        if ($Version) {
+            if (-not ($source.Entries | Where-Object { $_.FullName -eq 'overrides/config/fancymenu/assets/version.txt' })) {
+                throw 'export has no overrides/config/fancymenu/assets/version.txt to stamp'
+            }
+            $index.versionId = $Version
+        }
+
         $destinationPath = if ([IO.Path]::IsPathRooted($Output)) { $Output } else { Join-Path $root $Output }
         if (Test-Path -LiteralPath $destinationPath) { Remove-Item -LiteralPath $destinationPath -Force }
         $destination = [IO.Compression.ZipFile]::Open($destinationPath, 'Create')
@@ -44,6 +54,12 @@ try {
                 if ($excluded -contains $relative) { continue }
 
                 $entryTarget = $destination.CreateEntry($entrySource.FullName)
+                if ($Version -and $entrySource.FullName -eq 'overrides/config/fancymenu/assets/version.txt') {
+                    $writer = [IO.StreamWriter]::new($entryTarget.Open(), [Text.UTF8Encoding]::new($false))
+                    try { $writer.Write("$Version`n") } finally { $writer.Dispose() }
+                    continue
+                }
+
                 $sourceStream = $entrySource.Open()
                 $targetStream = $entryTarget.Open()
                 try { $sourceStream.CopyTo($targetStream) } finally { $targetStream.Dispose(); $sourceStream.Dispose() }

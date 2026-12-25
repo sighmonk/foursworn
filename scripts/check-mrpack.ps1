@@ -1,12 +1,15 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Path,
-    [Parameter(Mandatory)][ValidateSet('client', 'server')][string]$Side
+    [Parameter(Mandatory)][ValidateSet('client', 'server')][string]$Side,
+    [string]$Version
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+if ($Version -and $Version -notmatch '^\d+\.\d+\.\d+$') { throw "invalid version: $Version" }
 
 $root = Split-Path -Parent $PSScriptRoot
 $archivePath = if ([IO.Path]::IsPathRooted($Path)) { $Path } else { Join-Path $root $Path }
@@ -27,6 +30,7 @@ foreach ($meta in Get-ChildItem -LiteralPath (Join-Path $root 'mods') -File -Fil
 
 $actual = @{}
 $indexFiles = 0
+$versionError = $null
 $archive = [IO.Compression.ZipFile]::OpenRead($archivePath)
 try {
     $indexEntry = $archive.Entries | Where-Object { $_.FullName -eq 'modrinth.index.json' }
@@ -46,6 +50,23 @@ try {
             $actual[$relative.ToLowerInvariant()] = $true
         }
     }
+
+    if ($Version) {
+        if ($index.versionId -ne $Version) {
+            $versionError = "FAIL $Side mrpack versionId is $($index.versionId), expected $Version"
+        } else {
+            $versionEntry = $archive.Entries | Where-Object { $_.FullName -eq 'overrides/config/fancymenu/assets/version.txt' }
+            if (-not $versionEntry) {
+                $versionError = "FAIL $Side mrpack is missing overrides/config/fancymenu/assets/version.txt"
+            } else {
+                $reader = [IO.StreamReader]::new($versionEntry.Open())
+                try { $stampedVersion = $reader.ReadToEnd().Trim() } finally { $reader.Dispose() }
+                if ($stampedVersion -ne $Version) {
+                    $versionError = "FAIL $Side mrpack version.txt says $stampedVersion, expected $Version"
+                }
+            }
+        }
+    }
 } finally {
     $archive.Dispose()
 }
@@ -55,10 +76,12 @@ $extra = @($actual.Keys | Where-Object { -not $expected.ContainsKey($_) } | Sort
 
 foreach ($item in $missing) { Write-Output "FAIL $Side mrpack is missing $item" }
 foreach ($item in $extra) { Write-Output "FAIL $Side mrpack has unexpected $item" }
+if ($versionError) { Write-Output $versionError }
 
-if ($missing.Count -gt 0 -or $extra.Count -gt 0) {
+if ($missing.Count -gt 0 -or $extra.Count -gt 0 -or $versionError) {
     Write-Output "checked $Side mrpack: $($actual.Count) mods, expected $($expected.Count), $($missing.Count) missing, $($extra.Count) extra"
     exit 1
 }
 
-Write-Output "ok   $Side mrpack: $($actual.Count) mods match mods/*.pw.toml ($indexFiles index files)"
+$versionNote = if ($Version) { ", version $Version" } else { '' }
+Write-Output "ok   $Side mrpack: $($actual.Count) mods match mods/*.pw.toml ($indexFiles index files$versionNote)"

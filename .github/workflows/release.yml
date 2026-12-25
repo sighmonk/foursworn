@@ -14,9 +14,6 @@ concurrency:
 
 jobs:
   release:
-    # The version commit is pushed with a deploy key, so this push does trigger
-    # a new run; the message check stops it from releasing itself again.
-    if: ${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'Release v') }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
@@ -28,11 +25,11 @@ jobs:
         shell: pwsh
         run: ./scripts/get-tools.ps1
 
-      - name: Bump patch version
+      - name: Determine next version
         id: version
         shell: pwsh
         run: |
-          $next = ./scripts/set-next-version.ps1
+          $next = ./scripts/get-next-version.ps1
           "version=$next" >> $env:GITHUB_OUTPUT
 
       - name: Validate pack
@@ -45,52 +42,27 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          ./scripts/export-mrpack.ps1 -Side client -Output "dist/foursworn-v$env:VERSION-client.mrpack"
-          ./scripts/export-mrpack.ps1 -Side server -Output "dist/foursworn-v$env:VERSION-server.mrpack"
+          ./scripts/export-mrpack.ps1 -Side client -Version $env:VERSION -Output "dist/foursworn-v$env:VERSION-client.mrpack"
+          ./scripts/export-mrpack.ps1 -Side server -Version $env:VERSION -Output "dist/foursworn-v$env:VERSION-server.mrpack"
 
       - name: Check .mrpack mod lists
         shell: pwsh
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          ./scripts/check-mrpack.ps1 -Side client -Path "dist/foursworn-v$env:VERSION-client.mrpack"
-          ./scripts/check-mrpack.ps1 -Side server -Path "dist/foursworn-v$env:VERSION-server.mrpack"
+          ./scripts/check-mrpack.ps1 -Side client -Version $env:VERSION -Path "dist/foursworn-v$env:VERSION-client.mrpack"
+          ./scripts/check-mrpack.ps1 -Side server -Version $env:VERSION -Path "dist/foursworn-v$env:VERSION-server.mrpack"
 
-      - name: Commit version and tag
+      - name: Tag release
         shell: pwsh
         env:
           VERSION: ${{ steps.version.outputs.version }}
-          RELEASE_DEPLOY_KEY: ${{ secrets.RELEASE_DEPLOY_KEY }}
         run: |
-          # main is protected by a ruleset, so the push goes through the deploy
-          # key listed as its bypass actor instead of the workflow token.
-          if (-not $env:RELEASE_DEPLOY_KEY) {
-            throw 'The RELEASE_DEPLOY_KEY secret is missing: the release cannot push the version commit to main.'
-          }
-          $keyPath = Join-Path $env:RUNNER_TEMP 'release_key'
-          # OpenSSH rejects a key with CRLF line endings, so write it as LF.
-          [IO.File]::WriteAllText($keyPath, ($env:RELEASE_DEPLOY_KEY -replace "`r`n", "`n").TrimEnd() + "`n")
-          icacls $keyPath /inheritance:r /grant:r "$($env:USERNAME):(R)" | Out-Null
-          $env:GIT_SSH_COMMAND = "ssh -i `"$keyPath`" -o StrictHostKeyChecking=accept-new"
-          git remote set-url origin "git@github.com:${{ github.repository }}.git"
-
+          # The version lives in the tag and the .mrpack artifacts, so main gets
+          # no release commit and the tag points at the merged PR.
           $identity = @('-c', 'user.name=sajmon', '-c', 'user.email=116080178+sighmonk@users.noreply.github.com')
-          # The FancyMenu title screen reads its version from this file.
-          git add pack.toml index.toml config/fancymenu/assets/version.txt
-          # A hand-set minor or major version makes the bump a no-op, so there is
-          # nothing to commit and the tag belongs on the merge commit itself.
-          git diff --cached --quiet
-          if ($LASTEXITCODE -eq 0) {
-            Write-Output "pack.toml and index.toml already say v$env:VERSION; tagging HEAD"
-          } else {
-            git @identity commit -m "Release v$env:VERSION"
-            if ($LASTEXITCODE -ne 0) { throw "git commit failed with exit code $LASTEXITCODE" }
-
-            git push origin HEAD:main
-            if ($LASTEXITCODE -ne 0) { throw "Push to main failed with exit code $LASTEXITCODE" }
-          }
-
           git @identity tag -a "v$env:VERSION" -m "Foursworn v$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { throw "git tag failed with exit code $LASTEXITCODE" }
           git push origin "refs/tags/v$env:VERSION"
           if ($LASTEXITCODE -ne 0) { throw "Tag push failed with exit code $LASTEXITCODE" }
 
