@@ -179,5 +179,22 @@ committed, pushed and opened as a pull request. Do not wait to be told to
 commit, push or open the PR, and do not leave finished work uncommitted in the
 working tree. Only hold back when explicitly asked to.
 
+Name branches `<type>/<issue>-<slug>` (`fix/487-c2me-sws-new-world`,
+`chore/494-disable-shaders-dh`) and write Conventional Commits in the imperative
+mood (`fix(config): ...`, `feat(resourcepacks): ...`). Keep one logical change per
+commit and close the issue from the PR body (`Closes #123`).
+
+Open the pull request with the repository template: Summary, Verification with the
+real commands and their results, and `Closes #<issue>`. The repository allows
+auto-merge, so after the pull request is open and the branch is validated locally,
+enable squash auto-merge and let the required `validate` check gate it:
+
+```powershell
+gh pr merge <number> --auto --squash
+```
+
+Never merge with a red or missing `validate` check. Merged branches are deleted by
+the repository setting.
+
 Everything committed here is written in English: code, configs, docs, commit
 messages and pull request text.
