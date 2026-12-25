@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 280 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 287 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -25,6 +25,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | AllTheLeaks (Memory Leak Fix) | Uncandango | MIT | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/alltheleaks) |
 | Almost Unified | Relentless | All Rights Reserved | [Modrinth](https://modrinth.com/mod/almostunified) |
 | Alshanex's Familiars | Alshanex | All Rights Reserved | [Modrinth](https://modrinth.com/mod/alshanexs-familiars) |
+| Alternate Current | Space Walker | MIT License | [Modrinth](https://modrinth.com/mod/alternate-current) |
 | Apollib | Apollo | MIT License | [Modrinth](https://modrinth.com/mod/apollib) |
 | Apotheosis | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apotheosis) |
 | Apothic Attributes | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/apothic-attributes) |
@@ -61,6 +62,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Cataclysm: Spellbooks | AceTheEldritchKing, StarOcean | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/cataclysm-spellbooks) |
 | CERBON's API | CerbonXD | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cerbons-api) |
 | CERBON's Better Beacons | CerbonXD | CC BY NC SA 3.0 | [Modrinth](https://modrinth.com/mod/cerbons-better-beacons) |
+| Cerulean | ol1v3 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cerulean-advancements) |
 | Charm of Undying | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/charm-of-undying) |
 | Chat Animation [Smooth Chat] | Ezzenix | MIT License | [Modrinth](https://modrinth.com/mod/chatanimation) |
 | Chat Heads | dzwdz, Fourmisain | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/chat-heads) |
@@ -71,6 +73,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Chunksmith | Kishku7 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/chunksmith) |
 | Client Tweaks | BlayTheNinth | All Rights Reserved | [Modrinth](https://modrinth.com/mod/client-tweaks) |
 | Cloth Config API | shedaniel | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cloth-config) |
+| Clumps | jaredlll08 | MIT License | [Modrinth](https://modrinth.com/mod/clumps) |
 | CodxLib | Lynk | Creative Commons Attribution Non Commercial No Derivatives 4.0 International | [Modrinth](https://modrinth.com/mod/codxlib) |
 | Collective | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/collective) |
 | Comforts | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/comforts) |
@@ -103,7 +106,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Distant Horizons | jeseibel, cola98765, coolGi, jckf, Karnatour, larvey, Morippi, Ran, s809, TomTheFurry, yeshi__ | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/distanthorizons) |
 | Distant Horizons SeedGen | mobiusmeansbusiness | All Rights Reserved | [Modrinth](https://modrinth.com/mod/distant-horizons-seedgen) |
 | Dynamic FPS | juliand665, LostLuma | MIT License | [Modrinth](https://modrinth.com/mod/dynamic-fps) |
-| Easy Anvils | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-anvils) |
+| Easy Anvils | Fuzs | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-anvils) |
 | Easy Magic | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-magic) |
 | Ecologics | samedifferent, Kitteh6660 | Multiple | [Modrinth](https://modrinth.com/mod/ecologics) |
 | Elytra Slot | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/elytra-slot) |
@@ -128,10 +131,12 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Fancy Toasts \| Better Advancements | Bivrik | MIT License | [Modrinth](https://modrinth.com/mod/fancy-toasts) |
 | FancyMenu | Keksuccino | DSMSLv3.1 | [Modrinth](https://modrinth.com/mod/fancymenu) |
 | Farmer's Delight | vectorwing | MIT License | [Modrinth](https://modrinth.com/mod/farmers-delight) |
+| Fast Noise | ZenXArch | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/zfastnoise) |
 | Faster Ladder Climbing | forkbomb | Creative Commons Attribution Non Commercial Share Alike 4.0 International | [Modrinth](https://modrinth.com/mod/faster-ladder-climbing) |
 | FDLib | FINDERFEED | All Rights Reserved | [Modrinth](https://modrinth.com/mod/fdlib) |
 | FerriteCore | malte0811 | MIT License | [Modrinth](https://modrinth.com/mod/ferrite-core) |
 | Fiw Bosses | Fi3w0 | GNU General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/fiw-bosses) |
+| Flerovium | MoePus | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/flerovium) |
 | Forgified Fabric API | Su5eD | Apache License 2.0 | [Modrinth](https://modrinth.com/mod/forgified-fabric-api) |
 | Fragmentum | Obscuria, LunaPixelStudios | Obscuria Ecosystem | [Modrinth](https://modrinth.com/mod/fragmentum) |
 | Fzzy Config | fzzyhmstrs | TDL M | [Modrinth](https://modrinth.com/mod/fzzy-config) |
@@ -257,6 +262,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Streams Reflowing | nice.john | All Rights Reserved | [Modrinth](https://modrinth.com/mod/streams-reflowing) |
 | Structory | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory) |
 | Structory: Towers | catter1 | Stardust Labs License | [Modrinth](https://modrinth.com/mod/structory-towers) |
+| Structure Layout Optimizer | TelepathicGrunt | MIT License | [Modrinth](https://modrinth.com/mod/structure-layout-optimizer) |
 | Stylish Effects | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/stylish-effects) |
 | Subterrous | Artyrian, Hecco, SirPancakes, Yirmiri | All Rights Reserved | [Modrinth](https://modrinth.com/mod/subterrous) |
 | Tax' Tree Giant | Taknax, Leonxkingx | All Rights Reserved, modpacks allowed | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tax-tree-giant) |
@@ -265,6 +271,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | The Roads More Travelled [TRMT] | milkucha | Creative Commons Attribution Non Commercial 4.0 International | [Modrinth](https://modrinth.com/mod/the-roads-more-travelled) |
 | Twigs | Ninni, Orcinus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/twigs) |
 | Universal Bone Meal | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/universal-bone-meal) |
+| Vanillin | jozufozu, Pepper_Bell | MIT License | [Modrinth](https://modrinth.com/mod/flw-vanillin) |
 | Village Spawn Point | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/village-spawn-point) |
 | Villager Heal Golem | Nat_68 | All Rights Reserved | [Modrinth](https://modrinth.com/mod/villager-heal-golem) |
 | Villager Names | Serilum | All Rights Reserved | [Modrinth](https://modrinth.com/mod/villager-names-serilum) |

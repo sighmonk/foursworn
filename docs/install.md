@@ -1,7 +1,7 @@
 # Installing Foursworn
 
-The pack has 280 mods in source: Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
-A client installation gets 279 mods; a dedicated server gets 224.
+The pack has 287 mods in source: Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
+A client installation gets 286 mods; a dedicated server gets 229.
 
 ## What you need
 
@@ -37,13 +37,13 @@ Every release ships two files:
 | `foursworn-vX.Y.Z-client.mrpack` | players, singleplayer |
 | `foursworn-vX.Y.Z-server.mrpack` | a dedicated NeoForge server |
 
-The server file has 224 mods and drops the 56 client-only ones (Sodium,
+The server file has 229 mods and drops the 58 client-only ones (Sodium,
 EntityCulling, ImmediatelyFast, Xaero's maps, AppleSkin, YDM's Weapon Master,
-Loot Journal, Continuity, Reese's Sodium Options, Sodium Extra, Dynamic FPS, ...).
-YDM's Weapon Master is optional on the server and Loot Journal does not support a
-server at all, so neither belongs in the server mods folder. The client file has
-279 mods and drops `NetherPortalFix`, which only does something on the logical
-server. Everything else is in both.
+Loot Journal, Continuity, Reese's Sodium Options, Sodium Extra, Dynamic FPS,
+Vanillin, Flerovium, ...). YDM's Weapon Master is optional on the server and Loot
+Journal does not support a server at all, so neither belongs in the server mods
+folder. The client file has 286 mods and drops `NetherPortalFix`, which only does
+something on the logical server. Everything else is in both.
 
 Use a fresh server directory and the same pack version as every player.
 `Better Compatibility Checker` compares the pack version on join.
