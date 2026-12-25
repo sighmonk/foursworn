@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "eb6f5a25c747d9b29e53590bcde8d3417d3d04ad185eeeaa0012d9ceba462df7"
+hash = "d0695a3783d657ad3ed8964984b086118bdd1914aa3b0879e49fa8ab16c03be6"
 
 [[files]]
 file = "config/EndRemastered-NeoForge/endrem.json"

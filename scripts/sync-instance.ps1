@@ -59,7 +59,7 @@ function Install-Shader {
     }
 
     $lines = if (Test-Path -LiteralPath $irisFile) { @(Get-Content -LiteralPath $irisFile) } else { @() }
-    $wanted = [ordered]@{ 'shaderPack' = $Name; 'enableShaders' = 'true' }
+    $wanted = [ordered]@{ 'shaderPack' = $Name; 'enableShaders' = 'false' }
     $seen = @{}
     $updated = foreach ($line in $lines) {
         if ($line -match '^(shaderPack|enableShaders)=') {
@@ -75,7 +75,7 @@ function Install-Shader {
     }
 
     if ($DryRun) {
-        Write-Output "dry run, would set shaderPack=$Name and enableShaders=true in $irisFile"
+        Write-Output "dry run, would set shaderPack=$Name and enableShaders=false in $irisFile"
         return
     }
 
