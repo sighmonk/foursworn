@@ -22,6 +22,7 @@ because the next sync overwrites them.
 | `config/alexscaves-general.toml` | Alex's Caves world-generation warnings |
 | `config/alexscaves-client.toml` | Alex's Caves visuals that clash with Distant Horizons |
 | `config/DistantHorizons.toml` | Distant Horizons LOD rendering off by default, chat warnings silenced, cave culling and file logging (`ERROR` global; world-gen/renderer/network categories off) |
+| `config/seedgen.json` | Distant Horizons SeedGen: terrain, trees and water features on; structures off so Apotheosis does not hit its `FinalizeSpawnEvent` NPE on SeedGen's stand-in world (real world structures are unaffected) |
 | `config/ageingspawners-common.toml` | how many spawns a spawner survives |
 | `config/apotheosis/**` | captured Apotheosis, Apothic Attributes and Apothic Enchanting defaults; later balance edits happen here so they are reviewable, instead of in the instance |
 | `config/artifacts/**` | captured Artifacts defaults: supply rates, campsite density and the per-item loot flags |
@@ -42,7 +43,7 @@ because the next sync overwrites them.
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat; the `endfight:load` override keeps the full EDF 5.0.2 setup minus the `tellraw` lines |
-| `config/paxi/datapacks/sighmonk-tick-guards/` | skips the EDF Remastered and Darceno's Minecarts tick bodies while no dragon, miniboss or minecart exists, see [Idle datapack ticks](#idle-datapack-ticks) |
+| `config/paxi/datapacks/sighmonk-tick-guards/` | skips the EDF Remastered and Darceno's Minecarts tick bodies while no dragon, miniboss or minecart exists, see [Idle datapack ticks](#idle-datapack-ticks), and overrides Horde Nights 1.3.15's two malformed zombie functions |
 | `config/paxi/datapacks/sighmonk-dragon-minions/` | replaces EDF Remastered's four vanilla End Zombies with Endermaptera, an End Islands Enderman, an Iron's Spells necromancer and a Born in Chaos bone imp |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
