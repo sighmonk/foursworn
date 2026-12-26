@@ -1,6 +1,6 @@
 {
   "pack": {
     "pack_format": 48,
-    "description": "Foursworn: skip idle datapack tick scans"
+    "description": "Foursworn: idle tick guards and Horde Nights function fixes"
   }
 }

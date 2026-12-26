@@ -749,6 +749,14 @@ file = "config/paxi/datapacks/sighmonk-tick-guards/data/endfight/function/tick.m
 hash = "913010d31da9afe449592c7731e67ddddd25a7d2b171fa9f074c8757d6efad30"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/h-nigh/function/ref/tick/events/blood_moon/horde_mobs/zombies.mcfunction"
+hash = "422aeb80ad9b0525234b824915bcfffe10542675cea71e3c975143c190059bdd"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-tick-guards/data/h-nigh/function/ref/tick/events/bunk_blood_moon/horde_mobs/zombies.mcfunction"
+hash = "18795a44e53e9f4b1ba97e74597229e465cea3ca6a1cd771d7c41ac1a3a501b3"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-tick-guards/data/minecraft/tags/function/load.json"
 hash = "2247d271d18a2a3e7f6a978d9167ea148b8a22b11453a032e3bb298611c17ee0"
 
@@ -778,7 +786,7 @@ hash = "12ea1fe410d6d77c4e479da89b201fb601cd15fb6bffffbf3a91c243700fcfc2"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-tick-guards/pack.mcmeta"
-hash = "1f020bc92d44f27c031eb80982f17d9d11098fd3c71582dbeb5491e961d3d6fe"
+hash = "b958b2a500b08721b258bf0563a9c09a4aafda864e1aa7675545085bef0047dd"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
@@ -1491,6 +1499,10 @@ hash = "bf4d84f55fc936d1718e3a6d525f8a3a9c67b4e94c3d5565786d44c1844dc991"
 [[files]]
 file = "config/relics.yaml"
 hash = "3a06e656323ddfd8221469c3aebf0849e65638aa886d71ceb4cbf9e023b9787d"
+
+[[files]]
+file = "config/seedgen.json"
+hash = "ad3d8c1d2c75390d5de9e3aa566c8cb535f7e343b7cc14e0ec6e7d6d56ab48f5"
 
 [[files]]
 file = "config/serilum/villagernames.json"
