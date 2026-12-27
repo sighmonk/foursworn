@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('health', 'wait', 'status', 'command', 'chat', 'screen', 'screenshot', 'world', 'quit')]
+    [ValidateSet('health', 'wait', 'status', 'command', 'chat', 'screen', 'screenshot', 'world', 'quit', 'install', 'uninstall')]
     [string]$Action,
 
     [string]$InstancePath = '',
@@ -17,13 +17,19 @@ param(
     [ValidateSet('new', 'load')]
     [string]$Mode = 'load',
     [string]$Name = '',
-    [int]$TimeoutSeconds = 0
+    [int]$TimeoutSeconds = 0,
+
+    [string]$JarPath = '',
+    [string]$ModsRepo = '',
+    [switch]$DryRun
 )
 
 # Client control through the dev-only sighmonk_testkit mod: health, screens, commands,
 # chat, screenshots, world new/load and quit, plus waiting for the listener, a chat
 # line or a world load. Protocol: docs/agent-testing.md#client-testkit.
 #
+#   .\scripts\agent-testkit.ps1 -Action install
+#   .\scripts\agent-testkit.ps1 -Action uninstall
 #   .\scripts\agent-testkit.ps1 -Action wait -TimeoutSeconds 180
 #   .\scripts\agent-testkit.ps1 -Action status
 #   .\scripts\agent-testkit.ps1 -Action command -Command "sighmonk selfcheck" -WaitChat "sighmonk selfcheck "
@@ -32,6 +38,13 @@ param(
 #   .\scripts\agent-testkit.ps1 -Action screenshot -Out .\.agent\skills.png
 #   .\scripts\agent-testkit.ps1 -Action world -Mode load -Name "Agent-smoke"
 #   .\scripts\agent-testkit.ps1 -Action quit
+#
+# install copies the testkit jar into the agent instance and writes the enable file
+# config\sighmonk-testkit.toml; the jar comes from -JarPath, else the newest build in
+# a sighmonk-mods clone (-ModsRepo), else the testkit-jar artifact of the latest
+# successful CI run on main (needs gh). uninstall removes the jar, the enable file
+# and the token file again. Both only touch the marked agent instance unless
+# -InstancePath names another; -DryRun prints the changes without making them.
 #
 # The instance is -InstancePath, else the marked Foursworn Agent instance, else the
 # one packwiz instance; the token is -Token or minecraft\testkit.token inside it.
@@ -62,6 +75,234 @@ function Resolve-DefaultInstance {
     throw "cannot pick the instance (found $($candidates.Count) packwiz instances); pass -InstancePath"
 }
 
+function Resolve-AgentInstancePath {
+    if ($InstancePath) { return [IO.Path]::GetFullPath($InstancePath).TrimEnd('\', '/') }
+    if ($env:FOURSWORN_AGENT_INSTANCE) { return [IO.Path]::GetFullPath($env:FOURSWORN_AGENT_INSTANCE).TrimEnd('\', '/') }
+    $agent = Join-Path $env:APPDATA 'PrismLauncher\instances\Foursworn Agent'
+    if (Test-Path -LiteralPath (Join-Path $agent $markerName)) { return $agent }
+    Stop-WithError "agent instance not found at $agent (no $markerName marker); run .\scripts\agent-game.ps1 -Action provision, or pass -InstancePath"
+}
+
+function Resolve-ModsRepo {
+    $candidates = New-Object System.Collections.ArrayList
+    if ($ModsRepo) { [void]$candidates.Add($ModsRepo) }
+    if ($env:SIGHMONK_MODS) { [void]$candidates.Add($env:SIGHMONK_MODS) }
+    $root = Split-Path -Parent $PSScriptRoot
+    [void]$candidates.Add((Join-Path (Split-Path -Parent $root) 'sighmonk-mods'))
+    $grandParent = Split-Path -Parent (Split-Path -Parent $root)
+    if ($grandParent) { [void]$candidates.Add((Join-Path $grandParent 'sighmonk-mods')) }
+    foreach ($candidate in $candidates) {
+        if (-not $candidate) { continue }
+        $path = [IO.Path]::GetFullPath($candidate)
+        if (Test-Path -LiteralPath (Join-Path $path 'sighmonk-testkit\gradle.properties')) { return $path }
+    }
+    return $null
+}
+
+function Invoke-Gh {
+    param([Parameter(Mandatory)][string[]]$Arguments)
+    # gh writes progress to stderr; Windows PowerShell 5.1 turns that into a
+    # terminating error under $ErrorActionPreference = 'Stop'.
+    try {
+        $output = & gh @Arguments 2>$null
+        return [pscustomobject]@{ ExitCode = $LASTEXITCODE; Output = @($output) }
+    } catch {
+        return [pscustomobject]@{ ExitCode = 1; Output = @() }
+    }
+}
+
+function Resolve-TestkitJar {
+    if ($JarPath) {
+        if (-not (Test-Path -LiteralPath $JarPath -PathType Leaf)) { Stop-WithError "testkit jar not found: $JarPath" }
+        return [pscustomobject]@{ Path = (Resolve-Path -LiteralPath $JarPath).ProviderPath; Origin = '-JarPath'; Cleanup = '' }
+    }
+    $repo = Resolve-ModsRepo
+    if ($repo) {
+        $libs = Join-Path $repo 'sighmonk-testkit\build\libs'
+        if (Test-Path -LiteralPath $libs) {
+            $jars = @(Get-ChildItem -LiteralPath $libs -File -Filter 'sighmonk_testkit-*.jar' | Sort-Object LastWriteTimeUtc -Descending)
+            if ($jars.Count -gt 0) {
+                return [pscustomobject]@{ Path = $jars[0].FullName; Origin = "local build in $repo"; Cleanup = '' }
+            }
+        }
+    }
+    if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+        Stop-WithError 'no sighmonk_testkit jar: build sighmonk-testkit in a sighmonk-mods clone (-ModsRepo), pass -JarPath, or install gh to download the main CI artifact'
+    }
+    $runs = Invoke-Gh -Arguments @('run', 'list', '-R', 'sighmonk/sighmonk-mods', '--workflow', 'ci.yml', '--branch', 'main', '--status', 'success', '--limit', '1', '--json', 'databaseId')
+    if ($runs.ExitCode -ne 0 -or $runs.Output.Count -eq 0) {
+        Stop-WithError 'no successful ci.yml run on sighmonk/sighmonk-mods main to download the testkit jar from (gh run list failed)'
+    }
+    $runId = [string](@($runs.Output -join "`n" | ConvertFrom-Json))[0].databaseId
+    $temp = Join-Path ([IO.Path]::GetTempPath()) ('foursworn-testkit-' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Force -Path $temp | Out-Null
+    $download = Invoke-Gh -Arguments @('run', 'download', $runId, '-R', 'sighmonk/sighmonk-mods', '-n', 'testkit-jar', '-D', $temp)
+    if ($download.ExitCode -ne 0) {
+        Remove-Item -LiteralPath $temp -Recurse -Force
+        Stop-WithError "could not download the testkit-jar artifact of CI run $runId on sighmonk/sighmonk-mods"
+    }
+    $jar = @(Get-ChildItem -LiteralPath $temp -Recurse -File -Filter 'sighmonk_testkit-*.jar' | Sort-Object LastWriteTimeUtc -Descending)
+    if ($jar.Count -eq 0) {
+        Remove-Item -LiteralPath $temp -Recurse -Force
+        Stop-WithError "the testkit-jar artifact of CI run $runId holds no sighmonk_testkit-*.jar"
+    }
+    return [pscustomobject]@{ Path = $jar[0].FullName; Origin = "CI run $runId (sighmonk/sighmonk-mods main)"; Cleanup = $temp }
+}
+
+function Get-TestkitJarInfo {
+    param([Parameter(Mandatory)][string]$Path)
+    try { Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction Stop } catch { }
+    try {
+        $zip = [System.IO.Compression.ZipFile]::OpenRead($Path)
+    } catch {
+        return [pscustomobject]@{ Valid = $false; Reason = 'not a zip archive'; Version = ''; EnableFile = $false }
+    }
+    try {
+        $entries = @{}
+        foreach ($entry in $zip.Entries) { $entries[$entry.FullName] = $entry }
+        if (-not $entries.ContainsKey('META-INF/neoforge.mods.toml')) {
+            return [pscustomobject]@{ Valid = $false; Reason = 'no META-INF/neoforge.mods.toml'; Version = ''; EnableFile = $false }
+        }
+        $reader = New-Object System.IO.StreamReader($entries['META-INF/neoforge.mods.toml'].Open())
+        try { $toml = $reader.ReadToEnd() } finally { $reader.Dispose() }
+        if ($toml -notmatch 'modId\s*=\s*"sighmonk_testkit"') {
+            return [pscustomobject]@{ Valid = $false; Reason = 'not the sighmonk_testkit mod'; Version = ''; EnableFile = $false }
+        }
+        $version = ''
+        $match = [regex]::Match($toml, '(?m)^version\s*=\s*"([^"]+)"')
+        if ($match.Success) { $version = $match.Groups[1].Value }
+        return [pscustomobject]@{
+            Valid      = $true
+            Reason     = ''
+            Version    = $version
+            EnableFile = $entries.ContainsKey('dev/sighmonk/testkit/TestkitConfig.class')
+        }
+    } finally {
+        $zip.Dispose()
+    }
+}
+
+function Write-TestkitEnableFile {
+    param(
+        [Parameter(Mandatory)][string]$GameDir,
+        [switch]$DryRun
+    )
+    $path = Join-Path $GameDir 'config\sighmonk-testkit.toml'
+    $lines = @()
+    if (Test-Path -LiteralPath $path) { $lines = @([IO.File]::ReadAllLines($path)) }
+    $seen = $false
+    $updated = New-Object System.Collections.ArrayList
+    foreach ($line in $lines) {
+        if (-not $seen -and $line -match '^\s*enabled\s*=') {
+            $seen = $true
+            [void]$updated.Add('enabled = true')
+        } else {
+            [void]$updated.Add($line)
+        }
+    }
+    if (-not $seen) { $updated.Insert(0, 'enabled = true') }
+    $text = (($updated -join "`n").TrimEnd()) + "`n"
+    if (Test-Path -LiteralPath $path) {
+        $current = [IO.File]::ReadAllText($path)
+        if ($current -eq $text) {
+            Write-Output 'unchanged config/sighmonk-testkit.toml (enabled = true)'
+            return
+        }
+    }
+    if ($DryRun) {
+        Write-Output 'dry run: would write config/sighmonk-testkit.toml (enabled = true)'
+        return
+    }
+    $parent = Split-Path -Parent $path
+    if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+    [IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Output 'wrote config/sighmonk-testkit.toml (enabled = true)'
+}
+
+function Invoke-Install {
+    param(
+        [Parameter(Mandatory)][string]$InstanceDir,
+        [switch]$DryRun
+    )
+    $gameDir = Join-Path $InstanceDir 'minecraft'
+    $modsDir = Join-Path $gameDir 'mods'
+    if (-not (Test-Path -LiteralPath $modsDir)) {
+        Stop-WithError "the instance has no mods folder: $modsDir; sync it first (.\scripts\sync-instance.ps1 -InstancePath '$InstanceDir')"
+    }
+    $source = Resolve-TestkitJar
+    try {
+        $info = Get-TestkitJarInfo -Path $source.Path
+        if (-not $info.Valid) { Stop-WithError "$($source.Path) is not the sighmonk_testkit jar ($($info.Reason))" }
+        if (-not $info.EnableFile) {
+            Stop-WithError "$($source.Path) has no enable-file switch (sighmonk/sighmonk-mods#229); build sighmonk-testkit from main or use the CI artifact. An old jar needs OverrideJavaArgs=true and JvmArgs=-Dsighmonk.testkit=true in instance.cfg, which an open Prism launcher overwrites (docs/agent-testing.md#pitfalls)"
+        }
+        $jarName = 'sighmonk_testkit-' + $info.Version + '.jar'
+        if (-not $info.Version) { $jarName = [IO.Path]::GetFileName($source.Path) }
+        $target = Join-Path $modsDir $jarName
+        $old = @(Get-ChildItem -LiteralPath $modsDir -File -Filter 'sighmonk_testkit-*.jar' | Where-Object { $_.Name -ne $jarName } | Sort-Object Name)
+        $same = $false
+        if (Test-Path -LiteralPath $target) {
+            $sourceHash = (Get-FileHash -LiteralPath $source.Path -Algorithm SHA256).Hash
+            $targetHash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+            $same = $sourceHash -eq $targetHash
+        }
+        foreach ($previous in $old) {
+            if ($DryRun) {
+                Write-Output "dry run: would remove mods/$($previous.Name)"
+            } else {
+                Remove-Item -LiteralPath $previous.FullName -Force
+                Write-Output "removed mods/$($previous.Name)"
+            }
+        }
+        if ($same) {
+            Write-Output "unchanged mods/$jarName ($($source.Origin))"
+        } elseif ($DryRun) {
+            Write-Output "dry run: would install mods/$jarName ($($source.Origin))"
+        } else {
+            Copy-Item -LiteralPath $source.Path -Destination $target -Force
+            Write-Output "installed mods/$jarName ($($source.Origin))"
+        }
+        Write-TestkitEnableFile -GameDir $gameDir -DryRun:$DryRun
+    } finally {
+        if ($source.Cleanup -and (Test-Path -LiteralPath $source.Cleanup)) {
+            Remove-Item -LiteralPath $source.Cleanup -Recurse -Force
+        }
+    }
+}
+
+function Invoke-Uninstall {
+    param(
+        [Parameter(Mandatory)][string]$InstanceDir,
+        [switch]$DryRun
+    )
+    $gameDir = Join-Path $InstanceDir 'minecraft'
+    $removed = 0
+    $modsDir = Join-Path $gameDir 'mods'
+    if (Test-Path -LiteralPath $modsDir) {
+        foreach ($jar in @(Get-ChildItem -LiteralPath $modsDir -File -Filter 'sighmonk_testkit-*.jar' | Sort-Object Name)) {
+            if ($DryRun) {
+                Write-Output "dry run: would remove mods/$($jar.Name)"
+            } else {
+                Remove-Item -LiteralPath $jar.FullName -Force
+                Write-Output "removed mods/$($jar.Name)"
+            }
+            $removed++
+        }
+    }
+    foreach ($relative in @('testkit.token', 'config\sighmonk-testkit.toml')) {
+        $path = Join-Path $gameDir $relative
+        if (-not (Test-Path -LiteralPath $path)) { continue }
+        if ($DryRun) {
+            Write-Output "dry run: would remove $($relative -replace '\\', '/')"
+        } else {
+            Remove-Item -LiteralPath $path -Force
+            Write-Output "removed $($relative -replace '\\', '/')"
+        }
+        $removed++
+    }
+    if ($removed -eq 0) { Write-Output 'nothing to uninstall: no testkit jar, token file or enable file in the agent instance' }
+}
+
 function Get-TestkitToken {
     param([switch]$WaitForFile)
     if ($Token) { return $Token.Trim() }
@@ -77,7 +318,7 @@ function Get-TestkitToken {
     if (-not $value) {
         if ($WaitForFile) { return $null }
         if (-not (Test-Path -LiteralPath $path)) {
-            Stop-WithError "no testkit token at $path; start the client with the sighmonk_testkit jar and -Dsighmonk.testkit=true (see docs/agent-testing.md#client-testkit)"
+            Stop-WithError "no testkit token at $path; install the testkit with .\scripts\agent-testkit.ps1 -Action install and start the client (see docs/agent-testing.md#client-testkit)"
         }
         Stop-WithError "the testkit token file $path is empty; restart the client"
     }
@@ -114,7 +355,7 @@ function Invoke-Testkit {
             $inner = $failure
             while ($inner.InnerException) { $inner = $inner.InnerException }
             if ($Soft) { return $null }
-            Stop-WithError "testkit is not answering on 127.0.0.1:$Port ($($inner.Message)); is the client running with the sighmonk_testkit jar and -Dsighmonk.testkit=true?"
+            Stop-WithError "testkit is not answering on 127.0.0.1:$Port ($($inner.Message)); is the client running with the sighmonk_testkit jar installed by .\scripts\agent-testkit.ps1 -Action install?"
         }
         try {
             $bytes = $response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
@@ -187,6 +428,18 @@ if ($Action -eq 'world' -and -not $Name) { throw '-Action world needs -Name.' }
 if ($Action -in @('health', 'wait', 'status', 'quit') -and ($Command -or $WaitChat -or $Screen -or $Out -or $Name)) {
     throw '-Command, -WaitChat, -Screen, -Out and -Name only apply to command, chat, screen, screenshot and world.'
 }
+if (($JarPath -or $ModsRepo) -and $Action -ne 'install') { throw '-JarPath and -ModsRepo only apply to install.' }
+if ($DryRun -and $Action -notin @('install', 'uninstall')) { throw '-DryRun only applies to install and uninstall.' }
+
+if ($Action -in @('install', 'uninstall')) {
+    $targetInstance = Resolve-AgentInstancePath
+    if ($Action -eq 'install') {
+        Invoke-Install -InstanceDir $targetInstance -DryRun:$DryRun
+    } else {
+        Invoke-Uninstall -InstanceDir $targetInstance -DryRun:$DryRun
+    }
+    exit 0
+}
 
 $waitChatTimeout = 30
 $waitListenerTimeout = 180
@@ -223,7 +476,7 @@ if ($Action -eq 'wait') {
             if ($listenerUp) {
                 Stop-WithError "client was not ready after $waitListenerTimeout s (the testkit listener answers, the loading screen is still up)"
             }
-            Stop-WithError "no testkit listener on 127.0.0.1:$Port after $waitListenerTimeout s; is the client running with the sighmonk_testkit jar and -Dsighmonk.testkit=true?"
+            Stop-WithError "no testkit listener on 127.0.0.1:$Port after $waitListenerTimeout s; is the client running with the sighmonk_testkit jar installed by .\scripts\agent-testkit.ps1 -Action install?"
         }
         Start-Sleep -Milliseconds 1000
     }

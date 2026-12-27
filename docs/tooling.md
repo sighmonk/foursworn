@@ -225,7 +225,9 @@ compares `index.toml` with the instance's `minecraft/` folder:
   the instance or whose SHA-256 differs from the index hash;
 - every `mods/*.pw.toml` entry without its jar in the instance (server-only mods are
   skipped, because the client install does not receive them);
-- every `mods/*.jar` in the instance that has no matching metadata file.
+- every `mods/*.jar` in the instance that has no matching metadata file, except the
+  dev `sighmonk_testkit-*.jar` that `agent-testkit.ps1 -Action install` adds: it is
+  printed as an `agent   testkit` line and not counted as drift.
 
 Extra files under the instance's `config/` or `kubejs/` are not reported: mods write
 their own configs there at runtime. The script prints one `drift` line per difference
@@ -448,6 +450,9 @@ screenshots, world changes and quit, without hand-writing the HTTP calls and the
 bearer token.
 
 ```powershell
+.\scripts\agent-testkit.ps1 -Action install
+.\scripts\agent-testkit.ps1 -Action install -DryRun
+.\scripts\agent-testkit.ps1 -Action uninstall
 .\scripts\agent-testkit.ps1 -Action wait -TimeoutSeconds 180
 .\scripts\agent-testkit.ps1 -Action status
 .\scripts\agent-testkit.ps1 -Action command -Command "sighmonk selfcheck" -WaitChat "sighmonk selfcheck version="
@@ -459,6 +464,20 @@ bearer token.
 .\scripts\agent-testkit.ps1 -Action quit
 ```
 
+- `install` copies the testkit jar into the agent instance `minecraft\mods` (older
+  `sighmonk_testkit-*.jar` files are removed) and writes
+  `minecraft\config\sighmonk-testkit.toml` with `enabled = true`; the client picks
+  both up at the next launch, no `instance.cfg` edit or launcher restart. The jar is
+  `-JarPath`, else the newest build in a `sighmonk-mods` clone, else the
+  `testkit-jar` artifact of the latest successful `main` CI run (`gh run download`).
+  The clone is `-ModsRepo`, the `SIGHMONK_MODS` environment variable, or a
+  `sighmonk-mods` folder next to the pack clone or its worktree parent. A jar that
+  predates the enable-file switch (no `TestkitConfig` class) is refused. `-DryRun`
+  prints the changes.
+- `uninstall` removes `sighmonk_testkit-*.jar`, `testkit.token` and
+  `config\sighmonk-testkit.toml` again, so the instance matches the pack; it also
+  accepts `-DryRun`. Both actions only touch the marked agent instance unless
+  `-InstancePath` names another one.
 - `wait` polls until the listener answers and `/screens` reports `ready: true`
   (title screen or world loaded, no loading overlay). The listener itself comes up
   during mod construction, long before the client is ready. The token file is read
@@ -488,8 +507,8 @@ bearer token.
 The instance (for `minecraft\testkit.token`) is `-InstancePath`, else the marked
 `Foursworn Agent` instance, else the one packwiz instance; `-Token` skips the token
 file and `-Port` defaults to 25560. The client has to run with the
-`sighmonk_testkit` jar and `-Dsighmonk.testkit=true`; the script needs PowerShell
-5.1 or 7.
+`sighmonk_testkit` jar and the enable file written by `-Action install`; the script
+needs PowerShell 5.1 or 7.
 
 ## [agent-server.ps1](../scripts/agent-server.ps1)
 

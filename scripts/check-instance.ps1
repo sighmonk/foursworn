@@ -95,6 +95,11 @@ $instanceMods = Join-Path $gameDir 'mods'
 if (Test-Path -LiteralPath $instanceMods) {
     foreach ($jar in Get-ChildItem -LiteralPath $instanceMods -File -Filter '*.jar' | Sort-Object Name) {
         if (-not $expectedJars.ContainsKey($jar.Name)) {
+            if ($jar.Name -like 'sighmonk_testkit-*.jar') {
+                # Dev-only client testkit installed by scripts\agent-testkit.ps1 -Action install.
+                Write-Output "agent   testkit  mods/$($jar.Name) (not part of the pack)"
+                continue
+            }
             Write-Output "drift   extra jar  mods/$($jar.Name)"
             $drift++
         }
