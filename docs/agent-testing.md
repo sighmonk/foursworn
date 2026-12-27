@@ -51,9 +51,15 @@ To land in a prepared save instead of the main menu:
 .\scripts\agent-game.ps1 -Action launch -World "Agent-smoke" -Offline Agent -WaitFor "joined the game" -TimeoutSeconds 300
 ```
 
-- `launch` starts the instance through the Prism CLI. `-Offline <name>` uses an
-  offline account and needs no Microsoft login; without it Prism uses its configured
-  profile (`-Profile <name>` picks one).
+- `launch` starts the instance through the Prism CLI. `-Offline <name>` adds
+  `-o <name>`: the client starts without a Microsoft session, named `<name>` with
+  the configured account's UUID; without it Prism uses its configured profile
+  (`-Profile <name>` picks one). An offline launch is for title-screen and log
+  checks: in a world the player is not the singleplayer owner, so local commands
+  have no operator rights and `Save and Quit to Title` hangs. World sessions belong
+  to the configured profile; `agent-testkit.ps1` `world` and `quit` also work
+  offline because it halts the integrated server itself
+  ([#558](https://github.com/sighmonk/foursworn/issues/558)).
 - `-WaitFor` waits on lines the new run writes to `logs/latest.log`:
   `Sound engine started` is the main menu (about two minutes from `launch` on this
   pack), `Stopping!` is a clean exit. `agent-game.ps1` exits `1` on the timeout or
