@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "sls",
+    "lgl",
+    "lll"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:string"
+    },
+    "l": {
+      "item": "minecraft:rabbit_hide"
+    },
+    "g": {
+      "item": "minecraft:shulker_shell"
+    }
+  },
+  "result": {
+    "id": "mr_jakes_buildtools:mob_bag",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 102207,
+      "minecraft:custom_data": {
+        "jbt_bag": true
+      }
+    }
+  }
+}

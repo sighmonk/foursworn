@@ -1,0 +1,1 @@
+give @s mr_jakes_buildtools:void_bundle[minecraft:custom_model_data=1022095,minecraft:custom_data={"jbt_bundle":true},minecraft:food={nutrition:0,saturation:0f,eat_seconds:2147483648f,can_always_eat:true}]

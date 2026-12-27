@@ -1,0 +1,17 @@
+{
+  "item.mr_jakes_buildtools.diamond_chisel": "Diamond Chisel",
+  "item.mr_jakes_buildtools.diamond_trowel": "Diamond Trowel",
+  "item.mr_jakes_buildtools.experience_flask": "Experience Flask",
+  "item.mr_jakes_buildtools.grass_starter": "Grass Starter",
+  "item.mr_jakes_buildtools.hammer": "Hammer",
+  "item.mr_jakes_buildtools.hardhat": "Hardhat",
+  "item.mr_jakes_buildtools.iron_chisel": "Iron Chisel",
+  "item.mr_jakes_buildtools.iron_trowel": "Iron Trowel",
+  "item.mr_jakes_buildtools.item_magnet": "Item Magnet",
+  "item.mr_jakes_buildtools.mob_bag": "Mob Bag",
+  "item.mr_jakes_buildtools.rope_ladder": "Rope Ladder",
+  "item.mr_jakes_buildtools.tape_measure": "Tape Measure",
+  "item.mr_jakes_buildtools.void_bucket": "Void Bucket",
+  "item.mr_jakes_buildtools.void_bundle": "Void Bundle",
+  "item.mr_jakes_buildtools.wrench": "Block Wrench"
+}

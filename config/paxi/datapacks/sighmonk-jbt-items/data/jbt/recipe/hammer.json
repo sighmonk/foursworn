@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "h  ",
+    "s  ",
+    "l  "
+  ],
+  "key": {
+    "h": {
+      "item": "minecraft:heavy_core"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "l": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "result": {
+    "id": "mr_jakes_buildtools:hammer",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 102211,
+      "minecraft:max_damage": 1800,
+      "minecraft:custom_data": {
+        "jbt_hammer": true
+      }
+    }
+  }
+}

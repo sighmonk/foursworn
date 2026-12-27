@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:iron_chisel"
+    },
+    "title": {
+      "translate": "jbt:adv_iron_chisel_title",
+      "fallback": "Block Replacer"
+    },
+    "description": {
+      "translate": "jbt:adv_iron_chisel_desc",
+      "fallback": "Craft an Iron Chisel"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:iron_chisel"
+      }
+    }
+  }
+}
