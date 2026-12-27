@@ -329,6 +329,54 @@ exception is the culprit. Compiles for Java 21 with only JDK calls in the inject
 code; both are non-obvious and documented in
 [join-disconnect.md](join-disconnect.md), which is the page to read first.
 
+## [agent-game.ps1](../scripts/agent-game.ps1)
+
+Lifecycle of the Prism instance an agent is allowed to drive: `Foursworn Agent`
+under `%APPDATA%\PrismLauncher\instances`. The instance root carries a
+`.foursworn-agent` marker and every action except `provision` refuses an instance
+without it, so the player's `Foursworn 1.21.1` instance is never launched, stopped
+or written over by the script.
+
+```powershell
+.\scripts\agent-game.ps1 -Action provision -DryRun
+.\scripts\agent-game.ps1 -Action provision
+.\scripts\agent-game.ps1 -Action launch -WaitFor "Sound engine started"
+.\scripts\agent-game.ps1 -Action launch -World "Agent-flat" -Offline Agent
+.\scripts\agent-game.ps1 -Action join-server -Server 127.0.0.1:25565
+.\scripts\agent-game.ps1 -Action status
+.\scripts\agent-game.ps1 -Action stop
+```
+
+- `provision` writes `mmc-pack.json` and `instance.cfg` from the donor packwiz
+  instance (`-DonorInstancePath`, by default the one other packwiz instance), with a
+  new uuid and `ManagedPack=false`, creates the marker and runs `sync-instance.ps1`
+  against the new folder. The game folder is not copied. It refuses to write over
+  an existing Prism instance that has no marker. A new folder is staged next to the
+  target and moved into place, so a Prism launcher that is already open rescans the
+  instances folder and picks the instance up; a launcher started before the folder
+  is filled with its files stays unaware of it until the next restart.
+- `launch` runs `prismlauncher -l "Foursworn Agent"`; `-World <saves folder>` adds
+  `-w`, `-Profile <name>` adds `-a`, `-Offline <player>` adds `-o` and needs no
+  account, `-Action join-server -Server host:port` adds `-s`. The game process is
+  found by the instance `minecraft` path in its command line, never by process
+  name. A running Prism launcher that has not listed the instance yet (it was
+  started before the instance existed) is reported at once instead of waiting out
+  the timeout; restart the launcher and retry. `-w`, `-o` and `-a` are Prism
+  Launcher 12.0.0 flags; an older launcher rejects them.
+- `-WaitFor <regex>` reads only the lines the new run appends to
+  `logs/latest.log` and exits `1` on the timeout (180 s by default) or when the
+  game exits first, printing the last `ERROR`/`FATAL` lines.
+- `stop` sends the close request to the game window, force-kills after
+  `-TimeoutSeconds` (30 by default) and closes the Prism launcher only when
+  `launch` started it; a launcher the user already had open is left alone.
+- `status` prints the game process, launcher, newest log and crash report and the
+  state recorded in the gitignored `.agent/game-state.json`.
+
+`-InstancePath` (or `FOURSWORN_AGENT_INSTANCE`) moves the target; `-PrismPath` (or
+`FOURSWORN_PRISM`) overrides the launcher, which is otherwise looked up from the
+running process, `C:\PrismLauncher\prismlauncher.exe` and the standard install
+folders. `-DryRun` prints what an action would do and changes nothing.
+
 ## packwiz commands
 
 Run these from the repository root. `packwiz.exe` lives in the gitignored `tools/`,

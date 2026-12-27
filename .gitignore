@@ -5,6 +5,9 @@ dist/
 # Local tooling downloaded by scripts/get-tools.ps1
 tools/
 
+# Local agent workspace written by scripts/agent-*.ps1
+.agent/
+
 # Private agent instructions; AGENTS.md is the committed source of truth
 .github/copilot-instructions.md
 
