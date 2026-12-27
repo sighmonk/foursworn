@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 287 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 288 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -162,6 +162,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | JeremySeq's Damage Indicator | JeremySeq | MIT License | [Modrinth](https://modrinth.com/mod/jeremyseqs-damage-indicator) |
 | JinxedLib | KekeCreations | KekeCreations License Version 1.0 January 2025 | [Modrinth](https://modrinth.com/mod/jinxedlib) |
 | Jumpy Boats | LobsterJonn | All Rights Reserved | [Modrinth](https://modrinth.com/mod/jumpy-boats) |
+| Kerria | decce6 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/kerria-opt) |
 | Kiwi 🥝 | Snownee, settingdust | MIT License | [Modrinth](https://modrinth.com/mod/kiwi) |
 | Konkrete | Keksuccino | Apache License 2.0 | [Modrinth](https://modrinth.com/mod/konkrete) |
 | Kotlin for Forge | thedarkcolour | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/kotlin-for-forge) |
