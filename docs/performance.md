@@ -49,6 +49,27 @@ it can be overridden with `-Dmax.bg.threads=8` in the JVM arguments to paralleli
 resource reload further. That override is deliberately not shipped: it has not been
 measured, and it only affects loading screens.
 
+## Remove Reloading Screen and quick play
+
+The pack ships Remove Reloading Screen (`rrls`) with its mod default
+`hideOverlays = "ALL"` in the instance `config/rrls.toml` (the pack does not ship
+that file, so every instance gets the default). With `ALL` or `LOADING` the mod
+closes the loading overlay at the end of the client constructor and calls
+`onResourceLoadFinished` there, so the title screen is up while mod loading and the
+resource reload still run. That is why the title can appear well before ModernFix
+prints `Game took ... seconds to start`.
+
+The same early close breaks quick play (Prism `-w`, `--quickPlaySingleplayer`): the
+world opens before NeoForge runs `InterModEnqueueEvent`, and a mod that registers
+its server config in that event - here `irons_spells_js` registering
+`irons_spellbooks-server.toml` - crashes the integrated server on world start with
+`Cannot get config value before config is loaded`. Set
+`hideOverlays = "RELOADING"` in `rrls.toml` to show the initial loading screen
+(in-game reloads stay hidden); the world then starts after mod loading. The agent
+instance gets that value from `agent-game.ps1 -World`, see
+[tooling.md](tooling.md#agent-gameps1) and
+[#545](https://github.com/sighmonk/foursworn/issues/545).
+
 ## What Distant Horizons and Chunksmith hold
 
 The pack ships `rendererMode = "DISABLED"` in `config/DistantHorizons.toml`, so

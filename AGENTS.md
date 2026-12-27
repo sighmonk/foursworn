@@ -182,9 +182,10 @@ needs the game window (skills screen, menus, rendering). The dev-only
 the running client, open screens, take screenshots and create or load a world; its
 protocol is in [docs/agent-testing.md](docs/agent-testing.md#client-testkit).
 `agent-log.ps1`, `agent-profile.ps1` and `agent-world.ps1` are documented in
-[docs/tooling.md](docs/tooling.md). Do not use quick play (`agent-game.ps1 -World`
-or Prism `-w`) until [#545](https://github.com/sighmonk/foursworn/issues/545) is
-fixed.
+[docs/tooling.md](docs/tooling.md). `agent-game.ps1 -Action launch -World <save>`
+uses Prism quick play and sets Remove Reloading Screen to show the initial loading
+screen in the agent instance, which quick play needs
+([docs/performance.md](docs/performance.md#remove-reloading-screen-and-quick-play)).
 
 ## Related
 

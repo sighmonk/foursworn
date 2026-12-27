@@ -362,12 +362,13 @@ or written over by the script.
   name. A running Prism launcher that has not listed the instance yet (it was
   started before the instance existed) is reported at once instead of waiting out
   the timeout; restart the launcher and retry. `-w`, `-o` and `-a` are Prism
-  Launcher 12.0.0 flags; an older launcher rejects them. `-World` (quick play) is
-  not usable on the current pack: the integrated server crashes on world start
-  with `Cannot get config value before config is loaded` from Iron's Spellbooks
-  before `InterModEnqueueEvent` has run - see
-  [#545](https://github.com/sighmonk/foursworn/issues/545). Launch to the main
-  menu instead and open the world from there.
+  Launcher 12.0.0 flags; an older launcher rejects them. `-World` (quick play) sets
+  `hideOverlays = "RELOADING"` in the instance `config\rrls.toml` first: Remove
+  Reloading Screen's default `ALL` closes the loading overlay early and the world
+  then starts before mod loading finishes, which crashes the integrated server
+  ([performance.md](performance.md#remove-reloading-screen-and-quick-play),
+  [#545](https://github.com/sighmonk/foursworn/issues/545)). The value stays, so
+  later launches of that instance show the initial loading screen.
 - `-WaitFor <regex>` reads only the lines the new run appends to
   `logs/latest.log` and exits `1` on the timeout (180 s by default) or when the
   game exits first, printing the last `ERROR`/`FATAL` lines.
@@ -501,10 +502,9 @@ into the agent instance `saves\Agent-<name>` (`-SaveName` overrides the name);
 `-Action use` refuses an existing save without `-Force`, `-Action adopt` copies a
 world folder (a server world from `.agent\server\<world>` or an existing save)
 into the template store, and `-Action list` also shows the `Agent-*` saves of the
-agent instance. The save then has to be opened from the world list: Prism `-w` /
-`agent-game.ps1 -World` (quick play) crashes the integrated server on world start
-on the current pack, see
-[#545](https://github.com/sighmonk/foursworn/issues/545).
+agent instance. Open the save from the world list or launch straight into it with
+`agent-game.ps1 -Action launch -World "Agent-<name>"`, which runs quick play (see
+[agent-game.ps1](#agent-gameps1) for the Remove Reloading Screen setting it needs).
 
 ## packwiz commands
 
