@@ -356,8 +356,15 @@ or written over by the script.
   instances folder and picks the instance up; a launcher started before the folder
   is filled with its files stays unaware of it until the next restart.
 - `launch` runs `prismlauncher -l "Foursworn Agent"`; `-World <saves folder>` adds
-  `-w`, `-Profile <name>` adds `-a`, `-Offline <player>` adds `-o` and needs no
-  account, `-Action join-server -Server host:port` adds `-s`. The game process is
+  `-w`, `-Profile <name>` adds `-a`, `-Offline <player>` adds `-o` (that player
+  name, the configured account's UUID, no Microsoft session),
+  `-Action join-server -Server host:port` adds `-s`. `-Offline` is for title-screen
+  and log checks: in a world the joined player does not match the integrated
+  server's singleplayer profile, so local commands get no operator rights and
+  `Save and Quit to Title` hangs. World sessions belong to the configured profile
+  (no `-Offline`); `agent-testkit.ps1` `world` and `quit` still work offline because
+  it halts the integrated server itself
+  ([#558](https://github.com/sighmonk/foursworn/issues/558)). The game process is
   found by the instance `minecraft` path in its command line, never by process
   name. A running Prism launcher that has not listed the instance yet (it was
   started before the instance existed) is reported at once instead of waiting out
