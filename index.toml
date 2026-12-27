@@ -2453,6 +2453,11 @@ hash = "e53646f88aeb6bd54c38db50da972abdac91e83c145a8f974107b0ca103b15bc"
 metafile = true
 
 [[files]]
+file = "mods/gnetum.pw.toml"
+hash = "6bc3b96615f522db24a452d0f23681861890a967ee026819672ebbd02f5719e9"
+metafile = true
+
+[[files]]
 file = "mods/golem-spawn-fix.pw.toml"
 hash = "03be957c6192a9d2755e15206a1885a64022b4c1fbbd5a8a455c094e75a0c101"
 metafile = true
