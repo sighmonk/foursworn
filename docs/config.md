@@ -47,7 +47,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-dragon-minions/` | replaces EDF Remastered's four vanilla End Zombies with Endermaptera, an End Islands Enderman, an Iron's Spells necromancer and a Born in Chaos bone imp |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
-| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage, the tower of ochrum and the two `create_structures_arise` pillager structures that caused jigsaw anchor faults |
+| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage, the tower of ochrum and the two `create_structures_arise` pillager structures that caused jigsaw anchor faults, and cleans stale `minecraft:air` item stacks from the three `create_structures_arise` Nether templates |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors, see [worldgen.md](worldgen.md) |
 | `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: advancement tab background, skill tree tiles and the overlapping-name fixes, see [Overlapping names](#overlapping-names) |
@@ -397,6 +397,24 @@ The caveat is the usual one for overriding another mod's template: if a future
 version of Create: Structures Arise starts using air below the waterline to carve a
 dry interior, that interior would stay flooded. The shipped NBT has air only on the
 two outer faces, so nothing is lost today.
+
+### Create: Structures Arise Nether templates
+
+`create_structures_arise:darkcastle` (`darkest_castle111.nbt`),
+`create_structures_arise:deadlordshouse` (`dead_lords_house1.nbt`) and
+`create_structures_arise:obsidiantemple` (`obsidian_temple.nbt`) stored empty Create
+block entity item fields as `{id:"minecraft:air",Count:...}` instead of an empty
+compound. On chunk load `ItemStack.parseOptional` rejected those stacks and logged
+197 `Tried to load invalid item: 'Item must not be minecraft:air'` errors from C2ME
+worker threads in the 2026-12-26 Nether session; the templates carry 165
+(`darkest_castle111`), 14 (`dead_lords_house1`) and 4 (`obsidian_temple`) air stacks,
+matching the 183-error burst during 00:56 (the remaining 14 occurred at 00:54:48).
+
+The datapack overrides the three templates under
+`data/create_structures_arise/structure/`. Only air item values (`Item`, `HeldItem`,
+`Filter`, `FrequencyFirst`, `FrequencyLast` and the `Inventory/Compartments` list)
+were replaced by empty compounds `{}`; blocks, positions and all other NBT are
+unchanged. `create_bastion` carries no air items and stays untouched.
 
 ## Alex's Caves and Distant Horizons
 
