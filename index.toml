@@ -3347,32 +3347,32 @@ metafile = true
 
 [[files]]
 file = "mods/sighmonk-advancements.pw.toml"
-hash = "bb0a6d5fdb6ee2ac10be814baed9ce484e6f9b1887aa233302c14edc61f648e5"
+hash = "d4262156aa19102a33070fdd63cf2a8bfa29d3d327b30cbc33d28efc3cc01d1f"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-bosses.pw.toml"
-hash = "7359908cdf5afda2280822496c581382bc64bfe45b6532f983432965b99f8293"
+hash = "2f605ea4cc2034ec78521e2c4f0d8fff51f93b7e895c99223753f2b97fefb5a4"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-core.pw.toml"
-hash = "2114b85c5552afcef117b1fcbb04cb7d1d50a525ed6a19e5ff61514e8dd8cab9"
+hash = "40ab8b781f80c03bf5ee601dfb08a320c258826bf0f0481ceadfa1665c8f24e3"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-spells-gear.pw.toml"
-hash = "c1d567b3b63182e40b2d9669ab7164444d138dbbb3493ababd821868b7eff6cd"
+hash = "d4bd170e1140b31f3fe828c58563ea5e7a1ca37a559223a9a32390aba8b5ca45"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-summons.pw.toml"
-hash = "9f26e9eede3bae31f9c5e3bcce399e07b55e8704dada638e903e19c3f8b1a9df"
+hash = "39f1b39aefd622fc2458cc056fef5b8ca1bdd69beafa172f80eb1e97c2be3490"
 metafile = true
 
 [[files]]
 file = "mods/sighmonk-tokens.pw.toml"
-hash = "7ba0f71095a6d3b2b51db4a6af1392542741ed5e40ee2dee1ea10d3c20aed3b7"
+hash = "b11ed67966680f6eff598dfa7e7c83de7647963d59a8df5f20bb6e413e9ad618"
 metafile = true
 
 [[files]]

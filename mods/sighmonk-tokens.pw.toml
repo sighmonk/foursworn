@@ -3,6 +3,6 @@ filename = "sighmonk_tokens-0.3.2.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.33.0/sighmonk_tokens-0.3.2.jar"
+url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.34.0/sighmonk_tokens-0.3.2.jar"
 hash-format = "sha256"
-hash = "74c6dfb32362df3438f67187b8b39e5f724c6ef752973988d67e0b7bbed896ad"
+hash = "f31897b819199bcb7956ff0b75bf256c1bb23a432bfb7d1c6a28475cc044c0ac"
