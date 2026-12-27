@@ -3,6 +3,6 @@ filename = "sighmonk_bosses-1.5.1.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.33.0/sighmonk_bosses-1.5.1.jar"
+url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.34.0/sighmonk_bosses-1.5.1.jar"
 hash-format = "sha256"
-hash = "b20b98fb03d41bfb639571968a92e4499d8c874b9d31b9cfef2aebf6d913a23b"
+hash = "fdb44dd1c066cc1572392b9a54347ae54a0d4ce727fffddd137b70f98c29af6d"
