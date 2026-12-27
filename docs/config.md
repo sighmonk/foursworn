@@ -525,16 +525,17 @@ penalty.
 
 ## Maps: Xaero's minimap and world map
 
-The point is to keep navigation and waypoints while removing anything that reads
-the world for you:
+The point is to keep navigation and waypoints while removing radar-style
+information about entities and players. Cave mode stays on so both maps follow the
+layer the player is on:
 
 | Setting | Value | Why |
 | --- | --- | --- |
 | `display_radar` | `false` | no entity dots around the player |
 | `tracked_players_on_minimap`, `tracked_players_in_world` | `false` | no player tracking or world markers |
-| `minimap_cave_mode_allowed`, `minimap_auto_cave_mode` | `false`, `-1` | no automatic cave view, so no free underground scan |
+| `minimap_cave_mode_allowed`, `minimap_auto_cave_mode` | `true`, `2` | automatic cave view under a 3x3 solid ceiling, so the Nether shows the player's layer instead of the bedrock roof and the Overworld shows caves when underground |
 | `minimap_display_redstone` | `false` | redstone is not highlighted through the map |
-| `cave_mode_allowed`, `auto_cave_mode` (world map) | `false`, `-1` | same for the full map |
+| `cave_mode_allowed`, `auto_cave_mode` (world map) | `true`, `-1` | the full map uses the same cave mode as the minimap |
 | `display_minimap_radar`, `display_tracked_players` | `false` | no radar or player layer on the world map |
 | `load_new_chunks` (world map) | `false` | the map only records chunks the client actually had loaded, so chunk preloading and Distant Horizons cannot fill in terrain nobody visited |
 | `map_teleport_allowed` | `true` | the map may run its `/tp` format, which only works for players with operator rights |
