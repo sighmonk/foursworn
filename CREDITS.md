@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 289 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 292 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -35,6 +35,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Architectury API | Juuz, MaxNeedsSnacks | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/architectury-api) |
 | Artifacts | ochotonida, florens | MIT License | [Modrinth](https://modrinth.com/mod/artifacts) |
 | Async Logger | decce6 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/asynclogger) |
+| AsyncParticles | Harvey_Husky | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/asyncparticles) |
 | AttributeFix | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/attributefix) |
 | Axes Are Weapons | Fourmisain | MIT License | [Modrinth](https://modrinth.com/mod/axes-are-weapons) |
 | AzureLib | AzureDoom, DerToaster98, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/azurelib) |
@@ -167,6 +168,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Kiwi 🥝 | Snownee, settingdust | MIT License | [Modrinth](https://modrinth.com/mod/kiwi) |
 | Konkrete | Keksuccino | Apache License 2.0 | [Modrinth](https://modrinth.com/mod/konkrete) |
 | Kotlin for Forge | thedarkcolour | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/kotlin-for-forge) |
+| Krypton Reno | 4x | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/krypton-fnp) |
 | KubeJS | Lat | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/kubejs) |
 | KubeJS Create | Lat | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/kubejs-create) |
 | KubeJS Iron's Spells | Wayfarer, Liopyu | MIT License | [Modrinth](https://modrinth.com/mod/isskjs) |
@@ -198,6 +200,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | No Chat Reports | Aizistral, robotkoer | Do What The F*ck You Want To Public License | [Modrinth](https://modrinth.com/mod/no-chat-reports) |
 | Not Enough Animations | tr7zw | tr7zw Protective License | [Modrinth](https://modrinth.com/mod/not-enough-animations) |
 | Not Enough Crashes | natanfudge | MIT License | [Modrinth](https://modrinth.com/mod/notenoughcrashes) |
+| Not Enough Recipe Book [NERB] | SSKirillSS, JuleWernVVP | All Rights Reserved | [Modrinth](https://modrinth.com/mod/notenoughrecipebook) |
 | Nyf's Spiders | Nyfaria | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/nyfs-spiders) |
 | Odyssey Quests | Terrarium Earth (patched build) | MIT | [GitHub](https://github.com/sighmonk/Heracles/releases) |
 | Optimized Block Entities [OBE] | maDU59_ | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/obe) |
@@ -242,7 +245,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | sighmonk's Spells & Gear | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | sighmonk's Summons | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | sighmonk's Tokens | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Simple Voice Chat | henkelmax | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
+| Simple Voice Chat | henkelmax, BreadLoaf, Stridey | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
 | Simply Tooltips | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-tooltips) |
 | Sinytra Connector | Su5eD | MIT License | [Modrinth](https://modrinth.com/mod/connector) |
 | Smart Completion | endorh | MIT License | [Modrinth](https://modrinth.com/mod/smart-completion) |
