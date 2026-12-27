@@ -2506,6 +2506,11 @@ hash = "3165dc4ae8367f087c4140074995bbc60f65e856fc01d305d2a543fb140e1efd"
 metafile = true
 
 [[files]]
+file = "mods/jasione.pw.toml"
+hash = "3f8609571ab8474b3559ef200244cf8059adca5f69fc413f4a8bc5c111357921"
+metafile = true
+
+[[files]]
 file = "mods/jeremyseqs-damage-indicator.pw.toml"
 hash = "97af6a0c4d7be2b9aa08f871e1915bdc1e8cbc470f5a8c9d84223e8709b47b87"
 metafile = true

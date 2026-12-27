@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-287 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+288 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -88,8 +88,11 @@ that directory is the authoritative list. The pieces that matter:
   [Pins that must not drift](#pins-that-must-not-drift).
 - **Optimization**: Fast Noise speeds up worldgen noise, Structure Layout Optimizer
   accelerates jigsaw/NBT structure placement, Cerulean optimises advancement
-  checks, Alternate Current replaces redstone dust evaluation and Clumps merges XP
-  orbs; all five are `side = "both"`, so they also run on the integrated server.
+  checks, Alternate Current replaces redstone dust evaluation, Clumps merges XP
+  orbs and Jasione caches the array returned by safe `Enum#values` calls to cut
+  allocation pressure; all six are `side = "both"`, so they also run on the
+  integrated server. Jasione is on trial from #511; its `config/jasione.toml` is
+  left at defaults (optimization on, debug output off).
   Vanillin instanced-renders chests, shulkers, bells, minecarts and opt-in item
   displays through Flywheel (Create 6.0.10 bundles Flywheel 1.0.6), and Flerovium
   speeds item, particle and entity rendering; both are client-only. Vanillin with

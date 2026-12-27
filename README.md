@@ -62,7 +62,7 @@ Gameplay screenshots are still being collected - tracked in
 | Java | 21, 64-bit (Temurin is the safe pick) |
 | Memory | 6 GB assigned to the instance |
 | Disk | roughly 3 GB free after the first launch |
-| Mods | 286 on the client, 229 on a dedicated server |
+| Mods | 287 on the client, 230 on a dedicated server |
 
 ## Install
 

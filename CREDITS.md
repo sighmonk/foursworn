@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 287 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 288 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -106,7 +106,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Distant Horizons | jeseibel, cola98765, coolGi, jckf, Karnatour, larvey, Morippi, Ran, s809, TomTheFurry, yeshi__ | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/distanthorizons) |
 | Distant Horizons SeedGen | mobiusmeansbusiness | All Rights Reserved | [Modrinth](https://modrinth.com/mod/distant-horizons-seedgen) |
 | Dynamic FPS | juliand665, LostLuma | MIT License | [Modrinth](https://modrinth.com/mod/dynamic-fps) |
-| Easy Anvils | Fuzs | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-anvils) |
+| Easy Anvils | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-anvils) |
 | Easy Magic | Fuzs, LunaPixelStudios | Mozilla Public License 2.0 | [Modrinth](https://modrinth.com/mod/easy-magic) |
 | Ecologics | samedifferent, Kitteh6660 | Multiple | [Modrinth](https://modrinth.com/mod/ecologics) |
 | Elytra Slot | TheIllusiveC4 | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/elytra-slot) |
@@ -159,6 +159,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Jade 🔍 | Snownee | Creative Commons Attribution Non Commercial Share Alike 4.0 International | [Modrinth](https://modrinth.com/mod/jade) |
 | Jade Addons (Neo/Forge) | Snownee | All Rights Reserved | [Modrinth](https://modrinth.com/mod/jade-addons-forge) |
 | Jake's Build Tools | maybejake, Psydoux | JBT License | [Modrinth](https://modrinth.com/mod/jakes-build-tools) |
+| Jasione | decce6 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/jasione) |
 | JeremySeq's Damage Indicator | JeremySeq | MIT License | [Modrinth](https://modrinth.com/mod/jeremyseqs-damage-indicator) |
 | JinxedLib | KekeCreations | KekeCreations License Version 1.0 January 2025 | [Modrinth](https://modrinth.com/mod/jinxedlib) |
 | Jumpy Boats | LobsterJonn | All Rights Reserved | [Modrinth](https://modrinth.com/mod/jumpy-boats) |
