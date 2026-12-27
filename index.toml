@@ -1770,7 +1770,7 @@ hash = "3a290205c35763b6ec51bb61e67f4e69759ebd8283d4edb39659188bdc696f3f"
 
 [[files]]
 file = "config/xaero/minimap/profiles/default.cfg"
-hash = "a80af1fe53c30150c329baa2bc9d8c44da8c781eb5a25146ce672092a5f0749d"
+hash = "c8d42276dad301e0b6027d181e8b939422ad450ef15c67085381212adc7121eb"
 
 [[files]]
 file = "config/xaero/minimap/profiles/info_display_config/default.cfg.txt"
@@ -1778,7 +1778,7 @@ hash = "759218cf7f74cf3dc9dc029038f4c4905cd692454de71fceff13edfafcb428f7"
 
 [[files]]
 file = "config/xaero/world-map/profiles/default.cfg"
-hash = "2d8515cb28467de2bd1ae942adab95489af841c5b912b438ec97e46b96bdbda5"
+hash = "03167311d2e26690e89c4f4b38ddfccc490614dc1e6482f46834b0627ed7b02d"
 
 [[files]]
 file = "config/xaerohud.txt"
