@@ -468,8 +468,10 @@ bearer token.
   `sighmonk_testkit-*.jar` files are removed) and writes
   `minecraft\config\sighmonk-testkit.toml` with `enabled = true`; the client picks
   both up at the next launch, no `instance.cfg` edit or launcher restart. The jar is
-  `-JarPath`, else the newest build in a `sighmonk-mods` clone, else the
-  `testkit-jar` artifact of the latest successful `main` CI run (`gh run download`).
+  `-JarPath`, else the newest build in a `sighmonk-mods` clone, else
+  `sighmonk_testkit-*.jar` from the latest `sighmonk-mods` GitHub release, else
+  the `testkit-jar` artifact of the latest successful `main` CI run
+  (`gh run download`).
   The clone is `-ModsRepo`, the `SIGHMONK_MODS` environment variable, or a
   `sighmonk-mods` folder next to the pack clone or its worktree parent. A jar that
   predates the enable-file switch (no `TestkitConfig` class) is refused. `-DryRun`
