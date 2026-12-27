@@ -39,7 +39,6 @@ because the next sync overwrites them.
 | `config/stylisheffects-client.toml` | moves the status-effect icons from the top-right minimap corner to the top-left, keeping the vanilla 24 px size |
 | `config/jade/plugins.json` | what Jade is allowed to inspect through walls |
 | `config/jade/hide-entities.json` | entity types Jade never shows a tooltip for |
-| `config/recipeitemsync/server/recipeitemsync.json` | limits Recipe Item Sync's virtual EMI entries to the `jbt` namespace (Jake's Build Tools), see [Recipe Item Sync](#recipe-item-sync) |
 | `config/serilum/villagernames/customnames.txt` | villager name pool |
 | `config/serilum/villagernames.json` | villager naming rules |
 | `config/paxi/datapacks/sighmonk-quiet-load/` | silences the mod load chatter sent to chat; the `endfight:load` override keeps the full EDF 5.0.2 setup minus the `tellraw` lines |
@@ -48,6 +47,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
 | `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage, the tower of ochrum and the two `create_structures_arise` pillager structures that caused jigsaw anchor faults, and cleans stale `minecraft:air` item stacks from 64 third-party structure templates (`create_structures_arise`, `ctov`, `chefsdelight`, `betterjungletemples`, `irons_spellbooks`) |
+| `config/paxi/datapacks/sighmonk-jbt-items/` | retargets Jake's Build Tools recipes, advancement icons, give functions and scoreboard objectives from the vanilla carrier stacks to the real `mr_jakes_buildtools:*` items registered in KubeJS, see [Jake's Build Tools items](#jakes-build-tools-items) |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors, see [worldgen.md](worldgen.md) |
 | `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: skill tree tiles, overlapping-name fixes, the Stay True leaf model overrides and the random-variant base texture overrides, see [Pack-owned visuals](#pack-owned-visuals) |
@@ -70,6 +70,10 @@ because the next sync overwrites them.
 | `wip/kubejs/startup_scripts/sighmonk_apocalypse_items.js` | registers the four sigils, four cores and four apocalypse summon items (not shipped in the playtest build) |
 | `kubejs/server_scripts/sighmonk_arenas.js` | the `/sighmonk locate` boss structure locator and the operator-only `/sighmonk playtest tokens`, `eyes` and `reset-dragon` helpers |
 | `kubejs/startup_scripts/sighmonk_items.js` | registers the Echo of Rebirth respec item |
+| `kubejs/startup_scripts/sighmonk_jbt.js` | registers the 15 Jake's Build Tools items under `mr_jakes_buildtools` with their `custom_data`, `custom_model_data`, durability, rope-ladder `BlockItem`, void-bundle `BundleItem` and generated item models |
+| `kubejs/assets/mr_jakes_buildtools/lang/en_us.json` | English names for the 15 Jake's Build Tools items |
+| `kubejs/assets/mr_jakes_buildtools/models/item/` | item models for the custom `rope_ladder` and `void_bundle` items |
+| `kubejs/server_scripts/sighmonk_jbt.js` | right-click equips the Jake's Build Tools hardhat into an empty head slot |
 | `kubejs/startup_scripts/sighmonk_summon_items.js` | registers the 15 Eye Hunt summon items (`sighmonk:summon_*`; the Wither stays on the skull altar) |
 | `kubejs/server_scripts/sighmonk_summon.js` | right-click summoning for those items, refusing a second copy of the same boss within 128 blocks |
 | `kubejs/server_scripts/sighmonk_summon_recipes.js` | the demanding 3x3 recipes for the 15 Eye Hunt summon items |
@@ -79,7 +83,7 @@ because the next sync overwrites them.
 | `mods/sighmonk-advancements.pw.toml` | advancement announcements and the advancement counter the hunter quests read |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
 | `kubejs/server_scripts/sighmonk_notice.js` | one-time first-join chat notice pointing at the optional shader and Distant Horizons toggles |
-| `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe |
+| `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides redundant duplicate blocks and items from EMI, removes their duplicate recipes, adds Alex's Caves limestone to the Create stone palette |
 | `kubejs/data/create/recipe/crushing/mithril_ore.json` | lets crushing wheels process mithril ore at the usual Create rate, so a factory is an alternative to hand mining instead of a gate |
 | `kubejs/data/create_ironworks/recipe/**` and `kubejs/data/create/recipe/**` | re-ships the Create: Ironworks 4.0.3 processing recipes with the 1.21 result encoding, so the brass, bronze, steel and tin chains load, see [performance.md](performance.md#the-create-121-result-encoding) |
 | `kubejs/client_scripts/sighmonk_tooltips.js` | summon item and respec item tooltips, relic name colour, the Astral Satchel name, Incendium biome names; summon tooltips skip ids not registered in the active pack state (`Item.exists`), because the four apocalypse summons are staged in `wip/` |
@@ -946,24 +950,29 @@ above Stay True and replaces only the shared base texture (for example
 `polished_andesite.png` becomes a brick pattern), while Stay True's numbered textures
 stay visible, so the block randomly swaps between the two packs' styles (#541).
 `sighmonk-resources` overrides the base texture of the 40 affected blocks with Stay
-True's texture, so the vanilla-like Stay True look is the default. Where Stay True does
-not ship the base texture (`andesite`, `cobbled_deepslate`, `deepslate_coal_ore`,
-`mossy_cobblestone`), the override uses the highest-weighted Stay True variant
-(`andesite6.png`, `cobbled_deepslate1.png`, `deepslate_coal_ore1.png`,
-`mossy_cobblestone1.png`). The other affected blocks are the wood planks (`acacia`,
-`birch`, `cherry`, `crimson`, `dark_oak`, `jungle`, `mangrove`, `oak`, `spruce`,
-`warped`), `cracked_deepslate_bricks`, `cracked_stone_bricks`, the `deepslate_bricks`,
-`deepslate_tiles` and `deepslate_*_ore` family, `dirt`, `coarse_dirt`,
-`end_stone_bricks`, `granite`, `lapis_ore`, `nether_bricks`, `red_nether_bricks`,
-`polished_andesite`, `polished_blackstone_bricks`, `polished_diorite`,
-`polished_granite`, `red_sandstone`, `sandstone`, `stone_bricks` and `tuff`. The same
-override set covers `dirt_path_top.png` and `dirt_path_side.png`, and
-`sandstone_bottom.png` and `red_sandstone_bottom.png` (copied from Stay True's
-`sandstone.png` and `red_sandstone.png`), because the BetterVanillaBuilding models use
-those extra face paths. `models/block/bookshelf2.json` and
-`bookshelf3.json` override to `minecraft:block/bookshelf`, so BetterVanillaBuilding's
-random bookshelf blockstate renders Vanilla Tweaks' 3D bookshelf model for every
-variant instead of mixing it with BetterVanillaBuilding's cube models.
+True's texture, so the vanilla-like Stay True look is the default. `dirt` is the
+exception: BetterVanillaBuilding ships a `dirt.png` that matches its grass block,
+while Stay True's base `dirt` and numbered `dirt1`..`dirt12` variants do not, so the
+pack ships BetterVanillaBuilding's `dirt.png` and overrides `models/block/dirt1` to
+`dirt12` with `minecraft:block/dirt`, making every weighted dirt variant render the
+same BetterVanillaBuilding texture. Where Stay True does not ship the base texture (`andesite`,
+`cobbled_deepslate`, `deepslate_coal_ore`, `mossy_cobblestone`), the override uses
+the highest-weighted Stay True variant (`andesite6.png`, `cobbled_deepslate1.png`,
+`deepslate_coal_ore1.png`, `mossy_cobblestone1.png`). The other affected blocks are
+the wood planks (`acacia`, `birch`, `cherry`, `crimson`, `dark_oak`, `jungle`,
+`mangrove`, `oak`, `spruce`, `warped`), `cracked_deepslate_bricks`,
+`cracked_stone_bricks`, the `deepslate_bricks`, `deepslate_tiles` and
+`deepslate_*_ore` family, `coarse_dirt`, `end_stone_bricks`, `granite`, `lapis_ore`,
+`nether_bricks`, `red_nether_bricks`, `polished_andesite`,
+`polished_blackstone_bricks`, `polished_diorite`, `polished_granite`, `red_sandstone`,
+`sandstone`, `stone_bricks` and `tuff`. The same override set covers
+`dirt_path_top.png` and `dirt_path_side.png`, and `sandstone_bottom.png` and
+`red_sandstone_bottom.png` (copied from Stay True's `sandstone.png` and
+`red_sandstone.png`), because the BetterVanillaBuilding models use those extra face
+paths. `models/block/bookshelf2.json` and `bookshelf3.json` override to
+`minecraft:block/bookshelf`, so BetterVanillaBuilding's random bookshelf blockstate
+renders Vanilla Tweaks' 3D bookshelf model for every variant instead of mixing it
+with BetterVanillaBuilding's cube models.
 
 The ownership rule:
 
@@ -983,22 +992,49 @@ The ownership rule:
 ## Overlapping names
 
 Language files merge across resource packs, so a pack that ships only the changed keys
-renames blocks without touching models, textures or recipes.
-`sighmonk-resources` renames two collisions introduced
-with the wood and biome mods:
+renames blocks without touching models, textures or recipes. `sighmonk-resources`
+disambiguates every same-name block pair the cross-mod audit found:
 
 | Block | Vanilla or pack name | Shipped name |
 | --- | --- | --- |
-| `regions_unexplored:maple_*` | Maple Planks | Autumn Maple Planks |
+| `regions_unexplored:maple_*` (blocks, boat and chest boat) | Maple ... | Autumn Maple ... (`Stripped Autumn Maple Log/Wood`, `Autumn Orange/Red Maple Leaves` included) |
 | `twigs:azalea_flowers` | Azalea Flowers | Azalea Blossoms |
+| `subterrous:andesite_pillar`, `diorite_pillar`, `granite_pillar` | Andesite / Diorite / Granite Pillar | Subterrous Andesite / Diorite / Granite Pillar |
+| `alexscaves:limestone`, `limestone_chiseled`, `limestone_pillar`, `limestone_slab`, `limestone_stairs`, `limestone_wall`, `smooth_limestone`, `smooth_limestone_slab`, `smooth_limestone_stairs`, `smooth_limestone_wall` | Limestone family | Cave Limestone family (`Chiseled Cave Limestone`, `Cave Limestone Pillar`, ...) |
+| `immersive_weathering:silt` | Silt | River Silt |
+| `ecologics:thin_ice` | Thin Ice | Fragile Ice |
+| `regions_unexplored:icicle` | Icicle | Cave Icicle |
+| `regions_unexplored:bamboo_leaves` | Bamboo Leaves | Wild Bamboo Leaves |
+| `regions_unexplored:mossy_stone` | Mossy Stone | Mossy Rock |
+| `create:rope` | Rope | Pulley Rope |
 
-`ecologics` ships its own maple set, and both read "Maple Planks" in a recipe viewer.
-Regions Unexplored keeps the id and the recipes; only the display name changes. Its
-`maple_forest` biome stays "Maple Forest", which matches the wood grown in it.
+_Regions Unexplored_ keeps every id, recipe and biome (`maple_forest` stays "Maple
+Forest"); only display names change. The maple keys cover the whole family, including
+the stripped logs/wood and orange/red leaves that share Ecologics' names, so a recipe
+viewer shows two different wood sets instead of two rows called "Maple Planks".
+The same pattern resolves the Subterrous pillars against Create's, Alex's Caves
+limestone against Create's stone palette, Immersive Weathering silt against Twigs',
+Ecologics thin ice against Immersive Weathering's, Regions Unexplored's icicle,
+bamboo leaves and mossy stone against the other mods' blocks, and Create's rope
+against Farmer's Delight's.
+
+Where one mod ships a full family or weathering system and another only a partial
+copy, the pack hides the redundant ids from recipe viewers
+(`c:hidden_from_recipe_viewers` in `kubejs/server_scripts/sighmonk_unification.js`)
+and removes their duplicate recipes:
+
+| Redundant ids | Canonical set | What the cleanup does |
+| --- | --- | --- |
+| `twigs:cut_amethyst` | `subterrous:cut_amethyst` | hidden; all Twigs recipes outputting it removed |
+| `twigs:cracked_bricks`, `twigs:mossy_bricks`, `twigs:mossy_brick_slab`, `twigs:mossy_brick_stairs`, `twigs:mossy_brick_wall` | Immersive Weathering brick set | hidden; all Twigs recipes outputting them removed |
+| `cataclysm:prismarine_brick_wall` | `immersive_weathering:prismarine_brick_wall` | hidden; `cataclysm:prismarine_brick_wall` recipe removed |
+| `ecologics:thin_ice` recipe only | `immersive_weathering:thin_ice` | shaped recipe removed; the block stays placeable and generated, renamed Fragile Ice |
+| `regions_unexplored:mossy_stone` shapeless recipe only | `immersive_weathering:mossy_stone` | stone-and-vine shapeless recipe removed; smelting/blasting recipes stay and the block keeps the Mossy Rock name |
 
 `twigs:azalea_flowers` is the decoration block Twigs generates in flowering azalea
 patches, while `ecologics:azalea_flower` is an ingredient in Ecologics' own
 flowering-azalea wood recipes. Both stay usable; only the Twigs name changes.
+The existing Twigs tuff duplicates are hidden and stripped of recipes the same way.
 
 Blocks that share a name but not a role are left alone: `regions_unexplored:bamboo_sapling`
 against the hidden vanilla block of the same name.
@@ -1184,49 +1220,60 @@ None of these can be switched off from `emi.css`; removing one is a
 `mods/*.pw.toml` change plus a `CREDITS.md` regeneration, so it belongs in its own
 change, not in this config.
 
-## Recipe Item Sync
+## Jake's Build Tools items
 
-Jake's Build Tools registers no items: its tools are vanilla carriers with
-`custom_name`, `custom_model_data` and `custom_data` components applied by the
-crafting recipe. EMI indexes registered items and cannot list those component
-stacks by name, so Recipe Item Sync 3.3 publishes the recipe outputs as virtual
-`ris:jbt/...` entries in EMI. The pack ships
-`config/recipeitemsync/server/recipeitemsync.json`:
+Jake's Build Tools (`mr_jakes_buildtools`) is a data and resource pack mod jar with
+no Java item classes. Its 15 tools were vanilla carrier stacks - warped fungus on a
+stick for the click tools, iron pickaxe for the hammer, carved pumpkin for the
+hardhat, rabbit foot for the item magnet, ladder for the rope ladder and bundle for
+the void bundle - with `custom_name`, `custom_model_data` and `custom_data`
+components applied by the recipes. Recipe Item Sync used to publish those stacks as
+display-only virtual EMI entries, and it was removed once the tools became real
+items.
 
-```json
-{
-  "scanRecipeManager": true,
-  "scanLootTables": false,
-  "scanFallbackRecipes": false,
-  "scanFunctionRecipes": false,
-  "scanLootReferences": false,
-  "maxVirtualItems": 0,
-  "maxVirtualRecipes": 0,
-  "namespaces": [
-    "jbt"
-  ],
-  "manualVirtualItems": []
-}
-```
+`kubejs/startup_scripts/sighmonk_jbt.js` registers the 15 items in the
+`mr_jakes_buildtools` namespace with the same default components and model data:
+the ten click tools, hardhat, item magnet, hammer, rope ladder and void bundle.
 
-- `namespaces: ["jbt"]` keeps only virtual ids whose first path segment is the
-  `jbt` datapack namespace: the Iron Trowel, for example, becomes
-  `ris:jbt/recipe/iron_trowel/minecraft/warped_fungus_on_a_stick/<hash>`. An
-  empty list would index every custom-component recipe output in the pack, not
-  just Jake's Build Tools; add another namespace here only when that datapack's
-  items should also be searchable in EMI.
-- `scanRecipeManager` is the only scan the pack needs, because all 15 tools come
-  from shaped recipes in `data/jbt/recipe/`. The loot-table, function-recipe,
-  fallback-recipe and loot-reference scanners are off to keep collection fast
-  and free of game-rule items that are not tools.
-- `maxVirtualItems` and `maxVirtualRecipes` stay at `0`, the mod's unlimited
-  default.
+- The ten click tools get a `.use` callback that awards `Stats.ITEM_USED` so
+  JBT's item-stat objectives advance.
+- `hardhat` equips into an empty head slot on right-click through
+  `kubejs/server_scripts/sighmonk_jbt.js`; `CustomHeadLayer` renders any head item
+  with its item model.
+- `hammer` is a KubeJS pickaxe with 1800 durability, so breaking blocks awards the
+  item-used stat.
+- `rope_ladder` is a custom `BlockItem` on `minecraft:ladder` that stacks to 64, so
+  placement and block logic keep using the vanilla ladder block.
+- `void_bundle` is a custom `BundleItem` with the zero-nutrition food component JBT
+  relied on for the `minecraft:using_item` trigger.
 
-The client file `config/recipeitemsync/recipeitemsync.json` is generated on first
-launch and is not shipped; its default `viewerPreference: "auto"` picks EMI. The
-virtual entries are display-only: they register no items and change no crafting.
-The player still crafts the vanilla carrier with its components, and the creative
-search still lists only the carrier.
+Item models are generated at startup from JBT's old parent models, including the
+`custom_model_data` overrides for the experience flask, mob bag, tape measure and
+hardhat; `kubejs/assets/mr_jakes_buildtools/lang/en_us.json` names all 15 items and
+`models/item/` holds the rope ladder and void bundle models.
+
+JBT's gameplay logic is datapack functions and advancements keyed on component
+data, so `config/paxi/datapacks/sighmonk-jbt-items/` retargets it to the real ids:
+
+- The 15 `data/jbt/recipe/*.json` overrides output `mr_jakes_buildtools:*`, drop
+  the carrier `custom_name` and keep the other components; the void bundle recipe
+  supplies its food component.
+- `advancement/mob_bag.json` checks the real mob bag id, and the visible
+  advancement icons point at real items (the root icon is the iron trowel).
+  `advancement/hammer.json` and `void_bundle.json` already match on `custom_data`.
+- Every `function/*/give*.mcfunction` and the ladder and flask item references now
+  use real ids; ladder block checks stay on `minecraft:ladder`.
+- `loaded.mcfunction` adds `minecraft.used:mr_jakes_buildtools.<id>` objectives for
+  the new items alongside the legacy carrier objectives; `player.mcfunction`,
+  `click_check.mcfunction`, the hammer and ladder checks and `uninstall.mcfunction`
+  reset or remove the new objectives too.
+
+The datapack is listed in `config/paxi/datapack_load_order.json` before
+`sighmonk-tick-guards`, after the mod datapacks, so the overrides win. Each of the
+15 recipes now has its own real output attributed to Jake's Build Tools in EMI.
+JBT's own recipe-unlock function still grants 14 of the 15 recipes; the Block
+Wrench recipe is not granted to the recipe book but appears in EMI and crafts
+normally.
 
 ## Incendium biome names
 

@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:experience_flask"
+    },
+    "title": {
+      "translate": "jbt:adv_experience_flask_title",
+      "fallback": "Keep It Secret, Keep It Safe"
+    },
+    "description": {
+      "translate": "jbt:adv_experience_flask_desc",
+      "fallback": "Craft an Experience Flask"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:experience_flask"
+      }
+    }
+  }
+}

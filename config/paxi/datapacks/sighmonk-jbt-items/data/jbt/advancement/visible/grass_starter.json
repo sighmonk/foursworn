@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:grass_starter"
+    },
+    "title": {
+      "translate": "jbt:adv_grass_starter_title",
+      "fallback": "A Green New World"
+    },
+    "description": {
+      "translate": "jbt:adv_grass_starter_desc",
+      "fallback": "Craft a Grass Starter"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:grass_starter"
+      }
+    }
+  }
+}

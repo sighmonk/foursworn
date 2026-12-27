@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "e  ",
+    "b  "
+  ],
+  "key": {
+    "e": {
+      "item": "minecraft:ender_eye"
+    },
+    "b": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "id": "mr_jakes_buildtools:void_bucket",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 102206,
+      "minecraft:custom_data": {
+        "jbt_bucket": true
+      }
+    }
+  }
+}

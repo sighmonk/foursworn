@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:diamond_trowel"
+    },
+    "title": {
+      "translate": "jbt:adv_diamond_trowel_title",
+      "fallback": "Texturing Made Easier"
+    },
+    "description": {
+      "translate": "jbt:adv_diamond_trowel_desc",
+      "fallback": "Craft a Diamond Trowel"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/iron_trowel",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:diamond_trowel"
+      }
+    }
+  }
+}

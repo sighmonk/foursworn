@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:void_bucket"
+    },
+    "title": {
+      "translate": "jbt:adv_void_bucket_title",
+      "fallback": "Unfillable"
+    },
+    "description": {
+      "translate": "jbt:adv_void_bucket_desc",
+      "fallback": "Craft a Void Bucket"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:void_bucket"
+      }
+    }
+  }
+}

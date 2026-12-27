@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:item_magnet"
+    },
+    "title": {
+      "translate": "jbt:adv_item_magnet_title",
+      "fallback": "Attractive Personality"
+    },
+    "description": {
+      "translate": "jbt:adv_item_magnet_desc",
+      "fallback": "Craft an Item Magnet"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:item_magnet"
+      }
+    }
+  }
+}

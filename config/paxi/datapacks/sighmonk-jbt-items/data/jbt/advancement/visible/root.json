@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:iron_trowel"
+    },
+    "title": "Jake's Build Tools",
+    "description": {
+      "translate": "jbt:adv_root_desc",
+      "fallback": "Tools to make building easy!"
+    },
+    "background": "minecraft:textures/block/stone_bricks.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

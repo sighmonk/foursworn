@@ -1,0 +1,1 @@
+give @p mr_jakes_buildtools:hardhat[minecraft:max_stack_size=1,custom_name='["",{"translate":"jbt:hardhat_rare","fallback":"Foreman\'s Hardhat","italic":false}]',minecraft:custom_model_data=102206,attribute_modifiers={modifiers:[{type:"minecraft:player.block_interaction_range",amount:3,slot:head,id:"jbt_hardhat_reach",operation:add_value}]}]

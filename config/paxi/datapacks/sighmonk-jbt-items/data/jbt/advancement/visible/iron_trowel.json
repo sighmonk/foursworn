@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:iron_trowel"
+    },
+    "title": {
+      "translate": "jbt:adv_iron_trowel_title",
+      "fallback": "Texturing Made Easy"
+    },
+    "description": {
+      "translate": "jbt:adv_iron_trowel_desc",
+      "fallback": "Craft an Iron Trowel"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:iron_trowel"
+      }
+    }
+  }
+}

@@ -137,28 +137,24 @@ that directory is the authoritative list. The pieces that matter:
 
 ### Jake's Build Tools
 
-Jake's Build Tools adds no item ids. It is a data and resource pack delivered as
-a mod jar: every tool is an existing vanilla item handed out by a recipe with its
-own `custom_model_data`, `custom_name` and `custom_data`. An Iron Trowel, for
-example, is a `minecraft:warped_fungus_on_a_stick` with model data `102201`.
+Jake's Build Tools 2.0.1.5 is a data and resource pack delivered as a mod jar
+with no Java item classes. Upstream every tool is a vanilla carrier stack with
+`custom_name`, `custom_model_data` and `custom_data` components (for example an
+Iron Trowel is a `minecraft:warped_fungus_on_a_stick` with model data `102201`).
+In the pack the 15 tools are real items in the `mr_jakes_buildtools` namespace:
+`kubejs/startup_scripts/sighmonk_jbt.js` registers them with the same models,
+components, durability and stack sizes, keeps the hammer a pickaxe, the rope
+ladder a ladder BlockItem and the void bundle a BundleItem, and
+`kubejs/server_scripts/sighmonk_jbt.js` equips the hardhat on right-click.
+`config/paxi/datapacks/sighmonk-jbt-items/` points JBT's recipes, advancement
+icons, give functions and score objectives at the real ids, so each shaped recipe
+in EMI outputs its own item attributed to Jake's Build Tools. Recipe Item Sync
+and its config folder were removed; see
+[config.md](config.md#jakes-build-tools-items) for the item and datapack details.
 
-Recipe Item Sync indexes those component stacks in EMI as virtual `ris:jbt/...`
-items with their custom names, models and tool components preserved, so
-searching "trowel", "chisel", "mob bag" or "hammer" in EMI finds each tool and
-opens its shaped recipe. `config/recipeitemsync/server/recipeitemsync.json`
-limits the scan to the `jbt` namespace so other datapacks are not indexed; see
-[config.md](config.md#recipe-item-sync).
-
-The tools still have no registered ids, so the creative search only shows the
-vanilla carrier (`minecraft:warped_fungus_on_a_stick` for trowels, chisels, the
-mob bag, tape measure, wrench and other handheld tools, `minecraft:iron_pickaxe`
-for the hammer, `minecraft:carved_pumpkin` for the hardhat, `minecraft:rabbit_foot`
-for the item magnet, `minecraft:ladder` for the rope ladder and `minecraft:bundle`
-for the void bundle), and no creative tab lists the tools. In survival that
-changes nothing: the tools are normal shaped recipes with vanilla ingredients,
-crafted into the carrier with the tool components applied. The mod grants 14 of
-its 15 recipes to the recipe book on join; the Block Wrench recipe is omitted by
-its own unlock function but still appears in EMI and crafts normally.
+The recipes keep their vanilla ingredients. The mod grants 14 of its 15 recipes
+to the recipe book on join; the Block Wrench recipe is omitted by its own unlock
+function but still appears in EMI and crafts normally.
 
 - **Quality of life and libraries**: Zeta, Snow! Real Magic! with Kiwi, FDLib
   for Raids: Enhanced, Ageing Spawners, Born In Configuration and Explosive
@@ -167,8 +163,7 @@ its own unlock function but still appears in EMI and crafts normally.
   Trades reads the trade JSON under `config/custom villager trades/` (no trade
   files are shipped yet; the economy rebalance adds them).
 - **Recipe viewers and UI**: EMI with the
-  Enchanting, Loot, Ores, Professions and Emiffect addons, Recipe Item Sync for
-  datapack recipe outputs (see [Jake's Build Tools](#jakes-build-tools)),
+  Enchanting, Loot, Ores, Professions and Emiffect addons,
   Polymorph with MezzConfig, Roughly Enough Resources, Jade with JadeAddons,
   Controlling, Searchables, Mouse Tweaks,
   AppleSkin, Chat Heads, Better Third Person, Xaero's Minimap and World Map,
@@ -365,7 +360,7 @@ compatibility add-on comes after the pack it patches.
 | Colourful Containers - Modded Dark Mode GUI Compat 6 (Nolyoly) | `sighmonk-colourful-containers-dark-compat.zip` | All Rights Reserved, modpack use allowed | matching dark container GUIs for supported mods, including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated Core and Relics |
 | Low On Fire 1.4 (Haikis) | `sighmonk-low-on-fire.zip` | All Rights Reserved, modpack use allowed | lowers the first-person fire overlay without touching fire on the ground |
 
-The files are the authors', byte for byte, except the Stay True CTM cleanup from #520, the leftover `warped_planks.properties` removed in #532, and the dead paths and stale blockstates removed in #538.
+The files are the authors', byte for byte, except the Stay True CTM cleanup from #520, the leftover `warped_planks.properties` removed in #532, the dead paths and stale blockstates removed in #538, and the invalid `(-trinkets)inventory.png` path removed from the Colourful Containers Dark Compat zip in the known-noise cleanup.
 Stay True, Stay True Compats Reforged,
 BetterVanillaBuilding and Vanilla Tweaks are `pack_format` 34 (Vanilla Tweaks
 declares `supported_formats` 34..75; BetterVanillaBuilding declares
@@ -425,7 +420,12 @@ Stay True random-variant base textures that `sighmonk-resources` restores in #54
 Without that override BetterVanillaBuilding replaced only the shared base texture
 while Stay True's numbered random variants kept their own textures, so 40 blocks
 randomly mixed the two packs' styles (polished andesite/diorite/granite bricks versus
-Stay True's vanilla-like polished tiles). `sighmonk-resources` also restores
+Stay True's vanilla-like polished tiles). Dirt is the one block where the pack keeps
+BetterVanillaBuilding's texture: its `dirt.png` matches its grass block, while Stay
+True's base and numbered dirt variants do not, so `sighmonk-resources` ships
+BetterVanillaBuilding's `dirt.png` and overrides Stay True's `dirt1`..`dirt12`
+models with `minecraft:block/dirt` so every weighted dirt variant renders the
+BetterVanillaBuilding texture. `sighmonk-resources` also restores
 `dirt_path`'s top and side faces, the sandstone bottom faces and makes
 BetterVanillaBuilding's `bookshelf2`/`bookshelf3` models reuse the Vanilla Tweaks 3D
 bookshelf model from the same overlap; details are in
