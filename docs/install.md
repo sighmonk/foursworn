@@ -151,6 +151,9 @@ Distant Horizons ships with LOD rendering off (`rendererMode = "DISABLED"` in
 button in **Options -> Video Settings** and turn on **Enable Rendering**; leave it
 off if the first LOD pass makes your hardware struggle.
 
+New players get a one-time chat notice on their first world join naming both optional
+toggles and how to enable them.
+
 
 ## First launch
 
