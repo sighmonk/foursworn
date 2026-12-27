@@ -181,7 +181,8 @@ GameTests in that repository cover the mod code headlessly.
   agent instance `minecraft\mods` and writes `minecraft\config\sighmonk-testkit.toml`
   with `enabled = true`; the client picks both up at the next launch. The jar is
   the newest build in a local `sighmonk-mods` clone (`-ModsRepo` or
-  `SIGHMONK_MODS`), else the `testkit-jar` artifact of the latest successful
+  `SIGHMONK_MODS`), else `sighmonk_testkit-*.jar` from the latest `sighmonk-mods`
+  GitHub release, else the `testkit-jar` artifact of the latest successful
   `main` CI run in that repository (`gh run download`), else `-JarPath <jar>`. The
   mods repository's `scripts/launch-pack.ps1 -Module sighmonk-testkit` builds and
   copies the jar too, for a quick dev loop. `-Action uninstall` removes the jar,

@@ -126,8 +126,23 @@ function Resolve-TestkitJar {
             }
         }
     }
-    if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
-        Stop-WithError 'no sighmonk_testkit jar: build sighmonk-testkit in a sighmonk-mods clone (-ModsRepo), pass -JarPath, or install gh to download the main CI artifact'
+    if (Get-Command gh -ErrorAction SilentlyContinue) {
+        # The release asset is the stable copy (CI artifacts expire); it is
+        # skipped when no release carries the testkit jar yet.
+        $tagResult = Invoke-Gh -Arguments @('release', 'view', '-R', 'sighmonk/sighmonk-mods', '--json', 'tagName', '--jq', '.tagName')
+        $tag = ($tagResult.Output -join '').Trim()
+        if ($tagResult.ExitCode -eq 0 -and $tag) {
+            $releaseTemp = Join-Path ([IO.Path]::GetTempPath()) ('foursworn-testkit-' + [guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Force -Path $releaseTemp | Out-Null
+            $releaseDownload = Invoke-Gh -Arguments @('release', 'download', $tag, '-R', 'sighmonk/sighmonk-mods', '--pattern', 'sighmonk_testkit-*.jar', '--dir', $releaseTemp)
+            $releaseJar = @(Get-ChildItem -LiteralPath $releaseTemp -Recurse -File -Filter 'sighmonk_testkit-*.jar' | Sort-Object LastWriteTimeUtc -Descending)
+            if ($releaseDownload.ExitCode -eq 0 -and $releaseJar.Count -gt 0) {
+                return [pscustomobject]@{ Path = $releaseJar[0].FullName; Origin = "release $tag (sighmonk/sighmonk-mods)"; Cleanup = $releaseTemp }
+            }
+            Remove-Item -LiteralPath $releaseTemp -Recurse -Force
+        }
+    } else {
+        Stop-WithError 'no sighmonk_testkit jar: build sighmonk-testkit in a sighmonk-mods clone (-ModsRepo), pass -JarPath, or install gh to download the release or main CI artifact'
     }
     $runs = Invoke-Gh -Arguments @('run', 'list', '-R', 'sighmonk/sighmonk-mods', '--workflow', 'ci.yml', '--branch', 'main', '--status', 'success', '--limit', '1', '--json', 'databaseId')
     if ($runs.ExitCode -ne 0 -or $runs.Output.Count -eq 0) {
