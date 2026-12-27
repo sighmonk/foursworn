@@ -452,6 +452,19 @@ Two groups are left alone:
   no block entity is created and the item NBT is never read. Revisit them if those
   mods ever join the pack.
 
+One override also drops a hanging entity. `dead_lords_house1` carried an invisible
+item frame holding a `create:wrench`, with `TileX: -307, TileY: 1, TileZ: -402` from
+the world the template was saved in. Vanilla `StructureTemplate` rewrites only `Pos`
+when it spawns template entities and leaves `TileX/TileY/TileZ` alone, so
+`BlockAttachedEntity.readAdditionalSaveData` finds the anchor more than 16 blocks
+away and logs `Block-attached entity at invalid position`; Chunksmith files that as a
+worldgen fault for `create_structures_arise:deadlordshouse`. The frame still spawned
+at the right place, so dropping it only takes the log line and the fault away (#569).
+Five other overrides keep hanging entities with stale anchors - 60 item frames in
+`create_dungeon_base_update1`, 13 in `darkest_castle111`, 2 in `pillager_boat`, 4 in
+`pillager_massive_warship1` and 3 in `catacombs/hallway/hallway_stairway` - and stay
+as they are because those frames are visible decoration.
+
 The overrides are full copies of the templates, so a mod update that changes one of
 these structures is masked until the file is refreshed from the new jar.
 
