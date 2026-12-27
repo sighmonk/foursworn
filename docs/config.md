@@ -78,6 +78,7 @@ because the next sync overwrites them.
 | `kubejs/server_scripts/sighmonk_backpack_weight.js` | slows players who carry more than one Sophisticated Backpack, see [Backpack weight](#backpack-weight) |
 | `mods/sighmonk-advancements.pw.toml` | advancement announcements and the advancement counter the hunter quests read |
 | `kubejs/server_scripts/sighmonk_migration.js` | one-time progression migration for older saves |
+| `kubejs/server_scripts/sighmonk_notice.js` | one-time first-join chat notice pointing at the optional shader and Distant Horizons toggles |
 | `kubejs/server_scripts/sighmonk_unification.js` | cross-mod duplicate cleanup: hides dead duplicate items from EMI, adds Alex's Caves limestone to the Create stone palette, drops the duplicate prismarine brick wall recipe |
 | `kubejs/data/create/recipe/crushing/mithril_ore.json` | lets crushing wheels process mithril ore at the usual Create rate, so a factory is an alternative to hand mining instead of a gate |
 | `kubejs/data/create_ironworks/recipe/**` and `kubejs/data/create/recipe/**` | re-ships the Create: Ironworks 4.0.3 processing recipes with the 1.21 result encoding, so the brass, bronze, steel and tin chains load, see [performance.md](performance.md#the-create-121-result-encoding) |
@@ -657,6 +658,12 @@ settings button in **Options -> Video Settings** and turn on **Enable Rendering*
 (or set `rendererMode = "DEFAULT"` in `config/DistantHorizons.toml`). The rest of
 the config is already tuned for the pack when a player opts in; see
 [Alex's Caves and Distant Horizons](#alexs-caves-and-distant-horizons).
+
+On first join, `kubejs/server_scripts/sighmonk_notice.js` prints a three-line chat
+notice naming both optional toggles (shaders with `F7` or **Shader Packs**, Distant
+Horizons with **Enable Rendering**). It waits five seconds, sets
+`sighmonk_optional_visuals_notice` in the player's persistent data, and does not
+repeat.
 
 Keybinds are set to keep keyboard combinations unique. The mouse keeps its vanilla
 LMB/RMB/MMB actions, MB4 casts the spellbook spell and MB5 pings a location. The

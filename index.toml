@@ -1705,6 +1705,10 @@ file = "kubejs/server_scripts/sighmonk_migration.js"
 hash = "ad4bee3093ff636f8635b81cac94ba526939a8ac2c4003ba1e0b433d6e074122"
 
 [[files]]
+file = "kubejs/server_scripts/sighmonk_notice.js"
+hash = "e2e6ec5754d4eefff56e6f6cb9c06c28923d73840200b6387450979e5b41bb62"
+
+[[files]]
 file = "kubejs/server_scripts/sighmonk_playtest.js"
 hash = "610882b5adc0e5c965e4623b98557d04a29129819e95ad6a24908ec1f190ab86"
 
