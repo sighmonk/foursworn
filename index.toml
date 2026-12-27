@@ -494,7 +494,7 @@ hash = "f1e4349dbdb404ad09ea08343a0cf4240ad3f6673ae138ea6f47f6a4dbf636b4"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "053d7991953d6c3fbb7c01373114dae06010c612ade94994fc0a32a9e57d6607"
+hash = "478db32b38f23768501a498cd314818a23c97da8323ee13ec712b0e11b48f587"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-apotheosis-balance/data/apotheosis/rarities/common.json"
@@ -571,6 +571,246 @@ hash = "3fcba60ef2c3a09f6a6815e8ff25e86851e65ff168be3a0faf352bd665a2be65"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-frostmaw-lair/pack.mcmeta"
 hash = "eca2d88f09ff8d70d275ea8ee1bee0c673498fd14c8d1c704a504eda3da818d7"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/mob_bag.json"
+hash = "c391b954637d6fc8eac4f062b0afe3a8ed13196c4ef6ed7b15fc56ad67478b5e"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/diamond_chisel.json"
+hash = "12992519318b5f828e45a9af549bd27235b32a4e7a84c1f588bad2cfe59c3942"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/diamond_trowel.json"
+hash = "71e38e9249d5a321250d3d135486a97a30ca4ce5d6d8ac1c518791218f60c231"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/experience_flask.json"
+hash = "3922c0c513d76a0e57414bd61fe25eeeb3c969fad85ebf7a9c3e6649eb1ac6dc"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/grass_starter.json"
+hash = "0295768e730c62d825d9ac67029d4966fcd1d927281012f9f838d89e95fac3c4"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/hammer.json"
+hash = "0af5039064bcdc81d0dc96aec46e84fa384a2813acd69b9f9fd425c3f4b207b6"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/hardhat.json"
+hash = "2cf6796b37937a36056c01b2ac02a9d43fe9ed9a8f98c1c717a0de6b263d1de5"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/iron_chisel.json"
+hash = "1147e6e0812a32fed651d97c61bea26f332f4de3994b17803677ca2b5b74a7ec"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/iron_trowel.json"
+hash = "6f603213d26012f47799365a12806f1bb20efa84208c349d31b26eac331fbc6c"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/item_magnet.json"
+hash = "789b13e3011904e772c27ce4c2abb4eedc4649434f88cf568409a4a0873105cc"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/mob_bag.json"
+hash = "04458d6485cf2117384b6b0b73cbeee565148be01df7c65c19132fffb769d409"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/root.json"
+hash = "f42f8fb47da23c2c41eaf67f06d132409d65bfcf7ab282e4d62f71db24ed41b3"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/rope_ladder.json"
+hash = "5c4324112748bd7936e4d61f5d9fb04bebc3cc7f1f22ca3222f9bbcff0a1de67"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/tape_measure.json"
+hash = "527d92964df97fbf75e127c4aee9bcf98682ef33de82170b20d2adb3da307b0e"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/void_bucket.json"
+hash = "7598422250829cf65e085dff1e1a72f280c9b710e803d975a26fb71a1e77ca08"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/void_bundle.json"
+hash = "c42535df54abbd661c239c33a9dc4f21e284b177ad6149faa0e14b388fa32c68"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/advancement/visible/wrench.json"
+hash = "1d62face264b47a389f5425dba64d927f868b535e7f48a4a38e9f05f47b4f4f8"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/bag/give.mcfunction"
+hash = "e5d78749a66caaafb2f301fe59c9676939e7491c2b535fd904674afd36682e7f"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/bucket/give.mcfunction"
+hash = "7ede64760dd109862f286cd51df3b0607f4bbb5dde5cf020b76a28ac980fd74b"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/bundle/give.mcfunction"
+hash = "192f02a0e5feb7efa7b4f73734f702fcea9318220db8610c2a0ce04f71477707"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/chisel/give_diamond.mcfunction"
+hash = "74f7b15bfda2b73c1da0d135b0a1be92a6efbb2f3c90c35fd419c95ffd1e99a6"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/chisel/give_iron.mcfunction"
+hash = "13d4d56d736e447a7d148bfdb7c34925bf82f0d719fe3308e306ad8c6a508ffe"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/click_check.mcfunction"
+hash = "6bd45c77f3437a3ea858b686c5634121f6fb1f415a05265e649b23acd431ea80"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/flask/give.mcfunction"
+hash = "7a33e48174a599302a6573a005c8fc2385cd36d2aabce0bdbcb3000c02266bcc"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/flask/potion/setup.mcfunction"
+hash = "33ed942cdefec63e438ed6c79337e507499cf63ab883403fb701fa2946a8be23"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/grass/give.mcfunction"
+hash = "dd2d15a6bd2d46c3f4ce36f6ea3aaca0d35bd45c225c768d23a631f121298d93"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/hammer/check.mcfunction"
+hash = "7534a4297535324b0f4e0cd5a6f91d6c46f20affa20e8f9d53f8c280d06dd301"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/hammer/give.mcfunction"
+hash = "6d288b2096b03502542f712fe0d28a51442c27e84fa5fd770c48630d238775b7"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/hardhat/give.mcfunction"
+hash = "c381570c2c6206cd7cbd94907fbc04421a9f597e4a81989c3b243bb27335d936"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/hardhat/give_rare.mcfunction"
+hash = "20579ba71d75cbe9e54f1ce1186c1fdf8e85fd921b86cbd6c22a19b17a052fb9"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/ladder/break/check.mcfunction"
+hash = "32775ea903f4a642b1b89afa1c7206bd1c0b59788e5fc3914c3637731b55045a"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/ladder/break/spawn.mcfunction"
+hash = "dde13c443fbb6433c2e93690d2aeca2d9708a678f53d0acbdfc146ed8bfa4395"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/ladder/check.mcfunction"
+hash = "9a7bf590ed87fcfa1446f4ee8cc7e2e5ebf74cfcb2d1220d203b84da63ed99a0"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/ladder/give.mcfunction"
+hash = "a1a80440616e5e45f69e9e2e980015ddd662c76a39a29ddf87a94108662025c4"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/ladder/ray/hit.mcfunction"
+hash = "7147d6aef321de246e8f1d691c16b12a005f3217a0c14fc82844975f8bc86394"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/ladder/remove.mcfunction"
+hash = "35c290b4ac246b5079e00b601a22a27459c66f86d0234e985d588460e587a110"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/loaded.mcfunction"
+hash = "e889936642e366c9271e87e61374bf70207815e4cdc373c90f7bae83c975dcd2"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/magnet/give.mcfunction"
+hash = "ba24e5cf67146b3e63cc146818633a2252f592b67a0f2fcc80d1b1affa340e07"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/player.mcfunction"
+hash = "5176842f82e72a4e315dc064da7591f28b74acb33ef8fb177c0e50a5509be6b3"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/tape/give.mcfunction"
+hash = "26317887e0cfe4183018fa5f61e296d0ef54b82b5e189d06e4a1071ca9b69a29"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/trowel/give_diamond.mcfunction"
+hash = "49c68b04389cfab71d985b2eaf0c6c669f9849ef400354d4ff77f699a1f610be"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/trowel/give_iron.mcfunction"
+hash = "d35312a1e68e4065aa67bd91a41f7f8b64ba6aa7535b28ad24eb41a3690fa3a1"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/uninstall.mcfunction"
+hash = "ef38e94bdf4c532b7b12fc866d1206b1efa173dffa4310baedf44881032ac39d"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/function/wrench/give.mcfunction"
+hash = "59493a3e88d2c53dbdce5ea1c53e321fe8dfc841f9105a1a39d5b05e9732c601"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/diamond_chisel.json"
+hash = "a7d264dc2d075cc89814b313014b4d8cd55738f169142660a822554b785e7844"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/diamond_trowel.json"
+hash = "83622f8816ca878cdb38d5a23ba0beda45b03c3b532abaef0a3b22e9b87fdb29"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/experience_flask.json"
+hash = "1778c42ba04187f3fe51e2e495f35d3d1b6cd6c499bee162d54b03b910ce94d7"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/grass_starter.json"
+hash = "62e004a57261ccb64aa50652cb02c43067627ff97d593a293f738c0809104332"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/hammer.json"
+hash = "eb1e6627905ab2fa0359ad598a8e7c49272e1b512c8095c7a373cfee8ab83707"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/hardhat.json"
+hash = "c1617fe805d2386b91bc9207fb79c7f3fbe79b1e24e3b688aaa53be50255e9c4"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/iron_chisel.json"
+hash = "18b2c17b3cb30fb5c4b3dcc198484fe43acbe19604ae6cc896441cbaa64b54c0"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/iron_trowel.json"
+hash = "a9e75cb366b70dbd4cb8e679011135612abd84f18923a0ba3f6cdabb1b0d6e93"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/item_magnet.json"
+hash = "39d1fb7808f44cbc2cc75e1a20aff9e6ecdb1525954a8f684c9917e904b4388c"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/mob_bag.json"
+hash = "52a1b5a57b7aad50eca9e4860c946006ee55c93f3c4037cde226d22190d87cef"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/rope_ladder.json"
+hash = "832f963b002cf2e6aeb5dfe9258ad8b8c6f16db7dafa90c0c3b0ca8f35adca9a"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/tape_measure.json"
+hash = "43f3f9907af2b59a71b13dc6bc603b8bbe20029fd82d642614d8efe02fde8536"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/void_bucket.json"
+hash = "38465169c9cefedbb2446695353ffa4e966eb5caeeb998f9a76ac64cadc0d423"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/void_bundle.json"
+hash = "40f5ebcc214a38c6762765a9d489f4e46aa49fef74e4e5a295f327bedcb66fdd"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/data/jbt/recipe/wrench.json"
+hash = "c371d0cf7483715aec4cdb1a2d86f50a941a469d0175a7f4402fd998649d183e"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-jbt-items/pack.mcmeta"
+hash = "4079acbafa4a63bc08f58a3fce5ffca053043cea3afdb7bee41247da202da8c5"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-quest-data/data/minecraft/tags/function/tick.json"
@@ -1054,7 +1294,7 @@ hash = "c183c4d73ddb9744b347e080d5b95c63ffe84e6d56bd51be60a0d7154ed98b00"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-colourful-containers-dark-compat.zip"
-hash = "a56669db476bbf7758bad12516942b621422f2f42e0758bf6a2e1f6067202330"
+hash = "c6ecad4ead26cba8409b1bb8249af22c9dd0c45e3a3bd358441810d8d1918a39"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-colourful-containers-dark.zip"
@@ -1425,12 +1665,76 @@ file = "config/paxi/resourcepacks/sighmonk-mandalas-gui.zip"
 hash = "b57faea29a041b660cd495c66007eff08145a2fe94d53d4b12085fdb8f3c3a00"
 
 [[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/alexscaves/lang/en_us.json"
+hash = "6449a5e14f39c913b60d2dcea7c18b5fe710298ae195bd8fbd97c6d4ec789830"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/create/lang/en_us.json"
+hash = "c9f56ace031dddf8bf9b674bad64a073b642395395a81317c17e4a754842de2c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/ecologics/lang/en_us.json"
+hash = "4cb8b50cfcb12cea01531cb26ae7d2f3ffed616ff840a1999339529391e1d5c7"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/immersive_weathering/lang/en_us.json"
+hash = "1e58239220a3ef76668aafa4990a445d396e24ff3bc7cb17ffa055a2e1d24151"
+
+[[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/bookshelf2.json"
 hash = "f3b31e4bb681be52a9f1fdf359a2a9ac8c0c1a88a25f22ce4992ceea830a655c"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/bookshelf3.json"
 hash = "f3b31e4bb681be52a9f1fdf359a2a9ac8c0c1a88a25f22ce4992ceea830a655c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt1.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt10.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt11.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt12.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt2.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt3.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt4.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt5.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt6.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt7.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt8.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/dirt9.json"
+hash = "8d587b163561f16c7be3583c6d9df5b50f7df8194b9aba971342288bab1a2802"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross.json"
@@ -1550,7 +1854,7 @@ hash = "07624896cdaa83027029e34eeea336543b2e6c6c91027a0750606ed585effc58"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/dirt.png"
-hash = "908bdfaa996ee1218783783e203f80d065edd417320970517224d656c07f77c4"
+hash = "c56b49ab27b0fabca5a1d0b36438b976cd94a356f42d4fcdb144e5f416d4af0c"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/dirt_path_side.png"
@@ -1646,7 +1950,7 @@ hash = "b71ea8755775a485e3a56b0b9811be961f4401d150b727dea61c02f50ea04c38"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/regions_unexplored/lang/en_us.json"
-hash = "3668bc4b5a8d5d65177aac2f24128f969876ef9cc004a62ca9fb9885cef7d2e2"
+hash = "b4da256e4a55e5cf6ba3e93ffe39d37e84d444429c2c932e4c72bb8eb4198f98"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/arcanist.png"
@@ -1699,6 +2003,10 @@ hash = "33c0d0263b939c52dd3f77a2d570f9ef740d2ca11afe88f3ecf2dfadec47acb4"
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/sighmonk/textures/gui/skills/summoner_fighter.png"
 hash = "2abef14339acefb33872c4a30adee1457957813cc779d4b8d418544c4c25323f"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/subterrous/lang/en_us.json"
+hash = "4c391b3d976f4880d896fe9f35b8791208410d5cce08ce9afe5ba59626564ccf"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/twigs/lang/en_us.json"
@@ -1957,10 +2265,6 @@ file = "config/raidsenhanced/raidsenhanced.json"
 hash = "968c5dafa23eca5a0fc6f76b1ef6f1bf3fc6b786c0a0d0bd4411ffd7319c3928"
 
 [[files]]
-file = "config/recipeitemsync/server/recipeitemsync.json"
-hash = "8e30fbda3e971770173639668c3855286f5f478cf526992a32a60e05f77b73ad"
-
-[[files]]
 file = "config/regions_unexplored/common.json"
 hash = "526b2a71bb6d1c94bd4ddd292af1fce3fb4c0e036b061c5771e3ad1489a7c12c"
 
@@ -2035,6 +2339,18 @@ hash = "19c3815de7e94f8d255f1073b31dbb7380a3adf94a50ea82c142dd7ca0d08d25"
 [[files]]
 file = "kubejs/assets/create_ironworks/lang/en_us.json"
 hash = "c41266586a86ee9b09c9378803aa28eef8bbf58b0d2e892041d1881eec953610"
+
+[[files]]
+file = "kubejs/assets/mr_jakes_buildtools/lang/en_us.json"
+hash = "b29196d3120ba6871c45bdc2c85353c163cbab490b5238a2f0323634fe05057e"
+
+[[files]]
+file = "kubejs/assets/mr_jakes_buildtools/models/item/rope_ladder.json"
+hash = "38bbe186a52eb2a84786a283233a7e35050cb2b723bb7cabd859e7b283ddef0a"
+
+[[files]]
+file = "kubejs/assets/mr_jakes_buildtools/models/item/void_bundle.json"
+hash = "67af03762c7574d3dfcfe75aad2789751905c70fd297322651a1da3eaa498f01"
 
 [[files]]
 file = "kubejs/client_scripts/sighmonk_tooltips.js"
@@ -2173,6 +2489,10 @@ file = "kubejs/server_scripts/sighmonk_bosses.js"
 hash = "c77ad9e5ea0fd22894e1d73d871469f294528360eb535a999c3467985e047a4c"
 
 [[files]]
+file = "kubejs/server_scripts/sighmonk_jbt.js"
+hash = "a5ae37c68d5028d3755a83cf60ada04a8e57e4dc202d631082bc9f7b10b1722d"
+
+[[files]]
 file = "kubejs/server_scripts/sighmonk_migration.js"
 hash = "ad4bee3093ff636f8635b81cac94ba526939a8ac2c4003ba1e0b433d6e074122"
 
@@ -2210,11 +2530,15 @@ hash = "0eb0b40de2114b221f87cd61ed65d3a2208cb4ebb50d83067dcc7b947f9fec72"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_unification.js"
-hash = "2796f1dd7e7e7777414721f741f8fa3b36dfb76b82f274566405ce3b9046dd5d"
+hash = "2ac340b9e13a54376b052ecbbd2cb65e521ea14ced289fc0e1de6e2ca0a9efbd"
 
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_items.js"
 hash = "12ef57b203cdbc12bb9aeb12d936eddd9debcb7f7f4e52ad3596ecd5509af935"
+
+[[files]]
+file = "kubejs/startup_scripts/sighmonk_jbt.js"
+hash = "8ce8efec41b34cbdafc96a5bbbd11ecb7c9158bdd72aaf97b2aefdecb5b668e6"
 
 [[files]]
 file = "kubejs/startup_scripts/sighmonk_summon_items.js"
@@ -3253,11 +3577,6 @@ metafile = true
 [[files]]
 file = "mods/raidsenhanced.pw.toml"
 hash = "3ed916cae5f62882fc2cadb4ef8352edd3968dd4a0fb74bc904bec12b1849b96"
-metafile = true
-
-[[files]]
-file = "mods/recipe-item-sync.pw.toml"
-hash = "c88debb08d40a808763d5bcb0cf18b0aeefa984be92009f0060d88f141fe0eef"
 metafile = true
 
 [[files]]
