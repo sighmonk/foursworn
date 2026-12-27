@@ -156,10 +156,10 @@ what is drawn and clicking menus stays manual.
   `(` or use plain text.
 - A Prism launcher that is already open keeps the instance settings it loaded when
   it discovered the instance and writes them back over `instance.cfg` on launch.
-  Setting `JvmArgs=-Dsighmonk.testkit=true` (with `OverrideJavaArgs=true`) while the
-  launcher is open is overwritten on the next launch and the mod logs
-  `HTTP control is disabled`; the value takes effect after a launcher restart or
-  when the instance folder is created with the value already in place.
+  A `JvmArgs` edit made under a running launcher is overwritten on the next launch;
+  the testkit does not need `JvmArgs` any more, its switch is the
+  `config\sighmonk-testkit.toml` enable file written by
+  `agent-testkit.ps1 -Action install`.
 - `POST /world load` and `new` wait for a server tick to finish: `Minecraft.disconnect`
   ticks the client until the world is unloaded. `/sighmonk locate` runs eight
   blocking structure searches on the server thread and can hold that tick for
@@ -177,19 +177,24 @@ drive the running client: send a command as the local player, read chat, open a
 screen, take a screenshot, create or load a world and quit. It is never published;
 GameTests in that repository cover the mod code headlessly.
 
-- Install the jar into the agent instance's `mods` folder. The mods repository's
-  `scripts/launch-pack.ps1 -Module sighmonk-testkit` builds and copies it, then
-  launches the instance. Start the client with `-Dsighmonk.testkit=true` on the
-  game JVM: set `OverrideJavaArgs=true` and `JvmArgs=-Dsighmonk.testkit=true` in the
-  instance's `instance.cfg` (or add the argument in the Prism instance's Java
-  arguments); without it the mod logs `HTTP control is disabled` and opens no
-  listener. The launcher caches instance settings, see the Pitfalls entry before
-  editing `instance.cfg` under a running launcher.
-- The listener binds `127.0.0.1:25560` only (override with
-  `-Dsighmonk.testkit.port=...`), never a LAN address. Every request needs a token:
+- `.\scripts\agent-testkit.ps1 -Action install` copies the testkit jar into the
+  agent instance `minecraft\mods` and writes `minecraft\config\sighmonk-testkit.toml`
+  with `enabled = true`; the client picks both up at the next launch. The jar is
+  the newest build in a local `sighmonk-mods` clone (`-ModsRepo` or
+  `SIGHMONK_MODS`), else the `testkit-jar` artifact of the latest successful
+  `main` CI run in that repository (`gh run download`), else `-JarPath <jar>`. The
+  mods repository's `scripts/launch-pack.ps1 -Module sighmonk-testkit` builds and
+  copies the jar too, for a quick dev loop. `-Action uninstall` removes the jar,
+  the enable file and the token file again and `check-instance.ps1` lists a present
+  jar as an agent extra rather than drift. Without the enable file (or
+  `-Dsighmonk.testkit=true` on the game JVM, which overrides it) the mod logs
+  `HTTP control is disabled` and opens no listener.
+- The listener binds `127.0.0.1:25560` only (override with `port` in the enable file
+  or `-Dsighmonk.testkit.port=...`), never a LAN address. Every request needs a token:
   `Authorization: Bearer <token>` or `X-Testkit-Token: <token>`. The token is
-  generated on start into `minecraft\testkit.token` inside the agent instance (pass
-  `-Dsighmonk.testkit.token=...` to fix it); never print or commit it.
+  generated on start into `minecraft\testkit.token` inside the agent instance; put
+  `token = "..."` in the enable file or pass `-Dsighmonk.testkit.token=...` to fix
+  it; never print or commit it.
 - Endpoints, all JSON unless noted:
 
 | Method and path | Use |
@@ -209,6 +214,7 @@ cursor and the readiness waits; [tooling.md](tooling.md#agent-testkitps1) has ev
 flag:
 
 ```powershell
+.\scripts\agent-testkit.ps1 -Action install
 .\scripts\agent-testkit.ps1 -Action wait -TimeoutSeconds 240
 .\scripts\agent-testkit.ps1 -Action status
 .\scripts\agent-testkit.ps1 -Action world -Mode load -Name "Agent-smoke"
@@ -216,6 +222,7 @@ flag:
 .\scripts\agent-testkit.ps1 -Action screen -Screen skills -Category base
 .\scripts\agent-testkit.ps1 -Action screenshot -Out .\.agent\skills.png
 .\scripts\agent-testkit.ps1 -Action quit
+.\scripts\agent-testkit.ps1 -Action uninstall
 ```
 
 For raw calls the token is `minecraft\testkit.token` in the agent instance, sent as
