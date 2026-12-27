@@ -355,7 +355,7 @@ compatibility add-on comes after the pack it patches.
 | Colourful Containers - Modded Dark Mode GUI Compat 6 (Nolyoly) | `sighmonk-colourful-containers-dark-compat.zip` | All Rights Reserved, modpack use allowed | matching dark container GUIs for supported mods, including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated Core and Relics |
 | Low On Fire 1.4 (Haikis) | `sighmonk-low-on-fire.zip` | All Rights Reserved, modpack use allowed | lowers the first-person fire overlay without touching fire on the ground |
 
-The files are the authors', byte for byte, except the Stay True CTM cleanup from #520 and the leftover `warped_planks.properties` removed in #532.
+The files are the authors', byte for byte, except the Stay True CTM cleanup from #520, the leftover `warped_planks.properties` removed in #532, and the dead paths and stale blockstates removed in #538.
 Stay True, Stay True Compats Reforged,
 BetterVanillaBuilding and Vanilla Tweaks are `pack_format` 34 (Vanilla Tweaks
 declares `supported_formats` 34..75; BetterVanillaBuilding declares
@@ -392,6 +392,18 @@ CTM property files were removed. The leftover `warped_planks.properties` (it has
 `connectBlocks` without `matchBlocks`) still logged two Continuity errors and was
 removed in #532. The textures stay as shipped; no block appearance is intended to
 change.
+
+In #538 the bundled zips were also cleaned of unreachable assets and stale
+blockstates. Minecraft rejects resource paths containing spaces, so the dead
+entries under `assets/` were removed from Stay True (`old iron`, `cool netherrite`,
+`netherite no gold`, the alternate colormaps), Colourful Containers Dark
+(`OLD VILLAGERS` OptiGUI files) and its compat pack (two unreachable GUI textures).
+Stay True's invalid `cut_sandstone.json` and Compats's `cut_red_sandstone.json` used
+the pre-1.13 `axis` blockstate property that `minecraft:cut_sandstone` and
+`minecraft:cut_red_sandstone` do not have in 1.21.1; removing them lets the vanilla
+blockstates use Stay True's models. Compats's `farmersdelight/blockstates/tomatoes.json`
+now points `ropelogged=true` at Farmer's Delight 1.3.4's `tomatoes_old_stage*` models
+instead of the removed `tomatoes_vine_stage*`.
 
 BetterVanillaBuilding is beta5 (`BetterVanillaBuildingRemakeBeta5.zip`, Modrinth
 version `AZnBclmz`) with the author's permission for modpack use recorded in issue
