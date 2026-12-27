@@ -157,6 +157,32 @@ tier; trees run left to right, so tiers step along `x`.
   screen; a malformed tree shows "Invalid configuration" and logs the reason to
   `logs/latest.log` (search for `puffish_skills`).
 
+## Agent test loop
+
+An agent can run the pack without a human: the marked `Foursworn Agent` Prism
+instance, a headless dedicated server and the log tools stay outside the shipped
+files. Never drive or overwrite the player's `Foursworn 1.21.1` instance, and keep
+`.agent/` (state, server, world templates, the options backup) out of git.
+
+```powershell
+.\scripts\agent-game.ps1 -Action provision      # marked Foursworn Agent instance + sync
+.\scripts\agent-game.ps1 -Action launch -Offline Agent -WaitFor "Sound engine started"
+.\scripts\agent-log.ps1 -Summary                # grouped WARN/ERROR, noise separated
+.\scripts\agent-game.ps1 -Action stop
+.\scripts\agent-server.ps1 -Action provision    # headless NeoForge server in .agent\server
+.\scripts\agent-server.ps1 -Action start -TimeoutSeconds 480
+.\scripts\agent-server.ps1 -Action command -Command "list"
+.\scripts\agent-server.ps1 -Action stop
+```
+
+[docs/agent-testing.md](docs/agent-testing.md) is the walkthrough: the client loop,
+the headless server loop, world templates, and what a run can prove and what still
+needs the game window (skills screen, menus, rendering). `agent-log.ps1`,
+`agent-profile.ps1` and `agent-world.ps1` are documented in
+[docs/tooling.md](docs/tooling.md). Do not use quick play (`agent-game.ps1 -World`
+or Prism `-w`) until [#545](https://github.com/sighmonk/foursworn/issues/545) is
+fixed.
+
 ## Related
 
 - [sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) - NeoForge

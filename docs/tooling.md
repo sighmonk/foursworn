@@ -382,6 +382,10 @@ or written over by the script.
 running process, `C:\PrismLauncher\prismlauncher.exe` and the standard install
 folders. `-DryRun` prints what an action would do and changes nothing.
 
+The workflow across `agent-game.ps1`, `agent-log.ps1`, `agent-server.ps1`,
+`agent-profile.ps1` and `agent-world.ps1` - setup, loops and what a run can prove -
+is in [agent-testing.md](agent-testing.md).
+
 ## [agent-log.ps1](../scripts/agent-log.ps1)
 
 Log tools for a running or finished game, built on the same `latest.log` and
