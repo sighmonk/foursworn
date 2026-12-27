@@ -170,8 +170,10 @@ files. Never drive or overwrite the player's `Foursworn 1.21.1` instance, and ke
 .\scripts\agent-log.ps1 -Summary                # grouped WARN/ERROR, noise separated
 .\scripts\agent-game.ps1 -Action stop
 .\scripts\agent-server.ps1 -Action provision    # headless NeoForge server in .agent\server
-.\scripts\agent-testkit.ps1 -Action status      # with the testkit jar in the agent client
+.\scripts\agent-testkit.ps1 -Action install     # dev testkit jar + enable file
+.\scripts\agent-testkit.ps1 -Action status      # with the client running
 .\scripts\agent-testkit.ps1 -Action command -Command "sighmonk selfcheck" -WaitChat "sighmonk selfcheck version="
+.\scripts\agent-testkit.ps1 -Action uninstall   # remove the testkit again
 .\scripts\agent-server.ps1 -Action start -TimeoutSeconds 480
 .\scripts\agent-server.ps1 -Action command -Command "list"
 .\scripts\agent-server.ps1 -Action stop
@@ -183,6 +185,9 @@ needs the game window (skills screen, menus, rendering). The dev-only
 `sighmonk-testkit` jar in `sighmonk/sighmonk-mods` lets a script send commands to
 the running client, open screens, take screenshots and create or load a world; its
 protocol is in [docs/agent-testing.md](docs/agent-testing.md#client-testkit).
+`agent-testkit.ps1 -Action install` copies the jar (a local `sighmonk-mods` build
+or the `main` CI artifact) and its enable file into the agent instance, and
+`-Action uninstall` removes them.
 `agent-log.ps1`, `agent-profile.ps1` and `agent-world.ps1` are documented in
 [docs/tooling.md](docs/tooling.md). `agent-game.ps1 -Action launch -World <save>`
 uses Prism quick play and sets Remove Reloading Screen to show the initial loading
