@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:mob_bag"
+    },
+    "title": {
+      "translate": "jbt:adv_mob_bag_title",
+      "fallback": "Like a Lasso"
+    },
+    "description": {
+      "translate": "jbt:adv_mob_bag_desc",
+      "fallback": "Craft a Mob Bag"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:mob_bag"
+      }
+    }
+  }
+}

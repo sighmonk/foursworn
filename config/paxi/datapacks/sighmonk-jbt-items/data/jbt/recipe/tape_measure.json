@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " ii",
+    "pig"
+  ],
+  "key": {
+    "p": {
+      "item": "minecraft:light_weighted_pressure_plate"
+    },
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "mr_jakes_buildtools:tape_measure",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 1022095,
+      "minecraft:custom_data": {
+        "jbt_tape": true,
+        "jbt_tape_open": false
+      }
+    }
+  }
+}

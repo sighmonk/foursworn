@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:diamond_chisel"
+    },
+    "title": {
+      "translate": "jbt:adv_diamond_chisel_title",
+      "fallback": "Redecorator"
+    },
+    "description": {
+      "translate": "jbt:adv_diamond_chisel_desc",
+      "fallback": "Craft a Diamond Chisel"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/iron_chisel",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:diamond_chisel"
+      }
+    }
+  }
+}

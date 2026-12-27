@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "mr_jakes_buildtools:void_bundle"
+    },
+    "title": {
+      "translate": "jbt:adv_void_bundle_title",
+      "fallback": "Null and Void"
+    },
+    "description": {
+      "translate": "jbt:adv_void_bundle_desc",
+      "fallback": "Craft a Void Bundle"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "jbt:visible/root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "jbt:void_bundle"
+      }
+    }
+  }
+}

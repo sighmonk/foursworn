@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "s  ",
+    " ii"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "mr_jakes_buildtools:iron_trowel",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 102201,
+      "minecraft:max_damage": 750,
+      "minecraft:custom_data": {
+        "jbt_trowel": true,
+        "jbt_trowel_iron": true
+      }
+    }
+  }
+}

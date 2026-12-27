@@ -1,0 +1,1 @@
+give @p mr_jakes_buildtools:hardhat[minecraft:max_stack_size=1,minecraft:custom_model_data=102205,attribute_modifiers={modifiers:[{type:"minecraft:player.block_interaction_range",amount:2,slot:head,id:"jbt_hardhat_reach",operation:add_value}]}]

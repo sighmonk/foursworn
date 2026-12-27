@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "i i",
+    " i ",
+    " i "
+  ],
+  "key": {
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "mr_jakes_buildtools:wrench",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 1022097,
+      "minecraft:max_damage": 5000,
+      "minecraft:custom_data": {
+        "jbt_wrench": true
+      }
+    }
+  }
+}

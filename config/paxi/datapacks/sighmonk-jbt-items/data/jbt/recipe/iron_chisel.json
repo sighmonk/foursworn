@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "i  ",
+    "s  "
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "mr_jakes_buildtools:iron_chisel",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 102202,
+      "minecraft:max_damage": 350,
+      "minecraft:custom_data": {
+        "jbt_chisel": true,
+        "jbt_chisel_iron": true
+      }
+    }
+  }
+}

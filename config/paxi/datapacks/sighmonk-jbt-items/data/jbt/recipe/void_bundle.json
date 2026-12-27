@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " e ",
+    "sls",
+    " s "
+  ],
+  "key": {
+    "e": {
+      "item": "minecraft:ender_eye"
+    },
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "s": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "id": "mr_jakes_buildtools:void_bundle",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 1022095,
+      "minecraft:custom_data": {
+        "jbt_bundle": true
+      },
+      "minecraft:food": {
+        "nutrition": 0,
+        "saturation": 0.0,
+        "can_always_eat": true,
+        "eat_seconds": 2147483648.0
+      }
+    }
+  }
+}
