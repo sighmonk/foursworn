@@ -111,11 +111,12 @@ top.
 | `lithostitched: Couldn't find template pool reference: minecraft:` | A structure ships a jigsaw whose pool reference resolves to an empty path, so that piece falls back. No datapack JSON and no structure NBT in the instance carries an empty `pool`, so the jigsaw comes from mod code and cannot be attributed from the pack. | Ignore; the 2026-12-12 reports were single pieces at `-654, 19, 2009` and `87, 22, 1938`. |
 | `TagLoader: Couldn't load tag relics:relics` / `simplytooltips:simply_swords_compat` | A tag lists entries that no installed mod registers, so the tag loads empty. Nothing reads those two tags. | Ignore. |
 | `BiomeWrapper_neoforge: unable to serialize: net.minecraft.world.level.biome.Biome@...` | Distant Horizons 3.3.3 logged a WARN for every biome wrapper while generating LODs; one session reached ~265k lines. DH stays on 3.3.3 for SeedGen compatibility and the shipped config sets `globalFileMaxLevel = "ERROR"` and disables the world-gen/renderer/network file categories. | Fixed in the pack: the 2026-12-15 session (DH 3.3.3, shipped config) logged 0 lines. Re-enable a category in `config/DistantHorizons.toml` only while debugging DH. |
-| `EventBus: Exception caught during firing event: null` / `Cannot invoke "java.util.List.iterator()" because ... EntityGetter.players() is null` on `FinalizeSpawnEvent` from a DH world-gen thread | SeedGen's `TreeGrower`/`ModStructures` builds structures in a stand-in world whose `players()` is null; Apotheosis (`ApothMobEvents.finalizeMobSpawns`, identical in 8.9.0 and 8.9.1) calls `getNearestPlayer` there and throws. | Fixed in the pack: `config/seedgen.json` sets `"structures": false`; terrain, trees and water features in DH LODs stay on, real structures are unaffected. Restoring SeedGen structures brings the NPE back. |
+| `EventBus: Exception caught during firing event: null` / `Cannot invoke "java.util.List.iterator()" because ... EntityGetter.players() is null` on `FinalizeSpawnEvent` from a DH world-gen thread | SeedGen's `TreeGrower`/`ModStructures` builds structures in a stand-in world whose `players()` is null; Apotheosis (`ApothMobEvents.finalizeMobSpawns`, identical in 8.9.0 and 8.9.1) calls `getNearestPlayer` there and throws. | Fixed in the pack: `config/seedgen.json` keeps `"structures": false` when SeedGen is enabled, and ships `"enabled": false` because the shipped Distant Horizons config has rendering off. Turn DH and SeedGen on together, never with structures true. |
+| `ChunkAccess: Trying to mark a block for PostProcessing @ MutableBlockPos{...}, but this operation is not supported` | SeedGen paints mod feature blocks (leaves, kelp and similar) into its stand-in world; `ChunkAccess.markPosForPostprocessing` warns for each one. The 2026-12-27 session logged 4,280 lines at world start plus about 66k during play (70,518 WARN total), and SeedGen's stand-in bind held the server thread for 31.6 s at world start (`Seed Renderer is now generating LODs ... bound in 31626 ms`). | Fixed in the pack: `config/seedgen.json` defaults `"enabled": false`, matching the shipped `config/DistantHorizons.toml` (`rendererMode = "DISABLED"`, `enableRendering = false`). With SeedGen off the stand-in world is not created; enable it only together with DH. |
 | `AttributeMap: Ignoring unknown attribute 'forge:step_height_addition'` / `'forge:entity_gravity'` | Apothic Attributes 2.11.0 still applies the old Forge attribute ids on NeoForge 1.21.1, so vanilla drops those two modifiers. | [Upstream issue 116](https://github.com/Shadows-of-Fire/Apothic-Attributes/issues/116); harmless to gameplay, no log filter is shipped. |
 | `Chunksmith: worldgen fault diagnostic active` and `config/chunksmith/worldgen-faults.txt` | Chunksmith caught a vanilla worldgen error and kept it out of the server log. Faults are attributed per structure in the file. | Read the file and report the named datapack; `create_structures_arise:createmonsterroom`, then `pillagersteampunkairship` and `pillager_boat`, were the 2026-12-12/14 cases. The two pillager structures are now disabled by the structure-placement datapack. |
 | `C2ME HookCompatibility: Certain optimizations may be disabled because ChunkDataEvent.Save is used by: architectury ...` | One Architectury mod listens to chunk saves, which costs a C2ME serialisation optimisation. | Ignore unless that mod is removed. |
-| `C2ME` plus `ConcurrentModificationException` in `PersistentEntitySectionManager.updateChunkStatus` on world load | Vanilla walks a chunk section's entity list while something else mutates it; C2ME's chunk-system rewrite is what opens the window. The task fails, the game continues. | [Below](#the-c2me-entity-status-race). |
+| `ConcurrentModificationException` in `PersistentEntitySectionManager.updateChunkStatus` on world load | Cozy's Improved Wolves 2.3 and Improved Cats 2.3 replace a vanilla animal from `ServerLevel$EntityCallbacks.onTrackingStart` (`remove` + `addFreshEntity`), mutating the section's entity list while `updateChunkStatus` iterates it. The task aborts and the rest of that chunk's entities stay untracked (invisible spawn mobs until relog); C2ME's `rewrites-chunk-system` only opens the timing window. | Fixed in the pack: both Cozy mods were removed in #530 ([below](#entity-tracking-and-invisible-spawn-mobs)). |
 | `GeckoLib: Unable to parse animation: idle` / `sit` / `attack` / `attack_single` / `supernova` | Three mods ship animation JSON GeckoLib rejects; the affected mobs fall back to a static pose. | Ignore; owners are named [below](#animation-files-geckolib-rejects). |
 | `Failed to load function h-nigh:ref/tick/events/blood_moon/horde_mobs/zombies` or `.../bunk_blood_moon/.../zombies` | Horde Nights 1.3.15 has a selector typo (`@e[...],tag=!h-nigh.regened` instead of the second `tag` inside the brackets) on line 16 / line 14. | Fixed in the pack: full corrected function overrides live in `config/paxi/datapacks/sighmonk-tick-guards/`. |
 | `Couldn't load advancements: [h-nigh:...]` | Seven Horde Nights advancements inherit optional parents from Re-Fished (`fish-oh:...`) or Blaze and Cave (`blazeandcave:...`), which the pack does not install; the missing parent advances fail to load. | Ignore; the Horde Nights changelog says the Re-Fished case logs a harmless console error. |
@@ -251,10 +252,9 @@ encoding for `results` and `transitional_item`. A recipe that repairs a mod's da
 `kubejs/data/<namespace>/recipe/...` under the same id and path as the file being replaced;
 the KubeJS data pack wins over the mod jar.
 
-## The C2ME entity-status race
+## Entity tracking and invisible spawn mobs
 
-A fresh world logs one fatal task error, and long sessions log it again whenever new chunks
-are generated:
+World load could log a fatal task error, and new chunks could log it again:
 
 ```text
 [Server thread/ERROR] [net.minecraft.util.thread.BlockableEventLoop/FATAL]: Error executing task on Chunk source main thread executor for minecraft:overworld
@@ -269,18 +269,27 @@ java.util.ConcurrentModificationException: null
   at net.minecraft.server.MinecraftServer.prepareLevels
 ```
 
-The failing frame is vanilla. `updateChunkStatus` first records the chunk's new visibility
-and only then walks every existing section: it updates the section status and runs the
-entity callbacks over `EntitySection.getEntities()`, which is a plain `ArrayList` inside
-`ClassInstanceMultiMap` with no lock, while `addEntity` and `removeEntity` mutate it
-unsynchronised. The status change itself arrives from C2ME's chunk-system rewrite, which
-schedules `ChunkMap.onFullChunkStatusChange` from `TheChunkSystem.onItemUpgrade` on the
-chunk-source main thread instead of the vanilla `ChunkHolder` path. If another thread
-registers or removes an entity in that section while the task runs, the walk throws.
+The failing frame is vanilla. `updateChunkStatus` walks every entity section of the
+chunk and runs `startTracking` over `EntitySection.getEntities()`, a plain `ArrayList`
+inside `ClassInstanceMultiMap` with no lock. `startTracking` calls
+`ServerLevel$EntityCallbacks.onTrackingStart` for each entity. Two mods hooked that
+callback and replaced the entity:
 
-Measured on 2026-12-12, NeoForge 21.1.268, the pack's 214 server-side jars, fixed seed,
-fresh world each run, `-Xmx6G`. Every failing run logged exactly one exception, in the
-second after `Preparing start region for dimension minecraft:overworld`:
+- `cozys-improved-wolves` 2.3 `NativeWolfTrackingMixin` + `WolfReplacementHandler`
+- `cozys-improved-cats` 2.3 `NativeCatTrackingMixin` + `CatReplacementHandler`
+
+On `onTrackingStart` the handlers call `remove(...)` for the vanilla wolf or cat and
+`ServerLevel.addFreshEntity(...)` for their replacement at the same position. Both
+mutate the list being iterated, so the next `ArrayList$Itr.next()` throws. The chunk
+task aborts mid-sections; the remaining entities of that chunk never finish
+`startTracking`, so they stay invisible to the client until a relog retries tracking
+without the vanilla animal. That is the invisible spawn villagers and wolves reported
+on 2026-12-27 (#530).
+
+The stack pointed at C2ME because `TheChunkSystem.onItemUpgrade` posts
+`ChunkMap.onFullChunkStatusChange` to the chunk-source main thread at world load, when
+the spawn chunks' animals are already in their sections. The 2026-12-12 bisect
+(`-Xmx6G`, fixed seed, fresh worlds, 214 server-side jars) measured the timing:
 
 | Jar set | Runs | `ConcurrentModificationException` |
 | --- | --- | --- |
@@ -289,27 +298,17 @@ second after `Preparing start region for dimension minecraft:overworld`:
 | C2ME without `META-INF/jars/c2me-neoforge-rewrites-chunk-system-*.jar` | 2 | 0 |
 | C2ME without `notickvd` only | 1 | 1 |
 
-The same stack was already in the client logs of three separate sessions that day
-(`2026-12-12-4`, `-5` and `-6`; the last one logged it fifteen times in 45 minutes), so the
-dedicated runs reproduce the client behaviour rather than a server-only shape. Removing a
-different C2ME module keeps the exception, which places it in `rewrites-chunk-system` and
-not in C2ME as a whole.
-
-What it costs: the chunk visibility and the per-section status are written before the walk,
-so no chunk loses its status. Only the callback pass for the remaining entities of one
-section is skipped. No duplicated or missing entity has been observed in the pack's logs,
-and nothing in the stack names a mod, so the mutation source is anonymous. The worldgen
-suspects from the original report are not supported: the load-time failure happens before
-the first `icys-better-horses` chunk-generation spawn, and none of the fifteen session
-exceptions falls within two seconds of one.
-
-The pack cannot fix it. C2ME 0.4 ships every module as a jar-in-jar inside
-`c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar`, has no config switch for the chunk-system
-rewrite, and the pack does not ship modified jars. Removing the module (as in the table
-above) requires a doctored jar and is a diagnosis, not a shippable change. Re-check the
-same three-fresh-world run when C2ME is bumped; if the exception survives into a newer
-build and starts costing entities, dropping C2ME is the only pack-side lever.
-[#221](https://github.com/sighmonk/foursworn/issues/221) holds the bisect.
+That is why removing the C2ME module hid the exception: vanilla delivers the status
+change at another time. The mod-side cause is confirmed by the logs: 4 of 5 exceptions
+in `2026-12-26-1.log.gz` are logged 1 ms after
+`cozys-improved-wolves: Initializing legacy wolf data for <uuid>`, and
+`2026-12-25-3.log.gz` logs it 8 ms after the same line. The 2.3 jars (and Cozy's
+Improved Wolves 2.4.0, checked 2026-12-27) always replace from the tracking callback
+(the mixins target `ServerLevel$EntityCallbacks.onTrackingStart`), and neither mod
+offers a config switch. Both mods were removed from the pack in #530 so C2ME stays
+installed; do not re-add them until upstream moves replacement out of the tracking
+callback. The earlier C2ME bisect is
+[#221](https://github.com/sighmonk/foursworn/issues/221).
 
 ## Reading a log without reading everything
 

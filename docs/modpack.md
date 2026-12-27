@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-288 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+286 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -68,8 +68,7 @@ that directory is the authoritative list. The pieces that matter:
   CodxLib, the Apotheosis suite, Mowzie's Mobs and Cataclysm, Boss Checklist and
   its Incendium addon, Gateways to Eternity, Heracles, End Remastered with its
   Eye Config addon, Nyf's Spiders, Chested Companions, Critters and Companions,
-  the cat and wolf
-  overhauls, Enderman Overhaul and Creeper Overhaul, Born in Chaos with Mutant
+  Enderman Overhaul and Creeper Overhaul, Born in Chaos with Mutant
   Monsters and Illager Invasion, Horde
   Nights with Eternal Hunts and Raids: Enhanced, the golem mods, SereneSeasons,
   Immersive Weathering and TreeChop.
@@ -91,8 +90,8 @@ that directory is the authoritative list. The pieces that matter:
   checks, Alternate Current replaces redstone dust evaluation, Clumps merges XP
   orbs and Jasione caches the array returned by safe `Enum#values` calls to cut
   allocation pressure; all six are `side = "both"`, so they also run on the
-  integrated server. Jasione is on trial from #511; its `config/jasione.toml` is
-  left at defaults (optimization on, debug output off).
+  integrated server. Jasione was kept after its #511 trial; its `config/jasione.toml`
+  stays at defaults (optimization on, debug output off).
   Vanillin instanced-renders chests, shulkers, bells, minecarts and opt-in item
   displays through Flywheel (Create 6.0.10 bundles Flywheel 1.0.6), and Flerovium
   speeds item, particle and entity rendering; both are client-only. Vanillin with
@@ -257,6 +256,14 @@ CurseForge and asks to contact the author before distributing elsewhere.
   to `ConcurrentHashMap`. SeedGen's `@Accessor` still expects `HashMap`, so the
   pair crashes on world save. 3.3.3 is the newest 3.3 build on Modrinth and the
   one SeedGen 0.9.1 was built against; bump both together, never only DH.
+- **Cozy's Improved Wolves and Cozy's Improved Cats are not shipped** - both
+  replace a vanilla wolf or cat from `ServerLevel$EntityCallbacks.onTrackingStart`,
+  which mutates the chunk section's entity list while
+  `PersistentEntitySectionManager.updateChunkStatus` iterates it. The task aborts
+  and the rest of that chunk's entities stay invisible until relog (#530).
+  Improved Wolves 2.4.0 and Improved Cats 2.3.0 both still ship the same mixins,
+  and neither has a config switch, so do not re-add them until replacement runs
+  outside the tracking callback.
 
 **JEI is not shipped**: EMI is the recipe viewer, so nothing needs Just Enough
 Items any more. Keeping an old JEI broke Polymorph and Sophisticated Core,
@@ -338,7 +345,7 @@ compatibility add-on comes after the pack it patches.
 | --- | --- | --- | --- |
 | Glowing Ender Dragon (Eianex) | `sighmonk-glowing-ender-dragon/` | MIT, author allows modpack use | dragon, eyes, fireball and death textures |
 | Iron's Spells 'n Spellbooks Reimagined 1.8 (Waffy) | `sighmonk-irons-spells-reimagined/` | All Rights Reserved, author states "you can use this resource pack in your modpacks" | 3D models and GUI icons for the Iron's Spells weapons, staves and wands |
-| Stay True 1.21 (haimcyfly) | `sighmonk-stay-true.zip` | All Rights Reserved, author grants modpack use with credit | vanilla+ remaster of blocks, items and GUI widgets, with OptiFine connected-texture and leaf-colour extras, including its own bushy leaf models; CTM cleanup in #520 |
+| Stay True 1.21 (haimcyfly) | `sighmonk-stay-true.zip` | All Rights Reserved, author grants modpack use with credit | vanilla+ remaster of blocks, items and GUI widgets, with OptiFine connected-texture and leaf-colour extras and bushy leaf parents that `sighmonk-resources` overrides to cube-only shapes (#531); CTM cleanup in #520 |
 | Stay True Compats Reforged 1.21.1 hotfix (MoCreaturesRemade) | `sighmonk-stay-true-compats.zip` | MIT | Stay True compatibility for Create, Farmer's Delight, Biomes O' Plenty and Quark; CTM cleanup in #520 |
 | BetterVanillaBuilding beta5 (StefanJ2_) | `sighmonk-better-vanilla-building.zip` | All Rights Reserved, author granted modpack permission | vanilla+ retextures and models for wood families (planks, logs, doors, trapdoors, signs, pressure plates, buttons, fences and gates), bookshelves, sandstones, stone, terracotta, deepslate, mycelium, podzol, 3D rails and ladders, chests, boats and many item textures |
 | Vanilla Tweaks 1.21 selection (vanillatweaks.net) | `sighmonk-vanilla-tweaks.zip` | Vanilla Tweaks terms, modpack use allowed with credit | 40 selected modules: 3D models for bookshelves, chains, ladders, rails, iron bars, dripstone, amethyst, sugarcane, redstone, tiles, mace, mushrooms, vines, lily pads, stonecutters, sculk veins and glow lichen; utility, unobtrusive, particle, terrain, villager, item-hold and portal-sound tweaks |
@@ -347,7 +354,7 @@ compatibility add-on comes after the pack it patches.
 | Colourful Containers - Modded Dark Mode GUI Compat 6 (Nolyoly) | `sighmonk-colourful-containers-dark-compat.zip` | All Rights Reserved, modpack use allowed | matching dark container GUIs for supported mods, including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated Core and Relics |
 | Low On Fire 1.4 (Haikis) | `sighmonk-low-on-fire.zip` | All Rights Reserved, modpack use allowed | lowers the first-person fire overlay without touching fire on the ground |
 
-The files are the authors', byte for byte, except the Stay True CTM cleanup from #520.
+The files are the authors', byte for byte, except the Stay True CTM cleanup from #520 and the leftover `warped_planks.properties` removed in #532.
 Stay True, Stay True Compats Reforged,
 BetterVanillaBuilding and Vanilla Tweaks are `pack_format` 34 (Vanilla Tweaks
 declares `supported_formats` 34..75; BetterVanillaBuilding declares
@@ -368,8 +375,11 @@ Stay True is the build for 1.21 (`Stay_True_1.21.zip`, file 5493450). It contain
 (see [Connected textures need Continuity](#connected-textures-need-continuity)).
 Stay True already ships its own bushy leaf models and `_bushy` textures, so
 Motschen's Better Leaves is not shipped: it overlapped Stay True on 43 leaf files
-and only added per-mod leaf
-models the pack does not need. Stay True Compats Reforged's 1.21.1 file
+and only added per-mod leaf models the pack does not need. Stay True's nine bushy leaf
+parent models add two rotated `#bushy` planes that stick out past the block and
+z-fight across neighbouring leaves; `sighmonk-resources` overrides those parents with
+the cube element only (#531), so the leaf textures stay but the protruding planes are
+gone. Stay True Compats Reforged's 1.21.1 file
 (`hotfix_staytrue1.21.1.zip`, file 9836815) adds Create, Farmer's Delight, Biomes O'
 Plenty and Quark compatibility. Only Create and Farmer's Delight are installed, so the
 Biomes O' Plenty and Quark namespaces are unused. The add-on must load above Stay
@@ -377,8 +387,10 @@ True. For #520 both Stay True zips were cleaned of CTM references Continuity rej
 old or mistyped block and biome names were removed from the property lists, invalid
 `tintIndex` lines were dropped, the `_overlays/mushroom_stem_dirt/mushroom_stem.properties`
 overlay gained its missing `method=overlay`, and the 36 Biomes O' Plenty and Quark
-CTM property files were removed. The textures stay as shipped; no block appearance
-is intended to change.
+CTM property files were removed. The leftover `warped_planks.properties` (it has
+`connectBlocks` without `matchBlocks`) still logged two Continuity errors and was
+removed in #532. The textures stay as shipped; no block appearance is intended to
+change.
 
 BetterVanillaBuilding is beta5 (`BetterVanillaBuildingRemakeBeta5.zip`, Modrinth
 version `AZnBclmz`) with the author's permission for modpack use recorded in issue

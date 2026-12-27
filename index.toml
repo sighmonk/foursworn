@@ -1181,8 +1181,40 @@ file = "config/paxi/resourcepacks/sighmonk-mandalas-gui.zip"
 hash = "b57faea29a041b660cd495c66007eff08145a2fe94d53d4b12085fdb8f3c3a00"
 
 [[files]]
-file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/gui/advancements/backgrounds/adventure"
-hash = "8991f15896d9baf5fc31a8c9aac5b1975920bf1dd8f4a2f043678231e5d91464"
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross.json"
+hash = "ab960653da5a534646bb14a24624d0f715c8dac35b3e690bd51c665ffdb099c5"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross1.json"
+hash = "ab960653da5a534646bb14a24624d0f715c8dac35b3e690bd51c665ffdb099c5"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross2.json"
+hash = "ab960653da5a534646bb14a24624d0f715c8dac35b3e690bd51c665ffdb099c5"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross_birch.json"
+hash = "f6e97fdc76e78d0b0db2a5092e34d6b43699ec37a2adebc8adaef60d8ceabe53"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross_birch1.json"
+hash = "f6e97fdc76e78d0b0db2a5092e34d6b43699ec37a2adebc8adaef60d8ceabe53"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross_dark_oak.json"
+hash = "ab960653da5a534646bb14a24624d0f715c8dac35b3e690bd51c665ffdb099c5"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross_dark_oak1.json"
+hash = "ab960653da5a534646bb14a24624d0f715c8dac35b3e690bd51c665ffdb099c5"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross_spruce.json"
+hash = "c070a3c720e31c4ccd5be80fb942d522afc887f80900f04cbad3066bb983a371"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross_spruce1.json"
+hash = "ba9120d141ec94639895573f68ea79ced62e4df24cdc506ee3fa7ed20d30051c"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/regions_unexplored/lang/en_us.json"
@@ -1246,7 +1278,7 @@ hash = "8af8a55d1f227607a2908d60160273655b09e54b8e284b0e52e0c3122a23bf03"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/pack.mcmeta"
-hash = "6b9b8fd22ba693bae9f519cb78e1f75440867506fef7409043051bc1bf67a83d"
+hash = "e2e63094d979156899b5b566401abe7eef1d53c2f39d62bdee8e134d3b121a04"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-stay-true-compats.zip"
@@ -1254,7 +1286,7 @@ hash = "d57329987b6963d19470a0b1fadb82e72eacb3bc3feb79118ac0b81ec758a20d"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-stay-true.zip"
-hash = "0f7ef734dc4fa5401190104ed90039f3eba99f64599481e9bc8287f34a182912"
+hash = "b479bef695674609abef27c50994be9014fc9e1714bad4136480197100ea641e"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-vanilla-tweaks.zip"
@@ -1514,7 +1546,7 @@ hash = "3a06e656323ddfd8221469c3aebf0849e65638aa886d71ceb4cbf9e023b9787d"
 
 [[files]]
 file = "config/seedgen.json"
-hash = "ad3d8c1d2c75390d5de9e3aa566c8cb535f7e343b7cc14e0ec6e7d6d56ab48f5"
+hash = "2cf19e02f717f1cab94864c487237e17feba573b792e06b6a3628220c810e84e"
 
 [[files]]
 file = "config/serilum/villagernames.json"
@@ -2103,16 +2135,6 @@ metafile = true
 [[files]]
 file = "mods/coroutil.pw.toml"
 hash = "d901f874a1e09747b8d0d072c38c426eceead1f29c8ba36680f8f0082996b152"
-metafile = true
-
-[[files]]
-file = "mods/cozys-improved-cats.pw.toml"
-hash = "48a904dbaf282f99b2dd9857824836c97d078c97ce840b804bdcebc76c602bc4"
-metafile = true
-
-[[files]]
-file = "mods/cozys-improved-wolves.pw.toml"
-hash = "a471c795bb2587fc360ca3af20841117b325acd7b26ad8f26e119b87e164a7ce"
 metafile = true
 
 [[files]]
