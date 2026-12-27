@@ -412,7 +412,16 @@ version `AZnBclmz`) with the author's permission for modpack use recorded in iss
 #469, `CREDITS.md` and `credits.txt`; its own terms stay All Rights Reserved.
 It overlaps Stay True on 225 assets and Stay True Compats Reforged on 21
 (log tops, red sandstone models and the mangrove fence post), so it loads above
-both to keep its retextures intact and lets Stay True fill the rest. It sits below
+both to keep its retextures intact and lets Stay True fill the rest, except for the
+Stay True random-variant base textures that `sighmonk-resources` restores in #541.
+Without that override BetterVanillaBuilding replaced only the shared base texture
+while Stay True's numbered random variants kept their own textures, so 40 blocks
+randomly mixed the two packs' styles (polished andesite/diorite/granite bricks versus
+Stay True's vanilla-like polished tiles). `sighmonk-resources` also restores
+`dirt_path`'s top and side faces, the sandstone bottom faces and makes
+BetterVanillaBuilding's `bookshelf2`/`bookshelf3` models reuse the Vanilla Tweaks 3D
+bookshelf model from the same overlap; details are in
+[config.md](config.md#pack-owned-visuals). It sits below
 Vanilla Tweaks: they share 39 assets (rails, bookshelf, ladder, sticky piston,
 hanging signs, bee nest and rabbit stew), and Vanilla Tweaks keeps winning those
 because its 3D modules are the selected generation of those blocks.
