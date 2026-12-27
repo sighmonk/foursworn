@@ -177,8 +177,11 @@ files. Never drive or overwrite the player's `Foursworn 1.21.1` instance, and ke
 
 [docs/agent-testing.md](docs/agent-testing.md) is the walkthrough: the client loop,
 the headless server loop, world templates, and what a run can prove and what still
-needs the game window (skills screen, menus, rendering). `agent-log.ps1`,
-`agent-profile.ps1` and `agent-world.ps1` are documented in
+needs the game window (skills screen, menus, rendering). The dev-only
+`sighmonk-testkit` jar in `sighmonk/sighmonk-mods` lets a script send commands to
+the running client, open screens, take screenshots and create or load a world; its
+protocol is in [docs/agent-testing.md](docs/agent-testing.md#client-testkit).
+`agent-log.ps1`, `agent-profile.ps1` and `agent-world.ps1` are documented in
 [docs/tooling.md](docs/tooling.md). Do not use quick play (`agent-game.ps1 -World`
 or Prism `-w`) until [#545](https://github.com/sighmonk/foursworn/issues/545) is
 fixed.
