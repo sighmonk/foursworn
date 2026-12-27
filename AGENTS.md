@@ -170,6 +170,8 @@ files. Never drive or overwrite the player's `Foursworn 1.21.1` instance, and ke
 .\scripts\agent-log.ps1 -Summary                # grouped WARN/ERROR, noise separated
 .\scripts\agent-game.ps1 -Action stop
 .\scripts\agent-server.ps1 -Action provision    # headless NeoForge server in .agent\server
+.\scripts\agent-testkit.ps1 -Action status      # with the testkit jar in the agent client
+.\scripts\agent-testkit.ps1 -Action command -Command "sighmonk selfcheck" -WaitChat "sighmonk selfcheck version="
 .\scripts\agent-server.ps1 -Action start -TimeoutSeconds 480
 .\scripts\agent-server.ps1 -Action command -Command "list"
 .\scripts\agent-server.ps1 -Action stop
