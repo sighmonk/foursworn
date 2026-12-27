@@ -335,8 +335,8 @@ compatibility add-on comes after the pack it patches.
 | --- | --- | --- | --- |
 | Glowing Ender Dragon (Eianex) | `sighmonk-glowing-ender-dragon/` | MIT, author allows modpack use | dragon, eyes, fireball and death textures |
 | Iron's Spells 'n Spellbooks Reimagined 1.8 (Waffy) | `sighmonk-irons-spells-reimagined/` | All Rights Reserved, author states "you can use this resource pack in your modpacks" | 3D models and GUI icons for the Iron's Spells weapons, staves and wands |
-| Stay True 1.21 (haimcyfly) | `sighmonk-stay-true.zip` | All Rights Reserved, author grants modpack use with credit | vanilla+ remaster of blocks, items and GUI widgets, with OptiFine connected-texture and leaf-colour extras, including its own bushy leaf models |
-| Stay True Compats Reforged 1.21.1 hotfix (MoCreaturesRemade) | `sighmonk-stay-true-compats.zip` | MIT | Stay True compatibility for Create, Farmer's Delight, Biomes O' Plenty and Quark |
+| Stay True 1.21 (haimcyfly) | `sighmonk-stay-true.zip` | All Rights Reserved, author grants modpack use with credit | vanilla+ remaster of blocks, items and GUI widgets, with OptiFine connected-texture and leaf-colour extras, including its own bushy leaf models; CTM cleanup in #520 |
+| Stay True Compats Reforged 1.21.1 hotfix (MoCreaturesRemade) | `sighmonk-stay-true-compats.zip` | MIT | Stay True compatibility for Create, Farmer's Delight, Biomes O' Plenty and Quark; CTM cleanup in #520 |
 | BetterVanillaBuilding beta5 (StefanJ2_) | `sighmonk-better-vanilla-building.zip` | All Rights Reserved, author granted modpack permission | vanilla+ retextures and models for wood families (planks, logs, doors, trapdoors, signs, pressure plates, buttons, fences and gates), bookshelves, sandstones, stone, terracotta, deepslate, mycelium, podzol, 3D rails and ladders, chests, boats and many item textures |
 | Vanilla Tweaks 1.21 selection (vanillatweaks.net) | `sighmonk-vanilla-tweaks.zip` | Vanilla Tweaks terms, modpack use allowed with credit | 40 selected modules: 3D models for bookshelves, chains, ladders, rails, iron bars, dripstone, amethyst, sugarcane, redstone, tiles, mace, mushrooms, vines, lily pads, stonecutters, sculk veins and glow lichen; utility, unobtrusive, particle, terrain, villager, item-hold and portal-sound tweaks |
 | Mandala's GUI - Dark mode 3.1 (CesarZorak) | `sighmonk-mandalas-gui.zip` | Apache License 2.0, modpack use allowed with credit | dark UI for the HUD (hotbar, hearts, armour, food, air, crosshair, XP bar), widgets, chat, books, advancements and the rest of the vanilla screens |
@@ -344,7 +344,8 @@ compatibility add-on comes after the pack it patches.
 | Colourful Containers - Modded Dark Mode GUI Compat 6 (Nolyoly) | `sighmonk-colourful-containers-dark-compat.zip` | All Rights Reserved, modpack use allowed | matching dark container GUIs for supported mods, including Curios, Create, Farmer's Delight, Iron's Spells, Apotheosis, Sophisticated Core and Relics |
 | Low On Fire 1.4 (Haikis) | `sighmonk-low-on-fire.zip` | All Rights Reserved, modpack use allowed | lowers the first-person fire overlay without touching fire on the ground |
 
-The files are the authors', byte for byte. Stay True, Stay True Compats Reforged,
+The files are the authors', byte for byte, except the Stay True CTM cleanup from #520.
+Stay True, Stay True Compats Reforged,
 BetterVanillaBuilding and Vanilla Tweaks are `pack_format` 34 (Vanilla Tweaks
 declares `supported_formats` 34..75; BetterVanillaBuilding declares
 `supported_formats` 34..1000 with matching `min_format` and `max_format`);
@@ -369,7 +370,12 @@ models the pack does not need. Stay True Compats Reforged's 1.21.1 file
 (`hotfix_staytrue1.21.1.zip`, file 9836815) adds Create, Farmer's Delight, Biomes O'
 Plenty and Quark compatibility. Only Create and Farmer's Delight are installed, so the
 Biomes O' Plenty and Quark namespaces are unused. The add-on must load above Stay
-True.
+True. For #520 both Stay True zips were cleaned of CTM references Continuity rejects:
+old or mistyped block and biome names were removed from the property lists, invalid
+`tintIndex` lines were dropped, the `_overlays/mushroom_stem_dirt/mushroom_stem.properties`
+overlay gained its missing `method=overlay`, and the 36 Biomes O' Plenty and Quark
+CTM property files were removed. The textures stay as shipped; no block appearance
+is intended to change.
 
 BetterVanillaBuilding is beta5 (`BetterVanillaBuildingRemakeBeta5.zip`, Modrinth
 version `AZnBclmz`) with the author's permission for modpack use recorded in issue
