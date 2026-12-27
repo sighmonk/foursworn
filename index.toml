@@ -810,11 +810,11 @@ hash = "c183c4d73ddb9744b347e080d5b95c63ffe84e6d56bd51be60a0d7154ed98b00"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-colourful-containers-dark-compat.zip"
-hash = "b65feaa2cbd9a7168bb13385ca85fa275c653435060abcf6f8cc65aee2067919"
+hash = "a56669db476bbf7758bad12516942b621422f2f42e0758bf6a2e1f6067202330"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-colourful-containers-dark.zip"
-hash = "c828063ee8261503914cad4d135f9a124192614e71e06e5876d6329fce7543f1"
+hash = "0c4269e25a3ad2439365bf92137b54556d464f893c9cb0f551b8410cdcdd8d59"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-glowing-ender-dragon/assets/minecraft/textures/entity/enderdragon/dragon.png"
@@ -1282,11 +1282,11 @@ hash = "e2e63094d979156899b5b566401abe7eef1d53c2f39d62bdee8e134d3b121a04"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-stay-true-compats.zip"
-hash = "d57329987b6963d19470a0b1fadb82e72eacb3bc3feb79118ac0b81ec758a20d"
+hash = "0a454ccdac94d9df2b746f410d5b0ed33ae4e243ae8678c3fa56e250739c5493"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-stay-true.zip"
-hash = "b479bef695674609abef27c50994be9014fc9e1714bad4136480197100ea641e"
+hash = "7f7b08de9337195f8889640544f716b05b2ac8dbc5ddf79538c47f8849d92eea"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-vanilla-tweaks.zip"
