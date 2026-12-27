@@ -377,6 +377,52 @@ or written over by the script.
 running process, `C:\PrismLauncher\prismlauncher.exe` and the standard install
 folders. `-DryRun` prints what an action would do and changes nothing.
 
+## [agent-log.ps1](../scripts/agent-log.ps1)
+
+Log tools for a running or finished game, built on the same `latest.log` and
+`client-log-patterns.json` that [check-client-log.ps1](../scripts/check-client-log.ps1)
+uses. Pick one mode per run.
+
+```powershell
+.\scripts\agent-log.ps1 -Wait "joined the game" -TimeoutSeconds 60
+.\scripts\agent-log.ps1 -Chat -Since "\[CHAT\] /spark" -Until "Stopping!"
+.\scripts\agent-log.ps1 -Spark
+.\scripts\agent-log.ps1 -Summary
+.\scripts\agent-log.ps1 -Summary -Since "Preparing spawn area" -Until "Stopping!"
+.\scripts\agent-log.ps1 -Crash
+```
+
+- `-Wait <regex>` prints the first matching line and exits `0`; it only looks at lines
+  written after the script started (pass `-IncludeExisting` to match the current
+  contents). It keeps polling through a missing file or a rotation and exits `1`
+  after `-TimeoutSeconds` (120 by default). `-WaitFor` on `agent-game.ps1` is for the
+  launch; this one is for a running game (`[CHAT]` output, `joined the game`,
+  `Stopping!`).
+- `-Chat` prints `[CHAT]` lines from the `ChatComponent` logger only - mixin debug
+  lines contain `[CHAT]` too. `-Since <regex>` starts the window at the first line
+  matching the marker and `-Until <regex>` ends it at the first later match, both
+  inclusive. `-Since` that matches nothing exits `1`; a missing `-Until` reads to the
+  end of the file.
+- `-Spark` lists spark profile links newest first, merged from
+  `minecraft\config\spark\activity.json` and the log (`[CHAT]` lines and the
+  server-side copy), so the link that lands in chat is on stdout.
+  `-Wait "spark\.lucko\.me/"` waits for the next upload when the profiler is still
+  running.
+- `-Summary` groups WARN/ERROR/FATAL lines by logger and message signature with
+  counts and the first line number. Lines matching an `ignore` entry in
+  `client-log-patterns.json` are counted per pattern as noise; hits on a failure
+  pattern print as `FAIL ... (see <doc>)` like `check-client-log.ps1`; the rest are
+  the actionable groups (top 15). It also reports the newest crash report and
+  `config\chunksmith\worldgen-faults.txt`.
+- `-Crash` prints every crash report newest first: path, write time, `Description:`,
+  `Time:` and the first exception line.
+
+The instance is `-InstancePath`, else the marked `Foursworn Agent` instance, else
+the one packwiz instance; `-LogPath` reads a single file and takes the instance
+from a `<minecraft>\logs\` path when `-InstancePath` is not given. `-Since`,
+`-Until` apply to `-Chat` and `-Summary`; `-IncludeExisting` and `-TimeoutSeconds`
+apply to `-Wait`.
+
 ## packwiz commands
 
 Run these from the repository root. `packwiz.exe` lives in the gitignored `tools/`,
