@@ -51,6 +51,9 @@ reaches a player.
   third-party log lines that are safe to ignore.
 - [tooling.md](tooling.md) - what each script does, packwiz commands for adding
   and bumping mods, and troubleshooting.
+- [agent-testing.md](agent-testing.md) - the agent test loop: the marked
+  `Foursworn Agent` Prism instance, the headless server, log tools, world
+  templates, and what still needs the game window.
 - [join-disconnect.md](join-disconnect.md) - "connection lost" on world join: the
   runbook, the `scripts/payload-probe.ps1` probe that names the sending mod, the
   Heracles quest-sync case, and the dead ends worth skipping. Start here when a join
