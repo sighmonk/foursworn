@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-289 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+292 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -101,7 +101,11 @@ that directory is the authoritative list. The pieces that matter:
   frames on the client; it is client-only, on trial from #510, and ships no config
   file. Async Logger moves log4j message encoding and I/O off the calling thread;
   it is client-only per Modrinth (server-unsupported), on trial from #507, and ships
-  no config override.
+  no config override. AsyncParticles moves particle simulation and vertex work off
+  the main thread and supports GPU particle rendering; it is client-only, on trial
+  from #508 (alpha build), and ships no config override (Cloth Config is present for
+  its options screen). Krypton Reno optimises the network stack; it is
+  `side = "both"`, on trial from #512, and ships no config file.
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration and Inventory Interactions, Quick Stack Inventory, Waystones with
@@ -171,7 +175,9 @@ its own unlock function but still appears in EMI and crafts normally.
   damage indicators, better mods button, smart completion, villager names, Ping
   Wheel, No Chat Reports, Cherished Worlds for bookmarking favourite saves and
   Chat Animation for smooth chat text, plus YUNG's Menu Tweaks for the title and
-  settings screens.
+  settings screens. Not Enough Recipe Book removes the vanilla recipe book and its
+  per-player recipe data; EMI remains the recipe viewer. It requires ShatterLib |
+  OctoLib, already in the pack, and is on trial from #513 with no shipped config.
 - **Performance and rendering**: Sodium 0.6.13, spark, Lithium, c2me,
   FerriteCore, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
   AllTheLeaks, OBE, CreateBetterFps, Distant Horizons 3.3.3 with SeedGen,
