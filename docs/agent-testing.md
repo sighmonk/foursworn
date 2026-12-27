@@ -45,6 +45,12 @@ When a check needs the real client:
 .\scripts\agent-game.ps1 -Action stop
 ```
 
+To land in a prepared save instead of the main menu:
+
+```powershell
+.\scripts\agent-game.ps1 -Action launch -World "Agent-smoke" -Offline Agent -WaitFor "joined the game" -TimeoutSeconds 300
+```
+
 - `launch` starts the instance through the Prism CLI. `-Offline <name>` uses an
   offline account and needs no Microsoft login; without it Prism uses its configured
   profile (`-Profile <name>` picks one).
@@ -56,10 +62,13 @@ When a check needs the real client:
   WARN/ERROR/FATAL with the documented noise separated, `-Chat` prints command and
   chat output, `-Spark` lists spark links from `activity.json` and the log, and
   `-Wait <regex>` blocks until a line shows up.
-- Do not use `-World` (Prism `-w`, quick play): the integrated server crashes on
-  world start with `Cannot get config value before config is loaded` from Iron's
-  Spellbooks, see [#545](https://github.com/sighmonk/foursworn/issues/545). Open the
-  world from the world list.
+- `-World <save>` launches into a save through Prism quick play (`-w`). Quick play
+  needs Remove Reloading Screen's `hideOverlays = "RELOADING"` in the agent instance
+  `config\rrls.toml`: with the mod's default `ALL` the title screen appears before
+  mod loading finishes and the world starts too early (see
+  [performance.md](performance.md#remove-reloading-screen-and-quick-play)). The
+  script sets the value before a `-World` launch and leaves it in place; the initial
+  loading screen is then shown on later launches too.
 
 ## Headless server runs
 
