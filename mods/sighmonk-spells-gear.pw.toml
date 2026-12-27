@@ -3,6 +3,6 @@ filename = "sighmonk_spells_gear-1.2.2.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.33.0/sighmonk_spells_gear-1.2.2.jar"
+url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.34.0/sighmonk_spells_gear-1.2.2.jar"
 hash-format = "sha256"
-hash = "e1fd9126c476c56bb8d8984b22dec26c2afe0fb93f2d9156f9cf788751eb36e6"
+hash = "5a721426c7b82a965a1bd704bb64c2c016a78b08498c9a2b1652b087a38ee65b"

@@ -3,6 +3,6 @@ filename = "sighmonk_advancements-0.1.7.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.33.0/sighmonk_advancements-0.1.7.jar"
+url = "https://github.com/sighmonk/sighmonk-mods/releases/download/v0.34.0/sighmonk_advancements-0.1.7.jar"
 hash-format = "sha256"
-hash = "58a9f48cc1b6657849dae64bcfc9ca37cbcbd342b5c79295902acad6af2456e4"
+hash = "aa968e3ccac439e55b9d46771c133c2fca69c63d4a80eff9f9f7ed071602f1a6"
