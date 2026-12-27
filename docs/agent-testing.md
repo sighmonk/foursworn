@@ -116,16 +116,16 @@ waiting for generation in the client; open it from the world list.
 | Quests, advancements, recipes and structure data | headless server log and commands |
 | Server tick behaviour, `Can't keep up`, spark profile | headless server and the spark link |
 | Rendering, Sodium/Iris, model and texture warnings, keybinds | client log only |
-| Skills screen renders without "Invalid configuration" | client, screen has to be opened |
-| FancyMenu title screen, menus and buttons | client, screen has to be opened |
-| Singleplayer-only behaviour (integrated server, LAN) | client, world has to be opened |
+| Skills screen renders without "Invalid configuration" | client with `sighmonk-testkit` (`POST /screen/skills`, then `GET /screens` and `GET /screenshot`) |
+| FancyMenu title screen, menus and buttons | client with `sighmonk-testkit` screenshot; clicking still needs a human |
+| Singleplayer-only behaviour (integrated server, LAN) | client with `sighmonk-testkit` (`POST /world new\|load`, `POST /command`, `GET /chat`) |
 
 The [playtest checklist](playtest.md#040-smoke-test) splits the same way: the items
 that are commands or world state (operator commands, the End gate, quest and reward
 state, worldgen checks with `/execute in` and `/tp`, spark profiles) can be driven
-with `agent-server.ps1`; every item that says "open the skills screen", "check the
-title screen" or "shrink the window" stays manual until the client can be commanded
-(see below).
+with `agent-server.ps1`; the items that open a screen or need a running singleplayer
+client can be driven with [sighmonk-testkit](#client-testkit) below, while checking
+what is drawn and clicking menus stays manual.
 
 ## Pitfalls
 
@@ -142,9 +142,50 @@ title screen" or "shrink the window" stays manual until the client can be comman
 - `rcon.password`, the spark links and the state files stay in `.agent\`; never
   print the password or commit the folder.
 
-## Later
+## Client testkit
 
-`sighmonk-testkit` ([sighmonk/sighmonk-mods#223](https://github.com/sighmonk/sighmonk-mods/issues/223))
-is a dev-only mod that will let a script send commands to the running client, open
-screens and take screenshots, closing the gap for the screen and singleplayer
-checks; GameTests in that repository cover the mod code headlessly.
+The dev-only `sighmonk-testkit` module in
+[sighmonk/sighmonk-mods](https://github.com/sighmonk/sighmonk-mods) lets a script
+drive the running client: send a command as the local player, read chat, open a
+screen, take a screenshot, create or load a world and quit. It is never published;
+GameTests in that repository cover the mod code headlessly.
+
+- Install the jar into the agent instance's `mods` folder. The mods repository's
+  `scripts/launch-pack.ps1 -Module sighmonk-testkit` builds and copies it, then
+  launches the instance. Start the client with `-Dsighmonk.testkit=true` on the
+  game JVM (add it to the Prism instance's Java arguments, or `JvmArgs=` in
+  `instance.cfg`); without it the mod logs `HTTP control is disabled` and opens no
+  listener.
+- The listener binds `127.0.0.1:25560` only (override with
+  `-Dsighmonk.testkit.port=...`), never a LAN address. Every request needs a token:
+  `Authorization: Bearer <token>` or `X-Testkit-Token: <token>`. The token is
+  generated on start into `minecraft\testkit.token` inside the agent instance (pass
+  `-Dsighmonk.testkit.token=...` to fix it); never print or commit it.
+- Endpoints, all JSON unless noted:
+
+| Method and path | Use |
+| --- | --- |
+| `GET /health` | Liveness and the mod id. |
+| `POST /command` | Plain command text (leading `/` optional) or `{"command":"..."}`; runs as the local player, `409` until a world is loaded. |
+| `GET /chat?since=N` | Received chat lines with `index`, `text` and `system`; `?since=` returns only newer lines. |
+| `GET /screens` | `current`, `currentClass`, `available`, `inWorld`, `ready` and `world`; wait for `ready:true` before changing worlds. |
+| `POST /screen/skills` | Opens the Pufferfish Skills screen (`?category=base` or `/screen/skills/base` picks a category); `POST /screen/advancements` opens vanilla advancements. |
+| `GET /screenshot` | `image/png` of the current frame. |
+| `POST /world new\|load <name>` | `new` creates a save and refuses an existing one; `load` opens an existing save. Also `/world/new/<name>`, `/world/load/<name>` or JSON `{"action":"new","name":"..."}`. |
+| `POST /quit` | Stops the client cleanly. |
+
+A PowerShell session against the agent instance:
+
+```powershell
+$token = (Get-Content "$env:APPDATA\PrismLauncher\instances\Foursworn Agent\minecraft\testkit.token" -Raw).Trim()
+$headers = @{ Authorization = "Bearer $token" }
+Invoke-RestMethod -Uri http://127.0.0.1:25560/screens -Headers $headers
+Invoke-RestMethod -Uri http://127.0.0.1:25560/command -Method Post -Headers $headers -Body 'sighmonk locate'
+Invoke-RestMethod -Uri 'http://127.0.0.1:25560/chat?since=0' -Headers $headers
+Invoke-RestMethod -Uri 'http://127.0.0.1:25560/screen/skills?category=base' -Method Post -Headers $headers
+Invoke-WebRequest -Uri http://127.0.0.1:25560/screenshot -Headers $headers -OutFile .\skills.png -UseBasicParsing
+Invoke-RestMethod -Uri http://127.0.0.1:25560/quit -Method Post -Headers $headers
+```
+
+The full endpoint contract is in
+[sighmonk/sighmonk-mods AGENTS.md](https://github.com/sighmonk/sighmonk-mods/blob/main/AGENTS.md#agent-tooling).
