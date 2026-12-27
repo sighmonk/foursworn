@@ -1,4 +1,6 @@
 {
+  "block.regions_unexplored.bamboo_leaves": "Wild Bamboo Leaves",
+  "block.regions_unexplored.icicle": "Cave Icicle",
   "block.regions_unexplored.maple_branch": "Autumn Maple Branch",
   "block.regions_unexplored.maple_button": "Autumn Maple Button",
   "block.regions_unexplored.maple_door": "Autumn Maple Door",
@@ -17,6 +19,11 @@
   "block.regions_unexplored.maple_stairs": "Autumn Maple Stairs",
   "block.regions_unexplored.maple_trapdoor": "Autumn Maple Trapdoor",
   "block.regions_unexplored.maple_wood": "Autumn Maple Wood",
+  "block.regions_unexplored.mossy_stone": "Mossy Rock",
+  "block.regions_unexplored.orange_maple_leaves": "Autumn Orange Maple Leaves",
+  "block.regions_unexplored.red_maple_leaves": "Autumn Red Maple Leaves",
+  "block.regions_unexplored.stripped_maple_log": "Stripped Autumn Maple Log",
+  "block.regions_unexplored.stripped_maple_wood": "Stripped Autumn Maple Wood",
   "item.regions_unexplored.maple_boat": "Autumn Maple Boat",
   "item.regions_unexplored.maple_chest_boat": "Autumn Maple Boat with Chest"
 }
