@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-286 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+287 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -96,7 +96,8 @@ that directory is the authoritative list. The pieces that matter:
   displays through Flywheel (Create 6.0.10 bundles Flywheel 1.0.6), and Flerovium
   speeds item, particle and entity rendering; both are client-only. Vanillin with
   shaders enabled needs Colorwheel, which is not shipped; shaders are off by
-  default.
+  default. Gnetum spreads HUD updates over multiple frames; it is client-only, on
+  trial from #509, and ships no config file.
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration and Inventory Interactions, Quick Stack Inventory, Waystones with

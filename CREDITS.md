@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 286 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 287 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -141,6 +141,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Gateways to Eternity | Shadows-of-Fire | All Rights Reserved | [Modrinth](https://modrinth.com/mod/gateways-to-eternity) |
 | Geckolib | Gecko, DerToaster98, KyoSleep, mchorse, Tslat, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/geckolib) |
 | GlitchCore | Adubbz | All Rights Reserved | [Modrinth](https://modrinth.com/mod/glitchcore) |
+| Gnetum | decce6 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/gnetum) |
 | Golem Spawn Fix | bo_bo | All Rights Reserved | [Modrinth](https://modrinth.com/mod/golem-spawn-fix) |
 | Guard Villagers | seymourimadeit | Custom | [Modrinth](https://modrinth.com/mod/guard-villagers) |
 | Horde Nights | Bowswa, rainzy | All Rights Reserved | [Modrinth](https://modrinth.com/mod/blood-moon) |
