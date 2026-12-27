@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 288 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 289 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -34,6 +34,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | AppleSkin | squeek502 | The Unlicense | [Modrinth](https://modrinth.com/mod/appleskin) |
 | Architectury API | Juuz, MaxNeedsSnacks | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/architectury-api) |
 | Artifacts | ochotonida, florens | MIT License | [Modrinth](https://modrinth.com/mod/artifacts) |
+| Async Logger | decce6 | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/asynclogger) |
 | AttributeFix | Darkhax | GNU Lesser General Public License v2.1 only | [Modrinth](https://modrinth.com/mod/attributefix) |
 | Axes Are Weapons | Fourmisain | MIT License | [Modrinth](https://modrinth.com/mod/axes-are-weapons) |
 | AzureLib | AzureDoom, DerToaster98, ZigyTheBird | MIT License | [Modrinth](https://modrinth.com/mod/azurelib) |
@@ -241,7 +242,7 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | sighmonk's Spells & Gear | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | sighmonk's Summons | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
 | sighmonk's Tokens | Sighmonk | All Rights Reserved, modpack use allowed | [GitHub](https://github.com/sighmonk/sighmonk-mods/releases) |
-| Simple Voice Chat | henkelmax, BreadLoaf, Stridey | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
+| Simple Voice Chat | henkelmax | All Rights Reserved | [Modrinth](https://modrinth.com/mod/simple-voice-chat) |
 | Simply Tooltips | Sweenus | Timefall Development License 1.2 | [Modrinth](https://modrinth.com/mod/simply-tooltips) |
 | Sinytra Connector | Su5eD | MIT License | [Modrinth](https://modrinth.com/mod/connector) |
 | Smart Completion | endorh | MIT License | [Modrinth](https://modrinth.com/mod/smart-completion) |
