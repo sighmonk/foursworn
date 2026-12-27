@@ -1,6 +1,6 @@
 # Credits
 
-Foursworn ships 288 mods. Every one of them is the work of its authors and keeps
+Foursworn ships 286 mods. Every one of them is the work of its authors and keeps
 its own licence; the pack pins versions and links to the official download. The files it
 carries itself are the CurseForge-only jars listed under [Bundled files](#bundled-files),
 because a `.mrpack` cannot link to them, and the resource packs listed under
@@ -81,8 +81,6 @@ because a `.mrpack` cannot link to them, and the resource packs listed under
 | Continuity | Pepper_Bell | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/continuity) |
 | Controlling | jaredlll08 | MIT License | [Modrinth](https://modrinth.com/mod/controlling) |
 | CoroUtil | Corosus | All Rights Reserved | [Modrinth](https://modrinth.com/mod/coroutil) |
-| Cozy's Improved Cats | cozycharm | GNU Lesser General Public License v3.0 only | [Modrinth](https://modrinth.com/mod/cozys-improved-cats) |
-| Cozy's Improved Wolves | cozycharm | GNU Lesser General Public License v3.0 or later | [Modrinth](https://modrinth.com/mod/cozys-improved-wolves) |
 | Create | simibubi, IThundxr | Create Mod License | [Modrinth](https://modrinth.com/mod/create) |
 | Create Crafts & Additions | mrh0 | MIT License | [Modrinth](https://modrinth.com/mod/createaddition) |
 | Create Waystones Recipes | Reggarf | All Rights Reserved | [Modrinth](https://modrinth.com/mod/create-waystones-recipes) |
