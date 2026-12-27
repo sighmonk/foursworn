@@ -139,6 +139,18 @@ what is drawn and clicking menus stays manual.
   `.\scripts\sync-instance.ps1 -InstancePath "$env:APPDATA\PrismLauncher\instances\Foursworn Agent"`.
 - `-Wait`, `-WaitFor`, `-Since` and `-Until` take regular expressions; escape `[` and
   `(` or use plain text.
+- A Prism launcher that is already open keeps the instance settings it loaded when
+  it discovered the instance and writes them back over `instance.cfg` on launch.
+  Setting `JvmArgs=-Dsighmonk.testkit=true` (with `OverrideJavaArgs=true`) while the
+  launcher is open is overwritten on the next launch and the mod logs
+  `HTTP control is disabled`; the value takes effect after a launcher restart or
+  when the instance folder is created with the value already in place.
+- `POST /world load` and `new` wait for a server tick to finish: `Minecraft.disconnect`
+  ticks the client until the world is unloaded. `/sighmonk locate` runs eight
+  blocking structure searches on the server thread and can hold that tick for
+  minutes while it generates land. Wait until all its chat lines have arrived
+  before changing worlds; otherwise the request stalls and answers
+  `504 client did not answer within 240s` while the client stays in the disconnect.
 - `rcon.password`, the spark links and the state files stay in `.agent\`; never
   print the password or commit the folder.
 
@@ -153,9 +165,11 @@ GameTests in that repository cover the mod code headlessly.
 - Install the jar into the agent instance's `mods` folder. The mods repository's
   `scripts/launch-pack.ps1 -Module sighmonk-testkit` builds and copies it, then
   launches the instance. Start the client with `-Dsighmonk.testkit=true` on the
-  game JVM (add it to the Prism instance's Java arguments, or `JvmArgs=` in
-  `instance.cfg`); without it the mod logs `HTTP control is disabled` and opens no
-  listener.
+  game JVM: set `OverrideJavaArgs=true` and `JvmArgs=-Dsighmonk.testkit=true` in the
+  instance's `instance.cfg` (or add the argument in the Prism instance's Java
+  arguments); without it the mod logs `HTTP control is disabled` and opens no
+  listener. The launcher caches instance settings, see the Pitfalls entry before
+  editing `instance.cfg` under a running launcher.
 - The listener binds `127.0.0.1:25560` only (override with
   `-Dsighmonk.testkit.port=...`), never a LAN address. Every request needs a token:
   `Authorization: Bearer <token>` or `X-Testkit-Token: <token>`. The token is
@@ -168,8 +182,9 @@ GameTests in that repository cover the mod code headlessly.
 | `GET /health` | Liveness and the mod id. |
 | `POST /command` | Plain command text (leading `/` optional) or `{"command":"..."}`; runs as the local player, `409` until a world is loaded. |
 | `GET /chat?since=N` | Received chat lines with `index`, `text` and `system`; `?since=` returns only newer lines. |
-| `GET /screens` | `current`, `currentClass`, `available`, `inWorld`, `ready` and `world`; wait for `ready:true` before changing worlds. |
-| `POST /screen/skills` | Opens the Pufferfish Skills screen (`?category=base` or `/screen/skills/base` picks a category); `POST /screen/advancements` opens vanilla advancements. |
+| `GET /screens` | `current`, `currentClass`, `available`, `inWorld`, `ready` and `world`; wait for `ready:true` before changing worlds. `current` is `advancements` for Advancements Reloaded's screen too. |
+| `POST /screen/skills` | Opens the Pufferfish Skills screen (`?category=base` or `/screen/skills/base` picks a category). |
+| `POST /screen/advancements` | Opens the advancements screen the game shows: Advancements Reloaded's `AdvancementReloadedScreen` when that mod is installed, the vanilla `AdvancementsScreen` otherwise. |
 | `GET /screenshot` | `image/png` of the current frame. |
 | `POST /world new\|load <name>` | `new` creates a save and refuses an existing one; `load` opens an existing save. Also `/world/new/<name>`, `/world/load/<name>` or JSON `{"action":"new","name":"..."}`. |
 | `POST /quit` | Stops the client cleanly. |
@@ -180,7 +195,7 @@ A PowerShell session against the agent instance:
 $token = (Get-Content "$env:APPDATA\PrismLauncher\instances\Foursworn Agent\minecraft\testkit.token" -Raw).Trim()
 $headers = @{ Authorization = "Bearer $token" }
 Invoke-RestMethod -Uri http://127.0.0.1:25560/screens -Headers $headers
-Invoke-RestMethod -Uri http://127.0.0.1:25560/command -Method Post -Headers $headers -Body 'sighmonk locate'
+Invoke-RestMethod -Uri http://127.0.0.1:25560/command -Method Post -Headers $headers -Body 'sighmonk selfcheck'
 Invoke-RestMethod -Uri 'http://127.0.0.1:25560/chat?since=0' -Headers $headers
 Invoke-RestMethod -Uri 'http://127.0.0.1:25560/screen/skills?category=base' -Method Post -Headers $headers
 Invoke-WebRequest -Uri http://127.0.0.1:25560/screenshot -Headers $headers -OutFile .\skills.png -UseBasicParsing
