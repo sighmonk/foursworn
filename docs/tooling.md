@@ -433,6 +433,57 @@ from a `<minecraft>\logs\` path when `-InstancePath` is not given. `-Since`,
 `-Until` apply to `-Chat` and `-Summary`; `-IncludeExisting` and `-TimeoutSeconds`
 apply to `-Wait`.
 
+## [agent-testkit.ps1](../scripts/agent-testkit.ps1)
+
+Client control through the dev-only `sighmonk-testkit` mod
+([agent-testing.md](agent-testing.md#client-testkit)): commands, chat, screens,
+screenshots, world changes and quit, without hand-writing the HTTP calls and the
+bearer token.
+
+```powershell
+.\scripts\agent-testkit.ps1 -Action wait -TimeoutSeconds 180
+.\scripts\agent-testkit.ps1 -Action status
+.\scripts\agent-testkit.ps1 -Action command -Command "sighmonk selfcheck" -WaitChat "sighmonk selfcheck version="
+.\scripts\agent-testkit.ps1 -Action chat -Since 0
+.\scripts\agent-testkit.ps1 -Action screen -Screen skills -Category base
+.\scripts\agent-testkit.ps1 -Action screenshot -Out .\.agent\skills.png
+.\scripts\agent-testkit.ps1 -Action world -Mode new -Name "Agent new"
+.\scripts\agent-testkit.ps1 -Action world -Mode load -Name "Agent-smoke"
+.\scripts\agent-testkit.ps1 -Action quit
+```
+
+- `wait` polls until the listener answers and `/screens` reports `ready: true`
+  (title screen or world loaded, no loading overlay). The listener itself comes up
+  during mod construction, long before the client is ready. The token file is read
+  again on every poll, so `wait` can start right after the launch.
+- `status` prints the `/screens` fields: `ready`, `inWorld`, `world`, `screen`,
+  `class` and `available` (`none` for null).
+- `command` sends `/command` as the local player. `-WaitChat <regex>` records the
+  chat cursor first, prints every new chat line and exits 0 on the first match (1
+  on the timeout). `chat -Since <index>` prints the retained lines; with `-WaitChat`
+  it waits for a match too (lines from `-Since` on count right away).
+- `screen -Screen skills [-Category base]` opens the Pufferfish Skills screen;
+  `-Screen advancements` opens the advancements screen the game shows (Advancements
+  Reloaded when it is installed).
+- `screenshot -Out <file>` saves the PNG (default `testkit-screenshot.png` in the
+  current folder, parent folders created) and checks the PNG signature.
+- `world -Mode new|load -Name <save>` calls `/world/<mode>/<name>` and waits until
+  the player is in the world with no loading screen up. A command that blocks the
+  server tick, such as `/sighmonk locate`, can stall the switch, see the Pitfalls in
+  [agent-testing.md](agent-testing.md#pitfalls).
+- `quit` asks the client to stop.
+- `-TimeoutSeconds` bounds the `wait` (180 s by default), the `-WaitChat` wait on
+  `command` and `chat` (30 s) and the wait after `world` (300 s).
+- A refused request or an unreachable listener prints `FAIL <message>` and exits 1;
+  `409`/`404` answers show the endpoint error, e.g.
+  `FAIL testkit answered HTTP 409: no local player`.
+
+The instance (for `minecraft\testkit.token`) is `-InstancePath`, else the marked
+`Foursworn Agent` instance, else the one packwiz instance; `-Token` skips the token
+file and `-Port` defaults to 25560. The client has to run with the
+`sighmonk_testkit` jar and `-Dsighmonk.testkit=true`; the script needs PowerShell
+5.1 or 7.
+
 ## [agent-server.ps1](../scripts/agent-server.ps1)
 
 Headless dedicated NeoForge server for agent tests, in the gitignored

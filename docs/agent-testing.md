@@ -198,18 +198,22 @@ GameTests in that repository cover the mod code headlessly.
 | `POST /world new\|load <name>` | `new` creates a save and refuses an existing one; `load` opens an existing save. Also `/world/new/<name>`, `/world/load/<name>` or JSON `{"action":"new","name":"..."}`. |
 | `POST /quit` | Stops the client cleanly. |
 
-A PowerShell session against the agent instance:
+`scripts\agent-testkit.ps1` wraps these endpoints with the instance token, the chat
+cursor and the readiness waits; [tooling.md](tooling.md#agent-testkitps1) has every
+flag:
 
 ```powershell
-$token = (Get-Content "$env:APPDATA\PrismLauncher\instances\Foursworn Agent\minecraft\testkit.token" -Raw).Trim()
-$headers = @{ Authorization = "Bearer $token" }
-Invoke-RestMethod -Uri http://127.0.0.1:25560/screens -Headers $headers
-Invoke-RestMethod -Uri http://127.0.0.1:25560/command -Method Post -Headers $headers -Body 'sighmonk selfcheck'
-Invoke-RestMethod -Uri 'http://127.0.0.1:25560/chat?since=0' -Headers $headers
-Invoke-RestMethod -Uri 'http://127.0.0.1:25560/screen/skills?category=base' -Method Post -Headers $headers
-Invoke-WebRequest -Uri http://127.0.0.1:25560/screenshot -Headers $headers -OutFile .\skills.png -UseBasicParsing
-Invoke-RestMethod -Uri http://127.0.0.1:25560/quit -Method Post -Headers $headers
+.\scripts\agent-testkit.ps1 -Action wait -TimeoutSeconds 240
+.\scripts\agent-testkit.ps1 -Action status
+.\scripts\agent-testkit.ps1 -Action world -Mode load -Name "Agent-smoke"
+.\scripts\agent-testkit.ps1 -Action command -Command "sighmonk selfcheck" -WaitChat "sighmonk selfcheck version="
+.\scripts\agent-testkit.ps1 -Action screen -Screen skills -Category base
+.\scripts\agent-testkit.ps1 -Action screenshot -Out .\.agent\skills.png
+.\scripts\agent-testkit.ps1 -Action quit
 ```
+
+For raw calls the token is `minecraft\testkit.token` in the agent instance, sent as
+`Authorization: Bearer <token>`.
 
 The full endpoint contract is in
 [sighmonk/sighmonk-mods AGENTS.md](https://github.com/sighmonk/sighmonk-mods/blob/main/AGENTS.md#agent-tooling).
