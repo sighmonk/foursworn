@@ -701,6 +701,18 @@ file = "config/paxi/datapacks/sighmonk-structure-placement/data/born_in_chaos_v1
 hash = "9c4217957f3daa38a33b4c5d54d5ec9548c44e5d82a9439242d81a5d2bc4111d"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/darkest_castle111.nbt"
+hash = "bf6730ea175ac88cd08587e378babab89b41154763dfe9f879eda25b832ee5e9"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/dead_lords_house1.nbt"
+hash = "f5890ef6bbe74606a3b394bfda82a622e8582105e866eb25b8d309fb61e72ce6"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/obsidian_temple.nbt"
+hash = "125bb8ce9fafd8c13df6652494e940dcd0fefe778a7099f5929974ecf704b822"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createlosttrainstation.json"
 hash = "e6deefbdddffa1ca07735845c1fb2ff18cf614583d46b2969dc838e0d3fb4e2a"
 
@@ -742,7 +754,7 @@ hash = "dc37b20cafdd00ac860b584b53b9755a967d77c9be095df7181cec6723fd9ac7"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/pack.mcmeta"
-hash = "099f9195accce4aaa9f53a67c06262bfa29236f0e77a371cd99339c09d30e9ce"
+hash = "2af4180e5324f8103298af17f687eb80dbb5ef6c947855031ff7078e3f54bb00"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-tick-guards/data/endfight/function/tick.mcfunction"
