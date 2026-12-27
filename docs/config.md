@@ -47,7 +47,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-dragon-minions/` | replaces EDF Remastered's four vanilla End Zombies with Endermaptera, an End Islands Enderman, an Iron's Spells necromancer and a Born in Chaos bone imp |
 | `config/paxi/datapacks/sighmonk-boss-arenas/` | Wither Mausoleum structure and the boss locator, see [boss-arenas.md](boss-arenas.md) |
 | `config/paxi/datapacks/sighmonk-quest-data/` | structure tags the quests match against, see [quests.md](quests.md) |
-| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage, the tower of ochrum and the two `create_structures_arise` pillager structures that caused jigsaw anchor faults, and cleans stale `minecraft:air` item stacks from the three `create_structures_arise` Nether templates |
+| `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage, the tower of ochrum and the two `create_structures_arise` pillager structures that caused jigsaw anchor faults, and cleans stale `minecraft:air` item stacks from 64 third-party structure templates (`create_structures_arise`, `ctov`, `chefsdelight`, `betterjungletemples`, `irons_spellbooks`) |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors, see [worldgen.md](worldgen.md) |
 | `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: skill tree tiles, overlapping-name fixes, the Stay True leaf model overrides and the random-variant base texture overrides, see [Pack-owned visuals](#pack-owned-visuals) |
@@ -398,23 +398,58 @@ version of Create: Structures Arise starts using air below the waterline to carv
 dry interior, that interior would stay flooded. The shipped NBT has air only on the
 two outer faces, so nothing is lost today.
 
-### Create: Structures Arise Nether templates
+### Structure templates with stale air item stacks
 
-`create_structures_arise:darkcastle` (`darkest_castle111.nbt`),
-`create_structures_arise:deadlordshouse` (`dead_lords_house1.nbt`) and
-`create_structures_arise:obsidiantemple` (`obsidian_temple.nbt`) stored empty Create
-block entity item fields as `{id:"minecraft:air",Count:...}` instead of an empty
-compound. On chunk load `ItemStack.parseOptional` rejected those stacks and logged
-197 `Tried to load invalid item: 'Item must not be minecraft:air'` errors from C2ME
-worker threads in the 2026-12-26 Nether session; the templates carry 165
-(`darkest_castle111`), 14 (`dead_lords_house1`) and 4 (`obsidian_temple`) air stacks,
-matching the 183-error burst during 00:56 (the remaining 14 occurred at 00:54:48).
+Templates saved before 1.20.5 stored empty item slots as
+`{id:"minecraft:air",Count:...}` item compounds. `ItemStack.parseOptional` rejects
+that stack, so every chunk load of such a template logs
+`Tried to load invalid item: 'Item must not be minecraft:air'` at error level. The
+2026-12-26 Nether session logged 197 of them from C2ME worker threads, 183 in a
+single burst once `create_structures_arise:darkcastle` (`darkest_castle111.nbt`,
+165 air stacks), `deadlordshouse` (`dead_lords_house1.nbt`, 14) and
+`obsidiantemple` (`obsidian_temple.nbt`, 4) generated; the remaining 14 came from
+the same templates at 00:54:48. Scanning all installed jars for the compound found
+114 templates; the datapack overrides 64 of them under `data/<namespace>/structure/`:
 
-The datapack overrides the three templates under
-`data/create_structures_arise/structure/`. Only air item values (`Item`, `HeldItem`,
-`Filter`, `FrequencyFirst`, `FrequencyLast` and the `Inventory/Compartments` list)
+| Source | Templates | Air stacks |
+| --- | --- | --- |
+| Create: Structures Arise | 16 (3 Nether, 13 Overworld) | 422 (183 + 239) |
+| CTOV | 42 (the 21 `factory` and 21 `restaurant` village jobsites) | 278 |
+| Chef's Delight | 4 | 4 |
+| YUNG's Better Jungle Temples | 1 (`create_floor_2_sawblade_room`) | 8 |
+| Iron's Spellbooks | 1 (`catacombs/hallway/hallway_stairway`) | 1 |
+
+Only the air item values (`Item`, `HeldItem`, `Filter`, `FrequencyFirst`,
+`FrequencyLast`, `heldItem`, `Container` and the `Inventory/Compartments` list)
 were replaced by empty compounds `{}`; blocks, positions and all other NBT are
-unchanged. `create_bastion` carries no air items and stays untouched.
+unchanged. `create_bastion` carries no air items and stays untouched. Placing the
+64 overridden templates with `/place template` on the headless server logs no
+invalid item errors, and a fresh world started with seed 4242 generated its spawn
+area without one; the same templates straight from the jars log them (40 from the
+eight sampled for #534).
+
+Two groups are left alone:
+
+- Villager trades store `Offers/Recipes/<n>/buyB` = `{id:"minecraft:air",...}` in
+  eight templates: Structory (5: `outcast_villager/settlement_large`,
+  `entities/villager/bandit`, `entities/villager/outlander`,
+  `entities/villager/vagabond`, `unsorted/villager_outpost`), Terralith
+  (`unsorted/villager_outpost`), Born in Chaos (`mini_ferma`) and Iron's Spellbooks
+  (`evoker_fort/villager_spawns/villager_mage`). `MerchantOffer.CODEC` reads `buyB`
+  as a lenient optional field, so the air entry is dropped silently and the trade
+  stays a single-item trade - no log line, no broken offer. A placed Structory
+  `bandit` keeps its offers and logs nothing. The 13 patched Overworld Create:
+  Structures Arise templates carry one such `buyB` in
+  `create_mini_sky_village_new`, left as it is for the same reason.
+- 42 CTOV jobsite templates reference blocks of mods the pack does not ship:
+  `scguns:gun_bench` in the 21 `gunsmith` templates and
+  `pneumaticcraft:display_table` / `display_shelf` in the 21 `mechanic` templates.
+  An unknown palette block reads as `minecraft:air` (`NbtUtils.readBlockState`), so
+  no block entity is created and the item NBT is never read. Revisit them if those
+  mods ever join the pack.
+
+The overrides are full copies of the templates, so a mod update that changes one of
+these structures is masked until the file is refreshed from the new jar.
 
 ## Alex's Caves and Distant Horizons
 
