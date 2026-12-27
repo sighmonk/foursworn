@@ -1181,6 +1181,14 @@ file = "config/paxi/resourcepacks/sighmonk-mandalas-gui.zip"
 hash = "b57faea29a041b660cd495c66007eff08145a2fe94d53d4b12085fdb8f3c3a00"
 
 [[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/bookshelf2.json"
+hash = "f3b31e4bb681be52a9f1fdf359a2a9ac8c0c1a88a25f22ce4992ceea830a655c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/bookshelf3.json"
+hash = "f3b31e4bb681be52a9f1fdf359a2a9ac8c0c1a88a25f22ce4992ceea830a655c"
+
+[[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross.json"
 hash = "ab960653da5a534646bb14a24624d0f715c8dac35b3e690bd51c665ffdb099c5"
 
@@ -1215,6 +1223,182 @@ hash = "c070a3c720e31c4ccd5be80fb942d522afc887f80900f04cbad3066bb983a371"
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/models/block/leaves_cross_spruce1.json"
 hash = "ba9120d141ec94639895573f68ea79ced62e4df24cdc506ee3fa7ed20d30051c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/acacia_planks.png"
+hash = "1b0e10bc533f5f9fff744b1293a7dc67a489decac707e0a3bd8c511b97eb5736"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/andesite.png"
+hash = "98ba7f1526e4f6c5726972d385db137928899a1bbeaea1f871b5bb6fefcf16ac"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/birch_planks.png"
+hash = "6c2c3288dce9303caefe9dcfb7000c9a12c703aa089617868e40037b5d970d77"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/cherry_planks.png"
+hash = "9a27b50894e31f725b0068df6e0762051c106ae30a963cc30c83fb4be0f0ebcb"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/coarse_dirt.png"
+hash = "ff01ad3f7ede2e8965c3807c9ee1c2d5e1c878bd6c1ad5252cd977d7e4f89e73"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/cobbled_deepslate.png"
+hash = "b93fde241cfb0c7bec1b0c8a5453dafc30a22ba51035377db87521d81b985cf1"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/cracked_deepslate_bricks.png"
+hash = "6d5b8ff956301d81370cd5f4e0d3aa889e91fc3e477a4b4e21b661454710724c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/cracked_stone_bricks.png"
+hash = "995765f95222a2edf530351c0204acdf038e340313bfaaec6339ef23b80fbb9d"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/crimson_planks.png"
+hash = "eafe775c0ac24da8083df6a5c19721122bd94bd4415671661d5bb3cc96103055"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/dark_oak_planks.png"
+hash = "0f88ef7541a93087aa4a75df22a7afc67bed6635fdec83614c460f880f91f143"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_bricks.png"
+hash = "5ed9b32939f25de5aa58ef0ec211c1f0a81ece20f6acf33b0fc6f21edf8d24b0"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_coal_ore.png"
+hash = "2850b044a19c0ac84906b66bed7d55e507e7302eee90e8d2ec08b8eebc620b31"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_copper_ore.png"
+hash = "ba44bf8ab63fbbdb18eb8dbcc9dc5c3359bed63dce1fa93bd149366d9df42fc9"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_diamond_ore.png"
+hash = "220975b6770c861b2eebb443e01df3471e6d405ca792b1b9dbe7cadd1423e0b2"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_emerald_ore.png"
+hash = "21c384082c77d69693d45b9c26a4046ce4d8498409c675cdb092d828bd610d8c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_gold_ore.png"
+hash = "b536fbab6f3b96a9a46916a882d27401ef1e123e47018770bd94271b7c8571d1"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_iron_ore.png"
+hash = "b4bad3b268fbd96740b7ebed3f15efed704fa0555fbb32a1ac628916a2c7e23e"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_lapis_ore.png"
+hash = "eaf2a5061da5d12428a3a4b03440e54ee9108b61381a0e8ae1c5c94a1697b9ee"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_redstone_ore.png"
+hash = "4157a9c156538b44e6662bee971eafa8adc071674e0efdec27e6123497be2672"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/deepslate_tiles.png"
+hash = "07624896cdaa83027029e34eeea336543b2e6c6c91027a0750606ed585effc58"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/dirt.png"
+hash = "908bdfaa996ee1218783783e203f80d065edd417320970517224d656c07f77c4"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/dirt_path_side.png"
+hash = "b7b6ee65e9b019bf4b7b8e5ff68f08bb04696ab6583c8e3a764f2b26900df883"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/dirt_path_top.png"
+hash = "09e6f4fb7749013f7693a19954d75c66223e238f310278ae0b0d0310d926dd26"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/end_stone_bricks.png"
+hash = "ac2981e6393a20b05dda50a6cacbd331718364014b829eb19ab9979834b9c74f"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/granite.png"
+hash = "a5e3cea35efeb9e8af804a83528550053b743c2b3ecd57cea1662ac38e1d28dd"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/jungle_planks.png"
+hash = "efa5218d33d6d5c21edf3d42350b46bc90aca80ca3e910dd51267d3c2855ab0f"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/lapis_ore.png"
+hash = "30bbb971052ed1ad0a64c1c69ee6dc6a50ac2c446c1b956c2a8cfa404268c650"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/mangrove_planks.png"
+hash = "1c08db1d5f77240efa5e03e8862ae60856e7c3eb4198dea1753767a7f87db175"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/mossy_cobblestone.png"
+hash = "f234f245899c655bb0ff84bedee35263d537dffaa3bfb482b6bc6f41b794153b"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/nether_bricks.png"
+hash = "cc43cbc488ea34615f7fc6f9d1d891b502f19d98654207d450e60390c6eb639e"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/oak_planks.png"
+hash = "9ba7cd8432e7cbd3c7662cb3973eafa853e46cd0d0285614c23f82ad200fb607"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/polished_andesite.png"
+hash = "7faf81259a788bf68e8580b09bc69a3aee48364dbbad18d77e3c4c439fa360b3"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/polished_blackstone_bricks.png"
+hash = "5b3aad4d8012b6baa14593876041f9ff40b1aafd1aac0cdbeb6f7bf3f517de08"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/polished_diorite.png"
+hash = "a06047fa8ef3bc852c3925a4e2f409fa4a74b61d52a1800420f27a9ef8f68522"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/polished_granite.png"
+hash = "5a17a7b8d3b2fa346afa32a5559a87e4001dc19567f928bf5f72c97b1eae806c"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/red_nether_bricks.png"
+hash = "ec1fee9fde29efe412bc37f69fc1ca2254f9eafce00a44487bee5d9967b792af"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/red_sandstone.png"
+hash = "1758d31612094893e51488f83ceaef30544f7213364f29ce339aaf529b82d019"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/red_sandstone_bottom.png"
+hash = "1758d31612094893e51488f83ceaef30544f7213364f29ce339aaf529b82d019"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/sandstone.png"
+hash = "06c622aaef225985ad11955400adb3616d9359df6cb67445a685693442490358"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/sandstone_bottom.png"
+hash = "06c622aaef225985ad11955400adb3616d9359df6cb67445a685693442490358"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/spruce_planks.png"
+hash = "c1bf1eb34d1d809755a60ddc25b5df08e607cc87545b204606b92ef8b1d395d5"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/stone_bricks.png"
+hash = "def7a501485da465e1f43c310cb6e20cee51844b5c7949e55c92e084fad7f414"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/tuff.png"
+hash = "c6ca9c6ea6e8b9dec8a6b17c8ebbf4802494ba8f2816873ea795377e2eca3fc5"
+
+[[files]]
+file = "config/paxi/resourcepacks/sighmonk-resources/assets/minecraft/textures/block/warped_planks.png"
+hash = "b71ea8755775a485e3a56b0b9811be961f4401d150b727dea61c02f50ea04c38"
 
 [[files]]
 file = "config/paxi/resourcepacks/sighmonk-resources/assets/regions_unexplored/lang/en_us.json"

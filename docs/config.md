@@ -50,7 +50,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage, the tower of ochrum and the two `create_structures_arise` pillager structures that caused jigsaw anchor faults, and cleans stale `minecraft:air` item stacks from the three `create_structures_arise` Nether templates |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors, see [worldgen.md](worldgen.md) |
-| `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: skill tree tiles, overlapping-name fixes and the Stay True leaf model overrides, see [Pack-owned visuals](#pack-owned-visuals) |
+| `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: skill tree tiles, overlapping-name fixes, the Stay True leaf model overrides and the random-variant base texture overrides, see [Pack-owned visuals](#pack-owned-visuals) |
 | `config/paxi/resourcepacks/*.zip` | bundled third-party texture and GUI packs, see [modpack.md](modpack.md#resource-packs) |
 | `config/regions_unexplored/common.json` | which Regions Unexplored biomes may generate; disables the three that share a name with a Terralith biome |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree; subclasses have a 29-point limit for 29 nodes, so they can be filled completely, see [progression.md](progression.md) |
@@ -903,6 +903,31 @@ The pack no longer ships the extensionless
 `assets/minecraft/gui/advancements/backgrounds/adventure` texture: only Cozy's
 Improved Wolves and Cats pointed their advancement tab at that id, and both mods were
 removed in #530.
+
+Stay True gives many blocks weighted random blockstates: a base model plus numbered
+`...1` to `...N` models with their own Stay True textures. BetterVanillaBuilding loads
+above Stay True and replaces only the shared base texture (for example
+`polished_andesite.png` becomes a brick pattern), while Stay True's numbered textures
+stay visible, so the block randomly swaps between the two packs' styles (#541).
+`sighmonk-resources` overrides the base texture of the 40 affected blocks with Stay
+True's texture, so the vanilla-like Stay True look is the default. Where Stay True does
+not ship the base texture (`andesite`, `cobbled_deepslate`, `deepslate_coal_ore`,
+`mossy_cobblestone`), the override uses the highest-weighted Stay True variant
+(`andesite6.png`, `cobbled_deepslate1.png`, `deepslate_coal_ore1.png`,
+`mossy_cobblestone1.png`). The other affected blocks are the wood planks (`acacia`,
+`birch`, `cherry`, `crimson`, `dark_oak`, `jungle`, `mangrove`, `oak`, `spruce`,
+`warped`), `cracked_deepslate_bricks`, `cracked_stone_bricks`, the `deepslate_bricks`,
+`deepslate_tiles` and `deepslate_*_ore` family, `dirt`, `coarse_dirt`,
+`end_stone_bricks`, `granite`, `lapis_ore`, `nether_bricks`, `red_nether_bricks`,
+`polished_andesite`, `polished_blackstone_bricks`, `polished_diorite`,
+`polished_granite`, `red_sandstone`, `sandstone`, `stone_bricks` and `tuff`. The same
+override set covers `dirt_path_top.png` and `dirt_path_side.png`, and
+`sandstone_bottom.png` and `red_sandstone_bottom.png` (copied from Stay True's
+`sandstone.png` and `red_sandstone.png`), because the BetterVanillaBuilding models use
+those extra face paths. `models/block/bookshelf2.json` and
+`bookshelf3.json` override to `minecraft:block/bookshelf`, so BetterVanillaBuilding's
+random bookshelf blockstate renders Vanilla Tweaks' 3D bookshelf model for every
+variant instead of mixing it with BetterVanillaBuilding's cube models.
 
 The ownership rule:
 
