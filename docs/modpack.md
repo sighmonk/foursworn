@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-287 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+288 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -97,7 +97,9 @@ that directory is the authoritative list. The pieces that matter:
   speeds item, particle and entity rendering; both are client-only. Vanillin with
   shaders enabled needs Colorwheel, which is not shipped; shaders are off by
   default. Gnetum spreads HUD updates over multiple frames; it is client-only, on
-  trial from #509, and ships no config file.
+  trial from #509, and ships no config file. Kerria optimises animated texture
+  frames on the client; it is client-only, on trial from #510, and ships no config
+  file.
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration and Inventory Interactions, Quick Stack Inventory, Waystones with

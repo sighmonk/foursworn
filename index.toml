@@ -2553,6 +2553,11 @@ hash = "81828c5eed16d801147c4d47146f5c56d2ccacec0ce00760cbeb8ff03c27b032"
 metafile = true
 
 [[files]]
+file = "mods/kerria-opt.pw.toml"
+hash = "378be0568f13e7366ecac6d2501f63afbee8548abbd9d25e0a72270eabe4bfa1"
+metafile = true
+
+[[files]]
 file = "mods/kiwi.pw.toml"
 hash = "2dd4bc415aeb9298b8ac5561f5de0704780947d0aa4fb5fc18ef0fa31ba5c678"
 metafile = true
