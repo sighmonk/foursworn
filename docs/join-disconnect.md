@@ -311,10 +311,6 @@ before saying it is fixed.
 
 ### Other errors that look related but are not
 
-- `A configuration server binding already exists` from
-  `cozys-improved-wolves` appears only after a failed load leaves the integrated
-  server alive. 2.2.0 and 2.3.0 have identical binding code, so downgrading does
-  nothing.
 - `ThreadLocalRandom accessed from a different thread` from C2ME aborts **world
   creation** when FamiliarsLib rebuilds its compendium during the tag reload; it is
   fixed by `config/c2me.toml` with `enforceSafeWorldRandomAccess = false`.

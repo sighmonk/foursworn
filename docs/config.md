@@ -22,7 +22,7 @@ because the next sync overwrites them.
 | `config/alexscaves-general.toml` | Alex's Caves world-generation warnings |
 | `config/alexscaves-client.toml` | Alex's Caves visuals that clash with Distant Horizons |
 | `config/DistantHorizons.toml` | Distant Horizons LOD rendering off by default, chat warnings silenced, cave culling and file logging (`ERROR` global; world-gen/renderer/network categories off) |
-| `config/seedgen.json` | Distant Horizons SeedGen: terrain, trees and water features on; structures off so Apotheosis does not hit its `FinalizeSpawnEvent` NPE on SeedGen's stand-in world (real world structures are unaffected) |
+| `config/seedgen.json` | Distant Horizons SeedGen: off by default (`"enabled": false`) while the shipped DH renderer is disabled, so its stand-in world stops painting features into distant chunks; when enabled, structures stay off so Apotheosis does not hit its `FinalizeSpawnEvent` NPE |
 | `config/ageingspawners-common.toml` | how many spawns a spawner survives |
 | `config/apotheosis/**` | captured Apotheosis, Apothic Attributes and Apothic Enchanting defaults; later balance edits happen here so they are reviewable, instead of in the instance |
 | `config/artifacts/**` | captured Artifacts defaults: supply rates, campsite density and the per-item loot flags |
@@ -50,7 +50,7 @@ because the next sync overwrites them.
 | `config/paxi/datapacks/sighmonk-structure-placement/` | keeps third-party structures on solid ground instead of the water surface, takes the monster room out of the oceans, disables the miniskyvillage, the tower of ochrum and the two `create_structures_arise` pillager structures that caused jigsaw anchor faults, and cleans stale `minecraft:air` item stacks from the three `create_structures_arise` Nether templates |
 | `heracles_options.json` | quest book client settings; ships `showTutorial: false` and the pinned list at the left quarter (`pinnedIndex: 1`) |
 | `config/sparsestructures.json5` | structure rarity, including the boss-specific spread factors, see [worldgen.md](worldgen.md) |
-| `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: advancement tab background, skill tree tiles and the overlapping-name fixes, see [Overlapping names](#overlapping-names) |
+| `config/paxi/resourcepacks/sighmonk-resources/` | pack-owned visuals: skill tree tiles, overlapping-name fixes and the Stay True leaf model overrides, see [Pack-owned visuals](#pack-owned-visuals) |
 | `config/paxi/resourcepacks/*.zip` | bundled third-party texture and GUI packs, see [modpack.md](modpack.md#resource-packs) |
 | `config/regions_unexplored/common.json` | which Regions Unexplored biomes may generate; disables the three that share a name with a Terralith biome |
 | `config/puffish_skills/**` | classes, subclasses and the Draconic Legacy point tree; subclasses have a 29-point limit for 29 nodes, so they can be filled completely, see [progression.md](progression.md) |
@@ -872,23 +872,11 @@ behavioural config here is the summon setup that makes the Summoner class readab
 Mobility comes from Iron's Spells (dash and blink spells) and the spellbook, not
 from a separate dodge mod, so `combat_roll` is not shipped.
 
-## Advancement backgrounds
+## Pack-owned visuals
 
-Cozy's Improved Wolves 2.3 and Cozy's Improved Cats 2.3 both point their advancement
-tab background at `minecraft:gui/advancements/backgrounds/adventure`. The client uses
-that id verbatim as a texture location, so it resolves to
-`assets/minecraft/gui/advancements/backgrounds/adventure` and adds neither a folder
-nor an extension. A working reference spells out the full
-`minecraft:textures/gui/advancements/backgrounds/<name>.png` path instead. Nothing
-shipped at either path, so both tabs rendered as blank holes.
-
-`config/paxi/resourcepacks/sighmonk-resources/` ships exactly that path:
-a PNG with no file extension, because the lookup has none to add. The texture is the
-vanilla stone background darkened to 50%, matching the muted skill tree tiles. Both
-mods use the same id, so one texture covers both tabs.
-
-The same pack is the Paxi mechanism for the skill trees: thirteen 16x16 noisy tiles
-under `assets/sighmonk/textures/gui/skills/` (the `dragon` tab reuses `base.png`),
+`config/paxi/resourcepacks/sighmonk-resources/` is the pack's own resource pack and
+the Paxi mechanism for the skill trees: thirteen 16x16 noisy tiles under
+`assets/sighmonk/textures/gui/skills/` (the `dragon` tab reuses `base.png`),
 referenced by `category.json` as `sighmonk:textures/gui/skills/<id>.png`. The
 Arcanist, Spellslinger and Archmage tiles are muted indigo, slate and plum instead
 of the old bright gradients. It is the last entry in `resourcepack_load_order.json`,
@@ -899,9 +887,22 @@ list. The bundled third-party packs and their relative order are documented in
 
 Paxi force-loads every pack in `config/paxi/resourcepacks`, so no `options.txt` entry
 and no manual pack selection is involved; `config/paxi/resourcepack_load_order.json`
-holds the ordering file Paxi reads on startup. The unusual asset path is deliberate.
-If a mod update fixes its reference to a proper `minecraft:textures/...` path, the tab
-stops using this file and the override can be deleted.
+holds the ordering file Paxi reads on startup.
+
+Stay True's bushy leaves use nine shared parent models
+(`assets/minecraft/models/block/leaves_cross*.json` and
+`leaves_cross_spruce*.json`) that add two rotated `#bushy` planes to every leaf
+cube. The planes run from y -6/-8 to 22/24 and x/z -7..25, so neighbouring leaf blocks
+overlap and z-fight, visible as flicker while the camera moves (#531).
+`sighmonk-resources` ships those nine parent models as the cube element only, keeping
+Stay True's face layout (`#all`, tintindex and cullfaces, and `#top`/`#bottom` on the
+spruce parents); Stay True's leaf textures and per-block model variants stay in
+charge, and the `#bushy` textures in the zip are left unreferenced.
+
+The pack no longer ships the extensionless
+`assets/minecraft/gui/advancements/backgrounds/adventure` texture: only Cozy's
+Improved Wolves and Cats pointed their advancement tab at that id, and both mods were
+removed in #530.
 
 The ownership rule:
 
