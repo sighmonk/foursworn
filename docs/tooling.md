@@ -362,7 +362,12 @@ or written over by the script.
   name. A running Prism launcher that has not listed the instance yet (it was
   started before the instance existed) is reported at once instead of waiting out
   the timeout; restart the launcher and retry. `-w`, `-o` and `-a` are Prism
-  Launcher 12.0.0 flags; an older launcher rejects them.
+  Launcher 12.0.0 flags; an older launcher rejects them. `-World` (quick play) is
+  not usable on the current pack: the integrated server crashes on world start
+  with `Cannot get config value before config is loaded` from Iron's Spellbooks
+  before `InterModEnqueueEvent` has run - see
+  [#545](https://github.com/sighmonk/foursworn/issues/545). Launch to the main
+  menu instead and open the world from there.
 - `-WaitFor <regex>` reads only the lines the new run appends to
   `logs/latest.log` and exits `1` on the timeout (180 s by default) or when the
   game exits first, printing the last `ERROR`/`FATAL` lines.
@@ -422,6 +427,80 @@ the one packwiz instance; `-LogPath` reads a single file and takes the instance
 from a `<minecraft>\logs\` path when `-InstancePath` is not given. `-Since`,
 `-Until` apply to `-Chat` and `-Summary`; `-IncludeExisting` and `-TimeoutSeconds`
 apply to `-Wait`.
+
+## [agent-server.ps1](../scripts/agent-server.ps1)
+
+Headless dedicated NeoForge server for agent tests, in the gitignored
+`.agent\server\` folder. The NeoForge version comes from `pack.toml`, the server
+side of the pack from `packwiz-installer -s server` (client-only mods are
+skipped), and RCON stays on loopback with a generated `rcon.password`.
+
+```powershell
+.\scripts\agent-server.ps1 -Action provision -DryRun
+.\scripts\agent-server.ps1 -Action provision
+.\scripts\agent-server.ps1 -Action world -Name smoke -Seed 4242 -Reset
+.\scripts\agent-server.ps1 -Action start -TimeoutSeconds 420
+.\scripts\agent-server.ps1 -Action command -Command "list"
+.\scripts\agent-server.ps1 -Action command -Command "execute in minecraft:the_nether run tp @a 0 80 0"
+.\scripts\agent-server.ps1 -Action stop
+.\scripts\agent-server.ps1 -Action status
+```
+
+- `provision` downloads the NeoForge installer from maven.neoforged.net into
+  `.agent\cache\`, installs the server (`neoforge.version` marks the version),
+  accepts `eula.txt`, writes `server.properties` (`enable-rcon=true`, `rcon.port`,
+  `online-mode=false`, `server-port`, and `view-distance`/`simulation-distance` 6
+  when the file is new) and syncs the server-side pack from a temporary
+  `packwiz serve` like `sync-instance.ps1`. Reruns are checked incrementally by
+  the installer. `-SkipSync` installs only NeoForge and the properties; `-Port`
+  and `-RconPort` set the ports written there (25565 and 25575 by default).
+- `world -Name <name> [-Seed <seed>] [-Reset]` sets `level-name` and
+  `level-seed`; `-Reset` deletes the world folder so the next start generates it
+  again. A seed is only read when the world is created.
+- `start` writes `user_jvm_args.txt` (`-Xmx<MemoryMB>m`, 4096 by default) and
+  launches the installer's `win_args.txt` entry with `nogui`, then waits for
+  `Done (` in `logs\latest.log` (`-TimeoutSeconds`, 420 by default). The pid and
+  start time are recorded in `agent-server-state.json` inside the server folder
+  and `status` checks them against the live process.
+- `command` passes `-Command`, `-Commands` and `-WaitFor` to `server-console.ps1`
+  with the local port and password, so RCON permission level 4 works without
+  `op`; the command's exit code becomes the script's exit code.
+- `stop` sends `stop` over RCON, waits for the process (`-TimeoutSeconds`, 120 by
+  default) and kills it only when the wait expires.
+- `destroy` removes `.agent\server` and refuses a path outside `.agent`; `-DryRun`
+  prints what an action would do.
+
+## [agent-profile.ps1](../scripts/agent-profile.ps1) and [agent-world.ps1](../scripts/agent-world.ps1)
+
+Client-side helpers for the marked agent instance.
+
+```powershell
+.\scripts\agent-profile.ps1 -Action apply
+.\scripts\agent-profile.ps1 -Action restore
+.\scripts\agent-world.ps1 -Action adopt -Name smoke -Source .\.agent\server\smoke
+.\scripts\agent-world.ps1 -Action list
+.\scripts\agent-world.ps1 -Action use -Name smoke
+.\scripts\agent-world.ps1 -Action delete -Name smoke
+```
+
+`agent-profile.ps1 -Action apply` sets a low-cost `options.txt` in the agent
+instance only: `renderDistance` 2, `simulationDistance` 5, fast graphics, minimal
+particles, no entity shadows or clouds, `maxFps` 30, no vsync, `mipmapLevels` 0,
+`biomeBlendRadius` 0, muted sound and `pauseOnLostFocus:false`. The original file
+is kept in `.agent\options.txt.original` until `-Action restore` writes it back.
+The script refuses an instance without the marker and a running game, because
+Minecraft rewrites `options.txt` on exit. Pack files under `config/` are not
+touched.
+
+`agent-world.ps1` keeps prepared worlds in `.agent\worlds\<name>` and copies them
+into the agent instance `saves\Agent-<name>` (`-SaveName` overrides the name);
+`-Action use` refuses an existing save without `-Force`, `-Action adopt` copies a
+world folder (a server world from `.agent\server\<world>` or an existing save)
+into the template store, and `-Action list` also shows the `Agent-*` saves of the
+agent instance. The save then has to be opened from the world list: Prism `-w` /
+`agent-game.ps1 -World` (quick play) crashes the integrated server on world start
+on the current pack, see
+[#545](https://github.com/sighmonk/foursworn/issues/545).
 
 ## packwiz commands
 
