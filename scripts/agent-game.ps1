@@ -374,6 +374,49 @@ function Test-RunningLauncherKnows {
     return ($text.IndexOf('Found instance ID "' + $InstanceId + '"') -ge 0)
 }
 
+function Set-QuickPlayConfig {
+    param([Parameter(Mandatory)][string]$MinecraftDir, [switch]$DryRun)
+
+    # Prism quick play (-w) opens the world before NeoForge reaches
+    # CommonModLoader.finish, where InterModEnqueue runs; irons_spells_js registers
+    # Iron's Spellbooks' server config in that event, so the integrated server
+    # would crash on world start. Remove Reloading Screen's default
+    # hideOverlays = "ALL" closes the loading overlay early (the title screen shows
+    # before mod loading ends), which is what lets quick play start the world at
+    # that point; RELOADING shows the initial loading screen and still hides
+    # in-game reloads. See #545.
+    $path = Join-Path $MinecraftDir 'config\rrls.toml'
+    $text = ''
+    if (Test-Path -LiteralPath $path) { $text = [IO.File]::ReadAllText($path) }
+    if ($text -match '(?m)^\s*hideOverlays\s*=\s*"RELOADING"\s*$') {
+        Write-Output "= unchanged $path (hideOverlays = RELOADING)"
+        return
+    }
+    if ($DryRun) {
+        if (Test-Path -LiteralPath $path) {
+            Write-Output "dry run, would set hideOverlays = RELOADING in $path"
+        } else {
+            Write-Output "dry run, would create $path with hideOverlays = RELOADING"
+        }
+        return
+    }
+    $line = 'hideOverlays = "RELOADING"'
+    if (Test-Path -LiteralPath $path) {
+        if ($text -match '(?m)^\s*hideOverlays\s*=') {
+            $text = [regex]::Replace($text, '(?m)^\s*hideOverlays\s*=\s*"[^"]*"', $line)
+        } else {
+            if ($text.Length -gt 0 -and -not $text.EndsWith("`n")) { $text += "`n" }
+            $text += $line + "`n"
+        }
+    } else {
+        $configDir = Split-Path -Parent $path
+        if (-not (Test-Path -LiteralPath $configDir)) { New-Item -ItemType Directory -Force -Path $configDir | Out-Null }
+        $text = $line + "`n"
+    }
+    [IO.File]::WriteAllText($path, $text, [Text.UTF8Encoding]::new($false))
+    Write-Output "+ set hideOverlays = RELOADING in $path (the initial loading screen is shown so the quick play world starts after mod loading)"
+}
+
 function Invoke-Launch {
     param([Parameter(Mandatory)][string]$Path, [Parameter(Mandatory)][string]$Mode, [Parameter(Mandatory)][int]$Timeout)
 
@@ -386,6 +429,8 @@ function Invoke-Launch {
         $ids = ($running | ForEach-Object { $_.Id }) -join ', '
         Stop-WithError "game already running for '$instanceId' (pid $ids); stop it first with -Action stop"
     }
+
+    if ($World) { Set-QuickPlayConfig -MinecraftDir $dir -DryRun:$DryRun }
 
     $prism = Resolve-PrismLauncher
     $argParts = @('-l', ('"' + $instanceId + '"'))
