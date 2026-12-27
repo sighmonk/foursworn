@@ -685,6 +685,10 @@ file = "config/paxi/datapacks/sighmonk-structure-placement/data/apotheosis/world
 hash = "bc6e55bee157e306d9696022167772fa6ce78da9a3f63959263368207ce8ae6c"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/betterjungletemples/structure/mod_integration/create_floor_2_sawblade_room.nbt"
+hash = "fc277018d62d7e28754ba8b733b50df200fa9fa4407a5690ae631dfea85c5467"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/born_in_chaos_v1/worldgen/structure/dark_tower_forest.json"
 hash = "b02cd86944a9a9de2d0c4f386a218f505e032fe3eb3f642058039f0450eb0da6"
 
@@ -701,6 +705,62 @@ file = "config/paxi/datapacks/sighmonk-structure-placement/data/born_in_chaos_v1
 hash = "9c4217957f3daa38a33b4c5d54d5ec9548c44e5d82a9439242d81a5d2bc4111d"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/chefsdelight/structure/desert_chef_house.nbt"
+hash = "5f12eefdc820462296eff9f092767848e39f6f191acff044eadb277675c333bf"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/chefsdelight/structure/savanna_chef_house.nbt"
+hash = "5d2333e7b2d1ae3914b02bb11a2b9ec9a5edffc5514c0ae1deeda2eb22262b63"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/chefsdelight/structure/snowy_chef_house.nbt"
+hash = "ee6694d4a1a7a244df2aea691ddb21eccae5bd30aa266310d7490f65209f5208"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/chefsdelight/structure/taiga_chef_house.nbt"
+hash = "2d9bb501ebb22b98933f885f01a4b32b0a80a04cfb14cae027127c70850b8caf"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/airdrop444.nbt"
+hash = "5515b057d96ed6021bf695e7743954b6dae16c0f71f222a4c70e114b2aa85f88"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/create_arise_crane.nbt"
+hash = "aa632b60edc23860c3384530d24737cd09eb616dc44fb3f85d23f4c16c1d740f"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/create_arise_fluittank.nbt"
+hash = "40853d71027000b45ae33deaca6ef9261b3af03614b940aeef9d619e3ffb2a61"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/create_arise_house.nbt"
+hash = "c8178ab8dc082c1dc3e46e7d1ae2fe9027f5982a3bb28c9cd6bd533489849d32"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/create_arise_littleman.nbt"
+hash = "e72ebbc44f7f0764aa77e5039aaf0cb089882548fe3280407145c4bd8f8a8386"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/create_arise_minetrain.nbt"
+hash = "a353d9947262eaa8612fa5e77e2e7246f0dd0a0b25be564c8e32998d0dd869ec"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/create_arise_train_station.nbt"
+hash = "93f3e002ab15ebdf8bc3778739f085929406bd8ba20487f1ad040f66bba7dfef"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/create_arise_windmill.nbt"
+hash = "83bd803c610226908028810eeac9a8ca8d7d704b97df3d848c556931dee98834"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/create_dungeon_base_update1.nbt"
+hash = "4a0758b9358fe4caf7642557a7c5d8dae2cae4138a1f2b08f460e0eb4f01c3a5"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/create_mini_sky_village_new.nbt"
+hash = "2b5bf6bd2d4f30aea43d35324d6d72fd0a84d0826468766b32c0a597846d8bff"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/darkest_castle111.nbt"
 hash = "bf6730ea175ac88cd08587e378babab89b41154763dfe9f879eda25b832ee5e9"
 
@@ -711,6 +771,18 @@ hash = "f5890ef6bbe74606a3b394bfda82a622e8582105e866eb25b8d309fb61e72ce6"
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/obsidian_temple.nbt"
 hash = "125bb8ce9fafd8c13df6652494e940dcd0fefe778a7099f5929974ecf704b822"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/pillager_boat.nbt"
+hash = "5a46fe4f6b79ba96f95f5a35ec51e669f8fcff4a6b7868e93a4c106f75e668ed"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/pillager_massive_warship1.nbt"
+hash = "0283b47a04bd33a32f04274250dd12f9a6f4e6828cd3eb6692e4aeb353fb09dd"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/structure/ruined_castle3.nbt"
+hash = "a60a6aa8b109a4f769636370685e77165a1280d6afbb6040fa3bafe825f512bc"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structures_arise/worldgen/structure/createlosttrainstation.json"
@@ -749,8 +821,180 @@ file = "config/paxi/datapacks/sighmonk-structure-placement/data/create_structure
 hash = "aaf630a8bda175d12520c5840b85972fb0b0e211a2243798bdd444b89e1cdf53"
 
 [[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/beach/jobsite/factory.nbt"
+hash = "1e94da70e4586c17d67291ba98869133f5ec336c94aab9d9a4678f3072f47f2e"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/beach/jobsite/restaurant.nbt"
+hash = "eb50707cafe2d50bf9768ceff5b00e6bb87fd76c6a76c6a6e3b357d723e83413"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/christmas/jobsite/factory.nbt"
+hash = "dee734a0b52b78d54c8c79939b748d06c3acd514d8c23a2e2760817d381177d4"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/christmas/jobsite/restaurant.nbt"
+hash = "cbfa0dc3977797374124e07a339b3e4f8dae432622e7dcdf8e32f7a9341f0281"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/desert/jobsite/factory.nbt"
+hash = "cb41c94b9e7d7f55c0d7e3e0fa6a8d542b37af3889e96f552ad5e7fb92baf762"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/desert/jobsite/restaurant.nbt"
+hash = "575aa1fc6557c932d41e68c22fcd4af2340174ac449bd96249492d0db2d402e8"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/desert_oasis/jobsite/factory.nbt"
+hash = "f4fd881a14ce67ac0f6ccf6723418cea77054c5d42be8b60ca0f56b46a9df6d8"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/desert_oasis/jobsite/restaurant.nbt"
+hash = "fc4324f752e64325ac5916adff78c06cd698bc1410c5662174a441ed5548ef86"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/halloween/jobsite/factory.nbt"
+hash = "e465f9db4d22f66a887552d813f05133508057cbadc95b3b40aa99d5f807ea0d"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/halloween/jobsite/restaurant.nbt"
+hash = "0b24b655cb383fa25d651886e68520b65fed63c5125782ec700fcd255edfff4f"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/jungle/jobsite/factory.nbt"
+hash = "786e53ea5d695b98d07546f8b5a27d280b9936b37bac95eed4a2426e2cbe2786"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/jungle/jobsite/restaurant.nbt"
+hash = "d37a7cc2a6822a752eabc935ac59512a35d9f73943e719dbbe757cdbde2d1c52"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/jungle_tree/jobsite/factory.nbt"
+hash = "2e742a3fc2a7b22c9be398ecf22737fbbd66e678ccbd0eb77adcd1ffa28e9e77"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/jungle_tree/jobsite/restaurant.nbt"
+hash = "34170ffbdf287dff11876d23fc9c2d5f1f2f3a99af11de46da7253fdab532ad5"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mesa/jobsite/factory.nbt"
+hash = "a20fa2be4123e3e8318ec86ff302efafdd8f66540f456cd0c9c3795c8bb2089c"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mesa/jobsite/restaurant.nbt"
+hash = "675e2bc330bf9f799af0a8bd52620dc0b6aba085dec921495e31a980f9f6b456"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mesa_fortified/jobsite/factory.nbt"
+hash = "f4ea6d8371f6a9e4626c84f4ddd9c58fd6b007b5ff067229ab4e7f61d45218e3"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mesa_fortified/jobsite/restaurant.nbt"
+hash = "8ce86482fd56287fe8d35c3c9e62c21c265d3fed2c587e761796768bdbbbbca3"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mountain/jobsite/factory.nbt"
+hash = "1f046587c11f06401782a14b8fbbf2f3f13e16dbac5570f86aa5da29e777196a"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mountain/jobsite/restaurant.nbt"
+hash = "a1d2721771824caa7d5178665a3d488912d54399a88c9f0317b6bac3f27c0cd5"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mountain_alpine/jobsite/factory.nbt"
+hash = "5c96e5ebbdb52c92803a4b6c49689f5bb86c29a95ce000f102a49c02fcae3358"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mountain_alpine/jobsite/restaurant.nbt"
+hash = "0dbe58849824996e35b9fe05f720d9e5ab27d804c773f063c2c45c063ec00ebe"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mushroom/jobsite/factory.nbt"
+hash = "4c00e593d7a6467c686d509c984c058dfb32011e58c4cafedb2ee1703fe5111e"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/mushroom/jobsite/restaurant.nbt"
+hash = "2f2a788fb4478bf34eabebc1f5260c2aeae1c83e94e49585359230d4871ca456"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/plains/jobsite/factory.nbt"
+hash = "e3d11de5a33d64736417dd1ae60049eabf67b0115dda051d1d3f160df1bdf68f"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/plains/jobsite/restaurant.nbt"
+hash = "070ecc59c46439094aab4658eca1a7d247a43c2886bb2d6fea676173083d3c8c"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/plains_fortified/jobsite/factory.nbt"
+hash = "69e079c8cf8de5fa153c7c2aa42552841bf612dbc7272bb750b3c0457a7788b8"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/plains_fortified/jobsite/restaurant.nbt"
+hash = "095c64f82e21daa445f949cde05eaabe73c263ef9fa2d38bfb9cf71e8f42c986"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/savanna/jobsite/factory.nbt"
+hash = "fa06e65fbc1b35c8ba109dba325061a46d668b9e1b9c259dc0fbb9830fbf5ae3"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/savanna/jobsite/restaurant.nbt"
+hash = "c25ca6006401c5690de3849de987cd4df09fe5e05d980f851d998164a607e9a4"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/savanna_na/jobsite/factory.nbt"
+hash = "7a90a99a05bc36deeeda3f4f0de3d0158a086bd15b10ffd5a6bf1877f109da03"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/savanna_na/jobsite/restaurant.nbt"
+hash = "8e28224bc674cebc287768e2f372bac51314440b1dd66982eb613e4cec16802b"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/snowy_igloo/jobsite/factory.nbt"
+hash = "e6c18bbe8a3774158da508ecf730a7ddb31dc351a3a26cbdee57cf06b9d62522"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/snowy_igloo/jobsite/restaurant.nbt"
+hash = "2f45917e96ccb0733f93c3c84a35658078405a84a1fedd4c4e337106a31b74e5"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/swamp/jobsite/factory.nbt"
+hash = "68c366902d6f30452e836e2d3d4fa811be5c49f5a8390db94c8c15cb13be4775"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/swamp/jobsite/restaurant.nbt"
+hash = "5cd388c561555a8bf986768027f6e0cb6a79b5fd46fec4584dcd86c2ab11b0fd"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/swamp_fortified/jobsite/factory.nbt"
+hash = "e6d0101192a61fc482f921c76320fff895558db0ef8fe1a85a9d9076a4ce2712"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/swamp_fortified/jobsite/restaurant.nbt"
+hash = "793c6eca7be6ef513bd7d5340a5971d794f1a6383781864730acd5f1e666a86f"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/taiga/jobsite/factory.nbt"
+hash = "38e4df356d9c83d7aa22f0ab355f8e90f75f8faaba018d8e53e2958ac19d81dd"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/taiga/jobsite/restaurant.nbt"
+hash = "cc15fe312998c6ddd954f25d71b0e329070ee6e898f95537a7a32684c3ef3702"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/taiga_fortified/jobsite/factory.nbt"
+hash = "2348600b03c0b00ec8b08c499d2a913cef4b366d8573f2e0f5c9dedce1493186"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/ctov/structure/village/taiga_fortified/jobsite/restaurant.nbt"
+hash = "63506302ac4b05b3967142ac361788bf81767ef1b0bbb9fb1d5932e1ee6d1ec4"
+
+[[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/data/illagerinvasion/worldgen/structure/sorcerer_hut.json"
 hash = "dc37b20cafdd00ac860b584b53b9755a967d77c9be095df7181cec6723fd9ac7"
+
+[[files]]
+file = "config/paxi/datapacks/sighmonk-structure-placement/data/irons_spellbooks/structure/catacombs/hallway/hallway_stairway.nbt"
+hash = "fe00749a92e04d0f503cf177523ff691c34d22997383b638145bb392e6c309d3"
 
 [[files]]
 file = "config/paxi/datapacks/sighmonk-structure-placement/pack.mcmeta"
