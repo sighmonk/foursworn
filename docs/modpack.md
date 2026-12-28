@@ -96,16 +96,16 @@ that directory is the authoritative list. The pieces that matter:
   displays through Flywheel (Create 6.0.10 bundles Flywheel 1.0.6), and Flerovium
   speeds item, particle and entity rendering; both are client-only. Vanillin with
   shaders enabled needs Colorwheel, which is not shipped; shaders are off by
-  default. Gnetum spreads HUD updates over multiple frames; it is client-only, on
-  trial from #509, and ships no config file. Kerria optimises animated texture
-  frames on the client; it is client-only, on trial from #510, and ships no config
+  default. Gnetum spreads HUD updates over multiple frames; it is client-only, was
+  kept after #509, and ships no config file. Kerria optimises animated texture
+  frames on the client; it is client-only, was kept after #510, and ships no config
   file. Async Logger moves log4j message encoding and I/O off the calling thread;
-  it is client-only per Modrinth (server-unsupported), on trial from #507, and ships
+  it is client-only per Modrinth (server-unsupported), was kept after #507, and ships
   no config override. AsyncParticles moves particle simulation and vertex work off
-  the main thread and supports GPU particle rendering; it is client-only, on trial
-  from #508 (alpha build), and ships no config override (Cloth Config is present for
-  its options screen). Krypton Reno optimises the network stack; it is
-  `side = "both"`, on trial from #512, and ships no config file.
+  the main thread and supports GPU particle rendering; it is client-only, was kept
+  after #508 (alpha build), and ships no config override (Cloth Config is present
+  for its options screen). Krypton Reno optimises the network stack; it is
+  `side = "both"`, was kept after #512, and ships no config file.
 - **Tech and storage**: Create with Create Crafts & Additions and Ironworks,
   the jetpack, Sophisticated Backpacks, Storage and Core plus the Create
   integration and Inventory Interactions, Quick Stack Inventory, Waystones with
@@ -172,7 +172,8 @@ function but still appears in EMI and crafts normally.
   Chat Animation for smooth chat text, plus YUNG's Menu Tweaks for the title and
   settings screens. Not Enough Recipe Book removes the vanilla recipe book and its
   per-player recipe data; EMI remains the recipe viewer. It requires ShatterLib |
-  OctoLib, already in the pack, and is on trial from #513 with no shipped config.
+  OctoLib, already in the pack, was kept after #513 with no shipped config; the lost
+  recipe book and cleared per-player recipe progress are the accepted tradeoff.
 - **Performance and rendering**: Sodium 0.6.13, spark, Lithium, c2me,
   FerriteCore, Entity Culling, ImmediatelyFast, More Culling, ScalableLux,
   AllTheLeaks, OBE, CreateBetterFps, Distant Horizons 3.3.3 with SeedGen,
