@@ -179,9 +179,11 @@ regex, up to `-TimeoutSeconds` (30 by default), and exits `1` on timeout. RCON
 uses permission level 4, so playtest operator commands work without `/op`.
 
 Do not add client-only mods to the server and do not change the pack version per
-player. YDM's Weapon Master and Loot Journal are client-only and are not part of
-the server pack. `Better Compatibility Checker` compares the pack version on
-join, so every player and the server need the same release.
+player. YDM's Weapon Master and Loot Journal are in the server pack (`side = "both"`)
+because their payload channels must exist on the server; without them NeoForge
+rejects the client during configuration (#573). `Better Compatibility Checker`
+compares the pack version on join, so every player and the server need the same
+release.
 
 ## Operator commands
 
