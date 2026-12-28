@@ -2482,7 +2482,7 @@ hash = "30f4545e4a7bca36a0d1477c1cc85025ddab8840629df43c3d5f4bec57ae7749"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_backpack_weight.js"
-hash = "f718f51d608850f6ae5e5b6015c4858640b30ae7a2bc918909f4ebc5e25db957"
+hash = "e24dffd3ce35f97a9f2d2a3b5be20bb62be31f506671309c2604f500bc7e668c"
 
 [[files]]
 file = "kubejs/server_scripts/sighmonk_bosses.js"

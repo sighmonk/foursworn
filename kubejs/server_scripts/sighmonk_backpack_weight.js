@@ -44,19 +44,19 @@ function backpackWeightNestedCount(stack, depth, existingOnly) {
       backpackWeightWrapper = Java.loadClass('net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper')
     }
     if (existingOnly) {
-      const existing = backpackWeightWrapper.fromExistingData(stack)
+      let existing = backpackWeightWrapper.fromExistingData(stack)
       if (!existing.isPresent()) return 0
       wrapper = existing.get()
     } else {
       wrapper = backpackWeightWrapper.fromStack(stack)
     }
     if (!wrapper) return 0
-    const inventory = wrapper.getInventoryHandler()
+    let inventory = wrapper.getInventoryHandler()
     if (!inventory) return 0
 
     let total = 0
     for (let slot = 0; slot < inventory.getSlots() && total < BACKPACK_WEIGHT_MAX_COUNT; slot++) {
-      const nested = inventory.getStackInSlot(slot)
+      let nested = inventory.getStackInSlot(slot)
       if (nested.isEmpty() || !backpackWeightIsBackpack(nested.id)) continue
       total += nested.count
       if (depth > 1 && total < BACKPACK_WEIGHT_MAX_COUNT) {
@@ -74,7 +74,9 @@ function backpackWeightCountInHandler(handler, existingOnly) {
   let total = 0
   if (!handler) return 0
   for (let slot = 0; slot < handler.getSlots() && total < BACKPACK_WEIGHT_MAX_COUNT; slot++) {
-    const stack = handler.getStackInSlot(slot)
+    // Rhino freezes a `const` declared inside a loop at its first iteration; use
+    // `let` instead (#572).
+    let stack = handler.getStackInSlot(slot)
     if (stack.isEmpty() || !backpackWeightIsBackpack(stack.id)) continue
     total += stack.count
     if (total < BACKPACK_WEIGHT_MAX_COUNT) {
@@ -92,9 +94,11 @@ function backpackWeightCount(player) {
     if (!backpackWeightCuriosApi) {
       backpackWeightCuriosApi = Java.loadClass('top.theillusivec4.curios.api.CuriosApi')
     }
-    const curios = backpackWeightCuriosApi.getCuriosInventory(player)
-    if (curios.isPresent()) {
-      total += backpackWeightCountInHandler(curios.get().getEquippedCurios(), false)
+    // Rhino throws "redeclaration of var" for `const` declared inside a try block
+    // on every execution; use `let` instead (#572).
+    let curiosInventory = backpackWeightCuriosApi.getCuriosInventory(player)
+    if (curiosInventory.isPresent()) {
+      total += backpackWeightCountInHandler(curiosInventory.get().getEquippedCurios(), false)
     }
   } catch (error) {
     backpackWeightWarn(error)
