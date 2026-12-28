@@ -3381,7 +3381,7 @@ metafile = true
 
 [[files]]
 file = "mods/loot-journal.pw.toml"
-hash = "3b8f5f01ead17c0ebd62d6905ad45d71218805527eb94cbf8c333243320e21cc"
+hash = "1ffcaf0592a37833e6ab9e92d7edfde9d01a7a30d8863cde4b694878a47b8947"
 metafile = true
 
 [[files]]
@@ -3896,7 +3896,7 @@ metafile = true
 
 [[files]]
 file = "mods/weaponmaster.pw.toml"
-hash = "bdb59a2dd484d41b477a8f3eb28a05cd9aad77e6073fda7d44420f0b510fd35b"
+hash = "6910872a2662cdc05acd0c3fb435855fe171c69629b68b2e72f69695e2428d4b"
 metafile = true
 
 [[files]]

@@ -44,7 +44,7 @@ in the instance and are not copied back unless the value matters for the pack.
 
 ## Mods
 
-292 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
+291 mods, all pinned by version, hash and update channel in `mods/*.pw.toml` -
 that directory is the authoritative list. The pieces that matter:
 
 - **Progression**: Pufferfish's Skills, Attributes and Unofficial Additions;
@@ -186,7 +186,10 @@ The raid content is Illager Invasion 21.1.6 and Raids: Enhanced 1.0.2, both
 
 `side` decides what goes into the two release artifacts: client-only mods carry
 `side = "client"`, `NetherPortalFix` is `server`, everything else is `both`.
-CodxLib and Lithostitched report server-only upstream, but Alex's Mobs and
+YDM's Weapon Master and Loot Journal are `both` even though Modrinth marks them
+server-optional or server-unsupported: their payload channels must exist on the
+server, otherwise NeoForge rejects the matching client during configuration
+(#573). CodxLib and Lithostitched report server-only upstream, but Alex's Mobs and
 Terralith declare them as `side=BOTH` dependencies, so they stay in the client
 pack. Zombie Awareness is the same case: its awareness logic runs on the server,
 but it registers the `zombieawareness:scent` entity and ships a client renderer

@@ -671,7 +671,7 @@ The script runs `packwiz modrinth export`, drops every file whose `env.client` o
 `env.server` is `unsupported` from that export's `modrinth.index.json` (and from
 `overrides/` if present), and when `-Version` is given rewrites the archive's
 version to that value. With today's metadata that means the client file omits
-`netherportalfix` and the server file omits the 49 client-only mods (`sodium`,
+`netherportalfix` and the server file omits the 60 client-only mods (`sodium`,
 `entityculling`, `immediatelyfast`, ...). `check-mrpack.ps1` is the guard that the
 exported list still matches the declared `side` of every mod.
 
